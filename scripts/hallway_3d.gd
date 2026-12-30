@@ -1,15 +1,94 @@
 extends Node3D
 
-const MOVE_SPEED := 3.5
-const TURN_SPEED := 2.0
-const INTERACT_DISTANCE := 2.5
+# ---------- Settings (change these numbers to tweak the game) ----------
+const CELL := 2.0               # size of one map square, in meters
+const WALL_H := 3.0             # wall height, in meters
+const MOVE_SPEED := 5.0
+const INTERACT_DISTANCE := 3.5
 const LOOK_TOLERANCE := 0.6
 const MOUSE_SENSITIVITY := 0.003
-
-var camera: Camera3D
-var pitch := 0.0
 const SECONDS_PER_CHARACTER := 0.03
 
+# ---------- THE MAP ----------
+# Every row must have exactly 33 characters.
+# #=wall  .=corridor/door gap  D=dorm  K=kitchen  W=warehouse
+# H=dining hall  G=garden  T=trial waiting room  E=elevator
+# L=laundry  S=stairs
+const MAP := [
+	"#################################",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
+	"##.###.###.###.###.###.###.###.##",
+	"#...............................#",
+	"#...............................#",
+	"##.###.###.###.###.###.###.##...#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
+	"#############################...#",
+	"#WWW#KKKKKKK.HHHHHHHHHHHHHHH#...#",
+	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...#",
+	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH....#",
+	"#WWW#########HHHHHHHHHHHHHHH....#",
+	"#WWWWWWWWWWW.HHHHHHHHHHHHHHH#...#",
+	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
+	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
+	"#.#########################.#...#",
+	"#....TTTT#EE#GGGGGGGGGGGGGGG#...#",
+	"#...#TTTT#EE#GGGGGGGGGGGGGGG#...#",
+	"#...#########GGGGGGGGGGGGGGG....#",
+	"#.........SS#GGGGGGGGGGGGGGG#...#",
+	"#...........#GGGGGGGGGGGGGGG#...#",
+	"#...#########GGGGGGGGGGGGGGG#...#",
+	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
+	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
+	"#...#######.#################...#",
+	"#...............................#",
+	"#...............................#",
+	"#################################",
+]
+
+# Name shown in the top-left corner for each floor type
+var area_names := {
+	".": "Corridor", "D": "Dormitory", "K": "Kitchen", "W": "Warehouse",
+	"H": "Dining Hall", "G": "Garden", "T": "Class Trial Waiting Room",
+	"E": "Elevator", "L": "Laundry Room", "S": "Stairs",
+}
+
+# Floor color for each floor type
+var floor_colors := {
+	".": Color(0.45, 0.43, 0.38), "D": Color(0.5, 0.45, 0.35),
+	"K": Color(0.9, 0.85, 0.6), "W": Color(0.4, 0.4, 0.42),
+	"H": Color(0.75, 0.7, 0.3), "G": Color(0.25, 0.5, 0.25),
+	"T": Color(0.45, 0.5, 0.6), "E": Color(0.6, 0.6, 0.65),
+	"L": Color(0.5, 0.6, 0.65), "S": Color(0.5, 0.4, 0.3),
+}
+
+# Room name signs: [text, x, z] in map squares
+var room_labels := [
+	["Kitchen", 8.5, 13.5], ["Dining Hall", 20.5, 15.5],
+	["Warehouse", 6.5, 17.5], ["Garden", 20.5, 24.5],
+	["Class Trial\nWaiting Room", 7.0, 21.0], ["Elevator", 11.0, 21.0],
+	["Laundry Room", 8.5, 27.0], ["Stairs", 11.0, 23.5],
+	["Dormitories", 16.5, 5.5],
+]
+
+var wall_color := Color(0.75, 0.7, 0.6)
+var ceiling_color := Color(0.8, 0.8, 0.82)
+
+var player: CharacterBody3D
+var camera: Camera3D
+var pitch := 0.0
+var prompt_label: Label
+var message_label: Label
+var location_label: Label
+
+# Everything you can press E on: position, name, text
+var interactables: Array = []
+var near_index := -1
+
+# Dialogue
 var in_dialogue := false
 var is_typing := false
 var typing_tween: Tween
@@ -17,25 +96,20 @@ var dialogue_box: Panel
 var dlg_speaker: Label
 var dlg_text: Label
 
-var player: CharacterBody3D
-var prompt_label: Label
-var message_label: Label
-
-# Everything you can press E on: position, name, text
-var interactables: Array = []
-var near_index := -1
-
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_check_map()
 	_build_environment()
-	_build_hallway()
-	_build_doors()
-	_build_character("Hiyori", Vector3(0.5, 1.0, -11.0), Color(0.85, 0.5, 0.2),
+	_build_map()
+	_build_dorm_doors()
+	_build_extras()
+	_build_room_labels()
+	_build_character("Hiyori", _cell_pos(20.5, 14.5) + Vector3(0, 1.0, 0), Color(0.85, 0.5, 0.2),
 		"Hiyori: Don't just stand there. Let's look around.")
 	# Attach a conversation to Hiyori (she is the last thing added, so back() is her)
 	interactables.back()["dialogue"] = [
 		{"speaker": "Hiyori", "text": "Oh, it's you again. Found anything?"},
-		{"speaker": "Asahi", "text": "Not yet. Every door I tried was locked or empty."},
+		{"speaker": "Asahi", "text": "Not yet. This place is huge."},
 		{"speaker": "Hiyori", "text": "Then stop standing around. Let's check the rest of this place."},
 		{"speaker": "Asahi", "text": "...Right."},
 	]
@@ -44,6 +118,18 @@ func _ready():
 	_build_dialogue_ui()
 
 # ---------- Helpers ----------
+
+# Converts map squares (column, row) into a 3D position
+func _cell_pos(col: float, row: float) -> Vector3:
+	return Vector3(col * CELL, 0.0, row * CELL)
+
+func _check_map() -> void:
+	var first: String = MAP[0]
+	for row in range(MAP.size()):
+		var line: String = MAP[row]
+		if line.length() != first.length():
+			push_warning("Map row " + str(row) + " has " + str(line.length()) \
+				+ " characters, expected " + str(first.length()))
 
 func _add_box(pos: Vector3, size: Vector3, color: Color, solid: bool) -> void:
 	var mesh_instance := MeshInstance3D.new()
@@ -73,52 +159,94 @@ func _build_environment() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.05, 0.05, 0.08)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.7, 0.7, 0.8)
-	env.ambient_light_energy = 0.6
+	env.ambient_light_color = Color(0.8, 0.8, 0.9)
+	env.ambient_light_energy = 0.7
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	add_child(world_env)
 
-	# Ceiling lights along the hallway
-	for z in [-3.0, -9.0, -15.0, -21.0]:
-		var light := OmniLight3D.new()
-		light.position = Vector3(0, 2.7, z)
-		light.omni_range = 9.0
-		light.light_energy = 1.2
-		add_child(light)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-55, 30, 0)
+	sun.light_energy = 0.8
+	add_child(sun)
 
-func _build_hallway() -> void:
-	# Hallway: 4 wide (x -2 to 2), 26 long (z +2 to -24), 3 tall
-	_add_box(Vector3(0, -0.1, -11), Vector3(4, 0.2, 26), Color(0.3, 0.3, 0.35), true)   # floor
-	_add_box(Vector3(0, 3.1, -11), Vector3(4, 0.2, 26), Color(0.8, 0.8, 0.82), true)    # ceiling
-	_add_box(Vector3(-2.1, 1.5, -11), Vector3(0.2, 3, 26), Color(0.75, 0.7, 0.6), true) # left wall
-	_add_box(Vector3(2.1, 1.5, -11), Vector3(0.2, 3, 26), Color(0.75, 0.7, 0.6), true)  # right wall
-	_add_box(Vector3(0, 1.5, 2.1), Vector3(4, 3, 0.2), Color(0.75, 0.7, 0.6), true)     # back end
-	_add_box(Vector3(0, 1.5, -24.1), Vector3(4, 3, 0.2), Color(0.75, 0.7, 0.6), true)   # far end
+func _build_map() -> void:
+	for row in range(MAP.size()):
+		var line: String = MAP[row]
+		var col := 0
+		while col < line.length():
+			var ch: String = line[col]
+			var start := col
+			# Merge identical squares in a row into one long box
+			while col < line.length() and line[col] == ch:
+				col += 1
+			var count := col - start
+			var cx := (start + count / 2.0) * CELL
+			var cz := (row + 0.5) * CELL
+			var width := count * CELL
+			if ch == "#":
+				_add_box(Vector3(cx, WALL_H / 2.0, cz), Vector3(width, WALL_H, CELL), wall_color, true)
+			elif ch != " ":
+				var color: Color = floor_colors.get(ch, Color(0.4, 0.4, 0.4))
+				_add_box(Vector3(cx, -0.1, cz), Vector3(width, 0.2, CELL), color, false)
+				# The garden has no ceiling
+				if ch != "G":
+					_add_box(Vector3(cx, WALL_H + 0.1, cz), Vector3(width, 0.2, CELL), ceiling_color, false)
 
-func _build_doors() -> void:
-	var numbers := [15, 14, 13, 12, 11]
-	for i in range(numbers.size()):
-		var z := -4.0 - i * 4.0
-		# Door sits on the left wall's inner surface
-		_add_box(Vector3(-1.95, 1.1, z), Vector3(0.1, 2.2, 1.2), Color(0.55, 0.35, 0.2), false)
+func _build_dorm_doors() -> void:
+	var number := 1
+	# Top row: 8 rooms, doorways face the corridor to the south
+	for k in range(8):
+		_add_dorm_plate(number, 4 * k + 2, 4, true)
+		number += 1
+	# Second row: 7 rooms, doorways face the corridor to the north
+	for k in range(7):
+		_add_dorm_plate(number, 4 * k + 2, 7, false)
+		number += 1
 
+func _add_dorm_plate(number: int, door_col: int, door_row: int, faces_south: bool) -> void:
+	var label := Label3D.new()
+	label.text = str(number)
+	label.font_size = 96
+	label.pixel_size = 0.005
+	var x := (door_col + 1.5) * CELL  # on the wall square next to the doorway
+	if faces_south:
+		label.position = Vector3(x, 1.6, (door_row + 1) * CELL + 0.02)
+	else:
+		label.position = Vector3(x, 1.6, door_row * CELL - 0.02)
+		label.rotation_degrees = Vector3(0, 180, 0)
+	add_child(label)
+
+	var text := "Room " + str(number) + ". Nobody's inside."
+	if number == 15:
+		text = "This is my room."
+	interactables.append({
+		"pos": _cell_pos(door_col + 0.5, door_row + 0.5),
+		"name": "Room " + str(number),
+		"text": text,
+	})
+
+func _build_extras() -> void:
+	interactables.append({
+		"pos": _cell_pos(11.0, 23.5),
+		"name": "Stairs",
+		"text": "Stairs to the upper floors. A metal shutter blocks the way.",
+	})
+	interactables.append({
+		"pos": _cell_pos(11.5, 22.5),
+		"name": "Elevator",
+		"text": "The elevator doesn't respond to the button.",
+	})
+
+func _build_room_labels() -> void:
+	for entry in room_labels:
 		var label := Label3D.new()
-		label.text = str(numbers[i])
-		label.font_size = 96
-		label.pixel_size = 0.005
-		label.position = Vector3(-1.88, 2.6, z)
-		label.rotation_degrees = Vector3(0, 90, 0)  # face into the hallway
+		label.text = entry[0]
+		label.font_size = 64
+		label.pixel_size = 0.006
+		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		label.position = _cell_pos(entry[1], entry[2]) + Vector3(0, 2.4, 0)
 		add_child(label)
-
-		var text := "I knock. Nobody answers."
-		if numbers[i] == 15:
-			text = "This is my room. I have no reason to go back in."
-		interactables.append({
-			"pos": Vector3(-1.9, 0, z),
-			"name": "Door " + str(numbers[i]),
-			"text": text,
-		})
 
 func _build_character(char_name: String, pos: Vector3, color: Color, line: String) -> void:
 	# Placeholder picture made in code (no files needed)
@@ -128,9 +256,9 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 
 	var sprite := Sprite3D.new()
 	sprite.texture = ImageTexture.create_from_image(img)
-	sprite.pixel_size = 0.005                      # 200x400 pixels = 1m x 2m
-	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y  # always faces the camera
-	sprite.shaded = false                          # not darkened by lights
+	sprite.pixel_size = 0.005
+	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sprite.shaded = false
 	sprite.position = pos
 	add_child(sprite)
 
@@ -150,7 +278,7 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 
 func _build_player() -> void:
 	player = CharacterBody3D.new()
-	player.position = Vector3(0, 0.95, -1)
+	player.position = _cell_pos(20.5, 17.5) + Vector3(0, 0.95, 0)
 	player.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 
 	var shape := CollisionShape3D.new()
@@ -171,6 +299,7 @@ func _build_player() -> void:
 func _build_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
+
 	var crosshair := ColorRect.new()
 	crosshair.color = Color(1, 1, 1, 0.8)
 	crosshair.set_anchors_preset(Control.PRESET_CENTER)
@@ -185,6 +314,11 @@ func _build_ui() -> void:
 	hint.text = "Look: mouse    Walk: WASD    Interact: E    Free mouse: Esc"
 	hint.position = Vector2(20, 20)
 	layer.add_child(hint)
+
+	location_label = Label.new()
+	location_label.position = Vector2(20, 50)
+	location_label.add_theme_font_size_override("font_size", 24)
+	layer.add_child(location_label)
 
 	prompt_label = Label.new()
 	prompt_label.position = Vector2(40, 520)
@@ -202,6 +336,7 @@ func _physics_process(_delta):
 	if in_dialogue:
 		player.velocity = Vector3.ZERO
 		return
+
 	var walk := 0.0
 	if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP):
 		walk += 1.0
@@ -219,7 +354,26 @@ func _physics_process(_delta):
 	player.velocity = direction * MOVE_SPEED
 	player.move_and_slide()
 
+	_update_location()
 	_check_interactables()
+
+func _update_location() -> void:
+	var col := int(floor(player.global_position.x / CELL))
+	var row := int(floor(player.global_position.z / CELL))
+	if row < 0 or row >= MAP.size():
+		return
+	var line: String = MAP[row]
+	if col < 0 or col >= line.length():
+		return
+	var area: String = area_names.get(line[col], "")
+	location_label.text = "Location: " + area
+
+# True if nothing (like a wall) is between the camera and the target
+func _can_see(target: Vector3) -> bool:
+	var space := get_world_3d().direct_space_state
+	var query := PhysicsRayQueryParameters3D.create(camera.global_position, target)
+	query.exclude = [player.get_rid()]
+	return space.intersect_ray(query).is_empty()
 
 func _check_interactables() -> void:
 	var origin := camera.global_position
@@ -235,7 +389,7 @@ func _check_interactables() -> void:
 			continue
 		# How far off the center of your view is it?
 		var off_center := (to_target - forward * along).length()
-		if off_center < LOOK_TOLERANCE:
+		if off_center < LOOK_TOLERANCE and _can_see(target):
 			best_dist = along
 			found = i
 	if found != near_index:

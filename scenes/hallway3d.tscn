@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dqhdifj0jwgod"]
 
-[ext_resource type="Script" uid="uid://dgynxg13qoqg0" path="res://scripts/hallway_3d.gd" id="1_3yj2w"]
+[ext_resource type="Script" uid="uid://dgynxg13qoqg0" path="res://scripts/hallway_3d.gd" id="1_5eb8u"]
 
 [node name="Hallway3d" type="Node3D" unique_id=547025144]
-script = ExtResource("1_3yj2w")
+script = ExtResource("1_5eb8u")
