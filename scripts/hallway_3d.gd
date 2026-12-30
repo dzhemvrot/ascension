@@ -19,22 +19,22 @@ const MAP := [
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"##.###.###.###.###.###.###.###.##",
+	"#D###D###D###D###D###D###D###D###",
 	"#...............................#",
 	"#...............................#",
-	"##.###.###.###.###.###.###.##...#",
+	"#D###D###D###D###D###D###D###...#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
 	"#############################...#",
-	"#WWW#KKKKKKK.HHHHHHHHHHHHHHH#...#",
+	"#WWW#KKKKKKKKHHHHHHHHHHHHHHH#...#",
 	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...#",
 	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH....#",
 	"#WWW#########HHHHHHHHHHHHHHH....#",
-	"#WWWWWWWWWWW.HHHHHHHHHHHHHHH#...#",
+	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
-	"#.#########################.#...#",
+	"#W#########################H#...#",
 	"#....TTTT#EE#GGGGGGGGGGGGGGG#...#",
 	"#...#TTTT#EE#GGGGGGGGGGGGGGG#...#",
 	"#...#########GGGGGGGGGGGGGGG....#",
@@ -43,7 +43,7 @@ const MAP := [
 	"#...#########GGGGGGGGGGGGGGG#...#",
 	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
 	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
-	"#...#######.#################...#",
+	"#...#######L#################...#",
 	"#...............................#",
 	"#...............................#",
 	"#################################",
@@ -64,15 +64,6 @@ var floor_colors := {
 	"T": Color(0.45, 0.5, 0.6), "E": Color(0.6, 0.6, 0.65),
 	"L": Color(0.5, 0.6, 0.65), "S": Color(0.5, 0.4, 0.3),
 }
-
-# Room name signs: [text, x, z] in map squares
-var room_labels := [
-	["Kitchen", 8.5, 13.5], ["Dining Hall", 20.5, 15.5],
-	["Warehouse", 6.5, 17.5], ["Garden", 20.5, 24.5],
-	["Class Trial\nWaiting Room", 7.0, 21.0], ["Elevator", 11.0, 21.0],
-	["Laundry Room", 8.5, 27.0], ["Stairs", 11.0, 23.5],
-	["Dormitories", 16.5, 5.5],
-]
 
 var wall_color := Color(0.75, 0.7, 0.6)
 var ceiling_color := Color(0.8, 0.8, 0.82)
@@ -103,7 +94,6 @@ func _ready():
 	_build_map()
 	_build_dorm_doors()
 	_build_extras()
-	_build_room_labels()
 	_build_character("Hiyori", _cell_pos(20.5, 14.5) + Vector3(0, 1.0, 0), Color(0.85, 0.5, 0.2),
 		"Hiyori: Don't just stand there. Let's look around.")
 	# Attach a conversation to Hiyori (she is the last thing added, so back() is her)
@@ -237,16 +227,6 @@ func _build_extras() -> void:
 		"name": "Elevator",
 		"text": "The elevator doesn't respond to the button.",
 	})
-
-func _build_room_labels() -> void:
-	for entry in room_labels:
-		var label := Label3D.new()
-		label.text = entry[0]
-		label.font_size = 64
-		label.pixel_size = 0.006
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.position = _cell_pos(entry[1], entry[2]) + Vector3(0, 2.4, 0)
-		add_child(label)
 
 func _build_character(char_name: String, pos: Vector3, color: Color, line: String) -> void:
 	# Placeholder picture made in code (no files needed)
