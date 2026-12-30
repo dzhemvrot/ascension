@@ -1,0 +1,167 @@
+extends Node3D
+
+# Adds doors, textures, trim and lights to the hallway that built it.
+
+const DOOR_H := 2.4
+const OPEN_DISTANCE := 3.0
+const TRIM := Color(0.16, 0.2, 0.24)
+
+var host: Node
+var rows: Array
+var cell := 2.0
+var wall_h := 3.0
+var sliding: Array = []   # each: {"node": Node3D, "at": Vector3}
+
+func _ready() -> void:
+	host = get_parent()
+	var constants: Dictionary = host.get_script().get_script_constant_map()
+	rows = constants["MAP"]
+	cell = constants["CELL"]
+	wall_h = constants["WALL_H"]
+	_restyle()
+	_find_doorways(true)
+	_find_doorways(false)
+	_add_lamps()
+
+func _material(color: Color, tile := 0.0, glow := false) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	mat.roughness = 0.8
+	if glow:
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if tile > 0.0:
+		var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 3
+		for y in range(64):
+			for x in range(64):
+				var v := 0.7 if x < 2 or y < 2 else rng.randf_range(0.93, 1.0)
+				img.set_pixel(x, y, Color(v, v, v))
+		img.generate_mipmaps()
+		mat.albedo_texture = ImageTexture.create_from_image(img)
+		mat.uv1_triplanar = true
+		mat.uv1_world_triplanar = true
+		mat.uv1_scale = Vector3.ONE / tile
+	return mat
+
+func _box(parent: Node, pos: Vector3, size: Vector3, mat: Material) -> MeshInstance3D:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.material_override = mat
+	node.position = pos
+	parent.add_child(node)
+	return node
+
+func _restyle() -> void:
+	var wall := _material(Color(0.78, 0.76, 0.72), 1.5)
+	var ceiling := _material(Color(0.55, 0.58, 0.62), 2.0)
+	var trim := _material(TRIM)
+	var accent := _material(Color(0.15, 0.6, 0.55))
+	for child in host.get_children():
+		if child is WorldEnvironment:
+			child.environment.ambient_light_energy = 0.55
+			child.environment.ambient_light_color = Color(0.85, 0.88, 0.95)
+			child.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+		elif child is DirectionalLight3D:
+			child.light_energy = 0.6
+		elif child is MeshInstance3D and child.mesh is BoxMesh:
+			var size: Vector3 = child.mesh.size
+			var pos: Vector3 = child.position
+			if is_equal_approx(size.y, wall_h):
+				child.material_override = wall
+				var wide := size.x + 0.06
+				var deep := size.z + 0.06
+				_box(self, Vector3(pos.x, 0.12, pos.z), Vector3(wide, 0.24, deep), trim)
+				_box(self, Vector3(pos.x, 1.0, pos.z), Vector3(wide, 0.08, deep), accent)
+				_box(self, Vector3(pos.x, wall_h - 0.08, pos.z), Vector3(wide, 0.16, deep), trim)
+			elif pos.y < 0.0:
+				child.material_override = _material(child.material_override.albedo_color.darkened(0.15), 1.0)
+			elif pos.y > wall_h:
+				child.material_override = ceiling
+
+func _kind(x: int, y: int) -> String:
+	if y < 0 or y >= rows.size() or x < 0 or x >= rows[y].length():
+		return "#"
+	return rows[y][x]
+
+# A doorway is a short (1-2 squares) border between two different areas
+func _find_doorways(horizontal: bool) -> void:
+	var outer: int = rows.size() if horizontal else rows[0].length()
+	var inner: int = rows[0].length() if horizontal else rows.size()
+	for a in range(outer - 1):
+		var run := 0
+		var pair := ""
+		for b in range(inner + 1):
+			var first := _kind(b, a) if horizontal else _kind(a, b)
+			var second := _kind(b, a + 1) if horizontal else _kind(a + 1, b)
+			var now := ""
+			if b < inner and first != second and first != "#" and second != "#":
+				now = first + second
+			if now != pair:
+				if pair != "" and run <= 2:
+					_add_door(horizontal, a + 1, b - run, run, pair)
+				pair = now
+				run = 0
+			run += 1
+
+func _add_door(horizontal: bool, line: int, start: int, length: int, pair: String) -> void:
+	var door := Node3D.new()
+	var width := length * cell
+	var middle := (start + length / 2.0) * cell
+	door.position = Vector3(middle, 0, line * cell) if horizontal else Vector3(line * cell, 0, middle)
+	if not horizontal:
+		door.rotation_degrees.y = 90
+	add_child(door)
+
+	# Frame
+	var trim := _material(TRIM)
+	for side in [-1.0, 1.0]:
+		_box(door, Vector3(side * (width / 2.0 - 0.08), DOOR_H / 2.0, 0), Vector3(0.16, DOOR_H, 0.3), trim)
+	_box(door, Vector3(0, (DOOR_H + wall_h) / 2.0, 0), Vector3(width, wall_h - DOOR_H, 0.3), trim)
+
+	var dorm := pair.contains("D")
+	var leaf := Node3D.new()
+	door.add_child(leaf)
+	var color := Color(0.45, 0.27, 0.17) if dorm else Color(0.25, 0.42, 0.46)
+	_box(leaf, Vector3(0, DOOR_H / 2.0, 0), Vector3(width - 0.32, DOOR_H, 0.12), _material(color))
+	# Window strip and handle on both faces
+	for face in [-0.07, 0.07]:
+		_box(leaf, Vector3(0, 1.75, face), Vector3(0.5, 0.35, 0.02), _material(Color(0.6, 0.85, 0.9), 0.0, true))
+		_box(leaf, Vector3(width / 2.0 - 0.4, 1.1, face), Vector3(0.08, 0.25, 0.06), _material(Color(0.85, 0.75, 0.4)))
+
+	if dorm:
+		# Dorm doors stay shut and block the way
+		var body := StaticBody3D.new()
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(width, DOOR_H, 0.2)
+		shape.shape = box
+		body.position.y = DOOR_H / 2.0
+		body.add_child(shape)
+		door.add_child(body)
+		# Move the "Press E" point in front of the door so it can still be seen
+		for item in host.interactables:
+			if str(item["name"]).begins_with("Room ") and Vector2(item["pos"].x - door.position.x,
+					item["pos"].z - door.position.z).length() < cell:
+				var facing := signf(door.position.z - item["pos"].z)
+				item["pos"] = door.position + Vector3(0, 0, facing * 0.2)
+	else:
+		sliding.append({"node": leaf, "at": door.position})
+
+func _add_lamps() -> void:
+	var glow := _material(Color(1.0, 0.95, 0.82), 0.0, true)
+	for y in range(rows.size()):
+		for x in range(rows[y].length()):
+			if x % 3 == 2 and y % 3 == 0 and not _kind(x, y) in ["#", "G"]:
+				_box(self, Vector3((x + 0.5) * cell, wall_h - 0.02, (y + 0.5) * cell), Vector3(1.2, 0.05, 0.5), glow)
+
+# Sliding doors lift when the player is close
+func _process(delta: float) -> void:
+	var player: Node3D = host.player
+	for door in sliding:
+		var at: Vector3 = door["at"]
+		var near := Vector2(player.position.x - at.x, player.position.z - at.z).length() < OPEN_DISTANCE
+		var leaf: Node3D = door["node"]
+		leaf.position.y = move_toward(leaf.position.y, DOOR_H - 0.05 if near else 0.0, delta * 6.0)

@@ -116,6 +116,7 @@ func _ready():
 	_build_ui()
 	_build_dialogue_ui()
 	add_child(preload("res://scripts/pause_menu.gd").new())
+	add_child(preload("res://scripts/facility_decor.gd").new())
 
 # ---------- Helpers ----------
 
