@@ -57,6 +57,7 @@
 
 ### Asahi Arata (朝日 新) (Male)
 
+* **Appearance**: Ordinary, approachable, slightly unremarkable.  
 * **Talentless**: He's not an Absolute, and unlike some participants, he might not have a particularly impressive skill.  
 * **Insecure**: He feels somewhat inadequate in a society that constantly celebrates exceptional people.  
 * **Grounded**: He's comparatively ordinary, which makes him a good audience perspective on the world.  
@@ -66,6 +67,7 @@
 ### Ozawa Hiyori (小沢 日和) (Female)
 
 * Grounded, outspoken, somewhat stubborn girl.  
+* **Appearance**: Practical clothing, confident posture, and a somewhat intimidating expression. Hiyori should look approachable but not particularly delicate. Her clothing should prioritize practicality over fashion.  
 * **Strong-willed**: She isn't afraid to speak her mind.  
 * **Practical**: She tends to focus on what needs to be done rather than getting caught up in abstract discussions.  
 * **Caring**: She looks after others, although she might not always express that affection gently.  
@@ -74,6 +76,7 @@
 
 ### Haruki Amamiya (春樹 雨宮) (Male)
 
+* **Appearance**: Warm colors, open body language, and an inviting expression. Haruki should have one of the warmest visual identities in the cast. His design should make his friendliness immediately apparent.  
 * **Personality**: Cheerful, friendly, and enthusiastic.  
 * **Social**: Easily makes friends and tries to include everyone.  
 * **Strengths**: Empathetic, encouraging, and adaptable.  
@@ -83,6 +86,7 @@
 
 ### Ren Kurose (黒瀬 蓮) (Male)
 
+* **Appearance**: Darker colors, relaxed posture, and a permanently unimpressed expression. He should look like someone who deliberately avoids drawing attention while somehow still attracting it.  
 * **Personality**: Sarcastic, pessimistic, and sharp-tongued.  
 * **Social**: Keeps others at arm's length and rarely trusts anyone.  
 * **Strengths**: Skeptical, perceptive, and difficult to manipulate.  
@@ -92,6 +96,7 @@
 
 ### Shiori Takamine (高嶺 栞) (Female)
 
+* **Appearance**: Refined, composed, and academically inclined. Shiori should look polished and controlled, almost as though she's always conscious of how she's presenting herself.  
 * **Personality**: Calm, analytical, and articulate.  
 * **Social**: Prefers intellectual conversations over casual interactions.  
 * **Strengths**: Knowledgeable, logical, and resourceful.  
@@ -101,6 +106,7 @@
 
 ### Yuto Kanzaki (神崎 悠斗) (Male)
 
+* **Appearance**: Yuto should be visually energetic. His more serious moments should feel especially striking because they contrast with his usual behavior.  
 * **Personality**: Playful, energetic, and humorous.  
 * **Social**: Loves making people laugh and being the center of attention.  
 * **Strengths**: Charismatic, creative, and good at easing tension.  
@@ -110,6 +116,7 @@
 
 ### Nao Fujimori (藤森 直) (Female)
 
+* **Appearance**: Nao should be visually understated. Her design shouldn't communicate weakness, but rather someone comfortable being alone.  
 * **Personality**: Quiet, reserved, and independent.  
 * **Social**: Rarely initiates conversations and prefers being alone.  
 * **Strengths**: Patient, self-reliant, and observant.  
@@ -119,6 +126,7 @@
 
 ### Riko Shibata (柴田 理子) (Female)
 
+* **Appearance**: Her appearance should be orderly almost to an excessive degree. As her composure deteriorates, her design can become subtly less immaculate.  
 * **Personality**: Disciplined, organized, and meticulous.  
 * **Social**: Has high expectations of both themselves and others.  
 * **Strengths**: Responsible, hardworking, and detail-oriented.  
@@ -128,6 +136,7 @@
 
 ### Akira Kisaragi (如月 明) (Female)
 
+* **Appearance**: Akira should be one of the most visually assertive characters. Her design should suggest someone who refuses to be controlled.  
 * **Personality**: Defiant, outspoken, and independent.  
 * **Social**: Dislikes authority and refuses to follow rules blindly.  
 * **Strengths**: Courageous, determined, and resourceful.  
@@ -137,6 +146,7 @@
 
 ### Mei Hanazawa (花沢 芽衣) (Female)
 
+* **Appearance**: Mei should appear comforting without looking childish. Her design should communicate warmth and emotional sensitivity.  
 * **Personality**: Soft-spoken, compassionate, and patient.  
 * **Social**: Gets along with most people and avoids arguments.  
 * **Strengths**: Understanding, forgiving, and emotionally perceptive.  
@@ -146,6 +156,7 @@
 
 ### Daichi Moriyama	(森山 大地) (Male)
 
+* **Appearance**: Daichi should look physically capable and energetic, but not like a superhero. His visual identity should emphasize his pride.  
 * **Personality**: Ambitious, confident, and energetic.  
 * **Social**: Enjoys challenging others and hates being underestimated.  
 * **Strengths**: Determined, hardworking, and courageous.  
@@ -155,6 +166,7 @@
 
 ### Yui Minase	(水瀬 結衣) (Female)
 
+* **Appearance**: Her design should emphasize vulnerability without making her look helpless. Her eventual murder of Toma should be emotionally disturbing precisely because of the contrast.  
 * **Personality**: Anxious, timid, and easily startled.  
 * **Social**: Struggles with social situations but wants to fit in.  
 * **Strengths**: Cautious, thoughtful, and surprisingly resourceful.  
@@ -164,6 +176,7 @@
 
 ### Sora Kurosawa (黒沢 空) (Male)
 
+* **Appearance**: Sora should be one of the most conventionally attractive and fashionable characters. His smile should sometimes be difficult to interpret.  
 * **Personality**: Smooth-talking, playful, and charismatic.  
 * **Social**: Easily wins people's attention and makes connections.  
 * **Strengths**: Persuasive, adaptable, and socially intelligent.  
@@ -173,6 +186,7 @@
 
 ### Toma Ishikawa (石川 冬真) (Male)
 
+* **Appearance**: Toma should look dependable rather than intimidating. His restrained appearance makes his attempts to help Yui feel natural.  
 * **Personality**: Serious, composed, and emotionally reserved.  
 * **Social**: Rarely expresses opinions unless necessary.  
 * **Strengths**: Dependable, disciplined, and level-headed.  
@@ -182,6 +196,7 @@
 
 ### Itsuki Tsukishima (月島 樹) (Male)
 
+* **Appearance**: Itsuki should be visually unusual without becoming a caricature. Their eccentricity should feel intentional but not entirely explainable.  
 * **Personality**: Eccentric, unpredictable, and difficult to read.  
 * **Social**: Behaves strangely and often makes unusual observations.  
 * **Strengths**: Creative, unconventional, and open-minded.  
@@ -189,12 +204,11 @@
 * **Role**: Keeps the group guessing and offers perspectives nobody else considers.  
 * **Character development**: Learns to let others understand them instead of constantly keeping their distance.
 
-### 
-
 ### Kaito Shiranui (不知火 海斗) (Male)
 
 * **Role**: Overseer of **Project Ascension**  
 * **Personality**: Calm, composed, casually sarcastic, approachable.  
+* **Appearance**: Casual but distinctive. His approachable appearance should contrast with the disturbing nature of his job. Kaito should look like someone who could casually strike up a conversation with the participants.   
 * **Affiliation**: The six organizers of the Killing Game.  
 * **Personality:** Clever, adaptable, and observant. Good at reading people. Casual and conversational, often treating the Killing Game like an ordinary job. Initially indifferent to the participants and their circumstances. Morally passive and reluctant to take responsibility.  
 * **Role in the Killing Game:**  
