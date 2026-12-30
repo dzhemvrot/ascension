@@ -5,12 +5,6 @@
       {
         "name": "Bed",
         "color": "#8d9bb5",
-        "lines": [
-          {
-            "speaker": "Asahi",
-            "text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."
-          }
-        ],
         "pos": [
           -2.6,
           0.6,
@@ -19,17 +13,17 @@
         "size": [
           2.4,
           1.0
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."
+          }
         ]
       },
       {
         "name": "Clock",
         "color": "#333840",
-        "lines": [
-          {
-            "speaker": "Asahi",
-            "text": "8:42. No date. No indication of whether it's morning or evening."
-          }
-        ],
         "pos": [
           -0.9,
           0.85,
@@ -38,17 +32,17 @@
         "size": [
           0.45,
           0.3
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "8:42. No date. No indication of whether it's morning or evening."
+          }
         ]
       },
       {
         "name": "Desk",
         "color": "#7a5a3a",
-        "lines": [
-          {
-            "speaker": "Asahi",
-            "text": "It's completely empty apart from a small lamp and a rectangular piece of paper."
-          }
-        ],
         "pos": [
           0.9,
           0.5,
@@ -57,11 +51,26 @@
         "size": [
           1.7,
           1.0
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "It's completely empty apart from a small lamp and a rectangular piece of paper."
+          }
         ]
       },
       {
         "name": "Card",
         "color": "#e8e2cf",
+        "pos": [
+          1.2,
+          1.12,
+          -2.95
+        ],
+        "size": [
+          0.4,
+          0.22
+        ],
         "lines": [
           {
             "speaker": "Asahi",
@@ -76,26 +85,11 @@
           "id": "room_card",
           "title": "Room Card",
           "description": "A small card with my name and the number 15. It was lying on the desk in my room."
-        },
-        "pos": [
-          1.2,
-          1.12,
-          -2.95
-        ],
-        "size": [
-          0.4,
-          0.22
-        ]
+        }
       },
       {
         "name": "Wardrobe",
         "color": "#5e4630",
-        "lines": [
-          {
-            "speaker": "Asahi",
-            "text": "They look like my usual clothes, although I can't remember packing any of them."
-          }
-        ],
         "pos": [
           2.9,
           1.2,
@@ -104,17 +98,17 @@
         "size": [
           1.3,
           2.4
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "They look like my usual clothes, although I can't remember packing any of them."
+          }
         ]
       },
       {
         "name": "Mirror",
         "color": "#a9c7cf",
-        "lines": [
-          {
-            "speaker": "Asahi",
-            "text": "My hair is a mess. I look tired, too... not that I can blame myself."
-          }
-        ],
         "pos": [
           0.0,
           1.9,
@@ -123,12 +117,17 @@
         "size": [
           0.8,
           1.1
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "My hair is a mess. I look tired, too... not that I can blame myself."
+          }
         ]
       },
       {
         "name": "Door",
         "color": "#8b5a33",
-        "exit": true,
         "pos": [
           3.95,
           1.2,
@@ -138,7 +137,522 @@
           1.2,
           2.4
         ],
+        "exit": true,
         "turn": -90
+      }
+    ]
+  },
+  "dining_hall": {
+    "name": "Dining Hall",
+    "cell": [
+      23.5,
+      16.5
+    ],
+    "wall": "#b3a35a",
+    "floor": "#6b5a32",
+    "hotspots": [
+      {
+        "name": "Notebook",
+        "color": "#e8e2cf",
+        "pos": [
+          -2.7,
+          0.9,
+          -3.0
+        ],
+        "size": [
+          0.7,
+          0.5
+        ],
+        "use": "Notebook"
+      },
+      {
+        "name": "Hiyori",
+        "color": "#d98033",
+        "pos": [
+          -1.3,
+          0.95,
+          -2.6
+        ],
+        "size": [
+          0.9,
+          1.9
+        ],
+        "use": "Hiyori"
+      },
+      {
+        "name": "Kaito",
+        "color": "#3373bf",
+        "pos": [
+          0.6,
+          0.95,
+          -2.6
+        ],
+        "size": [
+          0.9,
+          1.9
+        ],
+        "use": "Kaito"
+      },
+      {
+        "name": "Ceiling Camera",
+        "color": "#222222",
+        "pos": [
+          -0.4,
+          2.85,
+          -3.4
+        ],
+        "size": [
+          0.45,
+          0.35
+        ],
+        "use": "Ceiling Camera"
+      },
+      {
+        "name": "Garden",
+        "color": "#41707a",
+        "pos": [
+          2.8,
+          1.2,
+          -3.45
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "to": "garden"
+      },
+      {
+        "name": "Kitchen",
+        "color": "#41707a",
+        "pos": [
+          -3.95,
+          1.2,
+          -1.5
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": 90,
+        "to": "kitchen"
+      },
+      {
+        "name": "Warehouse",
+        "color": "#41707a",
+        "pos": [
+          -3.95,
+          1.2,
+          1.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": 90,
+        "to": "warehouse"
+      },
+      {
+        "name": "Corridor",
+        "color": "#41707a",
+        "pos": [
+          3.95,
+          1.2,
+          0.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": -90,
+        "back": [
+          29.5,
+          15.0,
+          -90
+        ]
+      }
+    ]
+  },
+  "kitchen": {
+    "name": "Kitchen",
+    "cell": [
+      9.0,
+      13.5
+    ],
+    "wall": "#d9d2ad",
+    "floor": "#8a826a",
+    "hotspots": [
+      {
+        "name": "Knife Block",
+        "color": "#4a3526",
+        "pos": [
+          0.0,
+          1.2,
+          -3.0
+        ],
+        "size": [
+          0.7,
+          0.6
+        ],
+        "use": "Knife Block"
+      },
+      {
+        "name": "Fridge",
+        "color": "#c9d1d6",
+        "pos": [
+          -2.6,
+          1.1,
+          -3.0
+        ],
+        "size": [
+          1.3,
+          2.2
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "A large fridge. Someone made sure it was fully stocked."
+          }
+        ]
+      },
+      {
+        "name": "Stove",
+        "color": "#55585e",
+        "pos": [
+          2.2,
+          0.6,
+          -3.0
+        ],
+        "size": [
+          1.6,
+          1.2
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "An ordinary stove. Everything here looks unused."
+          }
+        ]
+      },
+      {
+        "name": "Dining Hall",
+        "color": "#41707a",
+        "pos": [
+          3.95,
+          1.2,
+          0.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": -90,
+        "to": "dining_hall"
+      }
+    ]
+  },
+  "warehouse": {
+    "name": "Warehouse",
+    "cell": [
+      6.5,
+      17.5
+    ],
+    "wall": "#6e6e74",
+    "floor": "#45454a",
+    "hotspots": [
+      {
+        "name": "Shelves",
+        "color": "#7a6a52",
+        "pos": [
+          -1.6,
+          1.3,
+          -3.2
+        ],
+        "size": [
+          2.6,
+          2.4
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "Rows of shelves, filled with spare supplies."
+          }
+        ]
+      },
+      {
+        "name": "Crates",
+        "color": "#8a6a3f",
+        "pos": [
+          1.9,
+          0.6,
+          -2.6
+        ],
+        "size": [
+          1.6,
+          1.2
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "Sealed crates. None of them are labeled."
+          }
+        ]
+      },
+      {
+        "name": "Corridor",
+        "color": "#41707a",
+        "pos": [
+          -3.95,
+          1.2,
+          0.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": 90,
+        "back": [
+          1.5,
+          20.5,
+          180
+        ]
+      },
+      {
+        "name": "Dining Hall",
+        "color": "#41707a",
+        "pos": [
+          3.95,
+          1.2,
+          0.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": -90,
+        "to": "dining_hall"
+      }
+    ]
+  },
+  "garden": {
+    "name": "Garden",
+    "cell": [
+      20.5,
+      24.5
+    ],
+    "wall": "#5f8a5a",
+    "floor": "#3d6b35",
+    "hotspots": [
+      {
+        "name": "Tree",
+        "color": "#2f5c2a",
+        "pos": [
+          0.6,
+          1.5,
+          -3.0
+        ],
+        "size": [
+          1.8,
+          2.8
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "A real tree. I wonder how long it's been growing in here."
+          }
+        ]
+      },
+      {
+        "name": "Bench",
+        "color": "#8a6a44",
+        "pos": [
+          2.6,
+          0.5,
+          -2.8
+        ],
+        "size": [
+          1.6,
+          0.9
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "A wooden bench. It almost feels like a normal park."
+          }
+        ]
+      },
+      {
+        "name": "Dining Hall",
+        "color": "#41707a",
+        "pos": [
+          -2.4,
+          1.2,
+          -3.45
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "to": "dining_hall"
+      },
+      {
+        "name": "Corridor",
+        "color": "#41707a",
+        "pos": [
+          3.95,
+          1.2,
+          0.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": -90,
+        "back": [
+          29.5,
+          22.5,
+          -90
+        ]
+      }
+    ],
+    "ceiling": "#9fc4e0"
+  },
+  "mysterious_room": {
+    "name": "Mysterious Room",
+    "cell": [
+      8.0,
+      21.5
+    ],
+    "wall": "#6f7890",
+    "floor": "#3f4658",
+    "hotspots": [
+      {
+        "name": "Chairs",
+        "color": "#2e2a3a",
+        "pos": [
+          -1.8,
+          0.6,
+          -2.8
+        ],
+        "size": [
+          2.4,
+          1.1
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "A row of chairs, as if people are meant to wait here."
+          }
+        ]
+      },
+      {
+        "name": "Heavy Doors",
+        "color": "#4a2230",
+        "pos": [
+          1.6,
+          1.4,
+          -3.45
+        ],
+        "size": [
+          2.2,
+          2.8
+        ],
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "They won't budge. What's on the other side?"
+          }
+        ]
+      },
+      {
+        "name": "Corridor",
+        "color": "#41707a",
+        "pos": [
+          -3.95,
+          1.2,
+          0.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": 90,
+        "back": [
+          3.5,
+          20.5,
+          90
+        ]
+      }
+    ]
+  },
+  "laundry": {
+    "name": "Laundry Room",
+    "cell": [
+      8.5,
+      26.5
+    ],
+    "wall": "#8ea3ad",
+    "floor": "#56666e",
+    "hotspots": [
+      {
+        "name": "Washing Machine",
+        "color": "#e4e8ea",
+        "pos": [
+          -2.4,
+          0.7,
+          -3.0
+        ],
+        "size": [
+          1.3,
+          1.4
+        ],
+        "use": "Washing Machine"
+      },
+      {
+        "name": "Heavy Iron",
+        "color": "#3b3f46",
+        "pos": [
+          2.3,
+          0.6,
+          -2.9
+        ],
+        "size": [
+          0.9,
+          0.7
+        ],
+        "use": "Heavy Iron"
+      },
+      {
+        "name": "Body",
+        "color": "#991414",
+        "pos": [
+          0.0,
+          0.3,
+          -1.8
+        ],
+        "size": [
+          1.7,
+          0.55
+        ],
+        "use": "Body"
+      },
+      {
+        "name": "Corridor",
+        "color": "#41707a",
+        "pos": [
+          3.95,
+          1.2,
+          0.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": -90,
+        "back": [
+          11.5,
+          29.5,
+          180
+        ]
       }
     ]
   }

@@ -3,6 +3,7 @@ extends CanvasLayer
 # 2.5D room mode: look with the mouse (limited), click or E to inspect, right click or Q to leave.
 
 signal inspected(spot)
+signal door_used(spot)
 signal exit_requested
 
 const DATA_PATH := "res://data/rooms.json"
@@ -13,6 +14,7 @@ const PITCH_LIMIT := 28.0                   # degrees up/down
 const SENSITIVITY := 0.12                   # degrees per pixel of mouse movement
 
 var room_id := ""
+var info: Dictionary = {}   # this room's entry in rooms.json
 var camera: Camera3D
 var world: SubViewport
 var prompt: Label
@@ -24,11 +26,11 @@ var pitch := 0.0
 func _ready() -> void:
 	layer = 2
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	var room := _load_room()
+	info = _load_room()
 	_build_world()
-	for data in room.get("hotspots", []):
+	for data in info.get("hotspots", []):
 		_add_cutout(data)
-	_build_ui(str(room.get("name", "")))
+	_build_ui(str(info.get("name", "")))
 
 func _load_room() -> Dictionary:
 	var file := FileAccess.open(DATA_PATH, FileAccess.READ)
@@ -61,12 +63,16 @@ func _build_world() -> void:
 	var w := ROOM_SIZE.x
 	var h := ROOM_SIZE.y
 	var d := ROOM_SIZE.z
-	_add_slab(Vector3(0, -0.05, 0), Vector3(w, 0.1, d), Color(0.32, 0.24, 0.18))      # floor
-	_add_slab(Vector3(0, h + 0.05, 0), Vector3(w, 0.1, d), Color(0.72, 0.72, 0.74))   # ceiling
-	_add_slab(Vector3(0, h / 2, -d / 2 - 0.05), Vector3(w, h, 0.1), Color(0.6, 0.57, 0.52))
-	_add_slab(Vector3(0, h / 2, d / 2 + 0.05), Vector3(w, h, 0.1), Color(0.6, 0.57, 0.52))
-	_add_slab(Vector3(-w / 2 - 0.05, h / 2, 0), Vector3(0.1, h, d), Color(0.5, 0.47, 0.43))
-	_add_slab(Vector3(w / 2 + 0.05, h / 2, 0), Vector3(0.1, h, d), Color(0.5, 0.47, 0.43))
+	var floor_color := Color(str(info.get("floor", "#523d2e")))
+	var ceiling_color := Color(str(info.get("ceiling", "#b8b8bd")))
+	var wall := Color(str(info.get("wall", "#999185")))
+	var side := wall.darkened(0.18)
+	_add_slab(Vector3(0, -0.05, 0), Vector3(w, 0.1, d), floor_color)
+	_add_slab(Vector3(0, h + 0.05, 0), Vector3(w, 0.1, d), ceiling_color)
+	_add_slab(Vector3(0, h / 2, -d / 2 - 0.05), Vector3(w, h, 0.1), wall)
+	_add_slab(Vector3(0, h / 2, d / 2 + 0.05), Vector3(w, h, 0.1), wall)
+	_add_slab(Vector3(-w / 2 - 0.05, h / 2, 0), Vector3(0.1, h, d), side)
+	_add_slab(Vector3(w / 2 + 0.05, h / 2, 0), Vector3(0.1, h, d), side)
 
 func _flat_material(color: Color) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -167,12 +173,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	var click: bool = event is InputEventMouseButton and event.pressed
 	var key: bool = event is InputEventKey and event.pressed and not event.echo
 	if (click and event.button_index == MOUSE_BUTTON_RIGHT) or (key and event.physical_keycode == KEY_Q):
+		get_viewport().set_input_as_handled()
 		exit_requested.emit()
 	elif (click and event.button_index == MOUSE_BUTTON_LEFT) or (key and event.physical_keycode == KEY_E):
 		var spot := _spot_in_view()
 		if spot.is_empty():
 			return
-		if spot.get("exit", false):
+		get_viewport().set_input_as_handled()
+		if spot.has("to") or spot.has("back"):
+			door_used.emit(spot)
+		elif spot.get("exit", false):
 			exit_requested.emit()
 		else:
 			inspected.emit(spot)
