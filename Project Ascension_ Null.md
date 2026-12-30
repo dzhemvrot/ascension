@@ -17,7 +17,7 @@
 * There are **15 participants**, all of high-school age.  
 * **None** of them are **Absolutes**, and they know it.  
 * Participants are selected randomly, not because they have hidden potential or failed to become Absolutes.  
-* They are **trapped** in a **closed-off location** and forced into a **Killing Game** involving murders, investigations, class trials, motives, and executions.  
+* They are **trapped** in a **closed-off location** and forced into a **Killing Game** involving murders, investigations, trials, motives, and executions.  
 * The game is **streamed online**.  
 * The **public is divided**: some believe the stream is real, while others think it's fake, staged, or an ARG.  
 * The organizers provide fewer motives than in Danganronpa. Murder isn't the ultimate objective of the experiment.
@@ -258,7 +258,7 @@
 | Organizers | Remote, never physically present |
 | Surveillance | Extensive camera network |
 | Investigations | Participants investigate independently |
-| Trials | Dedicated class trial chamber on the 1st floor |
+| Trials | Dedicated trial chamber on the 1st floor |
 | Restricted areas | Administrative and security facilities |
 
 ## 
@@ -350,6 +350,53 @@
 * Undercurrent of doubt rather than hope, acknowledgment that things might not end well, without tipping into despair.  
 * A small assertion of identity/self-worth despite the uncertainty, something that ties back to the central theme.
 
+## Techicalities
+
+### Speech
+
+Textbox has a nameplate (toggleable on and off) and the textbox itself. All of the characters, including MC, speaks with white text, while the thoughts of MC are in blue. Additionally, some important information (bold in Markdown) are to be colored orange in-game, and some OOC info is in green.
+
+### Modes
+
+The main map is in 3D, while the locations are 2D CGs. The player is able to walk around the hallway and choose a door that they'd like to go in. If the location is accessible, they walk in and 2D regime kicks in.
+
+#### 3D
+
+The player is able to walk in any direction, sprint with Shift, look with mouse and interact with interactable objects using E or LMB. After interacting, the textbox appears, with thoughts or speech regarding the object.
+
+#### 2D
+
+The player can explore the school grounds in a first-person perspective, moving a crosshair cursor to converse with other characters and interact with various objects.
+
+### Chapters
+
+Each chapter is divided into two parts: Daily Life, in which the player can explore the facility and progress through the story, and the Deadly Life, in which the player must deduce the culprit of a murder. 
+
+#### Daily Life
+
+In "Daily Life," the players converse with other characters and progress through the story. 
+
+#### Deadly Life
+
+Once a murder has occurred, the game transitions into Deadly Life, where the player must look for clues throughout the facility. Evidence and testimonies, or "Truth Bullets," are stored in the player's Organizer. After all possible Truth Bullets are found, the game shifts to the Trial.
+
+#### Trial
+
+In a Trial, the students must discuss among themselves who the killer is. The game’s logic difficulty will determine how the facts are shown and how logical they are. The Trial consists of four main game modes: Nonstop Debate, Rebuttal Showdown, Hangman's Gambit, Bullet Time Battle, Logic Dive and Closing Argument. 
+
+* The most common of these is the **Nonstop Debate**, in which characters will discuss their thoughts on the case. During these sections, the player is armed with "Truth Bullets," metaphorical bullets containing evidence relevant to the case. To break the debate, the player must find a lie or contradiction among the "weak points" (words highlighted in yellow) in the characters' arguments and shoot them with the correct truth bullet. In later stages, additional Truth Bullets can be "absorbed" from students' arguments and used at a different point within the same debate. Sometimes, the correct Truth Bullet is not immediately present, but must be scanned from another student's weak point. This scanned weak point becomes a temporary, one-use Memory Truth Bullet. If the player misses with the Truth Bullet, they must re-scan the weak point to re-acquire it.  
+  * **Blue weak points**: Instead of finding the right Truth Bullet to contradict the standard orange weak point, the correct Truth Bullet must affirm a blue weak point. Memory Truth Bullets (acquired by scanning other weak points) are not compatible with this mechanic, and are only used to refute.  
+* **Rebuttal Showdown**: A new minigame that triggers when a person has an objection to your statement, leading to a 1-on-1 showdown where you have to cut down their argument.   
+  * Use the directional inputs to determine which direction to slash in order to hit the opponent's words as they manifest on-screen. You have a limited number of slashes to work with. If you cut down all or most of the opponent's arguments, you can progress; a near-perfect phase instead triggers a Blade Lock where you must button-mash to advance. If you let too many of your opponent's words escape, you may need to repeat the phase or even be forced to a Retreat that damages MC's Influence.  
+  * When the opponent's arguments bring forth a weak point, this is a possible opportunity to strike with a Truth Blade (effectively your Truth Bullets, repurposed for this minigame). Your Truth Blades are always aimed at a Weak Point if available, and cannot be used to cut down regular text fragments.  
+* In **Hangman's Gambit**, the player must shoot specific letters to spell out a clue.   
+* **Bullet Time Battle** is a one-on-one debate against another student featuring rhythm-style gameplay. As the opponent makes remarks, the player must press buttons in time to the beat to lock onto the remarks and shoot them down.   
+* **Logic Dive**: The player travels into MC's mind and rides a snowboard through a virtual obstacle course. At certain points along the course, multiple choice questions are posed which are answered by traveling along the correct route. Choosing the incorrect answer causes MC to fall off the course and waste time. MC must reach the end of the course before the time limit ends.  
+* To close out the case, "**Closing Argument**" is a puzzle in which the player pieces together a comic strip depicting how the murder went down. 
+
+Occasionally, the player must answer a multiple-choice question and present a shred of evidence to progress through the Trial. The player's "Influence" among the other students is represented by hearts, which are reduced whenever the player makes errors in shooting contradictions or presenting evidence and are slightly replenished once the player does otherwise. The game ends if the player loses all their "Influence" or runs out of time during a segment. At the end of a trial, the game ranks the player's performance.
+
+When the player completes a chapter, a screen with outlines of every participant's silhouette appears. Text at the top of the screen displays "Surviving Subjects"; though moments later, the casualties' sprite colours change to show their status change from alive to deceased as the number on the bottom changes accordingly to the number of surviving people.  
 The first thing I noticed was the ceiling. It was white.  
 Not that there was anything particularly interesting about that. It was just a ceiling. Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't quite identify.  
 I stared at it for a while.
@@ -386,7 +433,7 @@ I looked around again. None of those possibilities made me feel particularly bet
 
 I took another look around the room. Now that the initial confusion had started to wear off, I figured I should probably try to understand where I was. Sitting around and panicking wasn't going to accomplish much. ...Although, admittedly, I wasn't entirely sure what else I was supposed to do.
 
-(Explanation of the controls)
+\[Explanation of the 2d scene investigation controls\]
 
 I started with the bed. It was a fairly ordinary single bed, with a white frame and neatly arranged sheets. Nothing particularly remarkable about it. There was a small bedside table next to it, though, with a digital clock sitting on top.
 
@@ -417,7 +464,11 @@ I approached it and examined the handle. Nothing unusual. I hesitated for a mome
 "...Oh."
 
 For some reason, I hadn't expected that.  
-I leaned forward and looked outside. A hallway stretched in both directions. The walls were similarly plain, and the floor was covered in clean, polished tiles. Several identical doors lined the corridor. Other rooms, I presume.
+I leaned forward and looked outside. 
+
+*\[First 3d scene \- a hallway.\]*
+
+A hallway stretched in both directions. The walls were similarly plain, and the floor was covered in clean, polished tiles. Several identical doors lined the corridor. Other rooms, I presume.
 
 I stepped outside. The hallway was quiet. Far too quiet, considering how many rooms there were. I looked down the corridor, then back at my own door. A small number was displayed beside its frame. 15\.
 
@@ -546,3 +597,57 @@ Either way, I couldn't really disagree.
 She gave me a brief nod.
 
 "Then let's go."
+
+Well, I suppose we should start by figuring out where we are.
+
+There are fifteen rooms here, and at least two of them are occupied. I wonder who the others are.
+
+Hiyori: "Come on. Let's see if anyone else is around."
+
+*\[Player gains control. The player can go anywhere, but, between the dormitories and the rest is an invisible trigger, that points player back to the dorm hallway.\]*
+
+**Available interactions**
+
+* **Object: Room 15**  
+  * That's my room. Or, at least, the room I woke up in.  
+  * I wonder who decided to put me here.  
+* **Object: Room 14**  
+  * Someone should be staying here.  
+  * I wonder if they're awake yet.  
+* **Object: Room 13**  
+  * Another identical door. There's a number beside it, just like the others.  
+  * Whoever designed this place certainly likes keeping things organized.  
+* **Object: Room 12-1**  
+  * I wonder whether everyone has their own room.
+
+* **Character interaction: Hiyori**  
+  * Asahi: "Um, Hiyori?"  
+  * Hiyori: "What?"  
+  * Asahi: "Do you have any idea how you got here?"  
+  * Hiyori: "No. I already told you that."  
+  * Asahi: "Right. Sorry."  
+  * Hiyori: "...I don't remember anything after yesterday evening. I was at home, and then..."  
+  * She suddenly stopped talking.  
+  * Hiyori: "Never mind. It's not like thinking about it is going to help."  
+  * Asahi: "Yeah..."  
+  * Hiyori: "Let's just find someone who knows what's going on."
+
+*\[After player looked at the doors and talked with Hiyori, Haruki exits his room. He notices Asahi and Hiyori.\]*
+
+Haruki: "Oh\! Hey\! There are people here\!"  
+Asahi: "Huh?"  
+Haruki: "Thank goodness. I was starting to think I was the only one\!"  
+Hiyori: "You're not. We just woke up here, too."  
+Haruki: "Really? You don't remember how you got here either?"  
+Asahi:"No. Not at all."  
+Haruki: "That's strange..."  
+Haruki: "Well, at least we're not alone, right? I'm Haruki, by the way. Amamiya Haruki."  
+Asahi: "I'm Asahi Arata."  
+Hiyori: "Ozawa Hiyori."  
+Haruki: "Nice to meet you both\!"  
+Hiyori: "Yeah. Likewise."  
+Haruki: "So, have you figured anything out yet?"  
+Asahi: "Not really. We were just about to look around."  
+Haruki: "Oh\! Then I'll come with you."  
+Hiyori: "...Sure. The more people, the better."  
+He seemed remarkably cheerful considering the circumstances. Maybe he was just relieved to find other people. Honestly, I couldn't blame him.

@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Ascension"
-run/main_scene="uid://ijc5b5yo0oev"
+run/main_scene="uid://1gdcu56k0bpj"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
 DialogueManager="*uid://qhtgfeo0g2ww"
+GameState="*uid://c3eewxv0waf3t"
 
 [display]
 
