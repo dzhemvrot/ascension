@@ -46,6 +46,10 @@
   "stages": [
 	{
 	  "topic": "How was Toma attacked?",
+	  "hint": [
+		"They're all assuming there was a fight.",
+        "Did Toma's body really look like he fought back?"
+	  ],
 	  "statements": [
 		{"speaker": "Hiyori", "text": "It happened in the laundry room, {late at night}."},
 		{"speaker": "Ren", "text": "Obviously a {fight|toma_injuries}. Someone strong {overpowered him}.",
@@ -59,6 +63,10 @@
 	},
 	{
 	  "topic": "What was the weapon?",
+	  "hint": [
+		"Something from the kitchen? Toma was found in the laundry room.",
+        "I should think about what was hidden there."
+	  ],
 	  "statements": [
 		{"speaker": "Shiori", "text": "A single blow to the head. We need to find what was used."},
 		{"speaker": "Yuto", "text": "Something heavy from the {kitchen|iron}, surely!",
@@ -73,6 +81,10 @@
 	},
 	{
 	  "topic": "Who could have done it?",
+	  "hint": [
+		"Everyone's focused on strength.",
+        "Something was washed late that night. That could narrow it down."
+	  ],
 	  "statements": [
 		{"speaker": "Mei", "text": "Toma never fought back. He must have trusted the killer."},
 		{"speaker": "Sora", "text": "So it's someone {strong|washing_machine}. A guy. Nobody else could pull that off.",
@@ -86,6 +98,10 @@
 	},
 	{
 	  "topic": "Who did Toma worry about?",
+	  "hint": [
+		"No name? Toma wrote something down before he died.",
+        "I should read it back to them."
+	  ],
 	  "statements": [
 		{"speaker": "Mei", "text": "Toma was kind to everyone. I can't think of who he'd single out."},
 		{"speaker": "Ren", "text": "His notebook is just rambling. There's {no name|toma_notebook} in it.",

@@ -1,0 +1,36 @@
+class_name Cast
+extends RefCounted
+
+# ONE place that says who is in the game.
+# Other scripts ask this file instead of keeping their own copies of the list.
+#
+# Adding a character later? Add the name here. That's it.
+# Use SHORT names, the same as the folder names in res://sprites/.
+
+# The 15 people locked in the facility.
+const PARTICIPANTS := [
+	"Asahi", "Hiyori", "Haruki", "Ren", "Shiori", "Yuto", "Nao", "Riko",
+	"Akira", "Mei", "Daichi", "Yui", "Sora", "Toma", "Itsuki",
+]
+
+# The overseer. He is not one of the 15.
+const OVERSEER := "Kaito"
+
+# Colors for placeholder boxes and name tags.
+# Anyone not listed here gets a color made from their name (always the same one).
+const COLORS := {
+	"Asahi": Color(0.25, 0.55, 0.9),
+	"Hiyori": Color(0.85, 0.5, 0.2),
+	"Kaito": Color(0.2, 0.45, 0.75),
+	"Akira": Color(0.75, 0.2, 0.25),
+	"???": Color(0.4, 0.4, 0.4),
+}
+
+# True for the 15 participants and the overseer.
+static func is_character(who: String) -> bool:
+	return who == OVERSEER or PARTICIPANTS.has(who)
+
+static func color_of(who: String) -> Color:
+	if COLORS.has(who):
+		return COLORS[who]
+	return Color.from_hsv(float(absi(who.hash()) % 360) / 360.0, 0.5, 0.8)

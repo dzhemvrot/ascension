@@ -284,7 +284,7 @@ func _build_map() -> void:
 			var who: String = item["name"]
 			var dead: bool = who == "Body" and GameState.body_found
 			if dead:
-				who = "Toma"
+				who = GameState.victim()
 			# Asahi is the player, so he never lights up
 			if who == "Asahi" or not tiles.has(who):
 				continue

@@ -85,25 +85,14 @@ func _on_door(spot: Dictionary) -> void:
 		var back: Array = spot["back"]
 		_to_hall(host._cell_pos(back[0], back[1]) + Vector3(0, 0.95, 0), deg_to_rad(back[2]))
 
-# A hotspot with "use" runs the matching clue or character from hallway_3d.gd
+# A hotspot with "use" does the same thing as pressing E on the matching
+# clue or character in the hallway (the hallway's interact() handles it).
 func _on_inspected(spot: Dictionary) -> void:
 	if not spot.has("use"):
 		host._on_room_inspected(spot)
 		return
 	for item in host.interactables:
-		if item["name"] != spot["use"]:
-			continue
-		if item["name"] == "Kaito":
-			host._talk_to_kaito()
-		elif item.has("dialogue"):
-			host._start_dialogue(item["dialogue"], item.get("after", ""))
-		else:
-			var lines: Array = [{"speaker": "Asahi", "text": item["text"]}]
-			if item.has("evidence"):
-				var ev: Dictionary = item["evidence"]
-				if not GameState.has_evidence(ev["id"]):
-					GameState.add_evidence(ev["id"], ev["title"], ev["description"])
-					lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
-			host._start_dialogue(lines)
-		return
+		if item["name"] == spot["use"]:
+			host.interact(item)
+			return
 	push_warning("No interactable named " + str(spot["use"]))

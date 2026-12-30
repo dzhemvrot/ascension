@@ -11,14 +11,8 @@ const BULLET_TILT := 0.2       # slope of the shot: 0 is flat, higher is steeper
 const HEAL := 1                # gauge restored by a correct refutation
 const MAX_HP := 3
 
-# Asahi's thoughts after a full loop, one list per debate.
-# A "hint": [...] list on a stage in the case JSON replaces these.
-const DEFAULT_HINTS := [
-	["They're all assuming there was a fight.", "Did Toma's body really look like he fought back?"],
-	["Something from the kitchen? Toma was found in the laundry room.", "I should think about what was hidden there."],
-	["Everyone's focused on strength.", "Something was washed late that night. That could narrow it down."],
-	["No name? Toma wrote something down before he died.", "I should read it back to them."],
-]
+# Shown if a debate has no "hint" list in the trial JSON.
+const FALLBACK_HINT := ["I'm missing something. Let me think it through again."]
 
 var deco: Control
 var face_card: Panel
@@ -210,20 +204,17 @@ func _draw_deco() -> void:
 		Vector2(185, h - 58)]), col)
 	deco.draw_line(Vector2(end, h - 102), Vector2(end, h - 58), Color(1, 1, 1, 0.7), 3.0)
 
-# The portrait set in participants.json, or the head of the placeholder cutout
+# Small face picture: the top part of the sprite, or the placeholder's head.
 func _face(who: String) -> Texture2D:
-	var data = JSON.parse_string(FileAccess.get_file_as_string("res://data/participants.json"))
-	if data is Array:
-		for person in data:
-			var art := Assets.sprite(who)
-			if art:
-				var crop := AtlasTexture.new()
-				crop.atlas = art
-				crop.region = Rect2(0, 0, art.get_width(), art.get_height() * 0.28)
-				return crop
+	var art := Assets.sprite(who)
+	if art:
+		var crop := AtlasTexture.new()
+		crop.atlas = art
+		crop.region = Rect2(0, 0, art.get_width(), art.get_height() * 0.28)
+		return crop
 	var full := _make_cutout(who).get_image()
 	return ImageTexture.create_from_image(full.get_region(Rect2i(30, 0, 140, 170)))
-
+	
 # ---------- Statements ----------
 
 func _make_word(parent: Node, c: Dictionary, font_scale: float) -> Label:
@@ -369,7 +360,7 @@ func _next_statement() -> void:
 		super()
 		return
 	statement_index = 0
-	var thoughts: Array = stage.get("hint", DEFAULT_HINTS[stage_index % DEFAULT_HINTS.size()])
+	var thoughts: Array = stage.get("hint", FALLBACK_HINT)
 	var new_lines: Array = []
 	for thought in thoughts:
 		new_lines.append({"speaker": "Asahi", "text": thought, "thought": true})

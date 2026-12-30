@@ -25,8 +25,6 @@ const EDGE_ZONE := 0.15                     # share of the screen (each side) th
 const ALPHA_CUTOFF := 0.1                   # sprite pixels more see-through than this are ignored
 const HOVER_BRIGHTEN := 0.3
 const DEFAULT_ACCENT := "#f2d600"
-const CHARACTERS := ["Asahi", "Hiyori", "Haruki", "Ren", "Shiori", "Yuto", "Nao", "Riko", "Akira",
-	"Mei", "Daichi", "Yui", "Sora", "Toma", "Itsuki", "Kaito"]
 
 var room_id := ""
 var info: Dictionary = {}   # this room's entry in rooms.json
@@ -394,7 +392,7 @@ func _icon_for(data: Dictionary) -> String:
 		return str(data["icon"])
 	if data.has("to") or data.has("back") or data.get("exit", false):
 		return "door"
-	if CHARACTERS.has(str(data.get("name", ""))):
+	if Cast.is_character(str(data.get("name", ""))):
 		return "talk"
 	return "inspect"
 

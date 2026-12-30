@@ -1,17 +1,25 @@
 extends Node3D
 
+# The facility you walk around in (3D).
+# Story text, clues, characters and the body are NOT in this file anymore.
+# They live in the case's world file: res://data/case1_world.json
+# (GameState.world holds the loaded file.)
+
 # ---------- Settings (change these numbers to tweak the game) ----------
 const CELL := 2.0               # size of one map square, in meters
 const WALL_H := 3.0             # wall height, in meters
 const MOVE_SPEED := 5.0
 const SPRINT_SPEED := 8.0
-const REQUIRED_EVIDENCE := ["toma_injuries", "iron", "washing_machine", "toma_notebook"]
 const INTERACT_DISTANCE := 3.5
 const LOOK_TOLERANCE := 0.6
 const MOUSE_SENSITIVITY := 0.003
 const SECONDS_PER_CHARACTER := 0.03
 const Room := preload("res://scripts/room.gd")
 var room: CanvasLayer
+
+# What should happen when a dialogue box closes
+const AFTER_BODY_FOUND := "body_found"
+const AFTER_START_TRIAL := "start_trial"
 
 # ---------- THE MAP ----------
 # Every row must have exactly 33 characters.
@@ -94,24 +102,16 @@ var dlg_text: Label
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if GameState.world.is_empty():
+		push_error("No case loaded. Check the file path in game_state.gd (FIRST_CASE).")
 	_check_map()
 	_build_environment()
 	_build_map()
 	_build_dorm_doors()
-	_build_extras()
+	_build_props()
 	_build_clues()
 	_build_body()
-	_build_case_clues()
-	_build_kaito()
-	_build_character("Hiyori", _cell_pos(20.5, 14.5) + Vector3(0, 1.0, 0), Color(0.85, 0.5, 0.2),
-		"Hiyori: Don't just stand there. Let's look around.")
-	# Attach a conversation to Hiyori (she is the last thing added, so back() is her)
-	interactables.back()["dialogue"] = [
-		{"speaker": "Hiyori", "text": "Oh, it's you again. Found anything?"},
-		{"speaker": "Asahi", "text": "Not yet. This place is huge."},
-		{"speaker": "Hiyori", "text": "Then stop standing around. Let's check the rest of this place."},
-		{"speaker": "Asahi", "text": "...Right."},
-	]
+	_build_characters()
 	_build_player()
 	_build_ui()
 	_build_dialogue_ui()
@@ -125,6 +125,14 @@ func _ready():
 # Converts map squares (column, row) into a 3D position
 func _cell_pos(col: float, row: float) -> Vector3:
 	return Vector3(col * CELL, 0.0, row * CELL)
+
+# Same, but for a [col, row] list read from the world file
+func _cell_pos_from(at: Array) -> Vector3:
+	return _cell_pos(float(at[0]), float(at[1]))
+
+# Reads one entry of the case's world file
+func _world(key: String, fallback = null):
+	return GameState.world.get(key, fallback)
 
 func _check_map() -> void:
 	var first: String = MAP[0]
@@ -220,96 +228,34 @@ func _add_dorm_plate(number: int, door_col: int, door_row: int, faces_south: boo
 		label.rotation_degrees = Vector3(0, 180, 0)
 	add_child(label)
 
-	var text := "Room " + str(number) + ". Nobody's inside."
-	if number == 15:
-		text = "This is my room."
+	# Text comes from the world file: "dorm_texts" for special rooms, "dorm_default_text" for the rest
+	var special: Dictionary = _world("dorm_texts", {})
+	var fallback := str(_world("dorm_default_text", "Room {n}.")).replace("{n}", str(number))
 	interactables.append({
 		"pos": _cell_pos(door_col + 0.5, door_row + 0.5),
 		"name": "Room " + str(number),
-		"text": text,
+		"text": str(special.get(str(number), fallback)),
 	})
-	if number == 15:
-		interactables.back()["room"] = "room_15"
+	# The player's own room can be entered (its layout is "room_15" in rooms.json)
+	if number == int(_world("player_room", 15)):
+		interactables.back()["room"] = "room_" + str(number)
 
-func _build_body() -> void:
-	var pos := _cell_pos(7.5, 26.5)
-	# A flat dark red box on the floor (placeholder for the body)
-	_add_box(pos + Vector3(0, 0.15, 0), Vector3(1.7, 0.3, 0.6), Color(0.6, 0.08, 0.08), false)
-	body_item = {
-		"pos": pos + Vector3(0, -0.5, 0),
-		"name": "Body",
-		"text": "Toma. There's nothing more I can do for him.",
-		"after": "body_found",
-		"dialogue": [
-			{"speaker": "Asahi", "text": "The laundry room was dark. Something lay on the floor between the machines."},
-			{"speaker": "Asahi", "text": "...Toma?"},
-			{"speaker": "Asahi", "text": "He didn't move. I knew, before I even touched him, that he wasn't going to."},
-			{"speaker": "Hiyori", "text": "Asahi? What's wrong, why are you..."},
-			{"speaker": "Hiyori", "text": "...No. No, no, no."},
-			{"speaker": "Akira", "text": "What's all the noise? Did something..."},
-			{"speaker": "Akira", "text": "...Damn it."},
-			{"speaker": "Asahi", "text": "Three of us were standing there. Nobody said a word."},
-			{"speaker": "Kaito", "text": "Attention, everyone. A body has been discovered."},
-			{"speaker": "Kaito", "text": "The investigation period begins now. Look around as much as you like."},
-			{"speaker": "Kaito", "text": "When I think you're ready, I'll call the class trial. Good luck. Or whatever."},
-			{"speaker": "Asahi", "text": "He said it like he was reading it off a card. Maybe he was."},
-		],
-	}
-	interactables.append(body_item)
+# Things you can look at that are not clues (stairs, elevator, ...)
+func _build_props() -> void:
+	for prop in _world("props", []):
+		interactables.append({
+			"pos": _cell_pos_from(prop["pos"]),
+			"name": prop["name"],
+			"text": prop["text"],
+		})
 
-func _build_case_clues() -> void:
-	# Laundry room
-	_add_clue(_cell_pos(10.5, 26.5), "Heavy Iron",
-		"An old iron, sitting in a laundry basket.",
-		"iron", "Heavy Iron",
-		"A heavy iron hidden in a laundry basket. It was rinsed, but it's still damp, and there is a small dent in the metal base. This could have been used to hit Toma. Whoever did it didn't plan it. They grabbed what was nearby.")
-	_add_clue(_cell_pos(5.5, 26.5), "Washing Machine",
-		"A washing machine. The light says it just finished.",
-		"washing_machine", "Washing Machine",
-		"A wash cycle was started at 11:40 PM, which is late at night. Inside is a damp cardigan, rinsed but still pink at the cuffs. It's a small size. It wouldn't fit most of us.")
-	# Dining hall
-	_add_clue(_cell_pos(24.5, 13.5), "Notebook",
-		"A small notebook lying on a dining table.",
-		"toma_notebook", "Toma's Notebook",
-		"Toma's handwriting. The last entry says: Y. hasn't eaten in two days and jumps at every noise. Check on her tonight. Y. could mean more than one person here.")
-
-func _build_kaito() -> void:
-	_build_character("Kaito", _cell_pos(18.5, 16.5) + Vector3(0, 1.0, 0), Color(0.2, 0.45, 0.75), "")
-
-func _evidence_ready() -> bool:
-	for id in REQUIRED_EVIDENCE:
-		if not GameState.has_evidence(id):
-			return false
-	return true
-
-func _talk_to_kaito() -> void:
-	if not GameState.body_found:
-		_start_dialogue([
-			{"speaker": "Kaito", "text": "Nothing to report. Enjoy the facility, I guess."},
-		])
-	elif not _evidence_ready():
-		_start_dialogue([
-			{"speaker": "Kaito", "text": "Already done? I don't think you've looked everywhere yet."},
-			{"speaker": "Asahi", "text": "...He's right. I should search the laundry room, the dining hall, and Toma himself more carefully."},
-		])
-	else:
-		_start_dialogue([
-			{"speaker": "Kaito", "text": "You look like you've got something. Ready for the trial?"},
-			{"speaker": "Asahi", "text": "...Yes. I think I know what happened."},
-			{"speaker": "Kaito", "text": "Great. Follow me. Let's get this over with."},
-		], "start_trial")
-
+# Clues: a glowing yellow cube you press E on to collect evidence
 func _build_clues() -> void:
-	_add_clue(_cell_pos(16.5, 13.5), "Ceiling Camera",
-		"A small black lens in the ceiling. Someone is watching us.",
-		"camera", "Ceiling Camera",
-		"A camera mounted in the dining hall ceiling. There are more of them all over the facility. Someone is watching us, maybe since the moment we woke up.")
-	_add_clue(_cell_pos(8.5, 12.5), "Knife Block",
-		"A full set of kitchen knives. Nobody has taken any.",
-		"knives", "Kitchen Knives",
-		"A full knife block in the kitchen. Nothing is missing yet. The organizers clearly don't mind that we have access to them.")
+	for clue in _world("clues", []):
+		var ev: Dictionary = clue["evidence"]
+		_add_clue(_cell_pos_from(clue["pos"]), clue["name"], clue["text"],
+			ev["id"], ev["title"], ev["description"])
 
-# A glowing yellow cube you can press E on to collect a clue
 func _add_clue(pos: Vector3, clue_name: String, text: String, id: String, title: String, description: String) -> void:
 	_add_box(pos + Vector3(0, 1.1, 0), Vector3(0.25, 0.25, 0.25), Color(1.0, 0.9, 0.2), false)
 	interactables.append({
@@ -319,17 +265,45 @@ func _add_clue(pos: Vector3, clue_name: String, text: String, id: String, title:
 		"evidence": {"id": id, "title": title, "description": description},
 	})
 
-func _build_extras() -> void:
-	interactables.append({
-		"pos": _cell_pos(11.0, 23.5),
-		"name": "Stairs",
-		"text": "Stairs to the upper floors. A metal shutter blocks the way.",
-	})
-	interactables.append({
-		"pos": _cell_pos(11.5, 22.5),
-		"name": "Elevator",
-		"text": "The elevator doesn't respond to the button.",
-	})
+func _build_body() -> void:
+	var data: Dictionary = _world("body", {})
+	if data.is_empty():
+		return
+	var pos := _cell_pos_from(data["pos"])
+	# A flat dark red box on the floor (placeholder for the body)
+	_add_box(pos + Vector3(0, 0.15, 0), Vector3(1.7, 0.3, 0.6), Color(0.6, 0.08, 0.08), false)
+	body_item = {
+		"pos": pos + Vector3(0, -0.5, 0),
+		"name": "Body",
+		"text": "",
+		"after": AFTER_BODY_FOUND,
+		"dialogue": data["first_dialogue"],
+	}
+	interactables.append(body_item)
+
+# Runs when the "body found" dialogue closes
+func _on_body_found() -> void:
+	var data: Dictionary = _world("body", {})
+	GameState.mark_body_found()
+	var found: Dictionary = data["found_evidence"]
+	GameState.add_evidence(found["id"], found["title"], found["description"])
+	body_item.erase("dialogue")
+	body_item.erase("after")
+	# Pressing E on the body again now gives a second clue
+	body_item["text"] = data["inspect_text"]
+	body_item["evidence"] = data["injuries_evidence"]
+
+# People standing in the facility. Optional keys in the world file:
+#   "dialogue": lines they say when you talk to them
+#   "role": "overseer" (uses "talk": before_body / missing_evidence / ready)
+func _build_characters() -> void:
+	for c in _world("characters", []):
+		var pos := _cell_pos_from(c["pos"]) + Vector3(0, 1.0, 0)
+		_build_character(c["name"], pos, Color(str(c["color"])), str(c.get("text", "")))
+		var item: Dictionary = interactables.back()
+		for key in ["dialogue", "role", "talk"]:
+			if c.has(key):
+				item[key] = c[key]
 
 func _build_character(char_name: String, pos: Vector3, color: Color, line: String) -> void:
 	# Placeholder picture made in code (no files needed)
@@ -367,7 +341,7 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 
 func _build_player() -> void:
 	player = CharacterBody3D.new()
-	player.position = _cell_pos(20.5, 17.5) + Vector3(0, 0.95, 0)
+	player.position = _cell_pos_from(_world("player_start", [20.5, 17.5])) + Vector3(0, 0.95, 0)
 	player.motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 
 	var shape := CollisionShape3D.new()
@@ -517,27 +491,50 @@ func _input(event):
 	if event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+	# E interacts
 	if event is InputEventKey and event.pressed and not event.echo:
-		# E interacts
 		if event.physical_keycode == KEY_E and near_index != -1:
-			var item = interactables[near_index]
+			var item: Dictionary = interactables[near_index]
 			if item.has("room"):
 				get_viewport().set_input_as_handled()
 				_enter_room(item["room"])
 				return
-			if item["name"] == "Kaito":
-				_talk_to_kaito()
-				return
-			if item.has("dialogue"):
-				_start_dialogue(item["dialogue"], item.get("after", ""))
-			else:
-				var lines: Array = [{"speaker": "Asahi", "text": item["text"]}]
-				if item.has("evidence"):
-					var ev = item["evidence"]
-					if not GameState.has_evidence(ev["id"]):
-						GameState.add_evidence(ev["id"], ev["title"], ev["description"])
-						lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
-				_start_dialogue(lines)
+			interact(item)
+
+# ---------- Interacting ----------
+
+# Does whatever pressing E on this thing should do.
+# Used by the hallway AND by the room hotspots (room_manager.gd).
+func interact(item: Dictionary) -> void:
+	if item.get("role", "") == "overseer":
+		_talk_to_overseer(item)
+	elif item.has("dialogue"):
+		_start_dialogue(item["dialogue"], item.get("after", ""))
+	else:
+		var lines: Array = [{"speaker": "Asahi", "text": item["text"]}]
+		if item.has("evidence"):
+			var ev: Dictionary = item["evidence"]
+			if not GameState.has_evidence(ev["id"]):
+				GameState.add_evidence(ev["id"], ev["title"], ev["description"])
+				lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
+		_start_dialogue(lines)
+
+# The overseer says different things depending on how far along you are
+func _talk_to_overseer(item: Dictionary) -> void:
+	var talk: Dictionary = item.get("talk", {})
+	if not GameState.body_found:
+		_start_dialogue(talk.get("before_body", []))
+	elif not _evidence_ready():
+		_start_dialogue(talk.get("missing_evidence", []))
+	else:
+		_start_dialogue(talk.get("ready", []), AFTER_START_TRIAL)
+
+# True when you have every piece of evidence the world file lists as "required_evidence"
+func _evidence_ready() -> bool:
+	for id in _world("required_evidence", []):
+		if not GameState.has_evidence(id):
+			return false
+	return true
 
 # ---------- Dialogue ----------
 
@@ -605,26 +602,16 @@ func _finish_typing() -> void:
 	is_typing = false
 
 func _on_dialogue_finished() -> void:
-	if pending_after == "body_found":
-		GameState.body_found = true
-		GameState.add_evidence("toma_body", "Toma's Body",
-			"Toma Ishikawa. Found in the laundry room. I haven't examined him closely yet.")
-		body_item.erase("dialogue")
-		body_item.erase("after")
-		# Pressing E on the body again now gives a second clue
-		body_item["text"] = "I forced myself to look at him more closely."
-		body_item["evidence"] = {
-			"id": "toma_injuries",
-			"title": "Toma's Injuries",
-			"description": "A single heavy blow to the front of his head. His hands are clean, with no bruises. He never fought back. His palms were open, as if he'd been trying to calm someone down. He has been dead for several hours, so it happened late at night.",
-		}
-	elif pending_after == "start_trial":
+	if pending_after == AFTER_BODY_FOUND:
+		_on_body_found()
+	elif pending_after == AFTER_START_TRIAL:
 		get_tree().change_scene_to_file.call_deferred("res://scenes/trial.tscn")
 	pending_after = ""
 	in_dialogue = false
 	dialogue_box.visible = false
 	near_index = -1
 
+# ---------- Rooms ----------
 
 func _enter_room(id: String) -> void:
 	room = Room.new()

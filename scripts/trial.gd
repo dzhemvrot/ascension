@@ -1,7 +1,6 @@
 extends Control
 
 # ---------- Settings (tweak these to change how the debate feels) ----------
-const CASE_PATH := "res://data/case1_trial.json"
 const SECONDS_PER_CHARACTER := 0.03
 
 const STAGE_TIME_LIMIT := 90.0    # seconds per debate before the trial is lost
@@ -26,10 +25,7 @@ const MC_GLANCE_CHANCE := 0.25    # 0.25 = one statement in four
 const MC_GLANCE_SECONDS := 1.0
 
 # Everyone who gets a podium. Can be overridden with "cast" in the case JSON.
-const DEFAULT_CAST := ["Asahi", "Hiyori", "Haruki", "Ren", "Shiori", "Yuto", "Nao", "Riko",
-	"Akira", "Mei", "Daichi", "Yui", "Sora", "Toma", "Itsuki"]
-# Dead people get a portrait instead of a standing figure. Override with "dead" in the case JSON.
-const DEFAULT_DEAD := ["Toma"]
+const DEFAULT_CAST := Cast.PARTICIPANTS
 
 # How each "tone" changes the floating text. A statement ending in "!" is loud,
 # one containing "..." is soft. You can also set "tone" in the JSON:
@@ -302,24 +298,26 @@ class SpeedLines extends Control:
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	GameState.prepare_for_trial_test()   # only does something when you press F6 on this scene
 	case_data = _load_case()
 	if case_data.is_empty():
 		_go_menu()
 		return
 	stages = case_data["stages"]
-	dead_names = case_data.get("dead", DEFAULT_DEAD).duplicate()
+	dead_names = case_data.get("dead", GameState.dead).duplicate()
 	_build_ui()
 	_update_hp()
 	_play(case_data["intro"], _start_stage)
 
 func _load_case() -> Dictionary:
-	var file := FileAccess.open(CASE_PATH, FileAccess.READ)
+	var path := str(GameState.world.get("trial", ""))
+	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
-		push_error("Could not open case file: " + CASE_PATH)
+		push_error("Could not open trial file: " + path)
 		return {}
 	var data = JSON.parse_string(file.get_as_text())
 	if typeof(data) != TYPE_DICTIONARY:
-		push_error("Case file is not valid JSON (check for trailing commas): " + CASE_PATH)
+		push_error("Trial file is not valid JSON (check for trailing commas): " + path)
 		return {}
 	return data
 
@@ -458,18 +456,10 @@ func _cast_names() -> Array:
 	return names
 
 func _speaker_color(who: String) -> Color:
-	var known := {
-		"Hiyori": Color(0.85, 0.5, 0.2),
-		"Kaito": Color(0.2, 0.45, 0.75),
-		"Akira": Color(0.75, 0.2, 0.25),
-		"Asahi": Color(0.25, 0.55, 0.9),
-	}
-	if known.has(who):
-		return known[who]
-	return Color.from_hsv(float(absi(who.hash()) % 360) / 360.0, 0.5, 0.8)
+	return Cast.color_of(who)
 
 # Flat placeholder cutout made in code (swap for real art later)
-func _make_cutout(who: String) -> ImageTexture:
+func _make_cutout(who: String) -> Texture2D:
 	var art := Assets.sprite(who)
 	if art:
 		return art
@@ -593,7 +583,6 @@ func _build_member(parent: Node, who: String, a: float, elevated: bool, dead: bo
 	pod.add_child(name_plate)
 
 	var sprite := Sprite3D.new()
-	sprite.pixel_size = 2.4 / sprite.texture.get_height()   # after sprite.texture is set (non-dead branch)
 	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS # avoids see-through sorting glitches
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.shaded = false

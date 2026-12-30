@@ -3,8 +3,43 @@ extends Node
 signal evidence_added(item)
 signal evidence_updated(item)
 
+# The case that is loaded when the game starts.
+# To play a different case, point this at a different world file.
+const FIRST_CASE := "res://data/case1_world.json"
+
 var evidence: Array = []
 var body_found := false
+var dead: Array = []          # short names ("Toma") of people who are dead right now
+var world: Dictionary = {}    # everything from the case's world file (clues, story text, ...)
+
+func _ready() -> void:
+	load_world()
+
+# Reads a case's world file into `world`.
+func load_world(path: String = FIRST_CASE) -> void:
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if typeof(data) != TYPE_DICTIONARY:
+		push_error("Could not read the case file (missing file, or a typo / trailing comma): " + path)
+		world = {}
+		return
+	world = data
+
+# Short name of the person who gets killed in this case, like "Toma"
+func victim() -> String:
+	return str(world.get("victim", ""))
+
+func mark_body_found() -> void:
+	body_found = true
+	var who := victim()
+	if who != "" and not dead.has(who):
+		dead.append(who)
+
+# Works with short names ("Toma") and full names ("Ishikawa Toma")
+func is_dead(who: String) -> bool:
+	for part in who.split(" "):
+		if dead.has(part):
+			return true
+	return false
 
 func add_evidence(id: String, title: String, description: String) -> void:
 	if has_evidence(id):
@@ -29,3 +64,23 @@ func has_evidence(id: String) -> bool:
 func reset() -> void:
 	evidence.clear()
 	body_found = false
+	dead.clear()
+	load_world()
+
+# FOR TESTING ONLY. Lets you press F6 on trial.tscn without playing the whole game.
+# It fills the evidence list from the world file. If a real game is already running
+# (you already have evidence) it does nothing.
+func prepare_for_trial_test() -> void:
+	if not evidence.is_empty():
+		return
+	mark_body_found()
+	var found: Array = []
+	for clue in world.get("clues", []):
+		found.append(clue["evidence"])
+	var body: Dictionary = world.get("body", {})
+	for key in ["found_evidence", "injuries_evidence"]:
+		if body.has(key):
+			found.append(body[key])
+	for ev in found:
+		# Added quietly on purpose, so you don't get a popup for each one
+		evidence.append({"id": ev["id"], "title": ev["title"], "description": ev["description"]})

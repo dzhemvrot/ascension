@@ -15,14 +15,6 @@ var typing_tween: Tween
 var is_typing := false
 var scene_finished := false
 
-# Placeholder colors for each speaker. Add more here later.
-var speaker_colors := {
-	"Hiyori": Color(0.85, 0.5, 0.2),
-	"???": Color(0.4, 0.4, 0.4),
-	"Kaito": Color(0.2, 0.45, 0.75),
-	"Akira": Color(0.75, 0.2, 0.25),
-}
-
 func _ready():
 	_build_layout()
 	next_button.visible = false  # Not needed anymore, we click instead
@@ -133,14 +125,11 @@ func _on_line_shown(speaker, text):
 	# Asahi is the narrator, so he gets no portrait. Everyone else does.
 	if speaker == "Asahi":
 		portrait.visible = false
-	else:
-		var art := Assets.sprite(speaker, DialogueManager.current_line.get("emotion", "idle"))
-		portrait_pic.texture = art
-		portrait.color = Color.TRANSPARENT if art else speaker_colors.get(speaker, Color(0.3, 0.5, 0.6))
-		portrait_label.text = "" if art else speaker
-		portrait.visible = true
-		portrait.color = speaker_colors.get(speaker, Color(0.3, 0.5, 0.6))
-		portrait_label.text = speaker
+		return
+	portrait_pic.texture = Assets.sprite(speaker, DialogueManager.current_line.get("emotion", "idle"))
+	portrait.color = Cast.color_of(speaker)
+	portrait_label.text = speaker
+	portrait.visible = true
 
 func _on_finished():
 	scene_finished = true

@@ -296,7 +296,7 @@ func _clear_preview() -> void:
 		child.queue_free()
 
 func _status(person: Dictionary) -> String:
-	return "Deceased" if person["name"] == "Ishikawa Toma" and GameState.body_found else "Alive"
+	return "Deceased" if GameState.is_dead(str(person["name"])) else "Alive"
 
 # Portrait art if set in the JSON, otherwise a placeholder with initials
 func _portrait(person: Dictionary, frame_size := Vector2(220, 300)) -> Control:
@@ -433,7 +433,7 @@ func _build_map() -> void:
 	for item in host.interactables:
 		var who: String = item["name"]
 		if who == "Body" and GameState.body_found:
-			who = "Toma"
+			who = GameState.victim()
 		var known := who == "Kaito" or not _find_person(who).is_empty()
 		if known:
 			var at := Vector2(item["pos"].x, item["pos"].z) / cell_size
