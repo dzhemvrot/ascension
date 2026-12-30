@@ -5,19 +5,31 @@ const CASE_PATH := "res://data/case1_trial.json"
 const SECONDS_PER_CHARACTER := 0.03
 
 const STAGE_TIME_LIMIT := 90.0    # seconds per debate before the trial is lost
-const TRAVEL_SECONDS := 5.0       # how long a word takes to cross the arena (smaller = faster)
-const WORD_SPACING := 36.0        # gap in pixels between words in the stream
+const TRAVEL_SECONDS := 5.0       # how long a statement takes to cross the arena (smaller = faster)
+const WORD_SPACING := 30.0        # gap in pixels between words
+const LINE_GAP := 8.0             # gap in pixels between lines of a long statement
+const MAX_LINE_WIDTH := 0.75      # a statement wraps to a new line past this share of the screen width
 const WORD_FONT := 42
 const WEAK_FONT := 70
-const WORD_WOBBLE := 14.0         # sideways sway of normal words, in pixels
-const WEAK_WOBBLE := 46.0         # weak points sway more, so they are harder to hit
+const STATEMENT_WOBBLE := 22.0    # how far the WHOLE statement floats up and down, in pixels
 const WOBBLE_SPEED := 2.4
 const HIT_PADDING := 8.0          # how forgiving the hitbox is, in pixels
 const SHOT_COOLDOWN := 0.3        # seconds between shots
 const MAX_STATEMENT_SECONDS := 20.0
 const WEAK_COLOR := "#ffd23f"
+const THOUGHT_COLOR := Color(0.45, 0.7, 1.0)   # text color for Asahi's thoughts
 const SUBTITLE_Y := Vector2(0.52, 0.72)  # where normal statements fly (fraction of arena height)
 const RING_RADIUS := 6.5          # courtroom size, in meters
+
+# Sometimes the camera cuts to Asahi while someone else is talking
+const MC_GLANCE_CHANCE := 0.25    # 0.25 = one statement in four
+const MC_GLANCE_SECONDS := 1.0
+
+# Everyone who gets a podium. Can be overridden with "cast" in the case JSON.
+const DEFAULT_CAST := ["Asahi", "Hiyori", "Haruki", "Ren", "Shiori", "Yuto", "Nao", "Riko",
+	"Akira", "Mei", "Daichi", "Yui", "Sora", "Toma", "Itsuki"]
+# Dead people get a portrait instead of a standing figure. Override with "dead" in the case JSON.
+const DEFAULT_DEAD := ["Toma"]
 
 # How each "tone" changes the floating text. A statement ending in "!" is loud,
 # one containing "..." is soft. You can also set "tone" in the JSON:
@@ -32,19 +44,23 @@ const TONES := {
 # ---------- State ----------
 var case_data: Dictionary = {}
 var stages: Array = []
+var dead_names: Array = []
 var hp := 3
 var stage_index := 0
 var statement_index := 0
+var progress_peak := 0.0          # how far the whole trial has got, 0.0 to 1.0 (never goes back)
 
 # Debate
 var debating := false
-var chunks: Array = []            # every flying word on screen
+var chunks: Array = []            # every word of the current statement: node, weak, id
+var flight: Dictionary = {}       # movement of the current statement as one block
 var statement_time := 0.0
 var stage_time_left := 0.0
 var shot_cooldown := 0.0
 var cursor_hidden := false
 var bullets: Array = []           # evidence loaded into the cylinder
 var selected_bullet := 0
+var glance_serial := 0
 
 # Plain dialogue lines (click to continue)
 var lines: Array = []
@@ -57,7 +73,7 @@ var typing_tween: Tween
 # 3D courtroom
 var camera_rig: Node3D
 var camera: Camera3D
-var members: Dictionary = {}      # name -> { "angle", "sprite", "pitch" }
+var members: Dictionary = {}      # name -> { "angle", "sprite", "pitch", "dead" }
 var cam_tween: Tween
 var drift_tween: Tween
 
@@ -220,27 +236,46 @@ class Banner extends Control:
 			Color(0.95, 0.92, 0.82))
 
 
-# A vertical strip on the right showing how far through the trial you are
+# A vertical strip on the right showing how far through the WHOLE trial you are.
+# The marker slides down smoothly from START to END. Each dot is the start of a debate,
+# and the last stretch is the vote.
 class ProgressStrip extends Control:
-	var total := 1
-	var current := 0
+	var steps := 1
+	var shown := 0.0
+	var _tween: Tween
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	func set_progress(t: int, cur: int) -> void:
-		total = maxi(1, t)
-		current = cur
-		queue_redraw()
+	func setup(step_count: int) -> void:
+		steps = maxi(1, step_count)
+
+	func move_to(value: float) -> void:
+		if _tween:
+			_tween.kill()
+		_tween = create_tween()
+		_tween.tween_property(self, "shown", value, 0.7) \
+			.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+	func _process(_delta: float) -> void:
+		if is_visible_in_tree():
+			queue_redraw()
 
 	func _draw() -> void:
 		var x := size.x - 14.0
+		var top := 24.0
+		var bottom := size.y - 24.0
 		var amber := Color(1.0, 0.75, 0.2)
-		draw_line(Vector2(x, 24), Vector2(x, size.y - 24), Color(1, 1, 1, 0.5), 3.0)
-		for i in range(total):
-			var y := 24.0 + (size.y - 48.0) * (float(i) / maxf(1.0, float(total - 1)))
-			draw_circle(Vector2(x, y), 7.0 if i == current else 5.0,
-				amber if i <= current else Color(1, 1, 1, 0.5))
+		var dim := Color(1, 1, 1, 0.5)
+		var y_now := lerpf(top, bottom, shown)
+		draw_line(Vector2(x, top), Vector2(x, bottom), dim, 3.0)
+		draw_line(Vector2(x, top), Vector2(x, y_now), amber, 5.0)
+		for k in range(steps + 1):
+			var f := float(k) / float(steps)
+			draw_circle(Vector2(x, lerpf(top, bottom, f)), 5.0,
+				amber if f <= shown + 0.001 else dim)
+		draw_circle(Vector2(x, y_now), 10.0, Color(0.3, 0.9, 1.0))
+		draw_arc(Vector2(x, y_now), 10.0, 0.0, TAU, 20, Color.WHITE, 2.0)
 		var font := ThemeDB.fallback_font
 		draw_string(font, Vector2(2, 14), "START", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 		draw_string(font, Vector2(2, size.y - 4), "END", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
@@ -272,6 +307,7 @@ func _ready() -> void:
 		_go_menu()
 		return
 	stages = case_data["stages"]
+	dead_names = case_data.get("dead", DEFAULT_DEAD).duplicate()
 	_build_ui()
 	_update_hp()
 	_play(case_data["intro"], _start_stage)
@@ -332,6 +368,7 @@ func _build_ui() -> void:
 
 	_build_debate_ui()
 	_build_text_box()
+	_build_strip()
 
 	# Vote picker
 	vote_panel = Panel.new()
@@ -358,6 +395,34 @@ func _build_ui() -> void:
 
 	_build_cutin()
 
+# The progress strip lives on the main screen (not the debate HUD),
+# so it stays visible for the whole trial, including the talking parts.
+func _build_strip() -> void:
+	strip = ProgressStrip.new()
+	strip.anchor_left = 1.0
+	strip.anchor_right = 1.0
+	strip.anchor_bottom = 1.0
+	strip.offset_left = -95
+	strip.offset_right = -20
+	strip.offset_top = 140
+	strip.offset_bottom = -250
+	strip.setup(stages.size() + 1)    # one step per debate, plus the vote
+	add_child(strip)
+
+# ---------- Trial progress ----------
+
+# How far through the whole trial we are (0.0 to 1.0).
+# stage_part is how far through the current debate (0.0 to 1.0).
+func _stage_progress(stage_part: float) -> float:
+	return (float(stage_index) + stage_part) / float(stages.size() + 1)
+
+# The marker only ever moves forward
+func _set_progress(value: float) -> void:
+	var v := clampf(value, 0.0, 1.0)
+	if v > progress_peak:
+		progress_peak = v
+		strip.move_to(progress_peak)
+
 # ---------- The 3D courtroom ----------
 
 func _add_mesh(parent: Node, mesh: Mesh, pos: Vector3, color: Color,
@@ -375,16 +440,20 @@ func _add_mesh(parent: Node, mesh: Mesh, pos: Vector3, color: Color,
 	parent.add_child(mi)
 	return mi
 
-# Everyone who gets a podium: Kaito on a raised seat, then the other participants
+# Everyone who gets a podium: Kaito on a raised seat, then every participant
+# (including Asahi, so the camera can show him), then anyone else who speaks.
 func _cast_names() -> Array:
 	var names: Array = ["Kaito"]
+	for n in case_data.get("cast", DEFAULT_CAST):
+		if not names.has(n):
+			names.append(n)
 	for n in case_data["suspects"]:
 		if not names.has(n):
 			names.append(n)
 	for st in stages:
 		for s in st["statements"]:
 			var sp: String = s["speaker"]
-			if sp != "Asahi" and not names.has(sp):
+			if not names.has(sp):
 				names.append(sp)
 	return names
 
@@ -406,6 +475,23 @@ func _make_cutout(who: String) -> ImageTexture:
 	img.fill(Color(0, 0, 0, 0))
 	img.fill_rect(Rect2i(35, 120, 130, 280), col)
 	img.fill_rect(Rect2i(60, 20, 80, 90), col.lightened(0.4))
+	return ImageTexture.create_from_image(img)
+
+# Placeholder portrait for a dead person: a framed photo with a red X over it
+func _make_portrait(who: String) -> ImageTexture:
+	var col := _speaker_color(who).darkened(0.35)
+	var img := Image.create(200, 260, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0.9, 0.88, 0.8))                              # frame
+	img.fill_rect(Rect2i(12, 12, 176, 236), Color(0.18, 0.16, 0.2))
+	img.fill_rect(Rect2i(40, 150, 120, 98), col)                 # shoulders
+	img.fill_rect(Rect2i(66, 60, 68, 80), col.lightened(0.3))    # head
+	var red := Color(0.85, 0.1, 0.15)
+	for i in range(220):
+		var f := float(i) / 219.0
+		var a := Vector2(24, 24).lerp(Vector2(176, 236), f)
+		var b := Vector2(176, 24).lerp(Vector2(24, 236), f)
+		img.fill_rect(Rect2i(int(a.x) - 3, int(a.y) - 3, 7, 7), red)
+		img.fill_rect(Rect2i(int(b.x) - 3, int(b.y) - 3, 7, 7), red)
 	return ImageTexture.create_from_image(img)
 
 func _build_courtroom() -> void:
@@ -434,7 +520,6 @@ func _build_courtroom() -> void:
 	sun.light_energy = 0.7
 	vp.add_child(sun)
 
-	# Floor
 	# Checkered floor with a runner leading to Kaito's seat
 	var floor_box := BoxMesh.new()
 	floor_box.size = Vector3(24, 0.2, 24)
@@ -469,11 +554,11 @@ func _build_courtroom() -> void:
 			Color(0.75, 0.12, 0.3) if i % 2 == 0 else Color(0.1, 0.06, 0.2), true)
 		stripe.rotation.y = -a
 
-	# Podiums and cutouts in a circle
+	# Podiums in a circle: Kaito first, then everyone. The dead get portraits.
 	var names := _cast_names()
 	for i in range(names.size()):
 		var who: String = names[i]
-		_build_member(vp, who, TAU * i / float(names.size()), who == "Kaito")
+		_build_member(vp, who, TAU * i / float(names.size()), who == "Kaito", dead_names.has(who))
 
 	# Camera sits in the middle of the ring
 	camera_rig = Node3D.new()
@@ -484,7 +569,7 @@ func _build_courtroom() -> void:
 	camera.current = true
 	camera_rig.add_child(camera)
 
-func _build_member(parent: Node, who: String, a: float, elevated: bool) -> void:
+func _build_member(parent: Node, who: String, a: float, elevated: bool, dead: bool) -> void:
 	var r := RING_RADIUS + (1.0 if elevated else 0.0)
 	var lift := 1.4 if elevated else 0.0
 	var dir := Vector3(sin(a), 0.0, -cos(a))
@@ -505,16 +590,21 @@ func _build_member(parent: Node, who: String, a: float, elevated: bool) -> void:
 	pod.add_child(name_plate)
 
 	var sprite := Sprite3D.new()
-	sprite.texture = _make_cutout(who)
 	sprite.pixel_size = 0.006
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.shaded = false
-	sprite.position = base + Vector3(0, lift + 1.2, 0)
+	if dead:
+		# A framed portrait standing on top of the podium
+		sprite.texture = _make_portrait(who)
+		sprite.position = dir * (r - 1.0) + Vector3(0, 1.0 + 0.85, 0)
+	else:
+		sprite.texture = _make_cutout(who)
+		sprite.position = base + Vector3(0, lift + 1.2, 0)
 	parent.add_child(sprite)
 
-	members[who] = {"angle": a, "sprite": sprite, "pitch": 0.12 if elevated else -0.02}
+	members[who] = {"angle": a, "sprite": sprite, "pitch": 0.12 if elevated else -0.02, "dead": dead}
 
-# Swings the camera toward whoever is speaking
+# Swings the camera toward whoever is speaking (Asahi included)
 func _focus_speaker(who: String, close: bool) -> void:
 	if cam_tween:
 		cam_tween.kill()
@@ -525,6 +615,8 @@ func _focus_speaker(who: String, close: bool) -> void:
 		var spr: Sprite3D = members[n]["sprite"]
 		if n == who:
 			spr.modulate = Color.WHITE
+		elif members[n]["dead"]:
+			spr.modulate = Color(0.5, 0.45, 0.5)
 		else:
 			spr.modulate = Color(0.5, 0.5, 0.58) if known else Color(0.85, 0.85, 0.9)
 
@@ -548,7 +640,7 @@ func _focus_speaker(who: String, close: bool) -> void:
 		b.tween_property(spr, "scale", Vector3(1.06, 1.06, 1.06), 0.08)
 		b.tween_property(spr, "scale", Vector3.ONE, 0.12)
 	else:
-		# Not on a podium (like Asahi): wide shot
+		# Not on a podium (like narration): wide shot
 		cam_tween.tween_property(camera, "fov", 72.0, dur)
 		cam_tween.tween_property(camera, "rotation:x", 0.0, dur)
 		cam_tween.tween_property(camera, "rotation:z", 0.0, dur)
@@ -558,6 +650,20 @@ func _focus_speaker(who: String, close: bool) -> void:
 	drift_tween = create_tween()
 	drift_tween.tween_property(camera, "rotation:y", 0.03, TRAVEL_SECONDS + 1.0) \
 		.set_trans(Tween.TRANS_SINE)
+
+# Sometimes cut to Asahi for a moment while someone else is talking
+func _maybe_glance(speaker: String) -> void:
+	if speaker == "Asahi" or randf() > MC_GLANCE_CHANCE:
+		return
+	var serial := glance_serial
+	await get_tree().create_timer(randf_range(1.5, 3.0)).timeout
+	if serial != glance_serial or not debating:
+		return
+	_focus_speaker("Asahi", true)
+	await get_tree().create_timer(MC_GLANCE_SECONDS).timeout
+	if serial != glance_serial or not debating:
+		return
+	_focus_speaker(speaker, true)
 
 func _shake_camera() -> void:
 	var t := create_tween()
@@ -603,7 +709,7 @@ func _build_debate_ui() -> void:
 	reticle.visible = false
 	arena.add_child(reticle)
 
-	# HUD: loaded-evidence banner, revolver, timer, progress strip
+	# HUD: loaded-evidence banner, revolver, timer
 	hud = Control.new()
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -674,16 +780,6 @@ func _build_debate_ui() -> void:
 	timer_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	timer_label.add_theme_constant_override("outline_size", 10)
 	hud.add_child(timer_label)
-
-	strip = ProgressStrip.new()
-	strip.anchor_left = 1.0
-	strip.anchor_right = 1.0
-	strip.anchor_bottom = 1.0
-	strip.offset_left = -95
-	strip.offset_right = -20
-	strip.offset_top = 170
-	strip.offset_bottom = -150
-	hud.add_child(strip)
 
 # The bottom text box used for plain dialogue
 func _build_text_box() -> void:
@@ -760,6 +856,7 @@ func _play(new_lines: Array, done: Callable) -> void:
 	on_lines_done = done
 	in_lines = true
 	debating = false
+	glance_serial += 1
 	_clear_chunks()
 	_set_debate_ui(false)
 	_next_line()
@@ -772,7 +869,13 @@ func _next_line() -> void:
 	var line: Dictionary = lines[line_index]
 	line_index += 1
 	speaker_label.text = line["speaker"]
-	_focus_speaker(line["speaker"], false)
+	# A line with "thought": true is Asahi thinking: blue text and a close-up on him
+	var is_thought: bool = line.get("thought", false)
+	text_label.add_theme_color_override("font_color", THOUGHT_COLOR if is_thought else Color.WHITE)
+	if is_thought:
+		_focus_speaker("Asahi", true)
+	else:
+		_focus_speaker(line["speaker"], false)
 	_start_typing(line["text"])
 
 func _start_typing(text: String) -> void:
@@ -826,6 +929,7 @@ func _start_stage() -> void:
 	statement_index = 0
 	stage_time_left = STAGE_TIME_LIMIT
 	noise.level = float(stages[stage_index].get("noise", 0.35))
+	_set_progress(_stage_progress(0.0))
 	# Load the cylinder once per stage so your selection survives a missed shot
 	bullets = GameState.evidence.duplicate()
 	selected_bullet = 0
@@ -838,7 +942,7 @@ func _resume_debate() -> void:
 	_set_debate_ui(true)
 	_spawn_statement()
 
-func _make_word(c: Dictionary, font_scale: float) -> Label:
+func _make_word(parent: Node, c: Dictionary, font_scale: float) -> Label:
 	var weak: bool = c["weak"]
 	var l := Label.new()
 	l.text = c["text"]
@@ -849,63 +953,101 @@ func _make_word(c: Dictionary, font_scale: float) -> Label:
 	l.add_theme_color_override("font_color", Color(WEAK_COLOR) if weak else Color.WHITE)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	l.add_theme_constant_override("outline_size", 10)
-	arena.add_child(l)
+	parent.add_child(l)
 	l.size = l.get_minimum_size()
 	l.pivot_offset = l.size / 2.0
 	return l
 
-# Sends one statement flying across the arena, one word after another
+# Sends one statement across the arena. The words are laid out once and stay
+# fixed next to each other; the WHOLE statement floats, tilts and wriggles as one block.
 func _spawn_statement() -> void:
 	_clear_chunks()
 	statement_time = 0.0
+	glance_serial += 1
 	var s: Dictionary = stages[stage_index]["statements"][statement_index]
-	debate_speaker.text = s["speaker"]
-	strip.set_progress(stages.size(), stage_index)
-	_focus_speaker(s["speaker"], true)
+	var speaker: String = s["speaker"]
+	debate_speaker.text = speaker
+	var count: int = stages[stage_index]["statements"].size()
+	_set_progress(_stage_progress(0.9 * float(statement_index) / float(count)))
+	_focus_speaker(speaker, true)
+	_maybe_glance(speaker)
 
 	var tone_name: String = s.get("tone", _auto_tone(s["text"]))
 	var tone: Dictionary = TONES.get(tone_name, TONES["normal"])
-
 	var area := arena.size
-	# Words fly right to left, so the first word leads and the sentence reads naturally
-	var y_range := Vector2(0.2, 0.75) if tone_name == "loud" else SUBTITLE_Y
-	var start := Vector2(1.15 * area.x, randf_range(y_range.x, y_range.y) * area.y)
-	var end := Vector2(-0.15 * area.x, randf_range(y_range.x, y_range.y) * area.y)
-	var dir := (end - start).normalized()
-	var perp := Vector2(-dir.y, dir.x)
-	var speed: float = (end - start).length() / TRAVEL_SECONDS * float(tone["speed"])
 
-	var offset := 0.0
-	var i := 0
+	# The block that holds every word
+	var block := Control.new()
+	block.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arena.add_child(block)
+
+	# 1. Create the words and split them into rows
+	var rows: Array = []
+	var row_nodes: Array = []
+	var row_w := 0.0
+	var row_h := 0.0
+	var max_w := area.x * MAX_LINE_WIDTH
 	for c in _parse_statement(s["text"]):
-		var weak: bool = c["weak"]
-		var node := _make_word(c, float(tone["font"]))
-		var extent := absf(dir.x) * node.size.x + absf(dir.y) * node.size.y
-		offset += extent / 2.0
-		chunks.append({
-			"node": node,
-			"weak": weak,
-			"id": c["id"],
-			"start": start,
-			"dir": dir,
-			"perp": perp,
-			"speed": speed,
-			"t": -offset / speed,
-			"amp": (WEAK_WOBBLE if weak else WORD_WOBBLE) * float(tone["wobble"]),
-			"wob": float(tone["wobble"]),
-			"phase": i * 0.7,
-			"tilt": deg_to_rad(randf_range(-1.0, 1.0) * float(tone["tilt"])),
-			"pulse": bool(tone["pulse"]),
-			"entered": false,
-		})
-		offset += extent / 2.0 + WORD_SPACING
-		i += 1
+		var node := _make_word(block, c, float(tone["font"]))
+		if not row_nodes.is_empty() and row_w + WORD_SPACING + node.size.x > max_w:
+			rows.append({"nodes": row_nodes, "w": row_w, "h": row_h})
+			row_nodes = []
+			row_w = 0.0
+			row_h = 0.0
+		if not row_nodes.is_empty():
+			row_w += WORD_SPACING
+		row_nodes.append(node)
+		row_w += node.size.x
+		row_h = maxf(row_h, node.size.y)
+		chunks.append({"node": node, "weak": c["weak"], "id": c["id"]})
+	rows.append({"nodes": row_nodes, "w": row_w, "h": row_h})
+
+	# 2. Place the words inside the block (this never changes afterwards)
+	var block_w := 0.0
+	var y := 0.0
+	for r in rows:
+		var x := 0.0
+		var rh: float = r["h"]
+		for n in r["nodes"]:
+			var word: Label = n
+			word.position = Vector2(x, y + (rh - word.size.y) / 2.0)
+			x += word.size.x + WORD_SPACING
+		block_w = maxf(block_w, float(r["w"]))
+		y += rh + LINE_GAP
+	var block_h := y - LINE_GAP
+	block.size = Vector2(block_w, block_h)
+	block.pivot_offset = block.size / 2.0
+
+	# 3. Plan the flight of the whole block, right to left
+	var loud := tone_name == "loud"
+	var y_range := Vector2(0.2, 0.7) if loud else SUBTITLE_Y
+	var low := block_h / 2.0 + 10.0
+	var high := maxf(low, area.y - 130.0 - block_h / 2.0)
+	var y0 := clampf(randf_range(y_range.x, y_range.y) * area.y, low, high)
+	var y1 := clampf(y0 + randf_range(-0.08, 0.08) * area.y, low, high)
+	var start := Vector2(area.x + block_w / 2.0, y0)
+	var finish := Vector2(-block_w / 2.0, y1)
+	var speed := area.x / TRAVEL_SECONDS * float(tone["speed"])
+	flight = {
+		"root": block,
+		"t": 0.0,
+		"start": start,
+		"dir": (finish - start).normalized(),
+		"speed": speed,
+		"distance": (finish - start).length(),
+		"amp": STATEMENT_WOBBLE * float(tone["wobble"]),
+		"wob": float(tone["wobble"]),
+		"phase": randf() * TAU,
+		"tilt": deg_to_rad(randf_range(-1.0, 1.0) * float(tone["tilt"])),
+		"pulse": bool(tone["pulse"]),
+	}
+	block.position = start - block.size / 2.0
 
 func _clear_chunks() -> void:
-	for c in chunks:
-		var node: Label = c["node"]
-		if is_instance_valid(node):
-			node.queue_free()
+	if flight.has("root") and is_instance_valid(flight["root"]):
+		var block: Control = flight["root"]
+		block.queue_free()
+	flight.clear()
 	chunks.clear()
 
 func _next_statement() -> void:
@@ -929,33 +1071,30 @@ func _process(delta: float) -> void:
 		_play(case_data.get("time_up", case_data["game_over"]), _go_menu)
 		return
 
-	if chunks.is_empty():
+	if flight.is_empty():
 		return
 	statement_time += delta
-	var bounds := Rect2(Vector2.ZERO, arena.size)
-	var all_done := true
-	for c in chunks:
-		var t: float = c["t"] + delta
-		c["t"] = t
-		var speed: float = c["speed"]
-		var amp: float = c["amp"]
-		var phase: float = c["phase"]
-		var wob: float = c["wob"]
-		var start: Vector2 = c["start"]
-		var dir: Vector2 = c["dir"]
-		var perp: Vector2 = c["perp"]
-		var node: Label = c["node"]
-		var pos := start + dir * (speed * t) + perp * (sin(t * WOBBLE_SPEED + phase) * amp)
-		node.position = pos - node.size / 2.0
-		node.rotation = float(c["tilt"]) + sin(t * WOBBLE_SPEED * 1.3 + phase) * 0.05 * wob
-		if c["pulse"]:
-			node.scale = Vector2.ONE * (1.0 + 0.07 * sin(t * 12.0))
-		var on_screen := bounds.intersects(Rect2(node.position, node.size))
-		if on_screen:
-			c["entered"] = true
-		if not (c["entered"] and not on_screen):
-			all_done = false
-	if all_done or statement_time > MAX_STATEMENT_SECONDS:
+
+	# Move the whole statement as one block
+	var block: Control = flight["root"]
+	var t: float = float(flight["t"]) + delta
+	flight["t"] = t
+	var start: Vector2 = flight["start"]
+	var dir: Vector2 = flight["dir"]
+	var perp := Vector2(-dir.y, dir.x)
+	var amp: float = flight["amp"]
+	var wob: float = flight["wob"]
+	var phase: float = flight["phase"]
+	var travelled: float = float(flight["speed"]) * t
+	var center := start + dir * travelled
+	center += perp * sin(t * WOBBLE_SPEED + phase) * amp
+	center.x += cos(t * WOBBLE_SPEED * 0.7 + phase) * amp * 0.35
+	block.position = center - block.size / 2.0
+	block.rotation = float(flight["tilt"]) + sin(t * WOBBLE_SPEED * 1.3 + phase) * 0.04 * wob
+	if flight["pulse"]:
+		block.scale = Vector2.ONE * (1.0 + 0.04 * sin(t * 12.0))
+
+	if travelled >= float(flight["distance"]) or statement_time > MAX_STATEMENT_SECONDS:
 		_next_statement()
 
 # Shows the reticle (and hides the normal cursor) while the mouse is over the arena
@@ -1003,12 +1142,16 @@ func _update_bullet_hud() -> void:
 	else:
 		bullet_hud.text = "Loaded: " + str(bullets[selected_bullet]["title"])
 
-# Returns the flying word under point p (arena coordinates), or {} if none
+# Returns the word under point p (arena coordinates), or {} if none.
+# The words ride on a tilted, moving block, so the point is converted into each word's own space.
 func _chunk_at(p: Vector2) -> Dictionary:
+	var global_p := arena.get_global_transform() * p
 	for i in range(chunks.size() - 1, -1, -1):
 		var node: Label = chunks[i]["node"]
-		var rect := Rect2(node.position, node.size).grow(HIT_PADDING)
-		if rect.has_point(p):
+		if not node.visible:
+			continue
+		var local_p := node.get_global_transform().affine_inverse() * global_p
+		if Rect2(Vector2.ZERO, node.size).grow(HIT_PADDING).has_point(local_p):
 			return chunks[i]
 	return {}
 
@@ -1061,6 +1204,7 @@ func _on_stage_cleared() -> void:
 	stage_index += 1
 	if stage_index >= stages.size():
 		topic_label.text = "VOTE"
+		_set_progress(_stage_progress(0.0))   # the last stretch of the strip is the vote
 		_play(case_data["vote_prompt"], _show_vote)
 	else:
 		_start_stage()
@@ -1087,7 +1231,9 @@ func _shake(node: Label) -> void:
 
 func _shatter(node: Label, color: Color, amount: int) -> void:
 	var p := CPUParticles2D.new()
-	p.position = node.position + node.size / 2.0
+	# The word sits on a moving block, so convert its center into arena coordinates
+	var center_global := node.get_global_transform() * (node.size / 2.0)
+	p.position = arena.get_global_transform().affine_inverse() * center_global
 	p.one_shot = true
 	p.amount = amount
 	p.lifetime = 0.7
@@ -1211,6 +1357,7 @@ func _show_vote() -> void:
 func _on_vote(suspect: String) -> void:
 	vote_panel.visible = false
 	if suspect == case_data["culprit"]:
+		_set_progress(1.0)
 		_play(case_data["vote_correct"], _go_menu)
 	else:
 		_play(case_data["vote_wrong"], _go_menu)
