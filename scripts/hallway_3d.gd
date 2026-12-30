@@ -39,8 +39,8 @@ const MAP := [
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
 	"#W#########################H#...#",
-	"#....TTTT#EE#GGGGGGGGGGGGGGG#...#",
-	"#...#TTTT#EE#GGGGGGGGGGGGGGG#...#",
+	"#....TTTTTTT#GGGGGGGGGGGGGGG#...#",
+	"#...#TTTTTTT#GGGGGGGGGGGGGGG#...#",
 	"#...#########GGGGGGGGGGGGGGG....#",
 	"#.........SS#GGGGGGGGGGGGGGG#...#",
 	"#...........#GGGGGGGGGGGGGGG#...#",
@@ -56,8 +56,7 @@ const MAP := [
 # Name shown in the top-left corner for each floor type
 var area_names := {
 	".": "Corridor", "D": "Dormitory", "K": "Kitchen", "W": "Warehouse",
-	"H": "Dining Hall", "G": "Garden", "T": "Class Trial Waiting Room",
-	"E": "Elevator", "L": "Laundry Room", "S": "Stairs",
+	"H": "Dining Hall", "G": "Garden", "T": "Mysterious Room", "L": "Laundry Room", "S": "Stairs",
 }
 
 # Floor color for each floor type

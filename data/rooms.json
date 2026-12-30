@@ -1,25 +1,145 @@
 {
   "room_15": {
-	"name": "Room 15",
-	"background": "",
-	"hotspots": [
-	  {"name": "Bed", "rect": [0.04, 0.55, 0.30, 0.30], "color": "#8d9bb5",
-	   "lines": [{"speaker": "Asahi", "text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."}]},
-	  {"name": "Clock", "rect": [0.35, 0.56, 0.10, 0.09], "color": "#333840",
-	   "lines": [{"speaker": "Asahi", "text": "8:42. No date. No indication of whether it's morning or evening."}]},
-	  {"name": "Desk", "rect": [0.48, 0.60, 0.24, 0.20], "color": "#7a5a3a",
-	   "lines": [{"speaker": "Asahi", "text": "It's completely empty apart from a small lamp and a rectangular piece of paper."}]},
-	  {"name": "Card", "rect": [0.56, 0.55, 0.08, 0.05], "color": "#e8e2cf",
-	   "lines": [
-		 {"speaker": "Asahi", "text": "A simple card, with my name and a number printed in the center. 15."},
-		 {"speaker": "Asahi", "text": "...Fifteen?"}
-	   ],
-	   "evidence": {"id": "room_card", "title": "Room Card", "description": "A small card with my name and the number 15. It was lying on the desk in my room."}},
-	  {"name": "Wardrobe", "rect": [0.75, 0.22, 0.14, 0.55], "color": "#5e4630",
-	   "lines": [{"speaker": "Asahi", "text": "They look like my usual clothes, although I can't remember packing any of them."}]},
-	  {"name": "Mirror", "rect": [0.36, 0.22, 0.10, 0.25], "color": "#a9c7cf",
-	   "lines": [{"speaker": "Asahi", "text": "My hair is a mess. I look tired, too... not that I can blame myself."}]},
-	  {"name": "Door", "rect": [0.90, 0.20, 0.09, 0.62], "color": "#8b5a33", "exit": true}
-	]
+    "name": "Room 15",
+    "hotspots": [
+      {
+        "name": "Bed",
+        "color": "#8d9bb5",
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."
+          }
+        ],
+        "pos": [
+          -2.6,
+          0.6,
+          -2.4
+        ],
+        "size": [
+          2.4,
+          1.0
+        ]
+      },
+      {
+        "name": "Clock",
+        "color": "#333840",
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "8:42. No date. No indication of whether it's morning or evening."
+          }
+        ],
+        "pos": [
+          -0.9,
+          0.85,
+          -2.8
+        ],
+        "size": [
+          0.45,
+          0.3
+        ]
+      },
+      {
+        "name": "Desk",
+        "color": "#7a5a3a",
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "It's completely empty apart from a small lamp and a rectangular piece of paper."
+          }
+        ],
+        "pos": [
+          0.9,
+          0.5,
+          -3.0
+        ],
+        "size": [
+          1.7,
+          1.0
+        ]
+      },
+      {
+        "name": "Card",
+        "color": "#e8e2cf",
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "A simple card, with my name and a number printed in the center. 15."
+          },
+          {
+            "speaker": "Asahi",
+            "text": "...Fifteen?"
+          }
+        ],
+        "evidence": {
+          "id": "room_card",
+          "title": "Room Card",
+          "description": "A small card with my name and the number 15. It was lying on the desk in my room."
+        },
+        "pos": [
+          1.2,
+          1.12,
+          -2.95
+        ],
+        "size": [
+          0.4,
+          0.22
+        ]
+      },
+      {
+        "name": "Wardrobe",
+        "color": "#5e4630",
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "They look like my usual clothes, although I can't remember packing any of them."
+          }
+        ],
+        "pos": [
+          2.9,
+          1.2,
+          -3.0
+        ],
+        "size": [
+          1.3,
+          2.4
+        ]
+      },
+      {
+        "name": "Mirror",
+        "color": "#a9c7cf",
+        "lines": [
+          {
+            "speaker": "Asahi",
+            "text": "My hair is a mess. I look tired, too... not that I can blame myself."
+          }
+        ],
+        "pos": [
+          0.0,
+          1.9,
+          -3.45
+        ],
+        "size": [
+          0.8,
+          1.1
+        ]
+      },
+      {
+        "name": "Door",
+        "color": "#8b5a33",
+        "exit": true,
+        "pos": [
+          3.95,
+          1.2,
+          0.0
+        ],
+        "size": [
+          1.2,
+          2.4
+        ],
+        "turn": -90
+      }
+    ]
   }
 }

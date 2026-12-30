@@ -1,0 +1,152 @@
+[
+  {
+    "name": "Asahi Arata",
+    "gender": "Male",
+    "personality": "Grounded, insecure",
+    "social": "Feels inadequate next to exceptional people",
+    "strengths": "Observant",
+    "flaws": "Doubts his own worth",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Ozawa Hiyori",
+    "gender": "Female",
+    "personality": "Grounded, outspoken, stubborn",
+    "social": "Cares for others, not always gently",
+    "strengths": "Strong-willed, practical",
+    "flaws": "Bossy, impatient, hates admitting mistakes",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Amamiya Haruki",
+    "gender": "Male",
+    "personality": "Cheerful, friendly, enthusiastic",
+    "social": "Makes friends easily",
+    "strengths": "Empathetic, encouraging, adaptable",
+    "flaws": "Naive, avoids confrontation",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Kurose Ren",
+    "gender": "Male",
+    "personality": "Sarcastic, pessimistic, sharp-tongued",
+    "social": "Keeps others at arm's length",
+    "strengths": "Skeptical, perceptive",
+    "flaws": "Judgmental, suspicious",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Takamine Shiori",
+    "gender": "Female",
+    "personality": "Calm, analytical, articulate",
+    "social": "Prefers intellectual talk",
+    "strengths": "Knowledgeable, logical, resourceful",
+    "flaws": "Condescending, overthinks",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Kanzaki Yuto",
+    "gender": "Male",
+    "personality": "Playful, energetic, humorous",
+    "social": "Loves being the center of attention",
+    "strengths": "Charismatic, creative",
+    "flaws": "Immature, hides behind jokes",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Fujimori Nao",
+    "gender": "Female",
+    "personality": "Quiet, reserved, independent",
+    "social": "Prefers being alone",
+    "strengths": "Patient, self-reliant, observant",
+    "flaws": "Distant, stubborn",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Shibata Riko",
+    "gender": "Female",
+    "personality": "Disciplined, organized, meticulous",
+    "social": "Has high expectations",
+    "strengths": "Responsible, hardworking",
+    "flaws": "Controlling, fears mistakes",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Kisaragi Akira",
+    "gender": "Female",
+    "personality": "Defiant, outspoken, independent",
+    "social": "Dislikes authority",
+    "strengths": "Courageous, determined",
+    "flaws": "Reckless, impulsive",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Hanazawa Mei",
+    "gender": "Female",
+    "personality": "Soft-spoken, compassionate, patient",
+    "social": "Gets along with most people",
+    "strengths": "Understanding, perceptive",
+    "flaws": "Self-sacrificing, indecisive",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Moriyama Daichi",
+    "gender": "Male",
+    "personality": "Ambitious, confident, energetic",
+    "social": "Enjoys challenging others",
+    "strengths": "Determined, courageous",
+    "flaws": "Arrogant, sore loser",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Minase Yui",
+    "gender": "Female",
+    "personality": "Anxious, timid, easily startled",
+    "social": "Struggles socially but wants to fit in",
+    "strengths": "Cautious, thoughtful, resourceful",
+    "flaws": "Indecisive, prone to panic",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Kurosawa Sora",
+    "gender": "Male",
+    "personality": "Smooth-talking, playful, charismatic",
+    "social": "Makes connections easily",
+    "strengths": "Persuasive, adaptable",
+    "flaws": "Manipulative, dishonest",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Ishikawa Toma",
+    "gender": "Male",
+    "personality": "Serious, composed, reserved",
+    "social": "Speaks only when necessary",
+    "strengths": "Dependable, disciplined",
+    "flaws": "Repressed, inflexible",
+    "height": "",
+    "portrait": ""
+  },
+  {
+    "name": "Tsukishima Itsuki",
+    "gender": "Male",
+    "personality": "Eccentric, unpredictable",
+    "social": "Makes unusual observations",
+    "strengths": "Creative, open-minded",
+    "flaws": "Secretive, inconsistent",
+    "height": "",
+    "portrait": ""
+  }
+]

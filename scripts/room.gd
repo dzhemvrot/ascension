@@ -1,25 +1,34 @@
 extends CanvasLayer
 
-# 2D room mode: aim with the mouse, click or E to inspect, right click or Q to leave.
+# 2.5D room mode: look with the mouse (limited), click or E to inspect, right click or Q to leave.
 
 signal inspected(spot)
 signal exit_requested
 
 const DATA_PATH := "res://data/rooms.json"
+const ROOM_SIZE := Vector3(8.0, 3.2, 7.0)   # width, height, depth
+const EYE := Vector3(0.0, 1.6, 2.0)
+const YAW_LIMIT := 80.0                     # degrees left/right
+const PITCH_LIMIT := 28.0                   # degrees up/down
+const SENSITIVITY := 0.12                   # degrees per pixel of mouse movement
 
 var room_id := ""
-var root: Control
+var camera: Camera3D
+var world: SubViewport
 var prompt: Label
-var cursor: Label
-var spots: Array = []   # each: {"node": Control, "data": Dictionary}
+var crosshair: Label
+var spots: Array = []     # each: {"node": MeshInstance3D, "size": Vector2, "data": Dictionary}
+var yaw := 0.0
+var pitch := 0.0
 
 func _ready() -> void:
 	layer = 2
-	root = Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(root)
-	_build(_load_room())
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	var room := _load_room()
+	_build_world()
+	for data in room.get("hotspots", []):
+		_add_cutout(data)
+	_build_ui(str(room.get("name", "")))
 
 func _load_room() -> Dictionary:
 	var file := FileAccess.open(DATA_PATH, FileAccess.READ)
@@ -32,79 +41,135 @@ func _load_room() -> Dictionary:
 		return {}
 	return data[room_id]
 
-# Places a control using fractions of the screen (0 to 1)
-func _place(node: Control, r: Array) -> void:
-	node.anchor_left = r[0]
-	node.anchor_top = r[1]
-	node.anchor_right = r[0] + r[2]
-	node.anchor_bottom = r[1] + r[3]
-	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	root.add_child(node)
+func _build_world() -> void:
+	var container := SubViewportContainer.new()
+	container.set_anchors_preset(Control.PRESET_FULL_RECT)
+	container.stretch = true
+	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(container)
 
-func _rect(r: Array, color: Color) -> ColorRect:
-	var node := ColorRect.new()
-	node.color = color
-	_place(node, r)
-	return node
+	world = SubViewport.new()
+	world.own_world_3d = true
+	container.add_child(world)
 
-func _label(parent: Node, text: String, font_size: int) -> Label:
+	camera = Camera3D.new()
+	camera.position = EYE
+	camera.fov = 65.0
+	world.add_child(camera)
+	camera.current = true
+
+	var w := ROOM_SIZE.x
+	var h := ROOM_SIZE.y
+	var d := ROOM_SIZE.z
+	_add_slab(Vector3(0, -0.05, 0), Vector3(w, 0.1, d), Color(0.32, 0.24, 0.18))      # floor
+	_add_slab(Vector3(0, h + 0.05, 0), Vector3(w, 0.1, d), Color(0.72, 0.72, 0.74))   # ceiling
+	_add_slab(Vector3(0, h / 2, -d / 2 - 0.05), Vector3(w, h, 0.1), Color(0.6, 0.57, 0.52))
+	_add_slab(Vector3(0, h / 2, d / 2 + 0.05), Vector3(w, h, 0.1), Color(0.6, 0.57, 0.52))
+	_add_slab(Vector3(-w / 2 - 0.05, h / 2, 0), Vector3(0.1, h, d), Color(0.5, 0.47, 0.43))
+	_add_slab(Vector3(w / 2 + 0.05, h / 2, 0), Vector3(0.1, h, d), Color(0.5, 0.47, 0.43))
+
+func _flat_material(color: Color) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = color
+	return mat
+
+func _add_slab(pos: Vector3, size: Vector3, color: Color) -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.material_override = _flat_material(color)
+	node.position = pos
+	world.add_child(node)
+
+# A flat "pop-up book" piece. Uses the "art" image if it exists, a colored block if not.
+func _add_cutout(data: Dictionary) -> void:
+	var pos: Array = data["pos"]
+	var size := Vector2(data["size"][0], data["size"][1])
+	var mesh := QuadMesh.new()
+	mesh.size = size
+	var node := MeshInstance3D.new()
+	node.mesh = mesh
+	node.position = Vector3(pos[0], pos[1], pos[2])
+	node.rotation_degrees.y = float(data.get("turn", 0.0))
+
+	var art: String = data.get("art", "")
+	if art != "" and ResourceLoader.exists(art):
+		var mat := _flat_material(Color.WHITE)
+		mat.albedo_texture = load(art)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		node.material_override = mat
+	else:
+		node.material_override = _flat_material(Color(str(data.get("color", "#777777"))))
+		var label := Label3D.new()
+		label.text = str(data.get("name", ""))
+		label.font_size = 32
+		label.pixel_size = 0.004
+		label.position.z = 0.01
+		node.add_child(label)
+	world.add_child(node)
+	spots.append({"node": node, "size": size, "data": data})
+
+func _build_ui(room_name: String) -> void:
+	_label(room_name, 28).position = Vector2(20, 20)
+	_label("Look: mouse    Inspect: click / E    Leave: right click / Q    Pause: Esc", 18).position = Vector2(20, 60)
+	prompt = _label("", 24)
+	prompt.position = Vector2(40, 100)
+	crosshair = _label("+", 48)
+	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+
+func _label(text: String, font_size: int) -> Label:
 	var l := Label.new()
 	l.text = text
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_outline_color", Color.BLACK)
 	l.add_theme_constant_override("outline_size", 6)
-	parent.add_child(l)
+	add_child(l)
 	return l
 
-func _build(room: Dictionary) -> void:
-	var art: String = room.get("background", "")
-	var has_art := art != "" and ResourceLoader.exists(art)
-	if has_art:
-		var picture := TextureRect.new()
-		picture.texture = load(art)
-		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		picture.stretch_mode = TextureRect.STRETCH_SCALE
-		_place(picture, [0, 0, 1, 1])
-	else:
-		_rect([0, 0, 1, 1], Color(0.55, 0.52, 0.48))       # wall
-		_rect([0, 0.7, 1, 0.3], Color(0.32, 0.24, 0.18))   # floor
-
-	for data in room.get("hotspots", []):
-		# With real art the hotspots are invisible; without it they are colored blocks
-		var color := Color(0, 0, 0, 0) if has_art else Color(str(data.get("color", "#777777")))
-		var node := _rect(data["rect"], color)
-		if not has_art:
-			_label(node, data["name"], 20).position = Vector2(8, 4)
-		spots.append({"node": node, "data": data})
-
-	_label(root, room.get("name", ""), 28).position = Vector2(20, 20)
-	_label(root, "Inspect: click / E    Leave: right click / Q    Pause: Esc", 18).position = Vector2(20, 60)
-	prompt = _label(root, "", 24)
-	prompt.position = Vector2(40, 100)
-	cursor = _label(root, "+", 48)
-
-# Later hotspots are drawn on top, so check them first
-func _spot_under_mouse() -> Dictionary:
-	var mouse := root.get_global_mouse_position()
-	for i in range(spots.size() - 1, -1, -1):
-		if spots[i]["node"].get_global_rect().has_point(mouse):
-			return spots[i]["data"]
-	return {}
+# Returns the nearest piece under the crosshair, or {}
+func _spot_in_view() -> Dictionary:
+	var from := camera.global_position
+	var dir := -camera.global_transform.basis.z
+	var best := INF
+	var found := {}
+	for s in spots:
+		var node: MeshInstance3D = s["node"]
+		var inv := node.global_transform.affine_inverse()
+		var o: Vector3 = inv * from
+		var d: Vector3 = inv.basis * dir
+		if absf(d.z) < 0.0001:
+			continue
+		var t := -o.z / d.z
+		if t <= 0.0 or t >= best:
+			continue
+		var p := o + d * t
+		var half: Vector2 = s["size"] / 2.0
+		if absf(p.x) <= half.x and absf(p.y) <= half.y:
+			best = t
+			found = s["data"]
+	return found
 
 func _process(_delta: float) -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	cursor.position = root.get_local_mouse_position() - cursor.size / 2.0
-	var spot := _spot_under_mouse()
+	var spot := _spot_in_view()
 	prompt.text = "" if spot.is_empty() else str(spot["name"])
-	cursor.modulate = Color.WHITE if spot.is_empty() else Color(1.0, 0.8, 0.2)
+	crosshair.modulate = Color.WHITE if spot.is_empty() else Color(1.0, 0.8, 0.2)
 
+# During dialogue the hallway script swallows input, so the view stays still
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		yaw = clampf(yaw - event.relative.x * SENSITIVITY, -YAW_LIMIT, YAW_LIMIT)
+		pitch = clampf(pitch - event.relative.y * SENSITIVITY, -PITCH_LIMIT, PITCH_LIMIT)
+		camera.rotation_degrees = Vector3(pitch, yaw, 0)
+		return
+
 	var click: bool = event is InputEventMouseButton and event.pressed
 	var key: bool = event is InputEventKey and event.pressed and not event.echo
 	if (click and event.button_index == MOUSE_BUTTON_RIGHT) or (key and event.physical_keycode == KEY_Q):
 		exit_requested.emit()
 	elif (click and event.button_index == MOUSE_BUTTON_LEFT) or (key and event.physical_keycode == KEY_E):
-		var spot := _spot_under_mouse()
+		var spot := _spot_in_view()
 		if spot.is_empty():
 			return
 		if spot.get("exit", false):
