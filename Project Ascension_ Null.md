@@ -1,0 +1,548 @@
+# Project Ascension: Null
+
+## Premise
+
+### The world and talent system
+
+* Society places enormous importance on **exceptional talent**.  
+* People recognized for exceptional abilities are called **Absolutes**.  
+* **Absolutes** are scouted and recognized by the **government**, with no age requirement.  
+* **People without** recognized exceptional **talent** are generally **looked down upon**.  
+* This discrimination is mostly systemic rather than openly hostile.  
+* Being an **Absolute** means being exceptionally **skilled** in a particular field, but it **doesn't automatically make you the best**.  
+* Talent isn't everything: skill requires practice, development, and hard work.
+
+### The Killing Game
+
+* There are **15 participants**, all of high-school age.  
+* **None** of them are **Absolutes**, and they know it.  
+* Participants are selected randomly, not because they have hidden potential or failed to become Absolutes.  
+* They are **trapped** in a **closed-off location** and forced into a **Killing Game** involving murders, investigations, class trials, motives, and executions.  
+* The game is **streamed online**.  
+* The **public is divided**: some believe the stream is real, while others think it's fake, staged, or an ARG.  
+* The organizers provide fewer motives than in Danganronpa. Murder isn't the ultimate objective of the experiment.
+
+### The organizers
+
+* **The Killing Game is illegal** and not government-sanctioned.  
+* It's organized by a **group of Absolutes**.  
+* The government **doesn't know** where they are and can't locate them.  
+* The organizers **aren't perfectly unified**:  
+  * **Most** consider the participants' deaths **an acceptable cost**.  
+  * **Some** **sympathize** with the participants but don't stop the experiment.  
+* Their **primary objective** is to investigate whether exceptional abilities can be artificially developed in ordinary people, particularly under extreme circumstances.  
+* Essentially, they're conducting **an experiment** to discover whether people can develop abilities **comparable to those of Absolutes**.
+
+### The overseer
+
+* He's an actual character with his own personality.  
+* He's physically present with the participants.   
+* He primarily represents the organizers and administers the Killing Game.  
+* He has some freedom to make independent decisions, although the exact limits of his authority remain undecided.  
+* He eventually betrays the organizers and sides with the participants.  
+* His character arc:  
+  * **Beginning:** He's indifferent. He works for the organizers without particularly caring about the experiment or what happens to the participants.  
+  * **Middle:** As he spends time with the participants, he gradually grows attached to them. He begins secretly undermining the experiment because he genuinely wants the participants to survive.  
+  * **Climax:** He openly admits that he's betrayed the organizers and sides with the participants.  
+* His change of heart doesn't erase his responsibility for what happened. He still allowed the Killing Game to continue, and the participants might not immediately forgive or trust him.  
+* It's not established whether he's an Absolute or not.
+
+### The central theme
+
+* The story **challenges the idea** that a **person's worth is determined by their talent**.  
+* The organizers want to understand and potentially reproduce exceptional abilities, but the participants' **ultimate significance isn't whether they become Absolutes**.  
+* The point is that **ordinary people deserve respect, dignity, and the right to live meaningful lives** without having to prove they're extraordinary.
+
+## Characters
+
+### Asahi Arata (朝日 新) (Male)
+
+* **Talentless**: He's not an Absolute, and unlike some participants, he might not have a particularly impressive skill.  
+* **Insecure**: He feels somewhat inadequate in a society that constantly celebrates exceptional people.  
+* **Grounded**: He's comparatively ordinary, which makes him a good audience perspective on the world.  
+* **Observant**: He isn't necessarily the smartest person in the group, but he's capable of noticing things others overlook.  
+* **Character development**: His journey involves figuring out what makes him valuable beyond talent or recognition.
+
+### Ozawa Hiyori (小沢 日和) (Female)
+
+* Grounded, outspoken, somewhat stubborn girl.  
+* **Strong-willed**: She isn't afraid to speak her mind.  
+* **Practical**: She tends to focus on what needs to be done rather than getting caught up in abstract discussions.  
+* **Caring**: She looks after others, although she might not always express that affection gently.  
+* **Critical**: She can be judgmental, especially toward people who refuse to take responsibility.  
+* **Flaws**: She might be bossy, impatient, or have difficulty admitting when she's wrong.
+
+### Haruki Amamiya (春樹 雨宮) (Male)
+
+* **Personality**: Cheerful, friendly, and enthusiastic.  
+* **Social**: Easily makes friends and tries to include everyone.  
+* **Strengths**: Empathetic, encouraging, and adaptable.  
+* **Flaws**: Naive, avoids confrontation, and sometimes refuses to acknowledge unpleasant truths.  
+* **Role**: Tries to keep everyone's spirits up, even when things seem hopeless.  
+* **Character development**: Learns that being optimistic doesn't mean ignoring reality, and that sometimes difficult truths need to be confronted.
+
+### Ren Kurose (黒瀬 蓮) (Male)
+
+* **Personality**: Sarcastic, pessimistic, and sharp-tongued.  
+* **Social**: Keeps others at arm's length and rarely trusts anyone.  
+* **Strengths**: Skeptical, perceptive, and difficult to manipulate.  
+* **Flaws**: Judgmental, dismissive, and overly suspicious.  
+* **Role**: Often questions the group's decisions and challenges overly optimistic thinking.  
+* **Character development**: Learns that trusting others isn't necessarily a weakness.
+
+### Shiori Takamine (高嶺 栞) (Female)
+
+* **Personality**: Calm, analytical, and articulate.  
+* **Social**: Prefers intellectual conversations over casual interactions.  
+* **Strengths**: Knowledgeable, logical, and resourceful.  
+* **Flaws**: Condescending, overthinks situations, and struggles with emotions.  
+* **Role**: Helps the group analyze evidence and solve problems.  
+* **Character development**: Learns that not everything can be solved through logic.
+
+### Yuto Kanzaki (神崎 悠斗) (Male)
+
+* **Personality**: Playful, energetic, and humorous.  
+* **Social**: Loves making people laugh and being the center of attention.  
+* **Strengths**: Charismatic, creative, and good at easing tension.  
+* **Flaws**: Immature, attention-seeking, and uses humor to avoid serious issues.  
+* **Role**: Provides comic relief and keeps the group entertained.  
+* **Character development**: Learns when to stop hiding behind jokes and confront his feelings.
+
+### Nao Fujimori (藤森 直) (Female)
+
+* **Personality**: Quiet, reserved, and independent.  
+* **Social**: Rarely initiates conversations and prefers being alone.  
+* **Strengths**: Patient, self-reliant, and observant.  
+* **Flaws**: Emotionally distant, stubborn, and reluctant to ask for help.  
+* **Role**: Often works independently and notices details others miss.  
+* **Character development**: Learns that relying on others doesn't mean losing independence.
+
+### Riko Shibata (柴田 理子) (Female)
+
+* **Personality**: Disciplined, organized, and meticulous.  
+* **Social**: Has high expectations of both themselves and others.  
+* **Strengths**: Responsible, hardworking, and detail-oriented.  
+* **Flaws**: Controlling, overly critical, and terrified of making mistakes.  
+* **Role**: Tries to maintain order and establish routines among the participants.  
+* **Character development**: Learns to accept imperfection and stop measuring their worth through achievement.
+
+### Akira Kisaragi (如月 明) (Female)
+
+* **Personality**: Defiant, outspoken, and independent.  
+* **Social**: Dislikes authority and refuses to follow rules blindly.  
+* **Strengths**: Courageous, determined, and resourceful.  
+* **Flaws**: Reckless, confrontational, and impulsive.  
+* **Role**: Frequently challenges the overseer and questions the legitimacy of the Killing Game.  
+* **Character development**: Learns that opposing authority isn't enough; meaningful change also requires responsibility.
+
+### Mei Hanazawa (花沢 芽衣) (Female)
+
+* **Personality**: Soft-spoken, compassionate, and patient.  
+* **Social**: Gets along with most people and avoids arguments.  
+* **Strengths**: Understanding, forgiving, and emotionally perceptive.  
+* **Flaws**: Self-sacrificing, indecisive, and struggles to establish boundaries.  
+* **Role**: Offers emotional support to participants and tries to resolve conflicts.  
+* **Character development**: Learns that being kind doesn't mean always putting others before themselves.
+
+### Daichi Moriyama	(森山 大地) (Male)
+
+* **Personality**: Ambitious, confident, and energetic.  
+* **Social**: Enjoys challenging others and hates being underestimated.  
+* **Strengths**: Determined, hardworking, and courageous.  
+* **Flaws**: Arrogant, prideful, and a sore loser.  
+* **Role**: Pushes the group to improve and take action.  
+* **Character development**: Learns that life isn't a competition and that other people's success doesn't diminish their own.
+
+### Yui Minase	(水瀬 結衣) (Female)
+
+* **Personality**: Anxious, timid, and easily startled.  
+* **Social**: Struggles with social situations but wants to fit in.  
+* **Strengths**: Cautious, thoughtful, and surprisingly resourceful.  
+* **Flaws**: Overly dependent, indecisive, and prone to panic.  
+* **Role**: Represents the very human fear of being trapped in a Killing Game.  
+* **Character development**: Gradually learns to trust their own judgment and stand up for themselves.
+
+### Sora Kurosawa (黒沢 空) (Male)
+
+* **Personality**: Smooth-talking, playful, and charismatic.  
+* **Social**: Easily wins people's attention and makes connections.  
+* **Strengths**: Persuasive, adaptable, and socially intelligent.  
+* **Flaws**: Manipulative, dishonest, and avoids genuine vulnerability.  
+* **Role**: Often mediates conversations and navigates group dynamics.  
+* **Character development**: Learns that genuine relationships require honesty and vulnerability.
+
+### Toma Ishikawa (石川 冬真) (Male)
+
+* **Personality**: Serious, composed, and emotionally reserved.  
+* **Social**: Rarely expresses opinions unless necessary.  
+* **Strengths**: Dependable, disciplined, and level-headed.  
+* **Flaws**: Emotionally repressed, inflexible, and overly self-reliant.  
+* **Role**: Remains calm during crises and helps prevent the group from falling apart.  
+* **Character development**: Learns that expressing emotions isn't a sign of weakness.
+
+### Itsuki Tsukishima (月島 樹) (Male)
+
+* **Personality**: Eccentric, unpredictable, and difficult to read.  
+* **Social**: Behaves strangely and often makes unusual observations.  
+* **Strengths**: Creative, unconventional, and open-minded.  
+* **Flaws**: Secretive, inconsistent, and difficult to understand.  
+* **Role**: Keeps the group guessing and offers perspectives nobody else considers.  
+* **Character development**: Learns to let others understand them instead of constantly keeping their distance.
+
+### 
+
+### Kaito Shiranui (不知火 海斗) (Male)
+
+* **Role**: Overseer of **Project Ascension**  
+* **Personality**: Calm, composed, casually sarcastic, approachable.  
+* **Affiliation**: The six organizers of the Killing Game.  
+* **Personality:** Clever, adaptable, and observant. Good at reading people. Casual and conversational, often treating the Killing Game like an ordinary job. Initially indifferent to the participants and their circumstances. Morally passive and reluctant to take responsibility.  
+* **Role in the Killing Game:**  
+  * Physically present with the participants.  
+  * Administers the Killing Game.  
+  * Announces motives and enforces rules.  
+  * Oversees the participants and handles day-to-day operations.  
+  * Has some freedom to make independent decisions, although the extent of his authority is undecided.  
+* **Relationship with the organizers**:  
+  * Works for a group of six Absolutes.  
+  * Communicates with them remotely.  
+  * Doesn't know their real identities and has never met them personally.  
+  * Doesn't know for certain that they're Absolutes, although he suspects it.  
+  * Knows very little about their individual personalities and motivations.  
+  * Doesn't know the true purpose of the experiment. He only knows that he's administering a Killing Game.  
+* **Character development**:  
+  * 1\. **Beginning**: Indifference. Kaito treats the Killing Game as a job. He doesn't particularly care about the participants or question the organizers' intentions.  
+  * 2\. **Middle**: Growing attachment. As he spends more time with the participants, he gradually becomes attached to them. He begins genuinely wanting them to survive. Undermining the experiment. Kaito secretly sabotages the experiment and helps the participants, hiding his actions from the organizers. They remain unaware of his changing loyalties.  
+  * 3\. **Endgame**: Open betrayal. He openly admits that he's turned against the organizers and sides with the participants.  
+* **Important character details**:  
+  * His decision to betray the organizers is motivated by his genuine desire to save the participants.  
+  * He doesn't need to discover the experiment's scientific purpose before making that decision.  
+  * His change of heart doesn't erase his responsibility for allowing the Killing Game to continue.  
+  * The participants aren't obligated to forgive or trust him simply because he eventually helps them.
+
+## Rules of the Killing Game
+
+**Starting rules:**
+
+1. There are 15 participants in the Killing Game. Participants must reside within the designated facility. Leaving the facility without authorization is prohibited. Participants are free to interact, form groups, organize activities, and use the facility's available amenities.   
+2. Violence is not universally prohibited, but murder is subject to the Killing Game's rules. Murder includes intentional acts that directly or indirectly cause another participant's death, including deliberately causing fatal accidents.   
+3. Participants must not deliberately damage, disable, or tamper with facility infrastructure, security systems, surveillance equipment, or other property belonging to the organizers.   
+4. Participants cannot directly contact or interfere with the organizers. The overseer administers the game and enforces its rules.  
+5. Participants must follow the overseer's instructions regarding the administration of the Killing Game.   
+6. Participants are free to investigate the facility and explore all areas that aren't explicitly restricted. 
+
+**Rules after the first killing:**
+
+7. A Body Discovery Announcement will be made when three or more participants discover the same body for the first time.  
+8. Whenever a participant is murdered, a trial will be held after the investigation period. All surviving participants are required to attend and participate in trials.   
+9. The investigation period begins following the Body Discovery Announcement. It has no predetermined time limit and continues until the overseer determines that the participants are ready for the trial.  
+10. During the trial, participants must identify the individual responsible for the murder. This individual is referred to as the blackened. The participants determine the blackened through a majority vote.   
+11. If the blackened is correctly identified, they alone will be executed. If the participants identify the wrong individual, the blackened will be allowed to leave, while all remaining participants will be executed.  
+12. A participant who successfully commits a murder and survives the subsequent trial will be permitted to leave the facility.   
+13. A participant may kill a maximum of two people during a single Killing Game. 
+
+**Last rule:**
+
+14. The organizers reserve the right to introduce additional rules or modify existing rules at their discretion. New rules and modifications must be formally announced by the overseer before taking effect. 
+
+## Facility
+
+| Building | Large enclosed complex |
+| :---: | :---: |
+| Floors | Three |
+| First floor | Communal facilities |
+| Second floor | Residential facilities |
+| Third floor | Specialized and administrative facilities |
+| Dormitories | 15 individual rooms |
+| Overseer | Kaito, physically present |
+| Organizers | Remote, never physically present |
+| Surveillance | Extensive camera network |
+| Investigations | Participants investigate independently |
+| Trials | Dedicated class trial chamber on the 1st floor |
+| Restricted areas | Administrative and security facilities |
+
+## 
+
+## Chapters
+
+### Prologue
+
+1. **Asahi wakes up disoriented**. No memory of the abduction itself. Asahi's first sensory impressions of the facility: unfamiliar room, dormitory-style, no obvious captor yet. This immediately puts the reader in his uncertainty rather than explaining the premise to them.  
+2. Internal **establishment of the Absolute/talentless divide**, filtered through his own insecurity as the first thing his mind reaches for when he's scared: of course this happened to someone like him, someone who was never going to be chosen for anything that mattered.   
+3. **Meeting the other participants**, gradually, as they each surface from their own rooms.   
+4. **Kaito's first appearance**. This is the moment the tone of the whole piece gets set. He should come across as unsettling because he's casual, treating the explanation of a Killing Game like a workplace onboarding. No melodrama from him. The gap between what he's saying (rules, murder, execution) and how he's saying it (bored, procedural) is the chapter's best piece of dramatic irony.  
+5. **Rules 1–6 delivered** through Kaito's matter-of-fact announcement and the participants' reactions to it. This is also a natural spot for someone (Akira, per her established defiance) to challenge him immediately, which tells the reader early who's willing to push back against authority.  
+6. A small, unexplained detail that **they're being watched/recorded**.
+
+### Case 1
+
+* **Starting participants**	: 15  
+* **Killer**: Yui Minase  
+* **Victim**: Toma Ishikawa  
+* **Motive**: Personal stakes, fear and self-preservation  
+* **Circumstances**: The organizers introduce a motive specifically designed to exploit the participants' fears of death and self-preservation. Yui, being particularly anxious and easily frightened, is especially vulnerable to it. Toma notices that Yui is behaving unusually. He attempts to approach her and understand what's happening. However, his actions unintentionally make things worse. Yui becomes convinced that Toma represents a threat to her survival and kills him out of fear and self-preservation.  
+* **Reaction**: She acknowledges that Toma didn't deserve to die but maintains that she was trying to survive.  
+* **Trial behavior**: Struggles to follow the discussion, answers are occasionally incoherent or contradictory. She becomes increasingly distressed as the evidence points toward her and doesn't put much effort into constructing a convincing defense.  
+* **Remaining participants**: 13
+
+### Case 2
+
+* **Starting participants**	: 13  
+* **Killer**: Sora Kurosawa  
+* **Victim**: Riko Shibata  
+* **Motive**: Social pressure, distrust and relationships  
+* **Circumstances**: Riko dies accidentally during a confrontation, Sora never intended to kill her. He deliberately conceals his involvement afterward.  
+* **Reaction**: Genuinely regrets Riko's death, feels conflicted about what happened. Fears being discovered and executed and ultimately prioritizes his own survival over taking responsibility.  
+* **Trial behavior**: Relatively composed and cooperative, while subtly controlling the discussion.  
+* **Remaining participants**: 11
+
+### Case 3
+
+* **Starting participants**	: 11  
+* **Killer**: Shiori Takamine  
+* **Victim**: Nao Fujimori  
+* **Motive**: Uncertainty, paranoia and suspicion  
+* **Circumstances**: The participants collectively decide to organize a party. Nao wants to attend the party. Shiori doesn't attend By an unlucky coincidence, Nao and Shiori cross paths while away from the party. Nao doesn't suspect Shiori of having malicious intentions and feels comfortable around Shiori and lets her guard down. Shiori initially gets involved for another reason, not intending to kill Nao. Something about their encounter creates an opportunity. Shiori recognizes that she could exploit the situation and potentially get away with murderm and so she consciously decides to kill Nao. Her decision is primarily driven by convenience and opportunity, alongside her overlapping desires for survival, escape, and control.  
+* **Reaction**: Shiori understands that murder is wrong but consciously chooses to commit it. She considers murder the most favorable option available to her. She feels guilty; however, she suppresses those feelings and focuses on the practical consequences of her actions. As evidence accumulates, her suppressed guilt becomes increasingly difficult to contain. Deep down, she genuinely regrets killing Nao, although she struggles to acknowledge that even to herself.  
+* **Trial behavior**: Shiori initially remains composed and analytical. As evidence accumulates, her facade begins cracking. She eventually admits what she did, explaining her reasoning. She acknowledges that Nao didn't deserve to die.  
+* **Remaining participants**: 9
+
+### Case 4
+
+* **Starting participants**	: 9  
+* **Killer**: Akira Kisaragi  
+* **Victim**: Ren Kurose and Akira Kisaragi  
+* **Motive**: Desperation, hopelessness and conflict  
+* **Circumstances**: Ren secretly develops a plan to betray the other participants. His intentions eventually become known to Akira, who confronts him. Their confrontation escalates as Ren makes it clear that he has no intention of abandoning his plans. Akira, believing that Ren's betrayal could endanger everyone, decides to kill him. Unlike an impulsive killing, this is a conscious decision. Akira understands that she's committing murder but considers it necessary under the circumstances. After that, she commits suicide, unable to bear the guilt, and leaves a note, however, it's physically inaccessible. She leaves it somewhere the participants cannot access during the investigation, and its existence is only discovered later, in Case 5\.  
+* **Reaction**: Akira doesn't necessarily regret her decision. She still believes Ren was dangerous and that someone had to stop him. However, she knew she couldn't betray everyone and not confess, and also didn't want to die by the organizer's hands, so she decided to do it herself. She died with conviction that she made the right decision.  
+* **Trial behavior**: The first body found is Akira's. The participants initially don't know that the deaths are connected. They might even consider the possibility that Ren killed Akira before dying himself, or that a third participant was responsible. The first major breakthrough should be establishing that Ren died before Akira, which eliminates the possibility that Ren killed her. The participants must identify Akira as Ren's killer, even though she's dead. Her suicide doesn't change the verdict.  
+* **Remaining participants**: 7
+
+### Case 5
+
+* **Starting participants**	: 7  
+* **Killer**: Daichi Moriyama  
+* **Victims**: Haruki Amamiya and Yuto Kanzaki  
+* **Motive**: Psychological breakdown and loss of hope  
+* **Circumstances**: Daichi becomes increasingly frustrated with the Killing Game. He refuses to accept that the participants are powerless and decides to take matters into his own hands. He secretly investigates the facility's security systems. His goal is to sabotage them and disrupt the organizers' control, potentially creating an opportunity for everyone to escape. He keeps his plan secret because of his pride and confidence in his own abilities, as he believes he can accomplish it without involving anyone else. Haruki accidentally discovers what Daichi is doing. Daichi initially refuses to explain or accept Haruki's help. Haruki insists, not wanting Daichi to put himself at risk alone, and eventually, Daichi reluctantly accepts his help. However, Daichi still takes charge and struggles to consider Haruki's opinions. Haruki eventually notices a risk with their plan and warns Daichi against proceeding. Daichi ignores his warning. The sabotage attempt goes wrong. Daichi's decision contributes directly to the situation that results in Haruki's death. Haruki's death is unintended; Daichi never wanted to hurt him. Daichi is devastated, but initially refuses to accept responsibility. He blames the organizers for creating the circumstances. He insists that they are ultimately responsible for what happened. Deep down, however, he knows he ignored Haruki's warning and that his own decisions contributed to the tragedy. He becomes increasingly consumed by guilt, frustration, and helplessness. Due to Haruki's actions, Akira's previously inaccessible note is discovered. It plays a role in Daichi's psychological breakdown, potentially forcing him to confront the similarities between his own actions and Akira's. Then, Yuto accidentally discovers Daichi's involvement in Haruki's death. Yuto doesn't view Daichi as a murderer. He believes Daichi never intended for Haruki to die and doesn't think Daichi is a killer. He believes Daichi could explain the circumstances and make a case that what happened wasn't entirely his fault. He wants Daichi to confess rather than continue hiding his involvement. Yuto approaches Daichi because he wants to help him, not expose or threaten him. Daichi reacts badly to Yuto's suggestion. He interprets Yuto's concern as pity and feels that Yuto is questioning his strength and ability to face the situation. Their conversation escalates into an argument. Yuto continues trying to convince Daichi that he doesn't have to hide what happened and that confessing isn't weakness. However, Daichi becomes increasingly angry and defensive. In the heat of their argument, Daichi consciously kills Yuto.  
+* **Reaction**: Immediate horror and regret  
+* **Trial behavior**: Desperate resistance despite knowing his guilt  
+* **Remaining participants**: 4
+
+### Case 6
+
+* **No killing happens.**  
+* **Circumstances**: Asahi notices the three threads line up: Ren's hidden notes, Daichi's partially-breached security access, and a detail in Akira's note nobody connected before. Together they lead the four survivors into a restricted area and to records showing the real stakes: the "winner leaves" rule was never going to be honored. The experiment's actual endpoint, once the organizers conclude no one is developing Absolute-comparable ability, is to terminate it entirely, meaning every remaining participant, "winner" included, was slated for disposal once the data was collected. Even surviving and "winning" was never going to grant them worth in the organizers' eyes. They corner Kaito with it. He doesn't have the full picture either, since he's never known the organizers' true purpose, but he doesn't deny the possibility, and that uncertainty is itself the last straw. This is where he makes his open admission: he's been undermining things for a while, and now he's doing it openly, no more hiding it from them or the organizers. Daichi's half-finished sabotage plus Kaito's insider access combine to make an escape attempt actually survivable.  
+* **Survivors:**  
+  * Asahi Arata  
+  * Kozawa Hiyori  
+  * Mei Hanazawa    
+  * Itsuki Tsukishima  
+  * \+ Kaito Shiranui
+
+### Epilogue
+
+* Opens post-escape, time skip implied rather than shown, we don't see the immediate aftermath, only that it's already in the past.  
+* Narrated by Asahi, tone shift from the rest of the book: measured, reflective, almost detached. The adrenaline and procedural horror of the Killing Game give way to something quieter and more uncertain.  
+* Explicit acknowledgment that the ordeal is over, but refuses to call it resolved, surviving isn't the same as things being okay now.  
+* A beat on how "normal life" doesn't go back to what it was. It's stranger and harder now, not easier, because of what they know and what they've done.  
+* Deliberately leaves specific threads open rather than answering them: whether the organizers are ever found, whether the public ever accepts what happened as real, whether the government follows up.  
+* Undercurrent of doubt rather than hope, acknowledgment that things might not end well, without tipping into despair.  
+* A small assertion of identity/self-worth despite the uncertainty, something that ties back to the central theme.
+
+The first thing I noticed was the ceiling. It was white.  
+Not that there was anything particularly interesting about that. It was just a ceiling. Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't quite identify.  
+I stared at it for a while.
+
+...Where was I?
+
+I tried to move, only to realize that I was lying on a bed. The mattress was surprisingly comfortable, and the sheets felt clean against my skin. There was a pillow beneath my head, a blanket covering my lower body, and-
+
+Wait. This wasn't my room. I sat up.  
+The movement was sudden enough to make my head ache. I pressed a hand against my forehead and waited for the dizziness to subside.  
+A small room, a bed, a desk… A chair, a wardrobe, a door…
+
+Everything was arranged neatly, almost obsessively so. There wasn't much decoration, either. The walls were plain, the furniture was simple, and the only noticeable personal belongings were a few basic necessities arranged on the desk.
+
+It looked like a hotel room… Or, perhaps, a dormitory.
+
+I didn't recognize any of it. More importantly, I had no idea how I'd gotten here.
+
+I tried to remember. What had I been doing before this? Where had I been?
+
+I closed my eyes and concentrated, searching through my memories for something that might explain the situation.
+
+…Nothing.
+
+No, that wasn't entirely true. I could remember my ordinary life. School, familiar faces, mundane routines. Things that should have been easy to recall.
+
+But the moment I tried to remember how I'd ended up here, my thoughts seemed to hit a wall.
+
+I swallowed. Okay. Calm down. There had to be an explanation.
+
+Maybe I'd been brought here for some kind of event. M-Maybe this is a prank. Maybe I'd simply forgotten something important.
+
+I looked around again. None of those possibilities made me feel particularly better.
+
+I took another look around the room. Now that the initial confusion had started to wear off, I figured I should probably try to understand where I was. Sitting around and panicking wasn't going to accomplish much. ...Although, admittedly, I wasn't entirely sure what else I was supposed to do.
+
+(Explanation of the controls)
+
+I started with the bed. It was a fairly ordinary single bed, with a white frame and neatly arranged sheets. Nothing particularly remarkable about it. There was a small bedside table next to it, though, with a digital clock sitting on top.
+
+I glanced at the display. 8:42. No date. No indication of whether it was morning or evening. I couldn't even tell if the clock was displaying the correct time. I moved on. The desk was positioned against the opposite wall. It was completely empty apart from a small lamp and a rectangular piece of paper.
+
+I picked up the paper. It was a simple card, with my name and a number printed in the center. 15\. 
+
+"...Fifteen?"
+
+I wasn't sure what that was supposed to mean. Maybe a room number? I put it back on the desk.
+
+Next was the wardrobe. Opening it revealed a small collection of clothes, all neatly folded and arranged. They looked like my usual clothes, although I couldn't remember packing any of them. That was strange.
+
+…Had someone brought my belongings here? I shut the wardrobe.
+
+There was also a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror. Everything was clean, almost as if nobody had ever used it. I stood in front of the mirror for a moment.
+
+My hair was a mess. I looked tired, too… …not that I could blame myself. I turned on the faucet, splashed some water on my face, and stared at my reflection again.
+
+I looked normal. Just an ordinary high-school student.
+
+...Well, that wasn't particularly reassuring.
+
+I dried my face and returned to the main room. There was one thing I hadn't checked yet. The door.
+
+I approached it and examined the handle. Nothing unusual. I hesitated for a moment before reaching out. Then I turned the handle. It opened.
+
+"...Oh."
+
+For some reason, I hadn't expected that.  
+I leaned forward and looked outside. A hallway stretched in both directions. The walls were similarly plain, and the floor was covered in clean, polished tiles. Several identical doors lined the corridor. Other rooms, I presume.
+
+I stepped outside. The hallway was quiet. Far too quiet, considering how many rooms there were. I looked down the corridor, then back at my own door. A small number was displayed beside its frame. 15\.
+
+…So that was what the card was for.
+
+I slipped it into my pocket.
+
+For a moment, I simply stood there, looking down the hallway.
+
+Fifteen rooms. Fifteen people?
+
+...That seemed like a rather specific number.
+
+I glanced at the other doors. They all looked identical to mine, each with a small number displayed beside the frame. I couldn't see anyone else, though.
+
+Maybe I wasn't the only one who had been brought here.
+
+That thought made my stomach tighten.
+
+I approached the nearest door. Fourteen. I raised my hand, hesitated, then knocked.
+
+No response.
+
+I waited a few seconds and knocked again, a little louder this time.
+
+Still nothing.
+
+"...Hello?"
+
+I pressed my ear against the door. I thought I could hear something faintly from inside, but I couldn't make out what it was.
+
+Maybe whoever was in there was still asleep.
+
+I stepped away. There wasn't much point bothering someone who might not even know what was going on themselves.
+
+I continued down the hallway, checking the numbers as I went.
+
+Thirteen. Twelve. Eleven...
+
+Everything was remarkably quiet. No footsteps, no conversations, no indication that anyone else was awake.
+
+It was beginning to feel a little strange.
+
+Then, just as I was passing another door, I heard a noise behind me.
+
+A click.
+
+I stopped and turned around.
+
+One of the doors had opened.
+
+A girl stepped out, looking somewhat disoriented. She glanced down the hallway, then noticed me.
+
+Our eyes met.
+
+"...Oh."
+
+She seemed just as surprised to see me as I was to see her.
+
+For a few seconds, neither of us said anything.
+
+Then she frowned slightly.
+
+"Who are you?"
+
+"...Huh?"
+
+"Your name. What's your name?"
+
+"Oh. I'm Asahi. Asahi Arata."
+
+I straightened up a little.
+
+"Um, what about you?"
+
+She looked at me for another moment before answering.
+
+"Hiyori. Ozawa Hiyori."
+
+"...Right. Nice to meet you."
+
+I gave her an awkward smile.
+
+She didn't return it.
+
+Instead, she glanced around the hallway, her expression becoming increasingly suspicious.
+
+"Do you know where we are?"
+
+"...Not really."
+
+"Not really?"
+
+"Well, I just woke up here. I don't remember how I got here, either."
+
+Her expression changed slightly.
+
+"...You too?"
+
+I nodded.
+
+Hiyori looked back at the room she'd just left, then down the hallway.
+
+For a moment, she seemed to be thinking about something.
+
+"Have you checked outside?"
+
+"Outside?"
+
+"Yeah. The hallway. Is there anyone else?"
+
+"Not that I've seen."
+
+"...I see."
+
+She folded her arms.
+
+"Well, standing around here isn't going to tell us anything. We should probably look around."
+
+I wasn't sure whether she was talking to me or simply thinking aloud.
+
+Either way, I couldn't really disagree.
+
+"Yeah. I suppose so."
+
+She gave me a brief nod.
+
+"Then let's go."
