@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://kt6onqrssglt"]
-
-[ext_resource type="Script" uid="uid://bftc7t6mvdjhp" path="res://scripts/hallway.gd" id="1_owcqv"]
-
-[node name="Hallway" type="Node2D" unique_id=312068289]
-script = ExtResource("1_owcqv")
