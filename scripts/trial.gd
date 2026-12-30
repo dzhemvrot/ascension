@@ -1,14 +1,52 @@
 extends Control
 
-const DEBATE_SECONDS := 5.0
+# ---------- Settings (tweak these to change how the debate feels) ----------
+const CASE_PATH := "res://data/case1_trial.json"
 const SECONDS_PER_CHARACTER := 0.03
-const SUSPECTS := ["Hiyori", "Ren", "Sora", "Daichi", "Mei", "Yui"]
-const CULPRIT := "Yui"
 
+const STAGE_TIME_LIMIT := 90.0    # seconds per debate before the trial is lost
+const TRAVEL_SECONDS := 5.0       # how long a word takes to cross the arena (smaller = faster)
+const WORD_SPACING := 36.0        # gap in pixels between words in the stream
+const WORD_FONT := 42
+const WEAK_FONT := 70
+const WORD_WOBBLE := 14.0         # sideways sway of normal words, in pixels
+const WEAK_WOBBLE := 46.0         # weak points sway more, so they are harder to hit
+const WOBBLE_SPEED := 2.4
+const HIT_PADDING := 8.0          # how forgiving the hitbox is, in pixels
+const SHOT_COOLDOWN := 0.3        # seconds between shots
+const MAX_STATEMENT_SECONDS := 20.0
+const WEAK_COLOR := "#ffd23f"
+const SUBTITLE_Y := Vector2(0.52, 0.72)  # where normal statements fly (fraction of arena height)
+const RING_RADIUS := 6.5          # courtroom size, in meters
+
+# How each "tone" changes the floating text. A statement ending in "!" is loud,
+# one containing "..." is soft. You can also set "tone" in the JSON:
+# "normal", "loud", "soft" or "nervous".
+const TONES := {
+	"normal": {"font": 1.0, "speed": 1.0, "tilt": 3.0, "wobble": 1.0, "pulse": false},
+	"loud": {"font": 1.25, "speed": 1.3, "tilt": 9.0, "wobble": 1.2, "pulse": true},
+	"soft": {"font": 0.9, "speed": 0.75, "tilt": 2.0, "wobble": 0.8, "pulse": false},
+	"nervous": {"font": 0.95, "speed": 1.0, "tilt": 2.0, "wobble": 2.2, "pulse": false},
+}
+
+# ---------- State ----------
+var case_data: Dictionary = {}
+var stages: Array = []
 var hp := 3
 var stage_index := 0
 var statement_index := 0
 
+# Debate
+var debating := false
+var chunks: Array = []            # every flying word on screen
+var statement_time := 0.0
+var stage_time_left := 0.0
+var shot_cooldown := 0.0
+var cursor_hidden := false
+var bullets: Array = []           # evidence loaded into the cylinder
+var selected_bullet := 0
+
+# Plain dialogue lines (click to continue)
 var lines: Array = []
 var line_index := 0
 var in_lines := false
@@ -16,124 +54,655 @@ var on_lines_done: Callable
 var is_typing := false
 var typing_tween: Tween
 
+# 3D courtroom
+var camera_rig: Node3D
+var camera: Camera3D
+var members: Dictionary = {}      # name -> { "angle", "sprite", "pitch" }
+var cam_tween: Tween
+var drift_tween: Tween
+
+# ---------- UI nodes ----------
 var topic_label: Label
-var hp_label: Label
+var influence_bar: ProgressBar
+var text_box: Panel
 var speaker_label: Label
 var text_label: Label
-var present_button: Button
-var debate_timer: Timer
-var evidence_panel: Panel
-var evidence_list: ItemList
+var arena: Control
+var debate_speaker: Label
+var noise: StaticOverlay
+var reticle: Reticle
+var flash: ColorRect
+var hud: Control
+var revolver: Revolver
+var banner: Banner
+var strip: ProgressStrip
+var word_font: SystemFont
+var bullet_hud: Label
+var timer_label: Label
 var vote_panel: Panel
+var cutin: Control
+var cutin_group: Control
+var cutin_band: Polygon2D
+var cutin_border: Polygon2D
+var cutin_portrait: Sprite2D
+var cutin_title: Label
+var cutin_shout: Label
 
-# Each stage is one debate. Exactly one statement per stage is wrong ("weak").
-var stages: Array = [
-	{
-		"topic": "How was Toma attacked?",
-		"statements": [
-			{"speaker": "Hiyori", "text": "It happened in the laundry room, late at night.", "weak": ""},
-			{"speaker": "Ren", "text": "Obviously a fight. Someone strong overpowered him.", "weak": "toma_injuries",
-				"reply": [
-					{"speaker": "Asahi", "text": "Wait. Toma's injuries don't match that."},
-					{"speaker": "Asahi", "text": "One blow to the head. No bruises on his hands, no defensive wounds. He never fought back."},
-					{"speaker": "Ren", "text": "...Tch. Fine. So it wasn't a brawl."},
-				]},
-			{"speaker": "Yuto", "text": "Sounds like a wrestling match to me!", "weak": ""},
-		],
-	},
-	{
-		"topic": "What was the weapon?",
-		"statements": [
-			{"speaker": "Shiori", "text": "A single blow to the head. We need to find what was used.", "weak": ""},
-			{"speaker": "Yuto", "text": "Something heavy from the kitchen, surely. Like a big pan!", "weak": "iron",
-				"reply": [
-					{"speaker": "Asahi", "text": "No. The weapon was in the laundry room. A heavy iron, rinsed and hidden in a basket."},
-					{"speaker": "Asahi", "text": "It still has a dent in the base. The killer grabbed it without planning anything."},
-					{"speaker": "Daichi", "text": "So it wasn't planned? Huh."},
-				]},
-			{"speaker": "Daichi", "text": "Fine, a pan. Case closed. Now who has the biggest arms?", "weak": ""},
-		],
-	},
-	{
-		"topic": "Who could have done it?",
-		"statements": [
-			{"speaker": "Mei", "text": "Toma never fought back. He must have trusted the killer.", "weak": ""},
-			{"speaker": "Sora", "text": "So it's someone strong. A guy. Nobody else could pull that off.", "weak": "washing_machine",
-				"reply": [
-					{"speaker": "Asahi", "text": "Sora, you're wrong. A wash cycle was started at 11:40 PM, and a pink cardigan was inside."},
-					{"speaker": "Asahi", "text": "Small size. It wouldn't fit most of us. The killer was probably small, and washed the blood out."},
-					{"speaker": "Sora", "text": "...Okay, okay. I stand corrected."},
-				]},
-			{"speaker": "Hiyori", "text": "That narrows it down to nobody useful.", "weak": ""},
-		],
-	},
-	{
-		"topic": "Who did Toma worry about?",
-		"statements": [
-			{"speaker": "Mei", "text": "Toma was kind to everyone. I can't think of who he'd single out.", "weak": ""},
-			{"speaker": "Ren", "text": "His notebook is just rambling. There's no name in it.", "weak": "toma_notebook",
-				"reply": [
-					{"speaker": "Asahi", "text": "There is. 'Y. hasn't eaten in two days and jumps at every noise.' He was going to check on her that night."},
-					{"speaker": "Mei", "text": "...Y. Someone he was worried about."},
-					{"speaker": "Hiyori", "text": "Who's been jumpy since this game started? Who hasn't been eating?"},
-				]},
-			{"speaker": "Hiyori", "text": "Then we have nothing. Great.", "weak": ""},
-		],
-	},
-]
+
+# ---------- Small custom-drawn UI pieces ----------
+
+# The aiming reticle that follows the mouse
+class Reticle extends Control:
+	var kick_amount := 0.0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		z_index = 100
+
+	func kick() -> void:
+		kick_amount = 1.0
+		var t := create_tween()
+		t.tween_property(self, "kick_amount", 0.0, 0.2)
+
+	func _process(_delta: float) -> void:
+		if visible:
+			queue_redraw()
+
+	func _draw() -> void:
+		var r := 28.0 - 10.0 * kick_amount
+		var c := Color(1.0, 0.78, 0.2)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 40, c, 4.0)
+		draw_line(Vector2(-10, 0), Vector2(10, 0), c, 4.0)
+		draw_line(Vector2(0, -10), Vector2(0, 10), c, 4.0)
+		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+			draw_line(d * (r + 12.0), d * (r - 8.0), c, 3.0)
+
+
+# Flickering static lines over the arena
+class StaticOverlay extends Control:
+	var level := 0.35
+	var _acc := 0.0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		z_index = 10
+
+	func _process(delta: float) -> void:
+		if not is_visible_in_tree():
+			return
+		_acc += delta
+		if _acc > 0.045:
+			_acc = 0.0
+			queue_redraw()
+
+	func _draw() -> void:
+		for i in range(int(70.0 * level)):
+			var x := randf() * size.x
+			var y := randf() * size.y
+			var length := randf_range(20.0, 180.0)
+			draw_line(Vector2(x, y), Vector2(x + length, y),
+				Color(1, 1, 1, randf_range(0.04, 0.22)), float(1 + randi() % 2))
+
+
+# A rotating bullet cylinder showing the loaded evidence
+class Revolver extends Control:
+	var count := 0
+	var selected := 0
+	var spin := 0.0
+	var _tween: Tween
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func set_loaded(n: int, sel: int, instant := false) -> void:
+		count = n
+		selected = sel
+		var target := -float(sel) * TAU / maxf(1.0, float(n))
+		if instant:
+			spin = target
+		else:
+			var diff := wrapf(target - spin, -PI, PI)
+			if _tween:
+				_tween.kill()
+			_tween = create_tween()
+			_tween.tween_property(self, "spin", spin + diff, 0.2) \
+				.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	func _process(_delta: float) -> void:
+		if is_visible_in_tree():
+			queue_redraw()
+
+	func _draw() -> void:
+		var c := size / 2.0
+		draw_circle(c, 100.0, Color(0.1, 0.08, 0.25, 0.9))
+		draw_arc(c, 100.0, 0.0, TAU, 48, Color(1.0, 0.75, 0.2), 4.0)
+		draw_circle(c, 14.0, Color(0.2, 0.2, 0.25))
+		if count == 0:
+			return
+		var step := TAU / count
+		var ring := 62.0
+		var cr := 24.0 if count < 3 else clampf(ring * sin(step / 2.0) * 0.9, 10.0, 24.0)
+		for i in range(count):
+			var a := spin + i * step - PI / 2.0
+			var p := c + Vector2(cos(a), sin(a)) * ring
+			var is_sel := i == selected
+			draw_circle(p, cr, Color(1.0, 0.82, 0.25) if is_sel else Color(0.22, 0.2, 0.42))
+			draw_arc(p, cr, 0.0, TAU, 24, Color.WHITE if is_sel else Color(0.6, 0.6, 0.7),
+				3.0 if is_sel else 2.0)
+			draw_string(ThemeDB.fallback_font, p + Vector2(-6, 7), str(i + 1),
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 20,
+				Color.BLACK if is_sel else Color.WHITE)
+		# Fixed marker at the top showing which chamber is ready to fire
+		draw_colored_polygon(PackedVector2Array([
+			c + Vector2(0, -96), c + Vector2(-10, -118), c + Vector2(10, -118)]),
+			Color(0.3, 0.9, 1.0))
+
+
+# The slanted bottom bar that holds the loaded evidence and the speaker's name
+class Banner extends Control:
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var w := size.x
+		var h := size.y
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(0, h * 0.3), Vector2(w, 0.0), Vector2(w, h), Vector2(0, h)]),
+			Color(0.14, 0.1, 0.32, 0.94))
+		draw_polyline(PackedVector2Array([
+			Vector2(0, h * 0.3), Vector2(w, 0.0), Vector2(w, h)]),
+			Color(1.0, 0.75, 0.2), 3.0)
+		# Pointed capsule behind the loaded evidence name
+		var cw := w * 0.6
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(200, h * 0.32), Vector2(cw, h * 0.24), Vector2(cw + 44, h * 0.56),
+			Vector2(cw, h * 0.88), Vector2(200, h * 0.88)]),
+			Color(0.95, 0.92, 0.82))
+
+
+# A vertical strip on the right showing how far through the trial you are
+class ProgressStrip extends Control:
+	var total := 1
+	var current := 0
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func set_progress(t: int, cur: int) -> void:
+		total = maxi(1, t)
+		current = cur
+		queue_redraw()
+
+	func _draw() -> void:
+		var x := size.x - 14.0
+		var amber := Color(1.0, 0.75, 0.2)
+		draw_line(Vector2(x, 24), Vector2(x, size.y - 24), Color(1, 1, 1, 0.5), 3.0)
+		for i in range(total):
+			var y := 24.0 + (size.y - 48.0) * (float(i) / maxf(1.0, float(total - 1)))
+			draw_circle(Vector2(x, y), 7.0 if i == current else 5.0,
+				amber if i <= current else Color(1, 1, 1, 0.5))
+		var font := ThemeDB.fallback_font
+		draw_string(font, Vector2(2, 14), "START", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+		draw_string(font, Vector2(2, size.y - 4), "END", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
+
+
+# Radial speed lines for the cut-in
+class SpeedLines extends Control:
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 7
+		var c := size / 2.0
+		var far := size.length()
+		for i in range(80):
+			var a := rng.randf() * TAU
+			var d := Vector2(cos(a), sin(a))
+			draw_line(c + d * rng.randf_range(size.y * 0.35, size.y * 0.6), c + d * far,
+				Color(1, 1, 1, rng.randf_range(0.25, 0.7)), rng.randf_range(1.0, 4.0))
+
+
+# ---------- Setup ----------
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	case_data = _load_case()
+	if case_data.is_empty():
+		_go_menu()
+		return
+	stages = case_data["stages"]
 	_build_ui()
 	_update_hp()
-	_play([
-		{"speaker": "Kaito", "text": "Welcome to the class trial. Please sit. Or stand. I don't care."},
-		{"speaker": "Kaito", "text": "Find out who killed Toma. Vote right and only the culprit pays. Vote wrong and everyone else pays."},
-		{"speaker": "Hiyori", "text": "Then let's make sure we get it right."},
-		{"speaker": "Asahi", "text": "When someone says something wrong, I can present evidence to contradict them."},
-	], _start_stage)
+	_play(case_data["intro"], _start_stage)
 
-# ---------- Building the screen ----------
+func _load_case() -> Dictionary:
+	var file := FileAccess.open(CASE_PATH, FileAccess.READ)
+	if file == null:
+		push_error("Could not open case file: " + CASE_PATH)
+		return {}
+	var data = JSON.parse_string(file.get_as_text())
+	if typeof(data) != TYPE_DICTIONARY:
+		push_error("Case file is not valid JSON (check for trailing commas): " + CASE_PATH)
+		return {}
+	return data
 
 func _build_ui() -> void:
+	word_font = SystemFont.new()
+	word_font.font_names = PackedStringArray(["Georgia", "Palatino Linotype", "Times New Roman", "serif"])
+	word_font.font_weight = 700
 	var bg := ColorRect.new()
-	bg.color = Color(0.1, 0.06, 0.1)
+	bg.color = Color(0.03, 0.02, 0.05)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
 
+	_build_courtroom()
+
 	topic_label = Label.new()
-	topic_label.position = Vector2(40, 30)
-	topic_label.add_theme_font_size_override("font_size", 36)
+	topic_label.position = Vector2(40, 24)
+	topic_label.add_theme_font_size_override("font_size", 32)
+	topic_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	topic_label.add_theme_constant_override("outline_size", 8)
 	add_child(topic_label)
 
-	hp_label = Label.new()
-	hp_label.anchor_left = 1.0
-	hp_label.anchor_right = 1.0
-	hp_label.offset_left = -300
-	hp_label.offset_right = -40
-	hp_label.offset_top = 30
-	hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	hp_label.add_theme_font_size_override("font_size", 30)
-	add_child(hp_label)
+	# Influence gauge (top right)
+	var gauge := VBoxContainer.new()
+	gauge.anchor_left = 1.0
+	gauge.anchor_right = 1.0
+	gauge.offset_left = -340
+	gauge.offset_right = -40
+	gauge.offset_top = 70
+	gauge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(gauge)
+	var gauge_title := Label.new()
+	gauge_title.text = "INFLUENCE"
+	gauge_title.add_theme_font_size_override("font_size", 20)
+	gauge_title.add_theme_color_override("font_outline_color", Color.BLACK)
+	gauge_title.add_theme_constant_override("outline_size", 6)
+	gauge.add_child(gauge_title)
+	influence_bar = ProgressBar.new()
+	influence_bar.min_value = 0
+	influence_bar.max_value = 3
+	influence_bar.step = 0.01
+	influence_bar.value = hp
+	influence_bar.show_percentage = false
+	influence_bar.custom_minimum_size = Vector2(300, 26)
+	gauge.add_child(influence_bar)
 
-	# Text box at the bottom
-	var box := Panel.new()
-	box.anchor_left = 0.0
-	box.anchor_right = 1.0
-	box.anchor_top = 1.0
-	box.anchor_bottom = 1.0
-	box.offset_left = 40
-	box.offset_right = -40
-	box.offset_top = -240
-	box.offset_bottom = -20
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(box)
+	_build_debate_ui()
+	_build_text_box()
+
+	# Vote picker
+	vote_panel = Panel.new()
+	vote_panel.anchor_left = 0.5
+	vote_panel.anchor_right = 0.5
+	vote_panel.anchor_top = 0.5
+	vote_panel.anchor_bottom = 0.5
+	vote_panel.offset_left = -350
+	vote_panel.offset_right = 350
+	vote_panel.offset_top = -250
+	vote_panel.offset_bottom = 250
+	vote_panel.visible = false
+	add_child(vote_panel)
+	var vcol := VBoxContainer.new()
+	vcol.add_theme_constant_override("separation", 12)
+	vote_panel.add_child(vcol)
+	vcol.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 20)
+	var heading := Label.new()
+	heading.text = "Who is the culprit?"
+	heading.add_theme_font_size_override("font_size", 32)
+	vcol.add_child(heading)
+	for suspect in case_data["suspects"]:
+		_add_button(vcol, suspect, _on_vote.bind(suspect))
+
+	_build_cutin()
+
+# ---------- The 3D courtroom ----------
+
+func _add_mesh(parent: Node, mesh: Mesh, pos: Vector3, color: Color,
+		unshaded := false, inside := false) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.mesh = mesh
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
+	if unshaded:
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	if inside:
+		mat.cull_mode = BaseMaterial3D.CULL_FRONT
+	mi.material_override = mat
+	mi.position = pos
+	parent.add_child(mi)
+	return mi
+
+# Everyone who gets a podium: Kaito on a raised seat, then the other participants
+func _cast_names() -> Array:
+	var names: Array = ["Kaito"]
+	for n in case_data["suspects"]:
+		if not names.has(n):
+			names.append(n)
+	for st in stages:
+		for s in st["statements"]:
+			var sp: String = s["speaker"]
+			if sp != "Asahi" and not names.has(sp):
+				names.append(sp)
+	return names
+
+func _speaker_color(who: String) -> Color:
+	var known := {
+		"Hiyori": Color(0.85, 0.5, 0.2),
+		"Kaito": Color(0.2, 0.45, 0.75),
+		"Akira": Color(0.75, 0.2, 0.25),
+		"Asahi": Color(0.25, 0.55, 0.9),
+	}
+	if known.has(who):
+		return known[who]
+	return Color.from_hsv(float(absi(who.hash()) % 360) / 360.0, 0.5, 0.8)
+
+# Flat placeholder cutout made in code (swap for real art later)
+func _make_cutout(who: String) -> ImageTexture:
+	var col := _speaker_color(who)
+	var img := Image.create(200, 400, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	img.fill_rect(Rect2i(35, 120, 130, 280), col)
+	img.fill_rect(Rect2i(60, 20, 80, 90), col.lightened(0.4))
+	return ImageTexture.create_from_image(img)
+
+func _build_courtroom() -> void:
+	var container := SubViewportContainer.new()
+	container.set_anchors_preset(Control.PRESET_FULL_RECT)
+	container.stretch = true
+	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(container)
+
+	var vp := SubViewport.new()
+	vp.own_world_3d = true
+	container.add_child(vp)
+
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.03, 0.02, 0.05)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1.0, 0.95, 1.0)
+	env.ambient_light_energy = 0.9
+	var world_env := WorldEnvironment.new()
+	world_env.environment = env
+	vp.add_child(world_env)
+
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-60, 20, 0)
+	sun.light_energy = 0.7
+	vp.add_child(sun)
+
+	# Floor
+	# Checkered floor with a runner leading to Kaito's seat
+	var floor_box := BoxMesh.new()
+	floor_box.size = Vector3(24, 0.2, 24)
+	var floor_mi := _add_mesh(vp, floor_box, Vector3(0, -0.1, 0), Color.WHITE)
+	var check := Image.create(2, 2, false, Image.FORMAT_RGBA8)
+	check.set_pixel(0, 0, Color(0.1, 0.35, 0.4))
+	check.set_pixel(1, 1, Color(0.1, 0.35, 0.4))
+	check.set_pixel(1, 0, Color(0.85, 0.82, 0.7))
+	check.set_pixel(0, 1, Color(0.85, 0.82, 0.7))
+	var floor_mat: StandardMaterial3D = floor_mi.material_override
+	floor_mat.albedo_texture = ImageTexture.create_from_image(check)
+	floor_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	floor_mat.uv1_scale = Vector3(12, 12, 1)
+	var runner := BoxMesh.new()
+	runner.size = Vector3(2.4, 0.02, 12.0)
+	_add_mesh(vp, runner, Vector3(0, 0.01, -6.5), Color(0.35, 0.12, 0.45))
+
+	# Round wall (drawn from the inside)
+	var wall_mesh := CylinderMesh.new()
+	wall_mesh.top_radius = 13.0
+	wall_mesh.bottom_radius = 13.0
+	wall_mesh.height = 10.0
+	wall_mesh.radial_segments = 48
+	_add_mesh(vp, wall_mesh, Vector3(0, 4.5, 0), Color(0.16, 0.05, 0.12), true, true)
+
+	# Stripes around the wall for a stylized look
+	for i in range(24):
+		var a := TAU * i / 24.0
+		var box := BoxMesh.new()
+		box.size = Vector3(1.6, 10.0, 0.15)
+		var stripe := _add_mesh(vp, box, Vector3(sin(a) * 12.6, 4.5, -cos(a) * 12.6),
+			Color(0.75, 0.12, 0.3) if i % 2 == 0 else Color(0.1, 0.06, 0.2), true)
+		stripe.rotation.y = -a
+
+	# Podiums and cutouts in a circle
+	var names := _cast_names()
+	for i in range(names.size()):
+		var who: String = names[i]
+		_build_member(vp, who, TAU * i / float(names.size()), who == "Kaito")
+
+	# Camera sits in the middle of the ring
+	camera_rig = Node3D.new()
+	vp.add_child(camera_rig)
+	camera = Camera3D.new()
+	camera.position = Vector3(0, 1.6, 0)
+	camera.fov = 72.0
+	camera.current = true
+	camera_rig.add_child(camera)
+
+func _build_member(parent: Node, who: String, a: float, elevated: bool) -> void:
+	var r := RING_RADIUS + (1.0 if elevated else 0.0)
+	var lift := 1.4 if elevated else 0.0
+	var dir := Vector3(sin(a), 0.0, -cos(a))
+	var base := dir * r
+
+	var pod_size := Vector3(2.0, 1.4, 2.0) if elevated else Vector3(1.3, 1.0, 0.8)
+	var pod_center := (base if elevated else dir * (r - 1.0)) + Vector3(0, pod_size.y / 2.0, 0)
+	var box := BoxMesh.new()
+	box.size = pod_size
+	var pod := _add_mesh(parent, box, pod_center, Color(0.35, 0.3, 0.4))
+	pod.rotation.y = -a      # front of the podium faces the middle of the room
+
+	var name_plate := Label3D.new()
+	name_plate.text = who
+	name_plate.font_size = 64
+	name_plate.pixel_size = 0.006
+	name_plate.position = Vector3(0, 0.1, pod_size.z / 2.0 + 0.01)
+	pod.add_child(name_plate)
+
+	var sprite := Sprite3D.new()
+	sprite.texture = _make_cutout(who)
+	sprite.pixel_size = 0.006
+	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+	sprite.shaded = false
+	sprite.position = base + Vector3(0, lift + 1.2, 0)
+	parent.add_child(sprite)
+
+	members[who] = {"angle": a, "sprite": sprite, "pitch": 0.12 if elevated else -0.02}
+
+# Swings the camera toward whoever is speaking
+func _focus_speaker(who: String, close: bool) -> void:
+	if cam_tween:
+		cam_tween.kill()
+	if drift_tween:
+		drift_tween.kill()
+	var known := members.has(who)
+	for n in members:
+		var spr: Sprite3D = members[n]["sprite"]
+		if n == who:
+			spr.modulate = Color.WHITE
+		else:
+			spr.modulate = Color(0.5, 0.5, 0.58) if known else Color(0.85, 0.85, 0.9)
+
+	var dur := 0.4
+	cam_tween = create_tween().set_parallel(true)
+	if known:
+		var m: Dictionary = members[who]
+		var from_yaw := camera_rig.rotation.y
+		var to_yaw := -float(m["angle"])
+		cam_tween.tween_method(func(w: float): camera_rig.rotation.y = lerp_angle(from_yaw, to_yaw, w),
+			0.0, 1.0, dur).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		cam_tween.tween_property(camera, "fov", 38.0 if close else 55.0, dur) \
+			.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		cam_tween.tween_property(camera, "rotation:x", float(m["pitch"]) + randf_range(-0.03, 0.04), dur) \
+			.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		cam_tween.tween_property(camera, "rotation:z", randf_range(-0.07, 0.07) if close else 0.0, dur) \
+			.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+		# A little pop on the speaker
+		var spr: Sprite3D = m["sprite"]
+		var b := create_tween()
+		b.tween_property(spr, "scale", Vector3(1.06, 1.06, 1.06), 0.08)
+		b.tween_property(spr, "scale", Vector3.ONE, 0.12)
+	else:
+		# Not on a podium (like Asahi): wide shot
+		cam_tween.tween_property(camera, "fov", 72.0, dur)
+		cam_tween.tween_property(camera, "rotation:x", 0.0, dur)
+		cam_tween.tween_property(camera, "rotation:z", 0.0, dur)
+
+	# Slow drift so the shot is never perfectly still
+	camera.rotation.y = -0.03
+	drift_tween = create_tween()
+	drift_tween.tween_property(camera, "rotation:y", 0.03, TRAVEL_SECONDS + 1.0) \
+		.set_trans(Tween.TRANS_SINE)
+
+func _shake_camera() -> void:
+	var t := create_tween()
+	for i in range(6):
+		t.tween_property(camera, "h_offset", randf_range(-0.15, 0.15), 0.03)
+		t.tween_property(camera, "v_offset", randf_range(-0.15, 0.15), 0.03)
+	t.tween_property(camera, "h_offset", 0.0, 0.05)
+	t.tween_property(camera, "v_offset", 0.0, 0.05)
+
+# ---------- 2D overlay: arena, HUD, text box ----------
+
+func _build_debate_ui() -> void:
+	arena = Control.new()
+	arena.anchor_right = 1.0
+	arena.anchor_bottom = 1.0
+	arena.offset_left = 20
+	arena.offset_right = -20
+	arena.offset_top = 80
+	arena.offset_bottom = -20
+	arena.clip_contents = true
+	arena.visible = false
+	arena.gui_input.connect(_on_arena_input)
+	add_child(arena)
+
+	var shade := ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.2)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arena.add_child(shade)
+
+	noise = StaticOverlay.new()
+	noise.set_anchors_preset(Control.PRESET_FULL_RECT)
+	arena.add_child(noise)
+
+	flash = ColorRect.new()
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flash.modulate.a = 0.0
+	flash.z_index = 50
+	arena.add_child(flash)
+
+	reticle = Reticle.new()
+	reticle.visible = false
+	arena.add_child(reticle)
+
+	# HUD: loaded-evidence banner, revolver, timer, progress strip
+	hud = Control.new()
+	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud.visible = false
+	add_child(hud)
+
+	banner = Banner.new()
+	banner.anchor_top = 1.0
+	banner.anchor_bottom = 1.0
+	banner.anchor_right = 1.0
+	banner.offset_left = 20
+	banner.offset_right = -20
+	banner.offset_top = -120
+	banner.offset_bottom = -20
+	hud.add_child(banner)
+
+	bullet_hud = Label.new()
+	bullet_hud.anchor_right = 0.6
+	bullet_hud.offset_left = 235
+	bullet_hud.offset_right = -6
+	bullet_hud.offset_top = 36
+	bullet_hud.offset_bottom = 90
+	bullet_hud.clip_text = true
+	bullet_hud.add_theme_font_override("font", word_font)
+	bullet_hud.add_theme_font_size_override("font_size", 34)
+	bullet_hud.add_theme_color_override("font_color", Color(0.12, 0.08, 0.28))
+	banner.add_child(bullet_hud)
+
+	debate_speaker = Label.new()
+	debate_speaker.anchor_left = 0.66
+	debate_speaker.anchor_right = 1.0
+	debate_speaker.offset_right = -36
+	debate_speaker.offset_top = 38
+	debate_speaker.offset_bottom = 90
+	debate_speaker.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	debate_speaker.add_theme_font_size_override("font_size", 30)
+	debate_speaker.add_theme_color_override("font_color", Color.WHITE)
+	banner.add_child(debate_speaker)
+
+	# Big cylinder cropped by the bottom-left corner of the screen
+	revolver = Revolver.new()
+	revolver.anchor_top = 1.0
+	revolver.anchor_bottom = 1.0
+	revolver.offset_left = -50
+	revolver.offset_right = 190
+	revolver.offset_top = -230
+	revolver.offset_bottom = 10
+	revolver.pivot_offset = Vector2(120, 120)
+	revolver.scale = Vector2(1.45, 1.45)
+	hud.add_child(revolver)
+
+	var hint := Label.new()
+	hint.text = "Aim: mouse    Fire: click / Space    Switch evidence: Q E, wheel, 1-9"
+	hint.position = Vector2(40, 66)
+	hint.add_theme_font_size_override("font_size", 18)
+	hint.add_theme_color_override("font_outline_color", Color.BLACK)
+	hint.add_theme_constant_override("outline_size", 6)
+	hud.add_child(hint)
+
+	timer_label = Label.new()
+	timer_label.anchor_left = 1.0
+	timer_label.anchor_right = 1.0
+	timer_label.offset_left = -360
+	timer_label.offset_right = -40
+	timer_label.offset_top = 8
+	timer_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	timer_label.add_theme_font_size_override("font_size", 44)
+	timer_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	timer_label.add_theme_constant_override("outline_size", 10)
+	hud.add_child(timer_label)
+
+	strip = ProgressStrip.new()
+	strip.anchor_left = 1.0
+	strip.anchor_right = 1.0
+	strip.anchor_bottom = 1.0
+	strip.offset_left = -95
+	strip.offset_right = -20
+	strip.offset_top = 170
+	strip.offset_bottom = -150
+	hud.add_child(strip)
+
+# The bottom text box used for plain dialogue
+func _build_text_box() -> void:
+	text_box = Panel.new()
+	text_box.anchor_left = 0.0
+	text_box.anchor_right = 1.0
+	text_box.anchor_top = 1.0
+	text_box.anchor_bottom = 1.0
+	text_box.offset_left = 40
+	text_box.offset_right = -40
+	text_box.offset_top = -240
+	text_box.offset_bottom = -20
+	text_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(text_box)
 
 	speaker_label = Label.new()
 	speaker_label.position = Vector2(30, 15)
 	speaker_label.add_theme_font_size_override("font_size", 30)
-	box.add_child(speaker_label)
+	text_box.add_child(speaker_label)
 
 	text_label = Label.new()
 	text_label.anchor_right = 1.0
@@ -144,75 +713,7 @@ func _build_ui() -> void:
 	text_label.offset_bottom = -15
 	text_label.add_theme_font_size_override("font_size", 26)
 	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(text_label)
-
-	present_button = Button.new()
-	present_button.text = "Present Evidence"
-	present_button.anchor_left = 1.0
-	present_button.anchor_right = 1.0
-	present_button.anchor_top = 1.0
-	present_button.anchor_bottom = 1.0
-	present_button.offset_left = -320
-	present_button.offset_right = -40
-	present_button.offset_top = -320
-	present_button.offset_bottom = -250
-	present_button.add_theme_font_size_override("font_size", 24)
-	present_button.visible = false
-	present_button.pressed.connect(_on_present_pressed)
-	add_child(present_button)
-
-	debate_timer = Timer.new()
-	debate_timer.one_shot = true
-	debate_timer.timeout.connect(_on_debate_tick)
-	add_child(debate_timer)
-
-	# Evidence picker
-	evidence_panel = _make_center_panel()
-	var col := _make_column(evidence_panel)
-	_add_heading(col, "Choose evidence")
-	evidence_list = ItemList.new()
-	evidence_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	evidence_list.add_theme_font_size_override("font_size", 24)
-	col.add_child(evidence_list)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
-	col.add_child(row)
-	_add_button(row, "Present", _on_evidence_confirmed)
-	_add_button(row, "Cancel", _on_evidence_cancelled)
-
-	# Vote picker
-	vote_panel = _make_center_panel()
-	var vcol := _make_column(vote_panel)
-	_add_heading(vcol, "Who is the culprit?")
-	for suspect in SUSPECTS:
-		_add_button(vcol, suspect, _on_vote.bind(suspect))
-
-func _make_center_panel() -> Panel:
-	var p := Panel.new()
-	p.anchor_left = 0.5
-	p.anchor_right = 0.5
-	p.anchor_top = 0.5
-	p.anchor_bottom = 0.5
-	p.offset_left = -350
-	p.offset_right = 350
-	p.offset_top = -250
-	p.offset_bottom = 250
-	p.visible = false
-	add_child(p)
-	return p
-
-func _make_column(parent: Panel) -> VBoxContainer:
-	var col := VBoxContainer.new()
-	col.add_theme_constant_override("separation", 12)
-	parent.add_child(col)
-	col.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 20)
-	return col
-
-func _add_heading(parent: Node, text: String) -> void:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_font_size_override("font_size", 32)
-	parent.add_child(label)
+	text_box.add_child(text_label)
 
 func _add_button(parent: Node, label: String, action: Callable) -> void:
 	var b := Button.new()
@@ -223,7 +724,14 @@ func _add_button(parent: Node, label: String, action: Callable) -> void:
 	parent.add_child(b)
 
 func _update_hp() -> void:
-	hp_label.text = "Trust: " + str(hp) + " / 3"
+	var t := create_tween()
+	t.tween_property(influence_bar, "value", float(hp), 0.3)
+
+# Debate overlay on, plain dialogue box off (or the other way round)
+func _set_debate_ui(on: bool) -> void:
+	arena.visible = on
+	hud.visible = on
+	text_box.visible = not on
 
 # ---------- Plain text boxes (click to continue) ----------
 
@@ -234,14 +742,26 @@ func _input(event: InputEvent) -> void:
 			_finish_typing()
 		else:
 			_next_line()
+		return
+	if debating and event is InputEventKey and event.pressed and not event.echo:
+		var key: int = event.physical_keycode
+		if key == KEY_SPACE:
+			_fire(arena.get_local_mouse_position())
+		elif key == KEY_E:
+			_cycle_bullet(1)
+		elif key == KEY_Q:
+			_cycle_bullet(-1)
+		elif key >= KEY_1 and key <= KEY_9:
+			_select_bullet(key - KEY_1)
 
 func _play(new_lines: Array, done: Callable) -> void:
 	lines = new_lines
 	line_index = 0
 	on_lines_done = done
 	in_lines = true
-	present_button.visible = false
-	debate_timer.stop()
+	debating = false
+	_clear_chunks()
+	_set_debate_ui(false)
 	_next_line()
 
 func _next_line() -> void:
@@ -252,6 +772,7 @@ func _next_line() -> void:
 	var line: Dictionary = lines[line_index]
 	line_index += 1
 	speaker_label.text = line["speaker"]
+	_focus_speaker(line["speaker"], false)
 	_start_typing(line["text"])
 
 func _start_typing(text: String) -> void:
@@ -270,71 +791,417 @@ func _finish_typing() -> void:
 	text_label.visible_ratio = 1.0
 	is_typing = false
 
+# ---------- Statement markup ----------
+# In the JSON, weak points are written {word|evidence_id}.
+# {word} with no id is a decoy: it looks weak, but no bullet works on it.
+# Returns a list of chunks: { "text": String, "weak": bool, "id": String }
+
+func _parse_statement(text: String) -> Array:
+	var regex := RegEx.new()
+	regex.compile("\\{([^}|]+)(?:\\|([^}]*))?\\}")
+	var result: Array = []
+	var last := 0
+	for m in regex.search_all(text):
+		_add_plain_words(result, text.substr(last, m.get_start() - last))
+		result.append({"text": m.get_string(1), "weak": true, "id": m.get_string(2)})
+		last = m.get_end()
+	_add_plain_words(result, text.substr(last))
+	return result
+
+func _add_plain_words(result: Array, segment: String) -> void:
+	for word in segment.split(" ", false):
+		result.append({"text": word, "weak": false, "id": ""})
+
+func _auto_tone(text: String) -> String:
+	if text.strip_edges().ends_with("!"):
+		return "loud"
+	if text.contains("..."):
+		return "soft"
+	return "normal"
+
 # ---------- The debate ----------
 
 func _start_stage() -> void:
 	topic_label.text = "DEBATE: " + stages[stage_index]["topic"]
 	statement_index = 0
+	stage_time_left = STAGE_TIME_LIMIT
+	noise.level = float(stages[stage_index].get("noise", 0.35))
+	# Load the cylinder once per stage so your selection survives a missed shot
+	bullets = GameState.evidence.duplicate()
+	selected_bullet = 0
+	revolver.set_loaded(bullets.size(), 0, true)
+	_update_bullet_hud()
 	_resume_debate()
 
 func _resume_debate() -> void:
-	present_button.visible = true
-	_show_statement()
+	debating = true
+	_set_debate_ui(true)
+	_spawn_statement()
 
-func _show_statement() -> void:
+func _make_word(c: Dictionary, font_scale: float) -> Label:
+	var weak: bool = c["weak"]
+	var l := Label.new()
+	l.text = c["text"]
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var font_size := int((WEAK_FONT if weak else WORD_FONT) * font_scale)
+	l.add_theme_font_override("font", word_font)
+	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_color_override("font_color", Color(WEAK_COLOR) if weak else Color.WHITE)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+	l.add_theme_constant_override("outline_size", 10)
+	arena.add_child(l)
+	l.size = l.get_minimum_size()
+	l.pivot_offset = l.size / 2.0
+	return l
+
+# Sends one statement flying across the arena, one word after another
+func _spawn_statement() -> void:
+	_clear_chunks()
+	statement_time = 0.0
 	var s: Dictionary = stages[stage_index]["statements"][statement_index]
-	if typing_tween:
-		typing_tween.kill()
-	is_typing = false
-	speaker_label.text = s["speaker"]
-	text_label.text = s["text"]
-	text_label.visible_ratio = 1.0
-	debate_timer.start(DEBATE_SECONDS)
+	debate_speaker.text = s["speaker"]
+	strip.set_progress(stages.size(), stage_index)
+	_focus_speaker(s["speaker"], true)
 
-func _on_debate_tick() -> void:
+	var tone_name: String = s.get("tone", _auto_tone(s["text"]))
+	var tone: Dictionary = TONES.get(tone_name, TONES["normal"])
+
+	var area := arena.size
+	# Words fly right to left, so the first word leads and the sentence reads naturally
+	var y_range := Vector2(0.2, 0.75) if tone_name == "loud" else SUBTITLE_Y
+	var start := Vector2(1.15 * area.x, randf_range(y_range.x, y_range.y) * area.y)
+	var end := Vector2(-0.15 * area.x, randf_range(y_range.x, y_range.y) * area.y)
+	var dir := (end - start).normalized()
+	var perp := Vector2(-dir.y, dir.x)
+	var speed: float = (end - start).length() / TRAVEL_SECONDS * float(tone["speed"])
+
+	var offset := 0.0
+	var i := 0
+	for c in _parse_statement(s["text"]):
+		var weak: bool = c["weak"]
+		var node := _make_word(c, float(tone["font"]))
+		var extent := absf(dir.x) * node.size.x + absf(dir.y) * node.size.y
+		offset += extent / 2.0
+		chunks.append({
+			"node": node,
+			"weak": weak,
+			"id": c["id"],
+			"start": start,
+			"dir": dir,
+			"perp": perp,
+			"speed": speed,
+			"t": -offset / speed,
+			"amp": (WEAK_WOBBLE if weak else WORD_WOBBLE) * float(tone["wobble"]),
+			"wob": float(tone["wobble"]),
+			"phase": i * 0.7,
+			"tilt": deg_to_rad(randf_range(-1.0, 1.0) * float(tone["tilt"])),
+			"pulse": bool(tone["pulse"]),
+			"entered": false,
+		})
+		offset += extent / 2.0 + WORD_SPACING
+		i += 1
+
+func _clear_chunks() -> void:
+	for c in chunks:
+		var node: Label = c["node"]
+		if is_instance_valid(node):
+			node.queue_free()
+	chunks.clear()
+
+func _next_statement() -> void:
 	var count: int = stages[stage_index]["statements"].size()
 	statement_index = (statement_index + 1) % count
-	_show_statement()
+	_spawn_statement()
 
-func _on_present_pressed() -> void:
-	debate_timer.stop()
-	present_button.visible = false
-	evidence_list.clear()
-	for item in GameState.evidence:
-		evidence_list.add_item(item["title"])
-	evidence_panel.visible = true
-
-func _on_evidence_cancelled() -> void:
-	evidence_panel.visible = false
-	_resume_debate()
-
-func _on_evidence_confirmed() -> void:
-	var picked := evidence_list.get_selected_items()
-	if picked.is_empty():
+func _process(delta: float) -> void:
+	shot_cooldown = maxf(0.0, shot_cooldown - delta)
+	_update_cursor()
+	if not debating:
 		return
-	var ev: Dictionary = GameState.evidence[picked[0]]
-	evidence_panel.visible = false
+
+	# Countdown
+	stage_time_left -= delta
+	var left := maxf(0.0, stage_time_left)
+	timer_label.text = "%02d:%02d.%02d" % [int(left) / 60, int(left) % 60, int((left - floor(left)) * 100.0)]
+	timer_label.modulate = Color(1, 0.4, 0.4) if left <= 10.0 else Color.WHITE
+	if stage_time_left <= 0.0:
+		debating = false
+		_play(case_data.get("time_up", case_data["game_over"]), _go_menu)
+		return
+
+	if chunks.is_empty():
+		return
+	statement_time += delta
+	var bounds := Rect2(Vector2.ZERO, arena.size)
+	var all_done := true
+	for c in chunks:
+		var t: float = c["t"] + delta
+		c["t"] = t
+		var speed: float = c["speed"]
+		var amp: float = c["amp"]
+		var phase: float = c["phase"]
+		var wob: float = c["wob"]
+		var start: Vector2 = c["start"]
+		var dir: Vector2 = c["dir"]
+		var perp: Vector2 = c["perp"]
+		var node: Label = c["node"]
+		var pos := start + dir * (speed * t) + perp * (sin(t * WOBBLE_SPEED + phase) * amp)
+		node.position = pos - node.size / 2.0
+		node.rotation = float(c["tilt"]) + sin(t * WOBBLE_SPEED * 1.3 + phase) * 0.05 * wob
+		if c["pulse"]:
+			node.scale = Vector2.ONE * (1.0 + 0.07 * sin(t * 12.0))
+		var on_screen := bounds.intersects(Rect2(node.position, node.size))
+		if on_screen:
+			c["entered"] = true
+		if not (c["entered"] and not on_screen):
+			all_done = false
+	if all_done or statement_time > MAX_STATEMENT_SECONDS:
+		_next_statement()
+
+# Shows the reticle (and hides the normal cursor) while the mouse is over the arena
+func _update_cursor() -> void:
+	var inside := false
+	if debating:
+		inside = Rect2(Vector2.ZERO, arena.size).has_point(arena.get_local_mouse_position())
+	reticle.visible = inside
+	if inside:
+		reticle.position = arena.get_local_mouse_position()
+	if inside and not cursor_hidden:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		cursor_hidden = true
+	elif not inside and cursor_hidden:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		cursor_hidden = false
+
+# ---------- Aiming and shooting ----------
+
+func _on_arena_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_LEFT:
+				_fire(event.position)
+			MOUSE_BUTTON_WHEEL_UP:
+				_cycle_bullet(-1)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				_cycle_bullet(1)
+
+func _cycle_bullet(step: int) -> void:
+	if bullets.is_empty():
+		return
+	_select_bullet(posmod(selected_bullet + step, bullets.size()))
+
+func _select_bullet(idx: int) -> void:
+	if idx < 0 or idx >= bullets.size():
+		return
+	selected_bullet = idx
+	revolver.set_loaded(bullets.size(), selected_bullet)
+	_update_bullet_hud()
+
+func _update_bullet_hud() -> void:
+	if bullets.is_empty():
+		bullet_hud.text = "No evidence collected"
+	else:
+		bullet_hud.text = "Loaded: " + str(bullets[selected_bullet]["title"])
+
+# Returns the flying word under point p (arena coordinates), or {} if none
+func _chunk_at(p: Vector2) -> Dictionary:
+	for i in range(chunks.size() - 1, -1, -1):
+		var node: Label = chunks[i]["node"]
+		var rect := Rect2(node.position, node.size).grow(HIT_PADDING)
+		if rect.has_point(p):
+			return chunks[i]
+	return {}
+
+func _fire(p: Vector2) -> void:
+	if not debating or shot_cooldown > 0.0:
+		return
+	if not Rect2(Vector2.ZERO, arena.size).has_point(p):
+		return
+	shot_cooldown = SHOT_COOLDOWN
+	reticle.kick()
+
+	var hit := _chunk_at(p)
+	if hit.is_empty():
+		return                      # missed everything, no penalty
+	if not hit["weak"]:
+		_puff(hit["node"])          # an ordinary word, harmless
+		return
+	if bullets.is_empty():
+		return
+
+	var ev: Dictionary = bullets[selected_bullet]
 	var s: Dictionary = stages[stage_index]["statements"][statement_index]
-	if s["weak"] != "" and s["weak"] == ev["id"]:
-		_play(s["reply"], _on_stage_cleared)
-		return
+	var node: Label = hit["node"]
+
+	debating = false                # freeze everything while the shot resolves
+	if hit["id"] != "" and hit["id"] == ev["id"]:
+		# Correct: shatter the whole statement, then the cut-in
+		_flash(Color.WHITE)
+		_shake_camera()
+		_shatter_all()
+		await get_tree().create_timer(0.45).timeout
+		await _play_cutin()
+		_play(s.get("reply", []), _on_stage_cleared)
+	else:
+		_flash(Color(0.9, 0.1, 0.1))
+		_shake_camera()
+		_shake(node)
+		await get_tree().create_timer(0.6).timeout
+		_wrong_shot()
+
+func _wrong_shot() -> void:
 	hp -= 1
 	_update_hp()
 	if hp <= 0:
-		_play([
-			{"speaker": "Kaito", "text": "You've run out of trust. Nobody believes you anymore."},
-			{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."},
-		], _go_menu)
+		_play(case_data["game_over"], _go_menu)
 	else:
-		_play([{"speaker": "Hiyori", "text": "That doesn't prove anything, Asahi. Think!"}], _resume_debate)
+		_play(case_data.get("wrong_shot", []), _resume_debate)
 
 func _on_stage_cleared() -> void:
 	stage_index += 1
 	if stage_index >= stages.size():
 		topic_label.text = "VOTE"
-		_play([{"speaker": "Kaito", "text": "Time to cast your votes."}], _show_vote)
+		_play(case_data["vote_prompt"], _show_vote)
 	else:
 		_start_stage()
+
+# ---------- Effects ----------
+
+func _flash(color: Color) -> void:
+	flash.color = color
+	flash.modulate.a = 0.55
+	var t := create_tween()
+	t.tween_property(flash, "modulate:a", 0.0, 0.5)
+
+func _puff(node: Label) -> void:
+	var t := create_tween()
+	t.tween_property(node, "modulate", Color(1, 1, 1, 0.3), 0.08)
+	t.tween_property(node, "modulate", Color.WHITE, 0.15)
+
+func _shake(node: Label) -> void:
+	node.add_theme_color_override("font_color", Color(1.0, 0.25, 0.25))
+	var t := create_tween()
+	for i in range(6):
+		t.tween_property(node, "rotation", deg_to_rad(8.0 if i % 2 == 0 else -8.0), 0.05)
+	t.tween_property(node, "rotation", 0.0, 0.05)
+
+func _shatter(node: Label, color: Color, amount: int) -> void:
+	var p := CPUParticles2D.new()
+	p.position = node.position + node.size / 2.0
+	p.one_shot = true
+	p.amount = amount
+	p.lifetime = 0.7
+	p.explosiveness = 1.0
+	p.direction = Vector2.UP
+	p.spread = 180.0
+	p.initial_velocity_min = 180.0
+	p.initial_velocity_max = 440.0
+	p.gravity = Vector2(0, 600)
+	p.scale_amount_min = 4.0
+	p.scale_amount_max = 9.0
+	p.color = color
+	arena.add_child(p)
+	p.emitting = true
+	p.finished.connect(p.queue_free)
+	node.visible = false
+
+# Every word on screen breaks apart
+func _shatter_all() -> void:
+	for c in chunks:
+		var node: Label = c["node"]
+		var weak: bool = c["weak"]
+		_shatter(node, Color(WEAK_COLOR) if weak else Color.WHITE, 30 if weak else 10)
+
+# ---------- The cut-in ----------
+
+func _build_cutin() -> void:
+	cutin = Control.new()
+	cutin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cutin.mouse_filter = Control.MOUSE_FILTER_STOP   # blocks clicks while it plays
+	cutin.z_index = 200
+	cutin.visible = false
+	add_child(cutin)
+
+	var dim := ColorRect.new()
+	dim.color = Color(0, 0, 0, 0.65)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cutin.add_child(dim)
+
+	var speed_lines := SpeedLines.new()
+	speed_lines.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cutin.add_child(speed_lines)
+
+	cutin_group = Control.new()
+	cutin_group.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cutin.add_child(cutin_group)
+
+	cutin_border = Polygon2D.new()
+	cutin_border.color = Color.WHITE
+	cutin_group.add_child(cutin_border)
+
+	cutin_band = Polygon2D.new()
+	cutin_band.color = Color(0.9, 0.12, 0.3)
+	cutin_group.add_child(cutin_band)
+
+	cutin_portrait = Sprite2D.new()
+	cutin_portrait.texture = _make_cutout("Asahi")
+	cutin_group.add_child(cutin_portrait)
+
+	cutin_title = Label.new()
+	cutin_title.add_theme_font_override("font", word_font)
+	cutin_title.add_theme_font_size_override("font_size", 120)
+	cutin_title.add_theme_color_override("font_color", Color.WHITE)
+	cutin_title.add_theme_color_override("font_outline_color", Color(0.1, 0.0, 0.1))
+	cutin_title.add_theme_constant_override("outline_size", 18)
+	cutin_group.add_child(cutin_title)
+
+	cutin_shout = Label.new()
+	cutin_shout.add_theme_font_size_override("font_size", 44)
+	cutin_shout.add_theme_color_override("font_outline_color", Color.BLACK)
+	cutin_shout.add_theme_constant_override("outline_size", 12)
+	cutin_group.add_child(cutin_shout)
+
+# A slanted band slides in with the hero and a big title, then slams out
+func _play_cutin() -> void:
+	var w := size.x
+	var h := size.y
+	cutin.modulate.a = 1.0
+	cutin.visible = true
+
+	cutin_border.polygon = PackedVector2Array([
+		Vector2(0, h * 0.15), Vector2(w, h * 0.05), Vector2(w, h * 0.85), Vector2(0, h * 0.95)])
+	cutin_band.polygon = PackedVector2Array([
+		Vector2(0, h * 0.18), Vector2(w, h * 0.08), Vector2(w, h * 0.82), Vector2(0, h * 0.92)])
+
+	cutin_portrait.position = Vector2(w * 0.2, h * 0.55)
+	cutin_portrait.scale = Vector2(1.3, 1.3)
+	cutin_portrait.rotation = -0.1
+
+	cutin_title.text = str(case_data.get("break_text", "REFUTED!"))
+	cutin_title.size = cutin_title.get_minimum_size()
+	cutin_title.pivot_offset = cutin_title.size / 2.0
+	cutin_title.position = Vector2(w * 0.38, h * 0.2)
+	cutin_title.rotation = -0.1
+
+	cutin_shout.text = str(case_data.get("break_shout", "That doesn't add up!"))
+	cutin_shout.size = cutin_shout.get_minimum_size()
+	cutin_shout.position = Vector2(w * 0.4, h * 0.58)
+
+	cutin_group.position.x = -w
+	cutin_title.scale = Vector2(2.4, 2.4)
+	var t := create_tween().set_parallel(true)
+	t.tween_property(cutin_group, "position:x", 0.0, 0.2) \
+		.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	t.tween_property(cutin_title, "scale", Vector2.ONE, 0.25) \
+		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).set_delay(0.12)
+	await t.finished
+	await get_tree().create_timer(0.9).timeout
+
+	var out := create_tween()
+	out.tween_property(cutin, "modulate:a", 0.0, 0.2)
+	await out.finished
+	cutin.visible = false
 
 # ---------- The vote ----------
 
@@ -343,21 +1210,11 @@ func _show_vote() -> void:
 
 func _on_vote(suspect: String) -> void:
 	vote_panel.visible = false
-	if suspect == CULPRIT:
-		_play([
-			{"speaker": "Asahi", "text": "...Yui."},
-			{"speaker": "Yui", "text": "..."},
-			{"speaker": "Yui", "text": "He came to my room at night. He kept saying it was okay. I thought he was going to hurt me."},
-			{"speaker": "Yui", "text": "I'm sorry. He didn't deserve it. I just wanted to live."},
-			{"speaker": "Kaito", "text": "Correct. Case closed. Yui Minase has been found guilty."},
-			{"speaker": "Kaito", "text": "Normally an execution would follow. That part isn't built yet, so let's call it a day."},
-			{"speaker": "Asahi", "text": "End of the Case 1 demo. Returning to the main menu."},
-		], _go_menu)
+	if suspect == case_data["culprit"]:
+		_play(case_data["vote_correct"], _go_menu)
 	else:
-		_play([
-			{"speaker": "Kaito", "text": "Wrong. The real culprit walks free. Everyone else... well. You can imagine."},
-			{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."},
-		], _go_menu)
+		_play(case_data["vote_wrong"], _go_menu)
 
 func _go_menu() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().change_scene_to_file.call_deferred("res://scenes/main_menu.tscn")

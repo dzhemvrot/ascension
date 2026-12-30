@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://88cbh1t3ncii"]
+
+[ext_resource type="Script" uid="uid://cnb0oeils8gyq" path="res://scripts/trial.gd" id="1_pew2h"]
+
+[node name="Trial" type="Control" unique_id=55851259]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pew2h")

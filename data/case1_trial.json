@@ -1,0 +1,100 @@
+{
+  "culprit": "Yui",
+  "break_text": "REFUTED!",
+  "break_shout": "That doesn't add up!",
+  "time_up": [
+	{"speaker": "Kaito", "text": "Time's up. Nobody could make up their minds."},
+	{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."}
+  ],
+  "suspects": ["Hiyori", "Ren", "Sora", "Daichi", "Mei", "Yui"],
+
+  "intro": [
+	{"speaker": "Kaito", "text": "Welcome to the class trial. Please sit. Or stand. I don't care."},
+	{"speaker": "Kaito", "text": "Find out who killed Toma. Vote right and only the culprit pays. Vote wrong and everyone else pays."},
+	{"speaker": "Hiyori", "text": "Then let's make sure we get it right."},
+	{"speaker": "Asahi", "text": "When someone says something wrong, I can fire a Truth Bullet at the yellow words."}
+  ],
+
+  "wrong_shot": [
+	{"speaker": "Hiyori", "text": "That doesn't prove anything, Asahi. Think!"}
+  ],
+
+  "game_over": [
+	{"speaker": "Kaito", "text": "You've run out of trust. Nobody believes you anymore."},
+	{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."}
+  ],
+
+  "vote_prompt": [
+	{"speaker": "Kaito", "text": "Time to cast your votes."}
+  ],
+
+  "vote_correct": [
+	{"speaker": "Asahi", "text": "...Yui."},
+	{"speaker": "Yui", "text": "..."},
+	{"speaker": "Yui", "text": "He came to my room at night. He kept saying it was okay. I thought he was going to hurt me."},
+	{"speaker": "Yui", "text": "I'm sorry. He didn't deserve it. I just wanted to live."},
+	{"speaker": "Kaito", "text": "Correct. Case closed. Yui Minase has been found guilty."},
+	{"speaker": "Kaito", "text": "Normally an execution would follow. That part isn't built yet, so let's call it a day."},
+	{"speaker": "Asahi", "text": "End of the Case 1 demo. Returning to the main menu."}
+  ],
+
+  "vote_wrong": [
+	{"speaker": "Kaito", "text": "Wrong. The real culprit walks free. Everyone else... well. You can imagine."},
+	{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."}
+  ],
+
+  "stages": [
+	{
+	  "topic": "How was Toma attacked?",
+	  "statements": [
+		{"speaker": "Hiyori", "text": "It happened in the laundry room, {late at night}."},
+		{"speaker": "Ren", "text": "Obviously a {fight|toma_injuries}. Someone strong {overpowered him}.",
+		  "reply": [
+			{"speaker": "Asahi", "text": "Wait. Toma's injuries don't match that."},
+			{"speaker": "Asahi", "text": "One blow to the head. No bruises on his hands, no defensive wounds. He never fought back."},
+			{"speaker": "Ren", "text": "...Tch. Fine. So it wasn't a brawl."}
+		  ]},
+		{"speaker": "Yuto", "text": "Sounds like a wrestling match to me!"}
+	  ]
+	},
+	{
+	  "topic": "What was the weapon?",
+	  "statements": [
+		{"speaker": "Shiori", "text": "A single blow to the head. We need to find what was used."},
+		{"speaker": "Yuto", "text": "Something heavy from the {kitchen|iron}, surely. Like a big {pan}!",
+		  "reply": [
+			{"speaker": "Asahi", "text": "No. The weapon was in the laundry room. A heavy iron, rinsed and hidden in a basket."},
+			{"speaker": "Asahi", "text": "It still has a dent in the base. The killer grabbed it without planning anything."},
+			{"speaker": "Daichi", "text": "So it wasn't planned? Huh."}
+		  ]},
+		{"speaker": "Daichi", "text": "Fine, a pan. Case closed. Now who has the biggest arms?"}
+	  ]
+	},
+	{
+	  "topic": "Who could have done it?",
+	  "statements": [
+		{"speaker": "Mei", "text": "Toma never fought back. He must have trusted the killer."},
+		{"speaker": "Sora", "text": "So it's someone {strong|washing_machine}. A guy. Nobody else could pull that off.",
+		  "reply": [
+			{"speaker": "Asahi", "text": "Sora, you're wrong. A wash cycle was started at 11:40 PM, and a pink cardigan was inside."},
+			{"speaker": "Asahi", "text": "Small size. It wouldn't fit most of us. The killer was probably small, and washed the blood out."},
+			{"speaker": "Sora", "text": "...Okay, okay. I stand corrected."}
+		  ]},
+		{"speaker": "Hiyori", "text": "That narrows it down to nobody useful."}
+	  ]
+	},
+	{
+	  "topic": "Who did Toma worry about?",
+	  "statements": [
+		{"speaker": "Mei", "text": "Toma was kind to everyone. I can't think of who he'd single out."},
+		{"speaker": "Ren", "text": "His notebook is just rambling. There's {no name|toma_notebook} in it.",
+		  "reply": [
+			{"speaker": "Asahi", "text": "There is. 'Y. hasn't eaten in two days and jumps at every noise.' He was going to check on her that night."},
+			{"speaker": "Mei", "text": "...Y. Someone he was worried about."},
+			{"speaker": "Hiyori", "text": "Who's been jumpy since this game started? Who hasn't been eating?"}
+		  ]},
+		{"speaker": "Hiyori", "text": "Then we have nothing. Great."}
+	  ]
+	}
+  ]
+}
