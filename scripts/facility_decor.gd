@@ -7,17 +7,13 @@ const OPEN_DISTANCE := 3.0
 const TRIM := Color(0.16, 0.2, 0.24)
 
 var host: Node
-var rows: Array
-var cell := 2.0
-var wall_h := 3.0
+var rows: Array = FacilityMap.ROWS
+var cell := FacilityMap.CELL
+var wall_h := FacilityMap.WALL_H
 var sliding: Array = []   # each: {"node": Node3D, "at": Vector3}
 
 func _ready() -> void:
 	host = get_parent()
-	var constants: Dictionary = host.get_script().get_script_constant_map()
-	rows = constants["MAP"]
-	cell = constants["CELL"]
-	wall_h = constants["WALL_H"]
 	_restyle()
 	_find_doorways(true)
 	_find_doorways(false)

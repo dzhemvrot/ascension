@@ -406,8 +406,7 @@ func _turn_page(step: int) -> void:
 
 func _build_map() -> void:
 	var host := get_parent()
-	var constants: Dictionary = host.get_script().get_script_constant_map()
-	var cell_size: float = constants.get("CELL", 2.0)
+	var cell_size := FacilityMap.CELL
 
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
@@ -424,7 +423,7 @@ func _build_map() -> void:
 
 	map_view = MapView.new()
 	map_view.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	map_view.setup(constants.get("MAP", []), host.get("area_names"))
+	map_view.setup(FacilityMap.ROWS, FacilityMap.AREA_NAMES)
 	row.add_child(map_view)
 	map_view.marker = Vector2(host.player.position.x, host.player.position.z) / cell_size
 

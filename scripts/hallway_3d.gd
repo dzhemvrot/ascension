@@ -6,8 +6,9 @@ extends Node3D
 # (GameState.world holds the loaded file.)
 
 # ---------- Settings (change these numbers to tweak the game) ----------
-const CELL := 2.0               # size of one map square, in meters
-const WALL_H := 3.0             # wall height, in meters
+const CELL := FacilityMap.CELL
+const WALL_H := FacilityMap.WALL_H
+const MAP := FacilityMap.ROWS
 const MOVE_SPEED := 5.0
 const SPRINT_SPEED := 8.0
 const INTERACT_DISTANCE := 3.5
@@ -20,52 +21,6 @@ var room: CanvasLayer
 # What should happen when a dialogue box closes
 const AFTER_BODY_FOUND := "body_found"
 const AFTER_START_TRIAL := "start_trial"
-
-# ---------- THE MAP ----------
-# Every row must have exactly 33 characters.
-# #=wall  .=corridor/door gap  D=dorm  K=kitchen  W=warehouse
-# H=dining hall  G=garden  T=trial waiting room  E=elevator
-# L=laundry  S=stairs
-const MAP := [
-	"#################################",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#D###D###D###D###D###D###D###D###",
-	"#...............................#",
-	"#...............................#",
-	"#D###D###D###D###D###D###D###...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#############################...#",
-	"#WWW#KKKKKKKKHHHHHHHHHHHHHHH#...#",
-	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...#",
-	"#WWW#KKKKKKK#HHHHHHHHHHHHHHHH...#",
-	"#WWW#########HHHHHHHHHHHHHHHH...#",
-	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#",
-	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
-	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
-	"#W#########################H#...#",
-	"#...TTTTTTTT#GGGGGGGGGGGGGGG#...#",
-	"#...#TTTTTTT#GGGGGGGGGGGGGGG#...#",
-	"#...#########GGGGGGGGGGGGGGGG...#",
-	"#.........SS#GGGGGGGGGGGGGGG#...#",
-	"#...........#GGGGGGGGGGGGGGG#...#",
-	"#...#########GGGGGGGGGGGGGGG#...#",
-	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
-	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
-	"#...#######L#################...#",
-	"#...............................#",
-	"#...............................#",
-	"#################################",
-]
-
-# Name shown in the top-left corner for each floor type
-var area_names := {
-	".": "Corridor", "D": "Dormitory", "K": "Kitchen", "W": "Warehouse",
-	"H": "Dining Hall", "G": "Garden", "T": "Mysterious Room", "L": "Laundry Room", "S": "Stairs",
-}
 
 # Floor color for each floor type
 var floor_colors := {
@@ -429,7 +384,7 @@ func _update_location() -> void:
 	var line: String = MAP[row]
 	if col < 0 or col >= line.length():
 		return
-	var area: String = area_names.get(line[col], "")
+	var area: String = FacilityMap.AREA_NAMES.get(line[col], "")
 	location_label.text = "Location: " + area
 	if GameState.body_found:
 		location_label.text += "     [INVESTIGATION]"

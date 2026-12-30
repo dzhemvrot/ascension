@@ -275,7 +275,7 @@ func _build_map() -> void:
 		grid.add_child(tile)
 
 	var host := get_parent()
-	var cell_size: float = host.get_script().get_script_constant_map().get("CELL", 2.0)
+	var cell_size := FacilityMap.CELL
 	map_view.picked.connect(func(index: int):
 		title.text = map_view.regions[index]["name"]
 		for tile in tiles.values():

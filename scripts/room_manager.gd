@@ -10,8 +10,8 @@ const ROOM_TILES := {
 }
 
 var host            # the hallway
-var map: Array
-var cell := 2.0
+var map: Array = FacilityMap.ROWS
+var cell := FacilityMap.CELL
 var current := ""
 var history: Array = []   # rooms walked through, so Q goes back one
 var hall_pos: Vector3
