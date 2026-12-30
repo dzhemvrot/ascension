@@ -18,7 +18,9 @@ func load_dialogue(path: String) -> void:
 var current_line: Dictionary = {}
 
 func next_line() -> void:
-	# ...existing check...
+	if index >= lines.size():
+		dialogue_finished.emit()
+		return
 	var line = lines[index]
 	current_line = line
 	index += 1
