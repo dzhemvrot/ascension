@@ -396,7 +396,51 @@ In a Trial, the students must discuss among themselves who the killer is. The ga
 
 Occasionally, the player must answer a multiple-choice question and present a shred of evidence to progress through the Trial. The player's "Influence" among the other students is represented by hearts, which are reduced whenever the player makes errors in shooting contradictions or presenting evidence and are slightly replenished once the player does otherwise. The game ends if the player loses all their "Influence" or runs out of time during a segment. At the end of a trial, the game ranks the player's performance.
 
-When the player completes a chapter, a screen with outlines of every participant's silhouette appears. Text at the top of the screen displays "Surviving Subjects"; though moments later, the casualties' sprite colours change to show their status change from alive to deceased as the number on the bottom changes accordingly to the number of surviving people.  
+When the player completes a chapter, a screen with outlines of every participant's silhouette appears. Text at the top of the screen displays "Surviving Subjects"; though moments later, the casualties' sprite colours change to show their status change from alive to deceased as the number on the bottom changes accordingly to the number of surviving people.
+
+## Visuals
+
+### Nonstop Debate
+
+**A Nonstop Debate** is visually presented as a fast-paced, circular courtroom argument where 3D camera pans track 2D character cutouts while stylized dialogue text flies across the screen.
+
+* Courtroom Staging. Characters appear as flat, "pop-up book" style 2D sprites standing behind podiums arranged in a circle around the courtroom. As each person speaks, the first-person camera rapidly pans, zooms, or tilts toward their podium.  
+* Dynamic Floating Text. Spoken dialogue does not sit in a traditional bottom text box; instead, large, stylized typography floats, slides, rotates across the screen in real time to match the speaker's tone and emotion.  
+* Color-Coded Weak Points. Most dialogue appears in white, while targetable "weak points" stand out in bright yellow or orange (for contradictions) or blue (for agreement points).  
+* Crosshair and White Noise. The player controls a targeting reticle on screen to aim at weak points.  
+* Revolver HUD. The user interface features a rotating Truth Bullet cylinder (resembling a revolver chamber) in the corner of the screen that displays loaded evidence, alongside an "Influence" gauge (health bar) and a countdown timer.  
+* Break Cut-In. Firing the correct Truth Bullet triggers a dramatic "Break\!" animation, shattering the screen text and cutting to a dynamic manga-style splash screen of the protagonist shouting "No, that's wrong\!"
+
+### Rebuttal Showdown
+
+**Rebuttal Showdown** is a fast-paced, swordplay-themed one-on-one debate minigame that visualizes verbal arguments as physical clashes.
+
+**Screen Layout & Character Staging**
+
+* Duelist framing. The screen splits focus between the protagonist on one side and a single opposing student on the other, set against a stylized, dynamic backdrop rather than the standard courtroom view.  
+* Animated sprites. Opponents use dedicated, dynamic sprite animations that shift as the debate intensifies, paired with sharp visual effects and close-up cut-ins when lines clash.  
+* Push-and-pull momentum. As statements are successfully cut or ignored, the visual framing shifts back and forth to show who currently holds the advantage in the argument.
+
+**Typography & Combat Visuals**
+
+* Directional text blocks. Opponent statements fly onto the screen in bold, stylized fonts (such as the series' signature Benjamin typeface), oriented either horizontally or vertically.  
+* Slashing effects. Cutting an argument triggers sharp, glowing sword-slash animations across the screen—requiring vertical or diagonal cuts against horizontal text, and horizontal cuts against vertical text.  
+* Highlighted weak points. Critical contradictions appear as distinct highlighted text that cannot be destroyed with regular slashes and must be struck with the Truth Blade.  
+* Decisive finisher. Landing the Truth Blade triggers a dramatic screen-shattering cut-in accompanied by the protagonist's signature line, "Allow me to cut through those words\!".
+
+**HUD & Interface Elements**
+
+* Slash counter. A counter in the bottom-right corner displays the remaining number of cuts available for the current round.  
+* Truth Blade indicator. An on-screen UI element displays the currently equipped Truth Blade (the minigame's equivalent of Truth Bullets) ready to be deployed against weak points.
+
+### Hangman’s Gambit
+
+**Hangman’s Gambit** is a Trial minigame where the screen represents the protagonist's mind as they piece together a keyword from floating letters. 
+
+* Setting & Silhouette: The backdrop features a swirling, starry purple-and-blue cosmic vortex with a dark silhouette of MC standing centered in the foreground.  
+* Floating Targets: Letters sit inside glowing orange-and-red circular orbs that drift across the screen, targeted by a circular reticle.  
+* HUD Layout: Rectangular answer boxes with cyan question marks sit in the bottom-left corner, a "Letters Left" counter occupies the top-left, and the trial timer and Influence gauge sit at the top-right.
+
 The first thing I noticed was the ceiling. It was white.  
 Not that there was anything particularly interesting about that. It was just a ceiling. Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't quite identify.  
 I stared at it for a while.
