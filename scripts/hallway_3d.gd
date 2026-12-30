@@ -344,6 +344,12 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 	sprite.position = pos
 	add_child(sprite)
 
+	var art := Assets.sprite(char_name)
+	if art:
+		sprite.texture = art
+		sprite.pixel_size = 2.0 / art.get_height()
+		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+
 	var name_label := Label3D.new()
 	name_label.text = char_name
 	name_label.font_size = 64

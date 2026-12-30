@@ -215,9 +215,12 @@ func _face(who: String) -> Texture2D:
 	var data = JSON.parse_string(FileAccess.get_file_as_string("res://data/participants.json"))
 	if data is Array:
 		for person in data:
-			var art: String = person.get("portrait", "")
-			if who in str(person["name"]).split(" ") and art != "" and ResourceLoader.exists(art):
-				return load(art)
+			var art := Assets.sprite(who)
+			if art:
+				var crop := AtlasTexture.new()
+				crop.atlas = art
+				crop.region = Rect2(0, 0, art.get_width(), art.get_height() * 0.28)
+				return crop
 	var full := _make_cutout(who).get_image()
 	return ImageTexture.create_from_image(full.get_region(Rect2i(30, 0, 140, 170)))
 

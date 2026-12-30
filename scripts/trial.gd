@@ -470,6 +470,9 @@ func _speaker_color(who: String) -> Color:
 
 # Flat placeholder cutout made in code (swap for real art later)
 func _make_cutout(who: String) -> ImageTexture:
+	var art := Assets.sprite(who)
+	if art:
+		return art
 	var col := _speaker_color(who)
 	var img := Image.create(200, 400, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
@@ -590,7 +593,8 @@ func _build_member(parent: Node, who: String, a: float, elevated: bool, dead: bo
 	pod.add_child(name_plate)
 
 	var sprite := Sprite3D.new()
-	sprite.pixel_size = 0.006
+	sprite.pixel_size = 2.4 / sprite.texture.get_height()   # after sprite.texture is set (non-dead branch)
+	sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS # avoids see-through sorting glitches
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.shaded = false
 	if dead:
@@ -599,10 +603,20 @@ func _build_member(parent: Node, who: String, a: float, elevated: bool, dead: bo
 		sprite.position = dir * (r - 1.0) + Vector3(0, 1.0 + 0.85, 0)
 	else:
 		sprite.texture = _make_cutout(who)
+		if Assets.sprite(who):
+			sprite.pixel_size = 2.4 / sprite.texture.get_height()
+			sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 		sprite.position = base + Vector3(0, lift + 1.2, 0)
 	parent.add_child(sprite)
 
 	members[who] = {"angle": a, "sprite": sprite, "pitch": 0.12 if elevated else -0.02, "dead": dead}
+
+func _set_emotion(who: String, emotion: String) -> void:
+	if not members.has(who) or members[who]["dead"]:
+		return
+	var art := Assets.sprite(who, emotion)
+	if art:
+		members[who]["sprite"].texture = art
 
 # Swings the camera toward whoever is speaking (Asahi included)
 func _focus_speaker(who: String, close: bool) -> void:
@@ -874,6 +888,7 @@ func _next_line() -> void:
 	text_label.add_theme_color_override("font_color", THOUGHT_COLOR if is_thought else Color.WHITE)
 	if is_thought:
 		_focus_speaker("Asahi", true)
+		_set_emotion("Asahi" if is_thought else line["speaker"], line.get("emotion", "idle"))
 	else:
 		_focus_speaker(line["speaker"], false)
 	_start_typing(line["text"])
@@ -970,6 +985,7 @@ func _spawn_statement() -> void:
 	var count: int = stages[stage_index]["statements"].size()
 	_set_progress(_stage_progress(0.9 * float(statement_index) / float(count)))
 	_focus_speaker(speaker, true)
+	_set_emotion(speaker, s.get("emotion", "idle"))
 	_maybe_glance(speaker)
 
 	var tone_name: String = s.get("tone", _auto_tone(s["text"]))

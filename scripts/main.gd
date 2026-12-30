@@ -6,6 +6,7 @@ extends Control
 
 var portrait: ColorRect
 var portrait_label: Label
+var portrait_pic: TextureRect
 
 # Typing speed: seconds per letter. Smaller = faster.
 const SECONDS_PER_CHARACTER := 0.03
@@ -97,6 +98,14 @@ func _build_layout() -> void:
 	portrait_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	portrait_label.add_theme_font_size_override("font_size", 32)
 	portrait.add_child(portrait_label)
+	
+	# in _build_layout(), after creating portrait_label:
+	portrait_pic = TextureRect.new()
+	portrait_pic.set_anchors_preset(Control.PRESET_FULL_RECT)
+	portrait_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait_pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.add_child(portrait_pic)
 
 	# Dark box behind the text
 	var box := Panel.new()
@@ -125,6 +134,10 @@ func _on_line_shown(speaker, text):
 	if speaker == "Asahi":
 		portrait.visible = false
 	else:
+		var art := Assets.sprite(speaker, DialogueManager.current_line.get("emotion", "idle"))
+		portrait_pic.texture = art
+		portrait.color = Color.TRANSPARENT if art else speaker_colors.get(speaker, Color(0.3, 0.5, 0.6))
+		portrait_label.text = "" if art else speaker
 		portrait.visible = true
 		portrait.color = speaker_colors.get(speaker, Color(0.3, 0.5, 0.6))
 		portrait_label.text = speaker

@@ -15,10 +15,13 @@ func load_dialogue(path: String) -> void:
 	lines = data["lines"]
 	index = 0
 
+var current_line: Dictionary = {}
+
 func next_line() -> void:
-	if index >= lines.size():
-		dialogue_finished.emit()
-		return
+	# ...existing check...
 	var line = lines[index]
+	current_line = line
 	index += 1
 	line_shown.emit(line["speaker"], line["text"])
+	
+	

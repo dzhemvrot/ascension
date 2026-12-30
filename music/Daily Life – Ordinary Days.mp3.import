@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://rkbhk1wk45g1"
+path="res://.godot/imported/Daily Life – Ordinary Days.mp3-4ebfeb14f54000ba9a79f8c9666cbbdc.mp3str"
+
+[deps]
+
+source_file="res://music/Daily Life – Ordinary Days.mp3"
+dest_files=["res://.godot/imported/Daily Life – Ordinary Days.mp3-4ebfeb14f54000ba9a79f8c9666cbbdc.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,6 +1,7 @@
 extends Control
 
 func _ready() -> void:
+	Music.play("res://music/Daily Life – Ordinary Days.mp3")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_build_menu()
 

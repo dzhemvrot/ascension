@@ -473,6 +473,7 @@ func _toggle() -> void:
 	panel.visible = opening
 	get_tree().paused = opening
 	if opening:
+		Music.player.volume_db = -14.0 if opening else -6.0
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		buttons[current].grab_focus()
 		_show_page(current)
