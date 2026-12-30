@@ -550,26 +550,26 @@ func _build_dialogue_ui() -> void:
 	dialogue_box.anchor_right = 1.0
 	dialogue_box.anchor_top = 1.0
 	dialogue_box.anchor_bottom = 1.0
-	dialogue_box.offset_left = 40
-	dialogue_box.offset_right = -40
-	dialogue_box.offset_top = -240
-	dialogue_box.offset_bottom = -20
+	dialogue_box.offset_left = 60
+	dialogue_box.offset_right = -60
+	dialogue_box.offset_top = -165
+	dialogue_box.offset_bottom = -16
 	dialogue_box.visible = false
 	layer.add_child(dialogue_box)
 
 	dlg_speaker = Label.new()
-	dlg_speaker.position = Vector2(30, 15)
-	dlg_speaker.add_theme_font_size_override("font_size", 30)
+	dlg_speaker.position = Vector2(22, 10)
+	dlg_speaker.add_theme_font_size_override("font_size", 22)
 	dialogue_box.add_child(dlg_speaker)
 
 	dlg_text = Label.new()
 	dlg_text.anchor_right = 1.0
 	dlg_text.anchor_bottom = 1.0
-	dlg_text.offset_left = 30
-	dlg_text.offset_right = -30
-	dlg_text.offset_top = 65
-	dlg_text.offset_bottom = -15
-	dlg_text.add_theme_font_size_override("font_size", 26)
+	dlg_text.offset_left = 22
+	dlg_text.offset_right = -22
+	dlg_text.offset_top = 46
+	dlg_text.offset_bottom = -10
+	dlg_text.add_theme_font_size_override("font_size", 20)
 	dlg_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dialogue_box.add_child(dlg_text)
 

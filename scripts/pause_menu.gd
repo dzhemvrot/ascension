@@ -152,6 +152,7 @@ var selected := 0
 var profile_open := false
 var profile_page := 0
 var map_view: MapView
+var mouse_before := Input.MOUSE_MODE_CAPTURED
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -472,13 +473,14 @@ func _toggle() -> void:
 	var opening := not panel.visible
 	panel.visible = opening
 	get_tree().paused = opening
+	Music.player.volume_db = -14.0 if opening else -6.0
 	if opening:
-		Music.player.volume_db = -14.0 if opening else -6.0
+		mouse_before = Input.mouse_mode
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		buttons[current].grab_focus()
 		_show_page(current)
 	else:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		Input.mouse_mode = mouse_before
 
 func _on_main_menu() -> void:
 	get_tree().paused = false

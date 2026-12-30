@@ -183,14 +183,15 @@
 	  {
 		"name": "Kaito",
 		"color": "#3373bf",
+		"art": "res://sprites/kaito/idle.png",
 		"pos": [
 		  0.6,
-		  0.95,
+		  1.2,
 		  -2.6
 		],
 		"size": [
-		  0.9,
-		  1.9
+		  1.8,
+		  2.4
 		],
 		"use": "Kaito"
 	  },

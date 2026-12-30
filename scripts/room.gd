@@ -60,18 +60,18 @@ class Reticle extends Control:
 	func _draw() -> void:
 		var shade := Color(0, 0, 0, 0.8)
 		var color := accent if hot else accent.lerp(Color.WHITE, 0.55)
-		var r := 27.0 if hot else 22.0
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 40, shade, 9.0)
-		draw_arc(Vector2.ZERO, r, 0.0, TAU, 40, color, 5.0)
-		var a := r * 0.6
+		var r := 14.0 if hot else 11.0
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 32, shade, 5.0, true)
+		draw_arc(Vector2.ZERO, r, 0.0, TAU, 32, color, 3.0, true)
+		var a := r * 0.55
 		for pair in [[Vector2(-a, 0), Vector2(a, 0)], [Vector2(0, -a), Vector2(0, a)]]:
-			draw_line(pair[0], pair[1], shade, 11.0)
-			draw_line(pair[0], pair[1], color, 6.0)
+			draw_line(pair[0], pair[1], shade, 5.0)
+			draw_line(pair[0], pair[1], color, 3.0)
 		if icon != "":
 			_draw_bubble()
 
 	func _draw_bubble() -> void:
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2(-1.0 if flip else 1.0, 1.0))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(-0.5 if flip else 0.5, 0.5))
 		var dark := Color(0.1, 0.1, 0.09)
 		var c := Vector2(94, 0)
 		# Tail pointing at the reticle, then the round bubble
@@ -113,93 +113,56 @@ class Hud extends Control:
 	var can_down := true
 	var push := Vector2.ZERO
 	var yaw_radians := 0.0
-	var talking := false      # dialogue is open: only the top HUD stays
+	var talking := false
 	var font: Font
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var f := SystemFont.new()
 		f.font_names = PackedStringArray(["Segoe UI", "Arial", "Helvetica", "sans-serif"])
-		f.font_weight = 800
+		f.font_weight = 700
 		font = f
 
-	func _text(pos: Vector2, text: String, font_size: int, color: Color,
-			align := HORIZONTAL_ALIGNMENT_LEFT, width := -1.0) -> void:
-		draw_string(font, pos, text, align, width, font_size, color)
+	func _text(pos: Vector2, text: String, font_size: int, color := Color.WHITE) -> void:
+		draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 4, Color(0, 0, 0, 0.7))
+		draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 	func _arrow(center: Vector2, dir: Vector2, active: bool, pushing: bool) -> void:
-		var alpha := 0.14 if not active else (0.95 if pushing else 0.6)
-		var tip := center + dir * 24.0
-		var base := center - dir * 14.0
-		var side := Vector2(-dir.y, dir.x) * 28.0
-		var pts := PackedVector2Array([tip, base + side, base - side])
-		draw_colored_polygon(pts, Color(1, 1, 1, alpha))
-		draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color(0.1, 0.1, 0.1, alpha), 2.0)
+		if not active:
+			return
+		var side := dir.orthogonal() * 10.0
+		var back := center - dir * 7.0
+		draw_polyline(PackedVector2Array([back + side, center, back - side]),
+			Color(1, 1, 1, 0.9 if pushing else 0.35), 3.0, true)
 
 	func _draw() -> void:
 		var w := size.x
 		var h := size.y
-		var dark := Color(0.08, 0.08, 0.09, 0.92)
-		var ink := Color(0.08, 0.08, 0.04)
+		var dark := Color(0.08, 0.08, 0.09, 0.8)
 
-		# Top-left corner with the room name running along the slant
-		draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(340, 0), Vector2(0, 340)]), accent)
-		draw_line(Vector2(340, 0), Vector2(0, 340), accent.darkened(0.35), 3.0)
-		draw_set_transform(Vector2(34, 250), -PI / 4.0, Vector2.ONE)
-		_text(Vector2.ZERO, room_name.to_upper(), 26, ink)
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		# Top-left tag: room, then chapter and evidence
+		var sub := "%s    Evidence %d" % [chapter_text.capitalize(), evidence_count]
+		var tag_w := maxf(font.get_string_size(room_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x,
+			font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x) + 30.0
+		draw_rect(Rect2(16, 16, tag_w, 54), dark)
+		draw_rect(Rect2(16, 16, 5, 54), accent)
+		_text(Vector2(32, 41), room_name, 22)
+		_text(Vector2(32, 61), sub, 15, accent)
 
-		# Top-right info panel: chapter / room / evidence
-		var x1 := w - 140.0
-		var x0 := x1 - 400.0
-		var rows := [
-			[28.0, 44.0, Color(0.9, 0.88, 0.75), chapter_text, ink],
-			[72.0, 44.0, accent, room_name.to_upper(), ink],
-			[116.0, 40.0, dark, "EVIDENCE    %d" % evidence_count, Color.WHITE],
-		]
-		for row in rows:
-			var y: float = row[0]
-			var rh: float = row[1]
-			draw_colored_polygon(PackedVector2Array([
-				Vector2(x0 + 24.0, y), Vector2(x1, y), Vector2(x1, y + rh), Vector2(x0, y + rh)]), row[2])
-			_text(Vector2(x0, y + rh - 11.0), row[3], 26, row[4], HORIZONTAL_ALIGNMENT_RIGHT, x1 - x0 - 30.0)
-
-		# Radar: the needle shows where you are looking
-		var c := Vector2(w - 80.0, 82.0)
-		draw_circle(c, 82.0, Color(0.06, 0.06, 0.07, 0.95))
-		draw_arc(c, 76.0, 0.0, TAU, 48, accent, 12.0)
-		draw_arc(c, 44.0, 0.0, TAU, 32, accent.darkened(0.45), 2.0)
-		var look := Vector2(-sin(yaw_radians), -cos(yaw_radians))
-		draw_line(c, c + look * 56.0, accent, 4.0)
-		draw_circle(c, 6.0, accent)
-
-		# The dialogue box covers the bottom of the screen, so nothing else is drawn there
 		if talking:
 			return
 
-		# Arrows: bright where you can still turn, faint at the limit
-		_arrow(Vector2(w / 2.0, 78.0), Vector2.UP, can_up, push.y < -0.05)
-		_arrow(Vector2(w / 2.0, h - 66.0), Vector2.DOWN, can_down, push.y > 0.05)
-		_arrow(Vector2(80.0, h / 2.0), Vector2.LEFT, can_left, push.x < -0.05)
-		_arrow(Vector2(w - 80.0, h / 2.0), Vector2.RIGHT, can_right, push.x > 0.05)
+		_arrow(Vector2(w / 2.0, 16.0), Vector2.UP, can_up, push.y < -0.05)
+		_arrow(Vector2(w / 2.0, h - 16.0), Vector2.DOWN, can_down, push.y > 0.05)
+		_arrow(Vector2(16.0, h / 2.0), Vector2.LEFT, can_left, push.x < -0.05)
+		_arrow(Vector2(w - 16.0, h / 2.0), Vector2.RIGHT, can_right, push.x > 0.05)
 
-		# Name of whatever is under the reticle
 		if hover_name != "":
-			var bar := Rect2(w * 0.2, h - 190.0, w * 0.6, 80.0)
-			draw_rect(bar, Color(0.14, 0.14, 0.16, 0.94))
-			draw_rect(bar, Color(0.55, 0.55, 0.58, 0.9), false, 3.0)
-			_text(Vector2(bar.position.x, bar.position.y + 55.0), hover_name, 40, Color.WHITE,
-				HORIZONTAL_ALIGNMENT_CENTER, bar.size.x)
-
-		# Help corner (bottom-left)
-		draw_colored_polygon(PackedVector2Array([
-			Vector2(0, h - 82.0), Vector2(300, h - 82.0), Vector2(390, h), Vector2(0, h)]), accent)
-		_text(Vector2(56, h - 26.0), "HELP", 36, ink)
-		draw_rect(Rect2(214, h - 74.0, 64, 50), dark)
-		_text(Vector2(214, h - 40.0), "Esc", 22, Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER, 64.0)
-		draw_string_outline(font, Vector2(20, h - 98.0), "Q / right click: leave", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 3, Color.BLACK)
-		_text(Vector2(20, h - 98.0), "Q / right click: leave", 20, Color.WHITE)
-
+			var name_w := font.get_string_size(hover_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+			var bar := Rect2((w - name_w) / 2.0 - 18.0, h - 76.0, name_w + 36.0, 36.0)
+			draw_rect(bar, dark)
+			draw_rect(Rect2(bar.position.x, bar.end.y - 3.0, bar.size.x, 3.0), accent)
+			_text(bar.position + Vector2(18, 25), hover_name, 22)
 
 func _ready() -> void:
 	layer = 2
