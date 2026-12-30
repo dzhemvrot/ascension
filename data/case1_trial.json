@@ -1,7 +1,7 @@
 {
   "culprit": "Yui",
   "break_text": "REFUTED!",
-  "break_shout": "That doesn't add up!",
+  "break_shout": "No, that's wrong!",
   "time_up": [
 	{"speaker": "Kaito", "text": "Time's up. Nobody could make up their minds."},
 	{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."}
@@ -61,12 +61,13 @@
 	  "topic": "What was the weapon?",
 	  "statements": [
 		{"speaker": "Shiori", "text": "A single blow to the head. We need to find what was used."},
-		{"speaker": "Yuto", "text": "Something heavy from the {kitchen|iron}, surely. Like a big {pan}!",
+		{"speaker": "Yuto", "text": "Something heavy from the {kitchen|iron}, surely!",
 		  "reply": [
 			{"speaker": "Asahi", "text": "No. The weapon was in the laundry room. A heavy iron, rinsed and hidden in a basket."},
 			{"speaker": "Asahi", "text": "It still has a dent in the base. The killer grabbed it without planning anything."},
 			{"speaker": "Daichi", "text": "So it wasn't planned? Huh."}
 		  ]},
+		{"speaker": "Haruki", "text": "Something like a {pan}, you mean?"}
 		{"speaker": "Daichi", "text": "Fine, a pan. Case closed. Now who has the biggest arms?"}
 	  ]
 	},
