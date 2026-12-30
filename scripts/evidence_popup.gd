@@ -6,7 +6,7 @@ extends CanvasLayer
 
 const YELLOW := Color(1.0, 0.86, 0.15)
 const INK := Color(0.12, 0.09, 0.02)
-const HOLD_SECONDS := 2.0     # how long the banner stays locked in the middle
+const HOLD_SECONDS := 0.5     # how long the banner stays locked in the middle
 const NAME_COLOR := "#f0a020" # orange: important information
 const INFO_COLOR := "#6dff5a" # green: out-of-character information
 
