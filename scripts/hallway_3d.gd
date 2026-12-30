@@ -329,7 +329,7 @@ func _build_ui() -> void:
 	layer.add_child(crosshair)
 
 	var hint := Label.new()
-	hint.text = "Look: mouse    Walk: WASD    Sprint: Shift    Interact: E    Pause: Esc"
+	hint.text = ""
 	hint.position = Vector2(20, 20)
 	layer.add_child(hint)
 
