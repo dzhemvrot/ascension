@@ -10,6 +10,8 @@ const INTERACT_DISTANCE := 3.5
 const LOOK_TOLERANCE := 0.6
 const MOUSE_SENSITIVITY := 0.003
 const SECONDS_PER_CHARACTER := 0.03
+const Room := preload("res://scripts/room.gd")
+var room: CanvasLayer
 
 # ---------- THE MAP ----------
 # Every row must have exactly 33 characters.
@@ -225,11 +227,7 @@ func _add_dorm_plate(number: int, door_col: int, door_row: int, faces_south: boo
 		"text": text,
 	})
 	if number == 15:
-		interactables.back()["evidence"] = {
-			"id": "room_card",
-			"title": "Room Card",
-			"description": "A small card with my name and the number 15. It was lying on the desk in my room.",
-		}
+		interactables.back()["room"] = "room_15"
 
 func _build_body() -> void:
 	var pos := _cell_pos(7.5, 26.5)
@@ -416,7 +414,7 @@ func _build_ui() -> void:
 # ---------- Every frame ----------
 
 func _physics_process(_delta):
-	if in_dialogue:
+	if in_dialogue or room:
 		player.velocity = Vector3.ZERO
 		return
 
@@ -495,6 +493,10 @@ func _input(event):
 				_finish_typing()
 			else:
 				DialogueManager.next_line()
+		get_viewport().set_input_as_handled()
+		return
+
+	if room:
 		return
 
 	# Mouse looking
@@ -511,6 +513,10 @@ func _input(event):
 		# E interacts
 		if event.physical_keycode == KEY_E and near_index != -1:
 			var item = interactables[near_index]
+			if item.has("room"):
+				get_viewport().set_input_as_handled()
+				_enter_room(item["room"])
+				return
 			if item["name"] == "Kaito":
 				_talk_to_kaito()
 				return
@@ -530,6 +536,7 @@ func _input(event):
 func _build_dialogue_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
+	layer.layer = 3
 
 	dialogue_box = Panel.new()
 	dialogue_box.anchor_left = 0.0
@@ -609,3 +616,27 @@ func _on_dialogue_finished() -> void:
 	in_dialogue = false
 	dialogue_box.visible = false
 	near_index = -1
+
+
+func _enter_room(id: String) -> void:
+	room = Room.new()
+	room.room_id = id
+	room.inspected.connect(_on_room_inspected)
+	room.exit_requested.connect(_exit_room)
+	add_child(room)
+	prompt_label.text = ""
+
+func _exit_room() -> void:
+	room.queue_free()
+	room = null
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _on_room_inspected(spot: Dictionary) -> void:
+	var lines: Array = spot.get("lines", []).duplicate()
+	if spot.has("evidence"):
+		var ev: Dictionary = spot["evidence"]
+		if not GameState.has_evidence(ev["id"]):
+			GameState.add_evidence(ev["id"], ev["title"], ev["description"])
+			lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
+	if not lines.is_empty():
+		_start_dialogue(lines)

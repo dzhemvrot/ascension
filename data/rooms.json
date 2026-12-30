@@ -1,0 +1,25 @@
+{
+  "room_15": {
+	"name": "Room 15",
+	"background": "",
+	"hotspots": [
+	  {"name": "Bed", "rect": [0.04, 0.55, 0.30, 0.30], "color": "#8d9bb5",
+	   "lines": [{"speaker": "Asahi", "text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."}]},
+	  {"name": "Clock", "rect": [0.35, 0.56, 0.10, 0.09], "color": "#333840",
+	   "lines": [{"speaker": "Asahi", "text": "8:42. No date. No indication of whether it's morning or evening."}]},
+	  {"name": "Desk", "rect": [0.48, 0.60, 0.24, 0.20], "color": "#7a5a3a",
+	   "lines": [{"speaker": "Asahi", "text": "It's completely empty apart from a small lamp and a rectangular piece of paper."}]},
+	  {"name": "Card", "rect": [0.56, 0.55, 0.08, 0.05], "color": "#e8e2cf",
+	   "lines": [
+		 {"speaker": "Asahi", "text": "A simple card, with my name and a number printed in the center. 15."},
+		 {"speaker": "Asahi", "text": "...Fifteen?"}
+	   ],
+	   "evidence": {"id": "room_card", "title": "Room Card", "description": "A small card with my name and the number 15. It was lying on the desk in my room."}},
+	  {"name": "Wardrobe", "rect": [0.75, 0.22, 0.14, 0.55], "color": "#5e4630",
+	   "lines": [{"speaker": "Asahi", "text": "They look like my usual clothes, although I can't remember packing any of them."}]},
+	  {"name": "Mirror", "rect": [0.36, 0.22, 0.10, 0.25], "color": "#a9c7cf",
+	   "lines": [{"speaker": "Asahi", "text": "My hair is a mess. I look tired, too... not that I can blame myself."}]},
+	  {"name": "Door", "rect": [0.90, 0.20, 0.09, 0.62], "color": "#8b5a33", "exit": true}
+	]
+  }
+}

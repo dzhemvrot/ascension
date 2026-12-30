@@ -358,15 +358,15 @@ Textbox has a nameplate (toggleable on and off) and the textbox itself. All of t
 
 ### Modes
 
-The main map is in 3D, while the locations are 2D CGs. The player is able to walk around the hallway and choose a door that they'd like to go in. If the location is accessible, they walk in and 2D regime kicks in.
+The main map is in 3D, while the locations are 2.5D. The player is able to walk around the hallway and choose a door that they'd like to go in. If the location is accessible, they walk in and 2.5D regime kicks in. Moving between areas through the facility uses first-person 3D navigation, whereas room interiors shift into that more fixed, inspectable framing.
 
 #### 3D
 
 The player is able to walk in any direction, sprint with Shift, look with mouse and interact with interactable objects using E or LMB. After interacting, the textbox appears, with thoughts or speech regarding the object.
 
-#### 2D
+#### 2.5D
 
-The player can explore the school grounds in a first-person perspective, moving a crosshair cursor to converse with other characters and interact with various objects.
+Once you step inside a room, you're generally looking at a panoramic view. The player can explore the school grounds in a first-person perspective, moving a crosshair cursor to converse with other characters and interact with various objects. You can rotate the camera around rooms and move through the school's main floors as connected 3D spaces rather than flipping through purely static visual-novel paintings. Characters, many props, and evidence markers behave like stylized 2D cutouts inside that 3D space. Restricted pan/tilt camera control—you sweep or tilt angles to scan the room and move a crosshair cursor to talk to characters or inspect clues.
 
 ### Chapters
 
