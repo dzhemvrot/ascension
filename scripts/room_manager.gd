@@ -1,7 +1,6 @@
 extends Node
 
-# Walking into any non-hallway area opens its 2.5D room.
-# Room-to-room doors and exits use the hallway transition effect.
+# Clickable hallway doors and room exits use the hallway transition effect.
 
 const Room := preload("res://scripts/room.gd")
 const ROOM_TILES := {
@@ -10,8 +9,6 @@ const ROOM_TILES := {
 }
 
 var host            # the hallway
-var map: Array = FacilityMap.ROWS
-var cell := FacilityMap.CELL
 var current := ""
 var history: Array = []   # rooms walked through, so Q goes back one
 var hall_pos: Vector3
@@ -19,26 +16,34 @@ var hall_yaw := -PI / 2.0
 
 func _ready() -> void:
 	host = get_parent()
-	var constants: Dictionary = host.get_script().get_script_constant_map()
-	map = constants["MAP"]
-	cell = constants["CELL"]
 	# Fallback for the start of the game, when you begin inside the dining hall
 	hall_pos = host._cell_pos(29.5, 15.0) + Vector3(0, 0.95, 0)
 
-func _physics_process(_delta: float) -> void:
-	if host.room or host.in_dialogue or host.busy:
+func register_hall_door(at: Vector3, first_axis: Vector3, first_tile: String, second_tile: String) -> void:
+	var first_room := str(ROOM_TILES.get(first_tile, ""))
+	var second_room := str(ROOM_TILES.get(second_tile, ""))
+	if first_room.is_empty() and second_room.is_empty():
 		return
-	var col := int(floor(host.player.position.x / cell))
-	var row := int(floor(host.player.position.z / cell))
-	if row < 0 or row >= map.size() or col < 0 or col >= map[row].length():
-		return
-	var tile: String = map[row][col]
-	if ROOM_TILES.has(tile):
-		history.clear()
-		host.fx.travel(host.camera, _open.bind(ROOM_TILES[tile]))
-	else:
-		hall_pos = host.player.position
-		hall_yaw = host.player.rotation.y + PI   # face away from the door on return
+	var room_name := second_room if first_room.is_empty() else first_room
+	host.interactables.append({
+		"pos": at,
+		"name": room_name.replace("_", " ").capitalize() + " Door",
+		"text": "",
+		"door_axis": first_axis,
+		"room_sides": [first_room, second_room],
+	})
+
+func room_for_door(item: Dictionary) -> String:
+	var sides: Array = item["room_sides"]
+	var axis: Vector3 = item["door_axis"]
+	var on_first_side := (host.player.global_position - item["pos"]).dot(axis) > 0.0
+	return str(sides[1] if on_first_side else sides[0])
+
+func open_from_hall(id: String) -> void:
+	hall_pos = host.player.position
+	hall_yaw = host.player.rotation.y + PI
+	history.clear()
+	_open(id)
 
 func _open(id: String) -> void:
 	_close()

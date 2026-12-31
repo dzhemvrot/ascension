@@ -77,6 +77,10 @@ func _process(_delta: float) -> void:
 # Called when you press E or click on something
 func press(item: Dictionary) -> void:
 	host.busy = true
+	var room_id := str(item.get("room", ""))
+	if item.has("room_sides"):
+		room_id = host.rooms.room_for_door(item)
+	var enters_room := not room_id.is_empty()
 	var cam: Camera3D = host.camera
 	var target: Vector3 = item["pos"] + Vector3(0, 1.1, 0)
 	var to := target - cam.global_position
@@ -96,16 +100,13 @@ func press(item: Dictionary) -> void:
 	t.tween_property(host.player, "rotation:y", yaw, 0.35).set_trans(Tween.TRANS_CUBIC)
 	t.parallel().tween_property(cam, "rotation:x", pitch, 0.35).set_trans(Tween.TRANS_CUBIC)
 	t.parallel().tween_property(lock_on, "modulate:a", 0.0, 0.25)
-	if not item.has("room"):
+	if not enters_room:
 		t.parallel().tween_property(cam, "fov", FOCUS_FOV, 0.35)
 	t.tween_callback(func():
 		lock_on.visible = false
 		host.pitch = pitch
-		if item.has("room"):
-			var id: String = item["room"]
-			var open: Callable = host.rooms.open_from_hall.bind(id) \
-				if item.get("from_hall", false) else host._enter_room.bind(id)
-			travel(cam, open)
+		if enters_room:
+			travel(cam, host.rooms.open_from_hall.bind(room_id))
 		else:
 			host.interact(item)
 			zoomed = true)

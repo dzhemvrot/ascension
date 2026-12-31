@@ -15,7 +15,6 @@ const INTERACT_DISTANCE := 3.5
 const LOOK_TOLERANCE := 0.6
 const MOUSE_SENSITIVITY := 0.003
 const SECONDS_PER_CHARACTER := 0.03
-const Room := preload("res://scripts/room.gd")
 var room: CanvasLayer
 
 # What should happen when a dialogue box closes
@@ -37,6 +36,7 @@ var ceiling_color := Color(0.8, 0.8, 0.82)
 var player: CharacterBody3D
 var camera: Camera3D
 var fx
+var rooms
 var pitch := 0.0
 var busy := false
 var prompt_label: Label
@@ -75,7 +75,8 @@ func _ready():
 	fx = preload("res://scripts/hallway_fx.gd").new()
 	add_child(fx)
 	add_child(preload("res://scripts/pause_menu_anim.gd").new())
-	add_child(preload("res://scripts/room_manager.gd").new())
+	rooms = preload("res://scripts/room_manager.gd").new()
+	add_child(rooms)
 	add_child(preload("res://scripts/facility_decor.gd").new())
 
 # ---------- Helpers ----------
@@ -189,11 +190,14 @@ func _add_dorm_plate(number: int, door_col: int, door_row: int, faces_south: boo
 	# Text comes from the world file: "dorm_texts" for special rooms, "dorm_default_text" for the rest
 	var special: Dictionary = _world("dorm_texts", {})
 	var fallback := str(_world("dorm_default_text", "Room {n}.")).replace("{n}", str(number))
-	interactables.append({
+	var item := {
 		"pos": _cell_pos(door_col + 0.5, door_row + 0.5),
 		"name": "Room " + str(number),
 		"text": str(special.get(str(number), fallback)),
-	})
+	}
+	if number == int(_world("player_room", -1)):
+		item["room"] = "room_" + str(number)
+	interactables.append(item)
 
 # Things you can look at that are not clues (stairs, elevator, ...)
 func _build_props() -> void:
@@ -388,7 +392,15 @@ func _check_interactables() -> void:
 	var found := -1
 	var best_dist := INTERACT_DISTANCE
 	for i in range(interactables.size()):
-		var target: Vector3 = interactables[i]["pos"] + Vector3(0, 1.1, 0)
+		var item: Dictionary = interactables[i]
+		if item.has("room_sides") and rooms.room_for_door(item).is_empty():
+			continue
+		var target_pos: Vector3 = item["pos"]
+		if item.has("door_axis"):
+			var axis: Vector3 = item["door_axis"]
+			var side := signf((player.global_position - target_pos).dot(axis))
+			target_pos += axis * side * 0.25
+		var target: Vector3 = target_pos + Vector3(0, 1.1, 0)
 		var to_target := target - origin
 		var along := to_target.dot(forward)
 		# Skip things behind you or too far away
@@ -553,24 +565,6 @@ func _on_dialogue_finished() -> void:
 	in_dialogue = false
 	dialogue_box.visible = false
 	near_index = -1
-
-# ---------- Rooms ----------
-
-func _enter_room(id: String) -> void:
-	room = Room.new()
-	room.room_id = id
-	room.inspected.connect(_on_room_inspected)
-	room.exit_requested.connect(_exit_room)
-	add_child(room)
-	prompt_label.text = ""
-
-func _exit_room() -> void:
-	fx.travel(room.camera, _finish_room_exit)
-
-func _finish_room_exit() -> void:
-	room.queue_free()
-	room = null
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_room_inspected(spot: Dictionary) -> void:
 	var lines: Array = spot.get("lines", []).duplicate()
