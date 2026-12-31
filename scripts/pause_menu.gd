@@ -9,7 +9,7 @@ const PAGES := [
 	["Evidence", "Review the evidence you have collected."],
 	["Participants", "The people trapped here with you."],
 	["Rules", "The rules of the Killing Game."],
-	["System", "Return to the main menu."],
+	["System", "Settings, and returning to the main menu."],
 ]
 const PEOPLE_PATH := "res://data/participants.json"
 const PROFILE_PAGES := [
@@ -284,6 +284,16 @@ func _show_page(index: int) -> void:
 			for i in range(rules.size()):
 				_text(list, str(i + 1) + ". " + rules[i], 22)
 		"System":
+			# Settings block is shared with the main menu's "Settings" button
+			# (scripts/settings_menu.gd), so there is one implementation to keep
+			# in sync rather than two copies drifting apart.
+			var settings := SettingsMenu.new()
+			settings.build(ACCENT)
+			list.add_child(settings)
+
+			var sep := HSeparator.new()
+			list.add_child(sep)
+
 			var b := Button.new()
 			b.text = "Return to Main Menu (progress is lost)"
 			b.add_theme_font_size_override("font_size", 24)
