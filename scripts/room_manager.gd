@@ -1,7 +1,7 @@
 extends Node
 
 # Walking into any non-hallway area opens its 2.5D room.
-# Room 15 is still opened by hallway_3d.gd with E.
+# Room-to-room doors and exits use the hallway transition effect.
 
 const Room := preload("res://scripts/room.gd")
 const ROOM_TILES := {
@@ -70,9 +70,10 @@ func _to_hall(pos: Vector3, yaw: float) -> void:
 
 func _on_back() -> void:
 	if history.is_empty():
-		_to_hall(hall_pos, hall_yaw)
+		host.fx.travel(host.room.camera, _to_hall.bind(hall_pos, hall_yaw))
 	else:
-		_open(history.pop_back())
+		var previous: String = history.pop_back()
+		host.fx.travel(host.room.camera, _open.bind(previous))
 
 func _on_door(spot: Dictionary) -> void:
 	if spot.has("to"):
@@ -80,10 +81,12 @@ func _on_door(spot: Dictionary) -> void:
 			history.pop_back()
 		else:
 			history.append(current)
-		_open(spot["to"])
+		host.fx.travel(host.room.camera, _open.bind(spot["to"]))
 	else:
 		var back: Array = spot["back"]
-		_to_hall(host._cell_pos(back[0], back[1]) + Vector3(0, 0.95, 0), deg_to_rad(back[2]))
+		var pos := host._cell_pos(back[0], back[1]) + Vector3(0, 0.95, 0)
+		var yaw := deg_to_rad(back[2])
+		host.fx.travel(host.room.camera, _to_hall.bind(pos, yaw))
 
 # A hotspot with "use" does the same thing as pressing E on the matching
 # clue or character in the hallway (the hallway's interact() handles it).
