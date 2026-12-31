@@ -111,6 +111,10 @@ Repository: ascension
 │   ├── room_build.gd.uid
 │   ├── room_manager.gd
 │   ├── room_manager.gd.uid
+│   ├── settings.gd
+│   ├── settings.gd.uid
+│   ├── settings_menu.gd
+│   ├── settings_menu.gd.uid
 │   ├── trial.gd
 │   ├── trial.gd.uid
 │   ├── trial_upd.gd
@@ -189,6 +193,7 @@ Repository: ascension
 ├── icon.svg
 ├── icon.svg.import
 ├── Project Ascension Null — Compositional Reference (Eight Core Tracks).md
+├── Project Ascension Null — Game Development.md
 ├── Project Ascension Null — Soundtrack Bible.md
 ├── Project Ascension_ Null.md
 ├── project.godot
