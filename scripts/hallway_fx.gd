@@ -50,10 +50,10 @@ func _process(_delta: float) -> void:
 		t.tween_property(host.camera, "fov", NORMAL_FOV, 0.3)
 		t.tween_callback(func(): host.busy = false)
 
-#	var free: bool = not (host.room or host.in_dialogue or host.busy)
-#	reticle.visible = free
-#	name_label.visible = free
+	var free: bool = not (host.room or host.in_dialogue or host.busy)
 	host.prompt_label.visible = false
+	reticle.visible = free
+	name_label.visible = free and host.near_index != -1
 	if not free:
 		return
 	reticle.position = get_viewport().get_visible_rect().size / 2.0

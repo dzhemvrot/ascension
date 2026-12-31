@@ -26,7 +26,7 @@ func _ready() -> void:
 	hall_pos = host._cell_pos(29.5, 15.0) + Vector3(0, 0.95, 0)
 
 func _physics_process(_delta: float) -> void:
-	if host.room or host.in_dialogue:
+	if host.room or host.in_dialogue or host.busy:
 		return
 	var col := int(floor(host.player.position.x / cell))
 	var row := int(floor(host.player.position.z / cell))
@@ -35,7 +35,7 @@ func _physics_process(_delta: float) -> void:
 	var tile: String = map[row][col]
 	if ROOM_TILES.has(tile):
 		history.clear()
-		_open(ROOM_TILES[tile])
+		host.fx.travel(host.camera, _open.bind(ROOM_TILES[tile]))
 	else:
 		hall_pos = host.player.position
 		hall_yaw = host.player.rotation.y + PI   # face away from the door on return
