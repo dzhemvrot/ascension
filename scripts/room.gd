@@ -705,6 +705,8 @@ func _build_decor() -> void:
 			push_warning("Missing decor art: " + str(d["art"]))
 			continue
 		var size := Vector2(d["size"][0], d["size"][1])
+		if size.x == 0.0:    # 0 width = keep the picture's own proportions
+			size.x = size.y * tex.get_width() / tex.get_height()
 
 		for p in positions:
 			var mesh := QuadMesh.new()

@@ -156,13 +156,90 @@
 	"wall": "#b3a35a",
 	"floor": "#6b5a32",
 	"decor": [
-	  {"art": "res://objects/dhall/table.png", "pos": [24.4, 0.55, 13.4], "size": [1.6, 1.0]},
-	  {"art": "res://objects/dhall/table.png", "pos": [22.5, 0.55, 12.9], "size": [1.6, 1.0]},
-	  {"art": "res://objects/dhall/table.png", "pos": [22.5, 0.55, 17.2], "size": [1.6, 1.0]},
-	  {"art": "res://objects/dhall/table.png", "pos": [18.5, 0.55, 12.8], "size": [1.6, 1.0]},
-	  {"art": "res://objects/dhall/chair.png", "pos": [22.5, 0.5, 13.35], "size": [0.6, 0.9]},
-	  {"art": "res://objects/dhall/chair.png", "pos": [22.5, 0.5, 17.65], "size": [0.6, 0.9]},
-	  {"art": "res://objects/dhall/chair.png", "pos": [18.5, 0.5, 13.25], "size": [0.6, 0.9]}
+	  {
+		"art": "res://objects/dhall/table.png",
+		"pos": [
+		  24.4,
+		  0.55,
+		  13.4
+		],
+		"size": [
+		  1.6,
+		  1.0
+		]
+	  },
+	  {
+		"art": "res://objects/dhall/table.png",
+		"pos": [
+		  22.5,
+		  0.55,
+		  12.9
+		],
+		"size": [
+		  1.6,
+		  1.0
+		]
+	  },
+	  {
+		"art": "res://objects/dhall/table.png",
+		"pos": [
+		  22.5,
+		  0.55,
+		  17.2
+		],
+		"size": [
+		  1.6,
+		  1.0
+		]
+	  },
+	  {
+		"art": "res://objects/dhall/table.png",
+		"pos": [
+		  18.5,
+		  0.55,
+		  12.8
+		],
+		"size": [
+		  1.6,
+		  1.0
+		]
+	  },
+	  {
+		"art": "res://objects/dhall/chair.png",
+		"pos": [
+		  22.5,
+		  0.5,
+		  13.35
+		],
+		"size": [
+		  0.6,
+		  0.9
+		]
+	  },
+	  {
+		"art": "res://objects/dhall/chair.png",
+		"pos": [
+		  22.5,
+		  0.5,
+		  17.65
+		],
+		"size": [
+		  0.6,
+		  0.9
+		]
+	  },
+	  {
+		"art": "res://objects/dhall/chair.png",
+		"pos": [
+		  18.5,
+		  0.5,
+		  13.25
+		],
+		"size": [
+		  0.6,
+		  0.9
+		]
+	  }
 	],
 	"hotspots": [
 	  {
@@ -297,10 +374,25 @@
 	],
 	"wall": "#d9d2ad",
 	"floor": "#8a826a",
+	"decor": [
+	  {
+		"art": "res://objects/kitchen/sink.png",
+		"pos": [
+		  7.4,
+		  0.6,
+		  12.4
+		],
+		"size": [
+		  0,
+		  1.2
+		]
+	  }
+	],
 	"hotspots": [
 	  {
 		"name": "Knife Block",
 		"color": "#4a3526",
+		"art": "res://objects/kitchen/kniveblock.png",
 		"pos": [
 		  0.0,
 		  1.2,
@@ -315,6 +407,7 @@
 	  {
 		"name": "Fridge",
 		"color": "#c9d1d6",
+		"art": "res://objects/kitchen/fridge.png",
 		"pos": [
 		  -2.6,
 		  1.1,
@@ -334,6 +427,7 @@
 	  {
 		"name": "Stove",
 		"color": "#55585e",
+		"art": "res://objects/kitchen/stove.png",
 		"pos": [
 		  2.2,
 		  0.6,
@@ -379,6 +473,7 @@
 	  {
 		"name": "Shelves",
 		"color": "#7a6a52",
+		"art": "res://objects/storehouse/shelf.png",
 		"pos": [
 		  -1.6,
 		  1.3,
@@ -398,6 +493,7 @@
 	  {
 		"name": "Crates",
 		"color": "#8a6a3f",
+		"art": "res://objects/storehouse/crate.png",
 		"pos": [
 		  1.9,
 		  0.6,
@@ -462,6 +558,7 @@
 	  {
 		"name": "Tree",
 		"color": "#2f5c2a",
+		"art": "res://objects/garden/tree.png",
 		"pos": [
 		  0.6,
 		  1.5,
@@ -481,6 +578,7 @@
 	  {
 		"name": "Bench",
 		"color": "#8a6a44",
+		"art": "res://objects/garden/bench.png",
 		"pos": [
 		  2.6,
 		  0.5,
@@ -541,10 +639,37 @@
 	],
 	"wall": "#6f7890",
 	"floor": "#3f4658",
+	"decor": [
+	  {
+		"art": "res://objects/dhall/chair.png",
+		"pos": [
+		  10.0,
+		  0.6,
+		  20.1
+		],
+		"size": [
+		  0,
+		  1.1
+		]
+	  },
+	  {
+		"art": "res://objects/dhall/chair.png",
+		"pos": [
+		  10.0,
+		  0.6,
+		  20.9
+		],
+		"size": [
+		  0,
+		  1.1
+		]
+	  }
+	],
 	"hotspots": [
 	  {
 		"name": "Chairs",
 		"color": "#2e2a3a",
+		"art": "res://objects/dhall/chair.png",
 		"pos": [
 		  -1.8,
 		  0.6,
@@ -609,10 +734,25 @@
 	],
 	"wall": "#8ea3ad",
 	"floor": "#56666e",
+	"decor": [
+	  {
+		"art": "res://objects/laundry/basket.png",
+		"pos": [
+		  9.2,
+		  0.3,
+		  26.27
+		],
+		"size": [
+		  0,
+		  0.6
+		]
+	  }
+	],
 	"hotspots": [
 	  {
 		"name": "Washing Machine",
 		"color": "#e4e8ea",
+		"art": "res://objects/laundry/washer.png",
 		"pos": [
 		  -2.4,
 		  0.7,
@@ -627,14 +767,15 @@
 	  {
 		"name": "Heavy Iron",
 		"color": "#3b3f46",
+		"art": "res://objects/laundry/iron.png",
 		"pos": [
 		  2.3,
-		  0.6,
+		  0.7,
 		  -2.9
 		],
 		"size": [
 		  0.9,
-		  0.7
+		  0.45
 		],
 		"use": "Heavy Iron"
 	  },
