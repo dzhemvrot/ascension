@@ -1,0 +1,193 @@
+Repository: ascension
+
+├── data
+│   ├── case1_trial.json
+│   ├── case1_world.json
+│   ├── intro.json
+│   ├── participants.json
+│   ├── room_views.json
+│   └── rooms.json
+├── music
+│   ├── contradiction_stinger.ogg
+│   ├── contradiction_stinger.ogg.import
+│   ├── Daily Life – Ordinary Days.mp3
+│   ├── Daily Life – Ordinary Days.mp3.import
+│   ├── objection_to_silence.ogg
+│   ├── objection_to_silence.ogg.import
+│   ├── wait_think.ogg
+│   ├── wait_think.ogg.import
+│   ├── wait_think_bare.ogg
+│   └── wait_think_bare.ogg.import
+├── objects
+│   ├── common
+│   │   ├── camera.png
+│   │   └── camera.png.import
+│   ├── dhall
+│   │   ├── chair.png
+│   │   ├── chair.png.import
+│   │   ├── table.png
+│   │   └── table.png.import
+│   ├── dorm
+│   │   ├── bed.png
+│   │   ├── bed.png.import
+│   │   ├── clock.png
+│   │   ├── clock.png.import
+│   │   ├── desk.png
+│   │   ├── desk.png.import
+│   │   ├── mirror.png
+│   │   ├── mirror.png.import
+│   │   ├── wardrobe.png
+│   │   └── wardrobe.png.import
+│   ├── garden
+│   │   ├── bench.png
+│   │   ├── bench.png.import
+│   │   ├── tree.png
+│   │   └── tree.png.import
+│   ├── kitchen
+│   │   ├── fridge.png
+│   │   ├── fridge.png.import
+│   │   ├── kniveblock.png
+│   │   ├── kniveblock.png.import
+│   │   ├── sink.png
+│   │   ├── sink.png.import
+│   │   ├── stove.png
+│   │   └── stove.png.import
+│   ├── laundry
+│   │   ├── basket.png
+│   │   ├── basket.png.import
+│   │   ├── iron.png
+│   │   ├── iron.png.import
+│   │   ├── washer.png
+│   │   └── washer.png.import
+│   └── storehouse
+│       ├── crate.png
+│       ├── crate.png.import
+│       ├── shelf.png
+│       └── shelf.png.import
+├── scenes
+│   ├── hallway3d.tscn
+│   ├── main.tscn
+│   ├── main_menu.tscn
+│   ├── trial.tscn
+│   ├── trial.tscn12718604203.tmp
+│   ├── trial.tscn12723348562.tmp
+│   └── trial.tscn12729386186.tmp
+├── scripts
+│   ├── assets.gd
+│   ├── assets.gd.uid
+│   ├── cast.gd
+│   ├── cast.gd.uid
+│   ├── dialogue_manager.gd
+│   ├── dialogue_manager.gd.uid
+│   ├── evidence_popup.gd
+│   ├── evidence_popup.gd.uid
+│   ├── facility_decor.gd
+│   ├── facility_decor.gd.uid
+│   ├── facility_map.gd
+│   ├── facility_map.gd.uid
+│   ├── game_state.gd
+│   ├── game_state.gd.uid
+│   ├── hallway_3d.gd
+│   ├── hallway_3d.gd.uid
+│   ├── hallway_fx.gd
+│   ├── hallway_fx.gd.uid
+│   ├── main.gd
+│   ├── main.gd.uid
+│   ├── main_menu.gd
+│   ├── main_menu.gd.uid
+│   ├── music.gd
+│   ├── music.gd.uid
+│   ├── pause_menu.gd
+│   ├── pause_menu.gd.uid
+│   ├── pause_menu_anim.gd
+│   ├── pause_menu_anim.gd.uid
+│   ├── pause_menu_bullets.gd
+│   ├── pause_menu_bullets.gd.uid
+│   ├── pause_menu_upd.gd
+│   ├── pause_menu_upd.gd.uid
+│   ├── room.gd
+│   ├── room.gd.uid
+│   ├── room_manager.gd
+│   ├── room_manager.gd.uid
+│   ├── trial.gd
+│   ├── trial.gd.uid
+│   ├── trial_upd.gd
+│   └── trial_upd.gd.uid
+├── sprites
+│   ├── akira
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── asahi
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── daichi
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── haruki
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── hiyori
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── itsuki
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── kaito
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── mei
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── nao
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── ren
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── riko
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── shiori
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── sora
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── toma
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   ├── yui
+│   │   ├── idle.png
+│   │   └── idle.png.import
+│   └── yuto
+│       ├── idle.png
+│       └── idle.png.import
+├── textures
+│   ├── brushed_metal.jpeg
+│   ├── brushed_metal.jpeg.import
+│   ├── ceiling_panel.jpeg
+│   ├── ceiling_panel.jpeg.import
+│   ├── concrete.jpeg
+│   ├── concrete.jpeg.import
+│   ├── hallway_floor.jpeg
+│   ├── hallway_floor.jpeg.import
+│   ├── Industrial metal panels.jpeg
+│   ├── Industrial metal panels.jpeg.import
+│   ├── laminate.jpeg
+│   ├── laminate.jpeg.import
+│   ├── neutral_wall.jpeg
+│   ├── neutral_wall.jpeg.import
+│   ├── rubber_floor.jpeg
+│   └── rubber_floor.jpeg.import
+├── ui
+├── .editorconfig
+├── .gitattributes
+├── .gitignore
+├── DR_Sprite_Shader_4.0.tres
+├── icon.svg
+├── icon.svg.import
+├── Project Ascension Null — Compositional Reference (Eight Core Tracks).md
+├── Project Ascension Null — Soundtrack Bible.md
+├── Project Ascension_ Null.md
+├── project.godot
+└── repo.py
