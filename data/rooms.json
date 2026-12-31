@@ -156,9 +156,9 @@
 	"wall": "#b3a35a",
 	"floor": "#6b5a32",
 	"decor": [
-	  {"art": "res://objects/kitchen/table.png", "pos": [-5.0, 0.55, -2.0],
+	  {"art": "res://objects/dhall/table.png", "pos": [-5.0, 0.55, -2.0],
 		"size": [1.6, 1.0], "repeat": {"count": 4, "offset": [2.8, 0, 0]}},
-	  {"art": "res://objects/kitchen/chair.png", "pos": [-5.0, 0.5, -2.8], "size": [0.6, 0.9]}
+	  {"art": "res://objects/dhall/chair.png", "pos": [-5.0, 0.5, -2.8], "size": [0.6, 0.9]}
 	],
 	"hotspots": [
 	  {

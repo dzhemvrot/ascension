@@ -210,7 +210,7 @@ func _add_door(horizontal: bool, line: int, start: int, length: int, pair: Strin
 				var facing := signf(door.position.z - item["pos"].z)
 				item["pos"] = door.position + Vector3(0, 0, facing * 0.2)
 				item["door_axis"] = Vector3(0, 0, -1) if horizontal else Vector3(-1, 0, 0)
-	else:
+	elif host.get("rooms"):
 		var first_axis := Vector3(0, 0, -1) if horizontal else Vector3(-1, 0, 0)
 		host.rooms.register_hall_door(door.position, first_axis, first_kind, second_kind)
 
