@@ -3,7 +3,6 @@ extends Node3D
 # Adds doors, textures, trim and lights to the hallway that built it.
 
 const DOOR_H := 2.4
-const OPEN_DISTANCE := 3.0
 const TRIM := Color(0.16, 0.2, 0.24)
 const TEX := "res://textures/"
 
@@ -22,7 +21,6 @@ var host: Node
 var rows: Array = FacilityMap.ROWS
 var cell := FacilityMap.CELL
 var wall_h := FacilityMap.WALL_H
-var sliding: Array = []   # each: {"node": Node3D, "at": Vector3}
 
 func _ready() -> void:
 	host = get_parent()
@@ -185,6 +183,8 @@ func _add_door(horizontal: bool, line: int, start: int, length: int, pair: Strin
 	_box(door, Vector3(0, (DOOR_H + wall_h) / 2.0, 0), Vector3(width, wall_h - DOOR_H, 0.3), frame)
 
 	var dorm := pair.contains("D")
+	var first_kind := pair.substr(0, 1)
+	var second_kind := pair.substr(1, 1)
 	var leaf := Node3D.new()
 	door.add_child(leaf)
 	var color := Color(0.45, 0.27, 0.17) if dorm else Color(0.25, 0.42, 0.46)
@@ -195,7 +195,6 @@ func _add_door(horizontal: bool, line: int, start: int, length: int, pair: Strin
 		_box(leaf, Vector3(width / 2.0 - 0.4, 1.1, face), Vector3(0.08, 0.25, 0.06), _material(Color(0.85, 0.75, 0.4)))
 
 	if dorm:
-		# Dorm doors stay shut and block the way
 		var body := StaticBody3D.new()
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()
@@ -210,8 +209,10 @@ func _add_door(horizontal: bool, line: int, start: int, length: int, pair: Strin
 					item["pos"].z - door.position.z).length() < cell:
 				var facing := signf(door.position.z - item["pos"].z)
 				item["pos"] = door.position + Vector3(0, 0, facing * 0.2)
+				item["door_axis"] = Vector3(0, 0, -1) if horizontal else Vector3(-1, 0, 0)
 	else:
-		sliding.append({"node": leaf, "at": door.position})
+		var first_axis := Vector3(0, 0, -1) if horizontal else Vector3(-1, 0, 0)
+		host.rooms.register_hall_door(door.position, first_axis, first_kind, second_kind)
 
 func _add_lamps() -> void:
 	var glow := _material(Color(1.0, 0.95, 0.82), 0.0, true)
@@ -219,12 +220,3 @@ func _add_lamps() -> void:
 		for x in range(rows[y].length()):
 			if x % 3 == 2 and y % 3 == 0 and not _kind(x, y) in ["#", "G"]:
 				_box(self, Vector3((x + 0.5) * cell, wall_h - 0.02, (y + 0.5) * cell), Vector3(1.2, 0.05, 0.5), glow)
-
-# Sliding doors lift when the player is close
-func _process(delta: float) -> void:
-	var player: Node3D = host.player
-	for door in sliding:
-		var at: Vector3 = door["at"]
-		var near := Vector2(player.position.x - at.x, player.position.z - at.z).length() < OPEN_DISTANCE
-		var leaf: Node3D = door["node"]
-		leaf.position.y = move_toward(leaf.position.y, DOOR_H - 0.05 if near else 0.0, delta * 6.0)
