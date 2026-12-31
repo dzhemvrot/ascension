@@ -711,7 +711,7 @@ func _build_decor() -> void:
 			mesh.size = size
 			var node := MeshInstance3D.new()
 			node.mesh = mesh
-			node.position = Vector3(p[0], p[1], p[2])
+			node.position = _map_pos(p[0], p[2], p[1])
 			if d.has("rot"):
 				node.rotation_degrees.y = d["rot"]
 			else:

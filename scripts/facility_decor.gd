@@ -194,15 +194,17 @@ func _add_door(horizontal: bool, line: int, start: int, length: int, pair: Strin
 		_box(leaf, Vector3(0, 1.75, face), Vector3(0.5, 0.35, 0.02), _material(Color(0.6, 0.85, 0.9), 0.0, true))
 		_box(leaf, Vector3(width / 2.0 - 0.4, 1.1, face), Vector3(0.08, 0.25, 0.06), _material(Color(0.85, 0.75, 0.4)))
 
+	# Every door is solid. Rooms are entered with E.
+	var body := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(width, DOOR_H, 0.2)
+	shape.shape = box
+	body.position.y = DOOR_H / 2.0
+	body.add_child(shape)
+	door.add_child(body)
+
 	if dorm:
-		var body := StaticBody3D.new()
-		var shape := CollisionShape3D.new()
-		var box := BoxShape3D.new()
-		box.size = Vector3(width, DOOR_H, 0.2)
-		shape.shape = box
-		body.position.y = DOOR_H / 2.0
-		body.add_child(shape)
-		door.add_child(body)
 		# Move the "Press E" point in front of the door so it can still be seen
 		for item in host.interactables:
 			if str(item["name"]).begins_with("Room ") and Vector2(item["pos"].x - door.position.x,

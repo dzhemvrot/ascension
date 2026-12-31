@@ -156,9 +156,13 @@
 	"wall": "#b3a35a",
 	"floor": "#6b5a32",
 	"decor": [
-	  {"art": "res://objects/dhall/table.png", "pos": [-5.0, 0.55, -2.0],
-		"size": [1.6, 1.0], "repeat": {"count": 4, "offset": [2.8, 0, 0]}},
-	  {"art": "res://objects/dhall/chair.png", "pos": [-5.0, 0.5, -2.8], "size": [0.6, 0.9]}
+	  {"art": "res://objects/dhall/table.png", "pos": [24.4, 0.55, 13.4], "size": [1.6, 1.0]},
+	  {"art": "res://objects/dhall/table.png", "pos": [22.5, 0.55, 12.9], "size": [1.6, 1.0]},
+	  {"art": "res://objects/dhall/table.png", "pos": [22.5, 0.55, 17.2], "size": [1.6, 1.0]},
+	  {"art": "res://objects/dhall/table.png", "pos": [18.5, 0.55, 12.8], "size": [1.6, 1.0]},
+	  {"art": "res://objects/dhall/chair.png", "pos": [22.5, 0.5, 13.35], "size": [0.6, 0.9]},
+	  {"art": "res://objects/dhall/chair.png", "pos": [22.5, 0.5, 17.65], "size": [0.6, 0.9]},
+	  {"art": "res://objects/dhall/chair.png", "pos": [18.5, 0.5, 13.25], "size": [0.6, 0.9]}
 	],
 	"hotspots": [
 	  {
@@ -558,7 +562,7 @@
 		]
 	  },
 	  {
-		"name": "Heavy Doors",
+		"name": "Elevator Doors",
 		"color": "#4a2230",
 		"pos": [
 		  1.6,

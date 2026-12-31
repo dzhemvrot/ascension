@@ -28,15 +28,15 @@ static func play(room) -> void:
 				walls.append(node)   # floor and lamps stay visible
 
 	var at := START
+	for node in walls:
+		_rise(node, at)
+
+	at += WALL_SECONDS + 0.1
 	for node in props:
 		_drop(node, at)
 		at += PROP_GAP
 
 	at += 0.2
-	for node in walls:
-		_rise(node, at)
-
-	at += WALL_SECONDS
 	for node in people:
 		_drop(node, at)
 		at += PROP_GAP

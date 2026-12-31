@@ -1,7 +1,7 @@
 {
   "victim": "Toma",
   "trial": "res://data/case1_trial.json",
-  "player_start": [20.5, 17.5],
+  "player_start": [29.5, 15.0],
   "player_room": 15,
   "required_evidence": ["toma_injuries", "iron", "washing_machine", "toma_notebook"],
 
@@ -11,7 +11,7 @@
   },
 
   "props": [
-	{"name": "Stairs", "pos": [11.0, 23.5], "text": "Stairs to the upper floors. A metal shutter blocks the way."},
+	{"name": "Stairs", "pos": [9.85, 23.5], "text": "Stairs to the upper floors. A metal shutter blocks the way."},
 	{"name": "Elevator", "pos": [11.5, 22.5], "text": "The elevator doesn't respond to the button."}
   ],
 
