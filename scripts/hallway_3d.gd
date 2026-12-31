@@ -240,8 +240,9 @@ func _build_body() -> void:
 func _on_body_found() -> void:
 	var data: Dictionary = _world("body", {})
 	GameState.mark_body_found()
-	var found: Dictionary = data["found_evidence"]
-	GameState.add_evidence(found["id"], found["title"], found["description"])
+	if data.has("found_evidence"):
+		var found: Dictionary = data["found_evidence"]
+		GameState.add_evidence(found["id"], found["title"], found["description"])
 	body_item.erase("dialogue")
 	body_item.erase("after")
 	# Pressing E on the body again now gives a second clue
