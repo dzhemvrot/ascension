@@ -5,6 +5,18 @@ extends Node3D
 const DOOR_H := 2.4
 const OPEN_DISTANCE := 3.0
 const TRIM := Color(0.16, 0.2, 0.24)
+const TEX := "res://textures/"
+
+# Floor texture for each floor type: [file name, meters covered by one tile]
+# Floor types not listed here (garden, stairs, ...) keep their old color.
+const FLOOR_TEXTURES := {
+	".": ["hallway_floor.jpeg", 2.0],
+	"D": ["laminate.jpeg", 2.0],
+	"K": ["laminate.jpeg", 2.0],
+	"H": ["laminate.jpeg", 2.0],
+	"L": ["rubber_floor.jpeg", 2.0],
+	"W": ["concrete.jpeg", 2.0],
+}
 
 var host: Node
 var rows: Array = FacilityMap.ROWS
@@ -15,11 +27,13 @@ var sliding: Array = []   # each: {"node": Node3D, "at": Vector3}
 func _ready() -> void:
 	host = get_parent()
 	_restyle()
+	_add_warehouse_panels()
 	_find_doorways(true)
 	_find_doorways(false)
 	_add_lamps()
 
 var _tile_tex: ImageTexture = null
+var _tex_cache := {}
 
 func _material(color: Color, tile := 0.0, glow := false) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -32,6 +46,25 @@ func _material(color: Color, tile := 0.0, glow := false) -> StandardMaterial3D:
 		mat.uv1_triplanar = true
 		mat.uv1_world_triplanar = true
 		mat.uv1_scale = Vector3.ONE / tile
+	return mat
+
+# Material from a picture in res://textures/. "tile" = meters covered by one copy of the picture.
+func _textured(file: String, tile: float) -> StandardMaterial3D:
+	var key := file + "|" + str(tile)
+	if _tex_cache.has(key):
+		return _tex_cache[key]
+	var mat := StandardMaterial3D.new()
+	mat.roughness = 0.8
+	var path := TEX + file
+	if ResourceLoader.exists(path):
+		mat.albedo_texture = load(path)
+		mat.uv1_triplanar = true
+		mat.uv1_world_triplanar = true
+		mat.uv1_scale = Vector3.ONE / tile
+	else:
+		push_warning("Missing texture: " + path)
+		mat.albedo_color = Color(0.6, 0.6, 0.6)
+	_tex_cache[key] = mat
 	return mat
 
 # Builds the tile picture once, then reuses it everywhere
@@ -59,8 +92,8 @@ func _box(parent: Node, pos: Vector3, size: Vector3, mat: Material) -> MeshInsta
 	return node
 
 func _restyle() -> void:
-	var wall := _material(Color(0.78, 0.76, 0.72), 1.5)
-	var ceiling := _material(Color(0.55, 0.58, 0.62), 2.0)
+	var wall := _textured("neutral_wall.jpeg", 2.0)
+	var ceiling := _textured("ceiling_panel.jpeg", 2.0)
 	var trim := _material(TRIM)
 	var accent := _material(Color(0.15, 0.6, 0.55))
 	for child in host.get_children():
@@ -81,9 +114,35 @@ func _restyle() -> void:
 				_box(self, Vector3(pos.x, 1.0, pos.z), Vector3(wide, 0.08, deep), accent)
 				_box(self, Vector3(pos.x, wall_h - 0.08, pos.z), Vector3(wide, 0.16, deep), trim)
 			elif pos.y < 0.0:
-				child.material_override = _material(child.material_override.albedo_color.darkened(0.15), 1.0)
+				child.material_override = _floor_material(pos, child.material_override.albedo_color)
 			elif pos.y > wall_h:
 				child.material_override = ceiling
+
+# Picks the floor texture by looking at which map square the floor piece sits on
+func _floor_material(pos: Vector3, old_color: Color) -> Material:
+	var kind := _kind(int(floor(pos.x / cell)), int(floor(pos.z / cell)))
+	if FLOOR_TEXTURES.has(kind):
+		var info: Array = FLOOR_TEXTURES[kind]
+		return _textured(info[0], info[1])
+	return _material(old_color.darkened(0.15), 1.0)
+
+# Covers the warehouse's inner walls with metal panels
+# (thin sheets placed just in front of the normal walls)
+func _add_warehouse_panels() -> void:
+	var metal := _textured("Industrial metal panels.jpeg", 2.0)
+	var dirs := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
+	for y in range(rows.size()):
+		for x in range(rows[y].length()):
+			if rows[y][x] != "W":
+				continue
+			for d in dirs:
+				if _kind(x + d.x, y + d.y) != "#":
+					continue
+				var step := Vector3(d.x, 0, d.y)
+				var face := Vector3((x + 0.5 + d.x * 0.5) * cell, wall_h / 2.0, (y + 0.5 + d.y * 0.5) * cell)
+				face -= step * 0.04   # move into the room
+				var size := Vector3(0.02, wall_h, cell) if d.x != 0 else Vector3(cell, wall_h, 0.02)
+				_box(self, face, size, metal)
 
 func _kind(x: int, y: int) -> String:
 	if y < 0 or y >= rows.size() or x < 0 or x >= rows[y].length():
@@ -119,11 +178,11 @@ func _add_door(horizontal: bool, line: int, start: int, length: int, pair: Strin
 		door.rotation_degrees.y = 90
 	add_child(door)
 
-	# Frame
-	var trim := _material(TRIM)
+	# Frame (brushed metal)
+	var frame := _textured("brushed_metal.jpeg", 1.0)
 	for side in [-1.0, 1.0]:
-		_box(door, Vector3(side * (width / 2.0 - 0.08), DOOR_H / 2.0, 0), Vector3(0.16, DOOR_H, 0.3), trim)
-	_box(door, Vector3(0, (DOOR_H + wall_h) / 2.0, 0), Vector3(width, wall_h - DOOR_H, 0.3), trim)
+		_box(door, Vector3(side * (width / 2.0 - 0.08), DOOR_H / 2.0, 0), Vector3(0.16, DOOR_H, 0.3), frame)
+	_box(door, Vector3(0, (DOOR_H + wall_h) / 2.0, 0), Vector3(width, wall_h - DOOR_H, 0.3), frame)
 
 	var dorm := pair.contains("D")
 	var leaf := Node3D.new()
