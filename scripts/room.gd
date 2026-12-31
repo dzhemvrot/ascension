@@ -223,8 +223,6 @@ func _ready() -> void:
 	_build_ui(str(info.get("name", "")))
 	DialogueManager.line_shown.connect(_on_line_shown)
 	get_viewport().warp_mouse.call_deferred(get_viewport().get_visible_rect().size / 2.0)
-	for data in info.get("hotspots", []):
-		_add_cutout(data)
 	_build_decor()
 
 func _load_entry(path: String) -> Dictionary:
@@ -425,12 +423,10 @@ func _build_ui(room_name: String) -> void:
 
 # Reveal the investigation view after the hallway transition has faded out.
 func build_in() -> void:
-	busy = true
+	preload("res://scripts/room_build.gd").play(self)
 	camera.fov = NORMAL_FOV + 14.0
-	var tween := create_tween()
-	tween.tween_property(camera, "fov", NORMAL_FOV, 0.45) \
+	create_tween().tween_property(camera, "fov", NORMAL_FOV, 0.45) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.finished.connect(func(): busy = false)
 
 # ---------- Looking around ----------
 
