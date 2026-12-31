@@ -457,6 +457,108 @@ When the player completes a chapter, a screen with outlines of every participant
 * Floating Targets: Letters sit inside glowing orange-and-red circular orbs that drift across the screen, targeted by a circular reticle.  
 * HUD Layout: Rectangular answer boxes with cyan question marks sit in the bottom-left corner, a "Letters Left" counter occupies the top-left, and the trial timer and Influence gauge sit at the top-right.
 
+## Core gameplay features
+
+### First-person exploration 
+
+* First-person movement, sprinting and camera control.  
+* Interactive doors and environmental objects.  
+* Smooth transitions between 3D hallways and 2.5D interiors.  
+* Interaction prompts when looking at something usable.  
+* Environmental sounds that change depending on the location.  
+* Subtle visual details that reward players for looking around.
+
+### Object inspection system 
+
+Every important object should have its own inspection dialogue.
+
+Three levels of interaction:
+
+1. **Basic observations:** Asahi comments on ordinary objects.  
+2. **Contextual observations:** Dialogue changes depending on the current chapter or events.  
+3. **Important discoveries:** Objects reveal information, trigger conversations or advance the story.
+
+For example, inspecting the refrigerator during the prologue could produce different dialogue after the Killing Game begins.
+
+This would make revisiting locations worthwhile.
+
+### Character interaction system 
+
+* Talk to individual characters.  
+* Multiple dialogue topics.  
+* Optional conversations.  
+* Character-specific reactions to events.  
+* Group conversations.  
+* Context-sensitive dialogue.  
+* Characters occasionally initiating conversations themselves.
+
+### Evidence connections 
+
+A feature that allows players to connect related pieces of evidence.
+
+For example:
+
+* A suspicious access record.  
+* A character's testimony.  
+* A physical object found at the crime scene.
+
+When players connect relevant information, Asahi could make an observation.
+
+### Dynamic music system
+
+Music should reflect the current emotional atmosphere. Use dynamic transitions rather than abruptly changing tracks whenever possible.
+
+### Surveillance indicators
+
+The prologue specifically mentions an unexplained indication that the participants are being watched or recorded. Cameras visible in all locations.
+
+### Additional systems
+
+| Feature | Purpose |
+| ----- | ----- |
+| Save/load system | Save anywhere during appropriate gameplay sections |
+| Chapter recap | Review important events from previous chapters |
+| Character profiles | Track participant information and status |
+| Dialogue history | Revisit previously displayed dialogue |
+| Evidence viewer | Examine collected evidence |
+| Fast travel | Quickly revisit unlocked facility locations |
+| Settings menu | Audio, graphics, controls and accessibility |
+| Gallery | Revisit unlocked illustrations and scenes |
+| Extras menu | View unlocked character information and bonus content |
+| Chapter selection | Replay completed chapters |
+
+As well as text auto-advance option, adjustable text speed, and the ability to skip previously read dialogue.
+
+### Dialogue and character presentation
+
+* **Character sprites with expressions:** Each character should have multiple expressions—neutral, happy, annoyed, confused, frightened, embarrassed, and so on.  
+* **Sprite positioning:** Characters can appear on the left, center, or right depending on who is speaking and the scene.  
+* **Expression and pose changes:** Characters should react during conversations rather than staying visually static.  
+* **Character entrances and exits:** Use transitions when someone enters or leaves a scene.  
+* **Nameplates:** Keep your existing toggleable nameplate.  
+* **Distinct text colors:** Preserve your established system: white for dialogue, blue for Asahi's thoughts, orange for important information, and green for OOC information.
+
+### VN dialogue features
+
+* **Dialogue history:** Let players reread previous dialogue.  
+* **Auto mode:** Automatically advance dialogue at an adjustable speed.  
+* **Skip mode:** Skip previously read dialogue.  
+* **Text speed settings:** Allow players to customize how quickly text appears.  
+* **Click-to-advance:** Click or press a key to reveal and advance text.  
+* **Text effects:** Use pauses, shaking, fading, and emphasized words for important moments.  
+* **Thought and narration distinction:** Make Asahi's internal narration visually distinct from spoken dialogue.  
+* **Optional dialogue:** Allow players to ask characters additional questions without making every interaction mandatory.
+
+### VN-specific visual effects
+
+* **Event CGs:** Full-screen illustrations for important moments, such as Asahi waking up, the group discovering the facility, or Kaito announcing the rules.  
+* **CG gallery:** Unlock previously seen illustrations.  
+* **Background transitions:** Fade, dissolve, blur, or flash between scenes.  
+* **Speaker emphasis:** Slightly brighten the speaking character while dimming others.  
+* **Camera effects:** Zoom in on a character during an emotional or suspicious moment.  
+* **Hide UI mode:** Let players appreciate the artwork without dialogue boxes.  
+* **Scene-specific music:** Change music based on the mood and conversation.
+
 The first thing I noticed was the ceiling. It was white.  
 Not that there was anything particularly interesting about that. It was just a ceiling. Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't quite identify.  
 I stared at it for a while.
