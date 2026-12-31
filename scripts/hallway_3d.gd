@@ -36,7 +36,9 @@ var ceiling_color := Color(0.8, 0.8, 0.82)
 
 var player: CharacterBody3D
 var camera: Camera3D
+var fx
 var pitch := 0.0
+var busy := false
 var prompt_label: Label
 var message_label: Label
 var location_label: Label
@@ -70,7 +72,8 @@ func _ready():
 	_build_player()
 	_build_ui()
 	_build_dialogue_ui()
-	add_child(preload("res://scripts/hallway_fx.gd").new())
+	fx = preload("res://scripts/hallway_fx.gd").new()
+	add_child(fx)
 	add_child(preload("res://scripts/pause_menu_anim.gd").new())
 	add_child(preload("res://scripts/room_manager.gd").new())
 	add_child(preload("res://scripts/facility_decor.gd").new())
@@ -319,21 +322,6 @@ func _build_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 
-	var crosshair := ColorRect.new()
-	crosshair.color = Color(1, 1, 1, 0.8)
-	crosshair.set_anchors_preset(Control.PRESET_CENTER)
-	crosshair.offset_left = -3
-	crosshair.offset_right = 3
-	crosshair.offset_top = -3
-	crosshair.offset_bottom = 3
-	crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layer.add_child(crosshair)
-
-	var hint := Label.new()
-	hint.text = ""
-	hint.position = Vector2(20, 20)
-	layer.add_child(hint)
-
 	location_label = Label.new()
 	location_label.position = Vector2(20, 50)
 	location_label.add_theme_font_size_override("font_size", 24)
@@ -352,7 +340,7 @@ func _build_ui() -> void:
 # ---------- Every frame ----------
 
 func _physics_process(_delta):
-	if in_dialogue or room:
+	if in_dialogue or room or busy:
 		player.velocity = Vector3.ZERO
 		return
 
@@ -436,6 +424,8 @@ func _input(event):
 
 	if room:
 		return
+	if busy:
+		return
 
 	# Mouse looking
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -443,19 +433,19 @@ func _input(event):
 		pitch = clampf(pitch - event.relative.y * MOUSE_SENSITIVITY, -1.4, 1.4)
 		camera.rotation.x = pitch
 
-	# Click to grab the mouse again
+	# Clicking the reticle target uses the same examine animation as E.
 	if event is InputEventMouseButton and event.pressed:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if event.button_index == MOUSE_BUTTON_LEFT and near_index != -1:
+			get_viewport().set_input_as_handled()
+			fx.press(interactables[near_index])
 
 	# E interacts
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_E and near_index != -1:
-			var item: Dictionary = interactables[near_index]
-			if item.has("room"):
-				get_viewport().set_input_as_handled()
-				_enter_room(item["room"])
-				return
-			interact(item)
+			get_viewport().set_input_as_handled()
+			fx.press(interactables[near_index])
 
 # ---------- Interacting ----------
 
