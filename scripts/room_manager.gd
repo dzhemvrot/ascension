@@ -84,8 +84,8 @@ func _on_door(spot: Dictionary) -> void:
 		host.fx.travel(host.room.camera, _open.bind(spot["to"]))
 	else:
 		var back: Array = spot["back"]
-		var pos := host._cell_pos(back[0], back[1]) + Vector3(0, 0.95, 0)
-		var yaw := deg_to_rad(back[2])
+		var pos: Vector3 = host._cell_pos(back[0], back[1]) + Vector3(0, 0.95, 0)
+		var yaw: float = deg_to_rad(back[2])
 		host.fx.travel(host.room.camera, _to_hall.bind(pos, yaw))
 
 # A hotspot with "use" does the same thing as pressing E on the matching
