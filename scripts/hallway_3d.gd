@@ -535,8 +535,7 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 	prompt_label.text = ""
 	message_label.text = ""
 	dialogue_box.visible = true
-	DialogueManager.lines = lines
-	DialogueManager.index = 0
+	DialogueManager.load_lines(lines)
 	DialogueManager.next_line()
 
 func _on_line_shown(speaker, text) -> void:
@@ -547,14 +546,17 @@ func _on_line_shown(speaker, text) -> void:
 	if typing_tween:
 		typing_tween.kill()
 	typing_tween = create_tween()
-	typing_tween.tween_property(dlg_text, "visible_ratio", 1.0, text.length() * SECONDS_PER_CHARACTER)
-	typing_tween.finished.connect(func(): is_typing = false)
+	typing_tween.tween_property(dlg_text, "visible_ratio", 1.0, DialogueManager.typing_duration(text))
+	typing_tween.finished.connect(func():
+		is_typing = false
+		DialogueManager.notify_line_finished_typing())
 
 func _finish_typing() -> void:
 	if typing_tween:
 		typing_tween.kill()
 	dlg_text.visible_ratio = 1.0
 	is_typing = false
+	DialogueManager.notify_line_finished_typing()
 
 func _on_dialogue_finished() -> void:
 	if pending_after == AFTER_BODY_FOUND:

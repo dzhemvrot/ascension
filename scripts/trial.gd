@@ -64,6 +64,7 @@ var line_index := 0
 var in_lines := false
 var on_lines_done: Callable
 var is_typing := false
+var auto_serial := 0
 var typing_tween: Tween
 
 # 3D courtroom
@@ -866,6 +867,7 @@ func _play(new_lines: Array, done: Callable) -> void:
 	_next_line()
 
 func _next_line() -> void:
+	auto_serial += 1
 	if line_index >= lines.size():
 		in_lines = false
 		on_lines_done.call()
@@ -890,14 +892,26 @@ func _start_typing(text: String) -> void:
 	if typing_tween:
 		typing_tween.kill()
 	typing_tween = create_tween()
-	typing_tween.tween_property(text_label, "visible_ratio", 1.0, text.length() * SECONDS_PER_CHARACTER)
-	typing_tween.finished.connect(func(): is_typing = false)
+	typing_tween.tween_property(text_label, "visible_ratio", 1.0,
+		DialogueManager.scaled_duration(text, SECONDS_PER_CHARACTER))
+	typing_tween.finished.connect(func():
+		is_typing = false
+		_auto_advance())
 
 func _finish_typing() -> void:
 	if typing_tween:
 		typing_tween.kill()
 	text_label.visible_ratio = 1.0
 	is_typing = false
+	_auto_advance()
+
+func _auto_advance() -> void:
+	if not DialogueManager.auto_mode or not in_lines:
+		return
+	var serial := auto_serial
+	await get_tree().create_timer(DialogueManager.AUTO_ADVANCE_DELAY).timeout
+	if serial == auto_serial and in_lines and not is_typing and DialogueManager.auto_mode:
+		_next_line()
 
 # ---------- Statement markup ----------
 # In the JSON, weak points are written {word|evidence_id}.

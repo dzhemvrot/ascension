@@ -1,20 +1,16 @@
 class_name SettingsMenu
 extends VBoxContainer
 
-# Reusable settings block. One instance of this is built wherever settings need
-# to appear (pause_menu.gd's "System" page, and main_menu.gd's new "Settings"
-# button) so there is exactly one implementation to keep in sync, per the
-# requirement that it be reachable from both places.
+# Reusable settings block. One instance is built wherever settings need to appear
+# (pause_menu.gd's "System" page and main_menu.gd's "Settings" button), so there is
+# exactly one implementation to keep in sync.
 #
 # Usage:
 #   var menu := SettingsMenu.new()
 #   menu.build(accent_color)
 #   parent.add_child(menu)
 #
-# Minimal scope for this pass: Auto Mode, Skip Mode, Text Speed, Master Volume.
-# Graphics/controls/accessibility options described in the doc are intentionally
-# left out until we've agreed on scope for those; this only covers what's
-# already implemented and working (DialogueManager's VN toggles + audio).
+# Scope: Auto Mode, Skip Mode, Text Speed, Master Volume.
 
 const LABEL_FONT := 22
 const ROW_FONT := 20
@@ -47,14 +43,14 @@ func build(accent_color: Color) -> void:
 				DialogueManager.auto_mode = false
 				_refresh())
 
-	_add_slider("Text Speed", 0.25, 2.0, DialogueManager.text_speed_mult,
-		func(v: float): DialogueManager.set_text_speed(v))
+	# Higher = faster text
+	_add_slider("Text Speed", 0.5, 3.0, DialogueManager.text_speed_mult,
+		func(v: float): DialogueManager.set_text_speed(v), true)
 
 	_add_slider("Master Volume", 0.0, 1.0, Settings.master_volume,
 		func(v: float): Settings.master_volume = v)
 
 # Rebuilds the toggle rows so Auto/Skip stay visually mutually exclusive
-# (turning one on turns the other off, since both can't usefully run together).
 func _refresh() -> void:
 	build(accent)
 
@@ -85,7 +81,9 @@ func _add_toggle(title: String, hint: String, value: bool, on_toggle: Callable) 
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	row.add_child(desc)
 
-func _add_slider(title: String, min_v: float, max_v: float, value: float, on_change: Callable) -> void:
+# as_multiplier: show "1.5x" instead of a percentage of the slider's range
+func _add_slider(title: String, min_v: float, max_v: float, value: float,
+		on_change: Callable, as_multiplier := false) -> void:
 	var row := _row()
 	var label := Label.new()
 	label.text = title
@@ -102,12 +100,17 @@ func _add_slider(title: String, min_v: float, max_v: float, value: float, on_cha
 	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(slider)
 
+	var show := func(v: float) -> String:
+		if as_multiplier:
+			return "%.1fx" % v
+		return "%d%%" % int(round((v - min_v) / (max_v - min_v) * 100.0))
+
 	var readout := Label.new()
-	readout.text = "%d%%" % int(round((value - min_v) / (max_v - min_v) * 100.0))
+	readout.text = show.call(value)
 	readout.custom_minimum_size.x = 50
 	readout.add_theme_font_size_override("font_size", ROW_FONT)
 	row.add_child(readout)
 
 	slider.value_changed.connect(func(v: float):
-		readout.text = "%d%%" % int(round((v - min_v) / (max_v - min_v) * 100.0))
+		readout.text = show.call(v)
 		on_change.call(v))

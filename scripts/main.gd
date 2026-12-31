@@ -8,9 +8,6 @@ var portrait: ColorRect
 var portrait_label: Label
 var portrait_pic: TextureRect
 
-# Typing speed: seconds per letter. Smaller = faster.
-const SECONDS_PER_CHARACTER := 0.03
-
 var typing_tween: Tween
 var is_typing := false
 var scene_finished := false
@@ -42,6 +39,7 @@ func _finish_typing() -> void:
 		typing_tween.kill()
 	text_label.visible_ratio = 1.0
 	is_typing = false
+	DialogueManager.notify_line_finished_typing()
 
 func _start_typing(text: String) -> void:
 	text_label.text = text
@@ -50,8 +48,10 @@ func _start_typing(text: String) -> void:
 	if typing_tween:
 		typing_tween.kill()
 	typing_tween = create_tween()
-	typing_tween.tween_property(text_label, "visible_ratio", 1.0, text.length() * SECONDS_PER_CHARACTER)
-	typing_tween.finished.connect(func(): is_typing = false)
+	typing_tween.tween_property(text_label, "visible_ratio", 1.0, DialogueManager.typing_duration(text))
+	typing_tween.finished.connect(func():
+		is_typing = false
+		DialogueManager.notify_line_finished_typing())
 
 func _place(node: Control, left: float, top: float, right: float, bottom: float) -> void:
 	node.anchor_left = 0.0
@@ -90,8 +90,7 @@ func _build_layout() -> void:
 	portrait_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	portrait_label.add_theme_font_size_override("font_size", 32)
 	portrait.add_child(portrait_label)
-	
-	# in _build_layout(), after creating portrait_label:
+
 	portrait_pic = TextureRect.new()
 	portrait_pic.set_anchors_preset(Control.PRESET_FULL_RECT)
 	portrait_pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
