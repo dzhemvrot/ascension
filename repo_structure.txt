@@ -107,6 +107,8 @@ Repository: ascension
 │   ├── pause_menu_upd.gd.uid
 │   ├── room.gd
 │   ├── room.gd.uid
+│   ├── room_build.gd
+│   ├── room_build.gd.uid
 │   ├── room_manager.gd
 │   ├── room_manager.gd.uid
 │   ├── trial.gd
