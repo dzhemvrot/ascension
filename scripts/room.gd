@@ -223,6 +223,9 @@ func _ready() -> void:
 	_build_ui(str(info.get("name", "")))
 	DialogueManager.line_shown.connect(_on_line_shown)
 	get_viewport().warp_mouse.call_deferred(get_viewport().get_visible_rect().size / 2.0)
+	for data in info.get("hotspots", []):
+		_add_cutout(data)
+	_build_decor()
 
 func _load_entry(path: String) -> Dictionary:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
@@ -680,3 +683,37 @@ func _unhandled_input(event: InputEvent) -> void:
 			exit_requested.emit()
 		else:
 			_examine(hit)
+
+func _build_decor() -> void:
+	for d in info.get("decor", []):
+		var positions: Array = [d["pos"]]
+		if d.has("repeat"):
+			var rep: Dictionary = d["repeat"]
+			var off: Array = rep.get("offset", [0, 0, 0])
+			positions.clear()
+			for i in range(int(rep.get("count", 1))):
+				positions.append([d["pos"][0] + off[0] * i,
+					d["pos"][1] + off[1] * i, d["pos"][2] + off[2] * i])
+
+		var tex: Texture2D = load(d["art"]) if ResourceLoader.exists(d["art"]) else null
+		if tex == null:
+			push_warning("Missing decor art: " + str(d["art"]))
+			continue
+		var size := Vector2(d["size"][0], d["size"][1])
+
+		for p in positions:
+			var mesh := QuadMesh.new()
+			mesh.size = size
+			var node := MeshInstance3D.new()
+			node.mesh = mesh
+			node.position = Vector3(p[0], p[1], p[2])
+			if d.has("rot"):
+				node.rotation_degrees.y = d["rot"]
+			else:
+				var toward := eye - node.position
+				node.rotation.y = atan2(toward.x, toward.z)
+			var mat := _flat_material(Color.WHITE)
+			mat.albedo_texture = tex
+			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			node.material_override = mat
+			world.add_child(node)
