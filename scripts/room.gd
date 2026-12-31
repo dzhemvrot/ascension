@@ -1,50 +1,73 @@
 extends CanvasLayer
 
-# Investigation room: you stand on one fixed spot and can only pan/tilt the camera.
-# Move the cursor (reticle) to the screen edges, or use arrow keys / WASD, to turn.
+# Investigation room: you stand on one spot and turn the camera.
+# The room is built from the SAME map and textures as the 3D hallway.
+# Where you stand and where things are comes from res://data/room_views.json
+# (positions are map squares: [column, row], plus a facing angle for wall items).
 # Click or E inspects what is under the reticle, right click or Q leaves.
-#
-# Optional keys in data/rooms.json for each room:
-#   "panorama": "res://backgrounds/beach.png"   wide image wrapped around the room
-#   "accent":   "#f2d600"                        HUD color (yellow = day, green = night, ...)
-# Optional keys for each hotspot:
-#   "label": "???"      text shown in the bottom bar instead of "name"
-#   "icon":  "talk"     force the bubble icon: "inspect", "talk" or "door"
 
 signal inspected(spot)
 signal door_used(spot)
 signal exit_requested
 
 const DATA_PATH := "res://data/rooms.json"
-const ROOM_SIZE := Vector3(8.0, 3.2, 7.0)   # width, height, depth
-const EYE := Vector3(0.0, 1.6, 2.0)         # the fixed spot you stand on
-const YAW_LIMIT := 80.0                     # degrees left/right
-const PITCH_LIMIT := 40.0                   # degrees up/down
-const PAN_SPEED := 75.0                     # degrees per second with the cursor at the very edge
-const EDGE_ZONE := 0.15                     # share of the screen (each side) that starts panning
-const ALPHA_CUTOFF := 0.1                   # sprite pixels more see-through than this are ignored
+const VIEWS_PATH := "res://data/room_views.json"
+const Decor := preload("res://scripts/facility_decor.gd")
+
+const EYE_HEIGHT := 1.6
+const NORMAL_FOV := 65.0
+const PITCH_LIMIT := 40.0
+const PAN_SPEED := 75.0
+const EDGE_ZONE := 0.15
+const ALPHA_CUTOFF := 0.1
 const HOVER_BRIGHTEN := 0.3
 const DEFAULT_ACCENT := "#f2d600"
+const ZOOM_SECONDS := 0.45
+
+# Same base colors the hallway uses
+const FLOOR_COLORS := {
+	".": Color(0.45, 0.43, 0.38), "D": Color(0.5, 0.45, 0.35),
+	"K": Color(0.9, 0.85, 0.6), "W": Color(0.4, 0.4, 0.42),
+	"H": Color(0.75, 0.7, 0.3), "G": Color(0.25, 0.5, 0.25),
+	"T": Color(0.45, 0.5, 0.6), "E": Color(0.6, 0.6, 0.65),
+	"L": Color(0.5, 0.6, 0.65), "S": Color(0.5, 0.4, 0.3),
+}
 
 var room_id := ""
-var info: Dictionary = {}   # this room's entry in rooms.json
+var info: Dictionary = {}
+var view: Dictionary = {}
+var eye := Vector3.ZERO
 var camera: Camera3D
 var world: SubViewport
-var field: Control          # full-screen area the reticle moves in
+var field: Control
 var hud: Hud
 var reticle: Reticle
+var lock_on: LockOn
+var portrait: TextureRect
 var spots: Array = []       # each: {"node", "size", "data", "mat", "base", "image"?}
-var yaw := 0.0
+var yaw := 0.0              # degrees
 var pitch := 0.0
 var pan_push := Vector2.ZERO
 var accent := Color(DEFAULT_ACCENT)
+
+var busy := false           # the camera is moving, ignore input
+var focused := false        # zoomed in on something
+var home := Vector3.ZERO    # yaw, pitch, fov before zooming in
+var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
+var portrait_name := ""
+
+
+# A bare copy of the facility for facility_decor.gd to decorate
+class Shell extends Node3D:
+	var interactables: Array = []
+	var player: Node3D
 
 
 # The cursor: a ring with a plus, and a bubble beside it showing what you can do.
 class Reticle extends Control:
 	var accent := Color.WHITE
 	var icon := ""            # "", "inspect", "talk" or "door"
-	var flip := false         # bubble goes on the left near the right edge of the screen
+	var flip := false
 	var hot := false:
 		set(value):
 			if value != hot:
@@ -72,7 +95,6 @@ class Reticle extends Control:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2(-0.5 if flip else 0.5, 0.5))
 		var dark := Color(0.1, 0.1, 0.09)
 		var c := Vector2(94, 0)
-		# Tail pointing at the reticle, then the round bubble
 		var tail := PackedVector2Array([Vector2(36, 0), Vector2(60, -17), Vector2(60, 17)])
 		draw_colored_polygon(tail, dark)
 		draw_line(tail[0], tail[1], accent, 4.0)
@@ -98,15 +120,42 @@ class Reticle extends Control:
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
-# Everything drawn over the room: corner, info panel, radar, arrows, name bar, help.
+# The examine animation: two lines sweep in and frames close around the object
+class LockOn extends Control:
+	var target := Rect2()
+	var progress := 0.0:
+		set(value):
+			progress = value
+			queue_redraw()
+
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		visible = false
+
+	func _glow_line(a: Vector2, b: Vector2) -> void:
+		draw_line(a, b, Color(1, 1, 1, 0.25), 11.0)
+		draw_line(a, b, Color.WHITE, 3.0)
+
+	func _draw() -> void:
+		var p := 1.0 - pow(1.0 - progress, 3.0)
+		var c := target.get_center()
+		var x := lerpf(size.x, c.x, p)
+		var y := lerpf(0.0, c.y, p)
+		_glow_line(Vector2(x, 0), Vector2(x, size.y))
+		_glow_line(Vector2(0, y), Vector2(size.x, y))
+		for i in range(3):
+			var grow := (1.0 - p) * (260.0 + i * 140.0) + i * 16.0 + 6.0
+			var r := target.grow(grow)
+			draw_rect(r, Color(1, 1, 1, 0.9 - i * 0.25), false, 3.0)
+
+
+# Corner tag, arrows and the name bar
 class Hud extends Control:
 	var accent := Color.WHITE
 	var room_name := ""
 	var chapter_text := ""
 	var evidence_count := 0
 	var hover_name := ""
-	var can_left := true
-	var can_right := true
 	var can_up := true
 	var can_down := true
 	var push := Vector2.ZERO
@@ -136,8 +185,6 @@ class Hud extends Control:
 		var w := size.x
 		var h := size.y
 		var dark := Color(0.08, 0.08, 0.09, 0.8)
-
-		# Top-left tag: room, then chapter and evidence
 		var sub := "%s    Evidence %d" % [chapter_text.capitalize(), evidence_count]
 		var tag_w := maxf(font.get_string_size(room_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x,
 			font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x) + 30.0
@@ -145,15 +192,12 @@ class Hud extends Control:
 		draw_rect(Rect2(16, 16, 5, 54), accent)
 		_text(Vector2(32, 41), room_name, 22)
 		_text(Vector2(32, 61), sub, 15, accent)
-
 		if talking:
 			return
-
 		_arrow(Vector2(w / 2.0, 16.0), Vector2.UP, can_up, push.y < -0.05)
 		_arrow(Vector2(w / 2.0, h - 16.0), Vector2.DOWN, can_down, push.y > 0.05)
-		_arrow(Vector2(16.0, h / 2.0), Vector2.LEFT, can_left, push.x < -0.05)
-		_arrow(Vector2(w - 16.0, h / 2.0), Vector2.RIGHT, can_right, push.x > 0.05)
-
+		_arrow(Vector2(16.0, h / 2.0), Vector2.LEFT, true, push.x < -0.05)
+		_arrow(Vector2(w - 16.0, h / 2.0), Vector2.RIGHT, true, push.x > 0.05)
 		if hover_name != "":
 			var name_w := font.get_string_size(hover_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
 			var bar := Rect2((w - name_w) / 2.0 - 18.0, h - 76.0, name_w + 36.0, 36.0)
@@ -161,29 +205,34 @@ class Hud extends Control:
 			draw_rect(Rect2(bar.position.x, bar.end.y - 3.0, bar.size.x, 3.0), accent)
 			_text(bar.position + Vector2(18, 25), hover_name, 22)
 
+
+# ---------- Setup ----------
+
 func _ready() -> void:
 	layer = 2
-	# The system cursor is hidden and kept inside the window; the reticle replaces it
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
-	info = _load_room()
+	info = _load_entry(DATA_PATH)
+	view = _load_entry(VIEWS_PATH)
 	accent = Color(str(info.get("accent", DEFAULT_ACCENT)))
+	var at: Array = view.get("view", info.get("cell", [20.5, 16.0]))
+	eye = _map_pos(at[0], at[1], EYE_HEIGHT)
+	yaw = float(view.get("face", 0.0))
 	_build_world()
 	for data in info.get("hotspots", []):
 		_add_cutout(data)
 	_build_ui(str(info.get("name", "")))
-	# Start with the reticle in the middle of the screen
+	DialogueManager.line_shown.connect(_on_line_shown)
 	get_viewport().warp_mouse.call_deferred(get_viewport().get_visible_rect().size / 2.0)
 
-func _load_room() -> Dictionary:
-	var file := FileAccess.open(DATA_PATH, FileAccess.READ)
-	if file == null:
-		push_error("Could not open " + DATA_PATH)
-		return {}
-	var data = JSON.parse_string(file.get_as_text())
+func _load_entry(path: String) -> Dictionary:
+	var data = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if typeof(data) != TYPE_DICTIONARY or not data.has(room_id):
-		push_error("Bad JSON or missing room: " + room_id)
+		push_error("Bad JSON or missing room " + room_id + " in " + path)
 		return {}
 	return data[room_id]
+
+func _map_pos(col: float, row: float, height: float) -> Vector3:
+	return Vector3(col * FacilityMap.CELL, height, row * FacilityMap.CELL)
 
 func _build_world() -> void:
 	var container := SubViewportContainer.new()
@@ -196,48 +245,65 @@ func _build_world() -> void:
 	world.own_world_3d = true
 	container.add_child(world)
 
+	_build_facility()
+
 	camera = Camera3D.new()
-	camera.position = EYE
-	camera.fov = 65.0
+	camera.position = eye
+	camera.fov = NORMAL_FOV
+	camera.rotation_degrees = Vector3(pitch, yaw, 0)
 	world.add_child(camera)
 	camera.current = true
 
-	var pano: String = info.get("panorama", "")
-	if pano != "" and ResourceLoader.exists(pano):
-		_add_panorama(pano)
-		return
+# Same boxes as hallway_3d.gd, then facility_decor.gd adds textures, doors and lamps
+func _build_facility() -> void:
+	var shell := Shell.new()
+	shell.player = Node3D.new()
+	shell.player.position = Vector3(-1000, 0, -1000)   # far away, so doors stay shut
+	shell.add_child(shell.player)
 
-	# No panorama: a plain box room painted with flat colors
-	var w := ROOM_SIZE.x
-	var h := ROOM_SIZE.y
-	var d := ROOM_SIZE.z
-	var floor_color := Color(str(info.get("floor", "#523d2e")))
-	var ceiling_color := Color(str(info.get("ceiling", "#b8b8bd")))
-	var wall := Color(str(info.get("wall", "#999185")))
-	var side := wall.darkened(0.18)
-	_add_slab(Vector3(0, -0.05, 0), Vector3(w, 0.1, d), floor_color)
-	_add_slab(Vector3(0, h + 0.05, 0), Vector3(w, 0.1, d), ceiling_color)
-	_add_slab(Vector3(0, h / 2, -d / 2 - 0.05), Vector3(w, h, 0.1), wall)
-	_add_slab(Vector3(0, h / 2, d / 2 + 0.05), Vector3(w, h, 0.1), wall)
-	_add_slab(Vector3(-w / 2 - 0.05, h / 2, 0), Vector3(0.1, h, d), side)
-	_add_slab(Vector3(w / 2 + 0.05, h / 2, 0), Vector3(0.1, h, d), side)
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color(0.05, 0.05, 0.08)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	var world_env := WorldEnvironment.new()
+	world_env.environment = env
+	shell.add_child(world_env)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-55, 30, 0)
+	shell.add_child(sun)
 
-# A wide image wrapped around the camera, like the beach in the reference
-func _add_panorama(path: String) -> void:
-	var mesh := SphereMesh.new()
-	mesh.radius = 30.0
-	mesh.height = 60.0
-	mesh.radial_segments = 64
-	mesh.rings = 32
-	var mat := _flat_material(Color.WHITE)
-	mat.albedo_texture = load(path)
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.uv1_scale = Vector3(-1, 1, 1)     # seen from the inside, so flip it back
+	var cell := FacilityMap.CELL
+	var wall_h := FacilityMap.WALL_H
+	for row in range(FacilityMap.ROWS.size()):
+		var line: String = FacilityMap.ROWS[row]
+		var col := 0
+		while col < line.length():
+			var ch: String = line[col]
+			var start := col
+			while col < line.length() and line[col] == ch:
+				col += 1
+			var width := (col - start) * cell
+			var cx := start * cell + width / 2.0
+			var cz := (row + 0.5) * cell
+			if ch == "#":
+				_add_box(shell, Vector3(cx, wall_h / 2.0, cz), Vector3(width, wall_h, cell), Color(0.75, 0.7, 0.6))
+			elif ch != " ":
+				_add_box(shell, Vector3(cx, -0.1, cz), Vector3(width, 0.2, cell), FLOOR_COLORS.get(ch, Color(0.4, 0.4, 0.4)))
+				if ch != "G":
+					_add_box(shell, Vector3(cx, wall_h + 0.1, cz), Vector3(width, 0.2, cell), Color(0.8, 0.8, 0.82))
+	world.add_child(shell)
+	shell.add_child(Decor.new())
+
+func _add_box(parent: Node, pos: Vector3, size: Vector3, color: Color) -> void:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = color
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.material_override = mat
-	node.position = EYE
-	world.add_child(node)
+	node.position = pos
+	parent.add_child(node)
 
 func _flat_material(color: Color) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -245,59 +311,98 @@ func _flat_material(color: Color) -> StandardMaterial3D:
 	mat.albedo_color = color
 	return mat
 
-func _add_slab(pos: Vector3, size: Vector3, color: Color) -> void:
-	var mesh := BoxMesh.new()
-	mesh.size = size
-	var node := MeshInstance3D.new()
-	node.mesh = mesh
-	node.material_override = _flat_material(color)
-	node.position = pos
-	world.add_child(node)
+func _is_door(data: Dictionary) -> bool:
+	return data.has("to") or data.has("back") or data.get("exit", false)
 
-# A flat "pop-up book" piece. Uses the "art" image if it exists, a colored block if not.
-# With art, only the visible (non-transparent) pixels can be hovered or clicked.
 func _add_cutout(data: Dictionary) -> void:
-	var pos: Array = data["pos"]
+	var spot_name := str(data.get("name", ""))
+	if GameState.is_dead(spot_name):
+		return
+	var placed: Dictionary = view.get("spots", {})
+	if not placed.has(spot_name):
+		push_warning("No position in room_views.json for " + room_id + " / " + spot_name)
+		return
+	var at: Array = placed[spot_name]
 	var size := Vector2(data["size"][0], data["size"][1])
+	var height: float = data["pos"][1]
+	var door := _is_door(data)
+
+	var tex: Texture2D = null
+	var art := str(data.get("art", ""))
+	if art != "" and ResourceLoader.exists(art):
+		tex = load(art)
+	elif Cast.is_character(spot_name):
+		tex = Assets.sprite(spot_name)
+	if tex != null:
+		size.x = size.y * tex.get_width() / tex.get_height()   # never stretch a sprite
+	if door:
+		# Sit on the real doorway: the dining hall's corridor door is two squares wide
+		var squares := 2 if room_id == "dining_hall" and spot_name == "Corridor" else 1
+		size = Vector2(squares * FacilityMap.CELL - 0.32, 2.4)
+		height = 1.2
+
 	var mesh := QuadMesh.new()
 	mesh.size = size
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
-	node.position = Vector3(pos[0], pos[1], pos[2])
-	node.rotation_degrees.y = float(data.get("turn", 0.0))
+	node.position = _map_pos(at[0], at[1], height)
+	var toward := eye - node.position
+	node.rotation.y = atan2(toward.x, toward.z)            # face the player
+	if at.size() > 2:
+		node.rotation_degrees.y = at[2]                    # doors and wall items
+	if spot_name == "Body":
+		node.position.y = 0.05                             # lies on the floor
+		node.rotation = Vector3(-PI / 2.0, 0, 0)
 
 	var entry := {"node": node, "size": size, "data": data}
-	var art: String = data.get("art", "")
-	if art != "" and ResourceLoader.exists(art):
-		var tex: Texture2D = load(art)
-		var mat := _flat_material(Color.WHITE)
+	var mat: StandardMaterial3D
+	var base := Color.WHITE
+	if door:
+		# Invisible until hovered, so you see the textured door itself
+		base = Color(accent, 0.0)
+		mat = _flat_material(base)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	elif tex != null:
+		mat = _flat_material(base)
 		mat.albedo_texture = tex
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		node.material_override = mat
-		entry["mat"] = mat
-		entry["base"] = Color.WHITE
-		# Keep the pixels so clicks can skip the see-through parts
 		var img := tex.get_image()
 		if img != null:
 			if img.is_compressed():
 				img.decompress()
 			entry["image"] = img
 	else:
-		var color := Color(str(data.get("color", "#777777")))
-		var mat := _flat_material(color)
-		node.material_override = mat
-		entry["mat"] = mat
-		entry["base"] = color
+		base = Color(str(data.get("color", "#777777")))
+		mat = _flat_material(base)
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	node.material_override = mat
+	entry["mat"] = mat
+	entry["base"] = base
+
+	if tex == null:
 		var label := Label3D.new()
-		label.text = str(data.get("name", ""))
+		label.text = spot_name
 		label.font_size = 32
 		label.pixel_size = 0.004
-		label.position.z = 0.01
+		label.position.z = 0.02
+		if door:
+			label.position.y = 0.2
 		node.add_child(label)
 	world.add_child(node)
 	spots.append(entry)
 
 func _build_ui(room_name: String) -> void:
+	portrait = TextureRect.new()
+	portrait.anchor_left = 0.2
+	portrait.anchor_right = 0.8
+	portrait.anchor_top = 0.08
+	portrait.anchor_bottom = 1.35        # legs run off the screen, behind the text box
+	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.visible = false
+	add_child(portrait)
+
 	hud = Hud.new()
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud.accent = accent
@@ -308,13 +413,15 @@ func _build_ui(room_name: String) -> void:
 	field.set_anchors_preset(Control.PRESET_FULL_RECT)
 	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(field)
+	lock_on = LockOn.new()
+	lock_on.set_anchors_preset(Control.PRESET_FULL_RECT)
+	field.add_child(lock_on)
 	reticle = Reticle.new()
 	reticle.accent = accent
 	field.add_child(reticle)
 
 # ---------- Looking around ----------
 
-# -1 to 1: how hard the cursor is pushing against one edge of the screen
 func _edge_push(value: float, total: float) -> float:
 	var margin := total * EDGE_ZONE
 	if margin <= 0.0:
@@ -335,31 +442,141 @@ func _pan(mouse: Vector2, delta: float) -> void:
 		push.y -= 1.0
 	if Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
 		push.y += 1.0
-	push = Vector2(clampf(push.x, -1.0, 1.0), clampf(push.y, -1.0, 1.0))
+	push = push.clamp(-Vector2.ONE, Vector2.ONE)
 	pan_push = push
-	# Cursor on the right turns right (negative yaw); cursor at the bottom looks down
-	yaw = clampf(yaw - push.x * PAN_SPEED * delta, -YAW_LIMIT, YAW_LIMIT)
+	yaw = wrapf(yaw - push.x * PAN_SPEED * delta, -180.0, 180.0)
 	pitch = clampf(pitch - push.y * PAN_SPEED * 0.7 * delta, -PITCH_LIMIT, PITCH_LIMIT)
 	camera.rotation_degrees = Vector3(pitch, yaw, 0)
+
+# ---------- Zooming ----------
+
+# Where a piece is on screen right now
+func _screen_rect(entry: Dictionary) -> Rect2:
+	var node: MeshInstance3D = entry["node"]
+	var half: Vector2 = entry["size"] / 2.0
+	var rect := Rect2(camera.unproject_position(node.global_position), Vector2.ZERO)
+	for corner in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]:
+		var p: Vector3 = node.global_transform * Vector3(corner.x * half.x, corner.y * half.y, 0)
+		if not camera.is_position_behind(p):
+			rect = rect.expand(camera.unproject_position(p))
+	return rect
+
+# t goes 0..1 and moves the camera from "from" to "to" (yaw, pitch, fov)
+func _move_camera(t: float, from: Vector3, to: Vector3) -> void:
+	yaw = rad_to_deg(lerp_angle(deg_to_rad(from.x), deg_to_rad(to.x), t))
+	pitch = lerpf(from.y, to.y, t)
+	camera.fov = lerpf(from.z, to.z, t)
+	camera.rotation_degrees = Vector3(pitch, yaw, 0)
+
+func _camera_tween(to: Vector3) -> Tween:
+	var from := Vector3(yaw, pitch, camera.fov)
+	var t := create_tween()
+	t.tween_method(_move_camera.bind(from, to), 0.0, 1.0, ZOOM_SECONDS) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	return t
+
+func _examine(entry: Dictionary) -> void:
+	busy = true
+	home = Vector3(yaw, pitch, camera.fov)
+	var node: MeshInstance3D = entry["node"]
+	var size: Vector2 = entry["size"]
+	var to := node.position - eye
+	var fov := clampf(rad_to_deg(2.0 * atan(maxf(size.x, size.y) * 1.2 / to.length())), 22.0, 55.0)
+	var target_yaw := rad_to_deg(atan2(-to.x, -to.z))
+	# Aim a little low so the object stays above the text box
+	var target_pitch := rad_to_deg(atan2(to.y, Vector2(to.x, to.z).length())) - fov * 0.12
+
+	lock_on.visible = true
+	lock_on.modulate.a = 1.0
+	var lines := create_tween()
+	lines.tween_method(func(v: float):
+		lock_on.target = _screen_rect(entry)
+		lock_on.progress = v, 0.0, 1.0, 0.3)
+	lines.tween_interval(0.08)
+	lines.tween_callback(func():
+		var move := _camera_tween(Vector3(target_yaw, target_pitch, fov))
+		move.parallel().tween_property(lock_on, "modulate:a", 0.0, ZOOM_SECONDS * 0.6)
+		move.finished.connect(func():
+			lock_on.visible = false
+			busy = false
+			focused = true
+			inspected.emit(entry["data"])))
+
+func _unfocus() -> void:
+	focused = false
+	busy = true
+	_hide_portrait()
+	_camera_tween(home).finished.connect(func(): busy = false)
+
+# ---------- Talking sprites ----------
+
+func _on_line_shown(speaker: String, _text: String) -> void:
+	if speaker == "":
+		return
+	# Asahi is the narrator: whoever he is talking to stays on screen, dimmed
+	if speaker == "Asahi" or not Cast.is_character(speaker):
+		portrait.self_modulate = Color(0.6, 0.6, 0.65)
+		return
+	var tex: Texture2D = Assets.sprite(speaker, str(DialogueManager.current_line.get("emotion", "idle")))
+	if tex == null:
+		tex = _placeholder(speaker)
+	portrait.texture = tex
+	portrait.self_modulate = Color.WHITE
+	if speaker != portrait_name:
+		portrait_name = speaker
+		portrait.visible = true
+		portrait.modulate.a = 0.0
+		var t := create_tween()
+		t.tween_property(portrait, "modulate:a", 1.0, 0.2)
+		_show_hidden_spot()
+		for s in spots:
+			if s["data"]["name"] == speaker:
+				hidden_spot = s["node"]
+				hidden_spot.visible = false
+
+func _placeholder(who: String) -> Texture2D:
+	var col := Cast.color_of(who)
+	var img := Image.create(200, 400, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	img.fill_rect(Rect2i(35, 120, 130, 280), col)
+	img.fill_rect(Rect2i(60, 20, 80, 90), col.lightened(0.4))
+	return ImageTexture.create_from_image(img)
+
+func _show_hidden_spot() -> void:
+	if is_instance_valid(hidden_spot):
+		hidden_spot.visible = true
+	hidden_spot = null
+
+func _hide_portrait() -> void:
+	portrait.visible = false
+	portrait_name = ""
+	_show_hidden_spot()
 
 # ---------- Picking ----------
 
 func _talking() -> bool:
 	return get_parent().get("in_dialogue") == true
 
-# Is the sprite visible at point p (in the piece's own space)?
 func _opaque_at(entry: Dictionary, p: Vector3) -> bool:
 	var img: Image = entry.get("image")
 	if img == null:
 		return true
 	var size: Vector2 = entry["size"]
-	var u := p.x / size.x + 0.5
-	var v := 0.5 - p.y / size.y
-	var px := clampi(int(u * img.get_width()), 0, img.get_width() - 1)
-	var py := clampi(int(v * img.get_height()), 0, img.get_height() - 1)
+	var px := clampi(int((p.x / size.x + 0.5) * img.get_width()), 0, img.get_width() - 1)
+	var py := clampi(int((0.5 - p.y / size.y) * img.get_height()), 0, img.get_height() - 1)
 	return img.get_pixel(px, py).a >= ALPHA_CUTOFF
 
-# Returns the nearest piece under the reticle (its entry in spots), or {}
+# True if a wall is between the player and this point
+func _behind_wall(point: Vector3) -> bool:
+	var steps := int(eye.distance_to(point) / 0.1) + 1
+	for i in range(steps):
+		var p := eye.lerp(point, float(i) / steps)
+		var col := int(floor(p.x / FacilityMap.CELL))
+		var row := int(floor(p.z / FacilityMap.CELL))
+		if p.y < FacilityMap.WALL_H and FacilityMap.ROWS[row][col] == "#":
+			return true
+	return false
+
 func _spot_at(screen_pos: Vector2) -> Dictionary:
 	var from := camera.project_ray_origin(screen_pos)
 	var dir := camera.project_ray_normal(screen_pos)
@@ -367,6 +584,8 @@ func _spot_at(screen_pos: Vector2) -> Dictionary:
 	var found := {}
 	for s in spots:
 		var node: MeshInstance3D = s["node"]
+		if not node.visible:
+			continue
 		var inv := node.global_transform.affine_inverse()
 		var o: Vector3 = inv * from
 		var d: Vector3 = inv.basis * dir
@@ -379,17 +598,16 @@ func _spot_at(screen_pos: Vector2) -> Dictionary:
 		var half: Vector2 = s["size"] / 2.0
 		if absf(p.x) > half.x or absf(p.y) > half.y:
 			continue
-		if not _opaque_at(s, p):
-			continue      # transparent pixel: whatever is behind it can still be picked
+		if not _opaque_at(s, p) or _behind_wall(from + dir * t):
+			continue
 		best = t
 		found = s
 	return found
 
-# Which bubble icon goes with this hotspot
 func _icon_for(data: Dictionary) -> String:
 	if data.has("icon"):
 		return str(data["icon"])
-	if data.has("to") or data.has("back") or data.get("exit", false):
+	if _is_door(data):
 		return "door"
 	if Cast.is_character(str(data.get("name", ""))):
 		return "talk"
@@ -397,18 +615,24 @@ func _icon_for(data: Dictionary) -> String:
 
 func _process(delta: float) -> void:
 	var talking := _talking()
+	if focused and not busy and not talking:
+		_unfocus()
+	elif portrait.visible and not talking and not busy:
+		_hide_portrait()
+
+	var locked := talking or busy or focused
 	var mouse := field.get_local_mouse_position()
-	mouse = Vector2(clampf(mouse.x, 0.0, field.size.x), clampf(mouse.y, 0.0, field.size.y))
-	if not talking:
+	mouse = mouse.clamp(Vector2.ZERO, field.size)
+	if not locked:
 		_pan(mouse, delta)
 	else:
 		pan_push = Vector2.ZERO
 
-	var hit := {} if talking else _spot_at(mouse)
+	var hit := {} if locked else _spot_at(mouse)
 	var has_hit := not hit.is_empty()
 
 	reticle.position = mouse
-	reticle.visible = not talking
+	reticle.visible = not locked
 	reticle.hot = has_hit
 	reticle.flip = mouse.x > field.size.x - 190.0
 	var icon := _icon_for(hit["data"]) if has_hit else ""
@@ -419,10 +643,8 @@ func _process(delta: float) -> void:
 	hud.hover_name = str(hit["data"].get("label", hit["data"]["name"])) if has_hit else ""
 	hud.chapter_text = "INVESTIGATION" if GameState.body_found else "DAILY LIFE"
 	hud.evidence_count = GameState.evidence.size()
-	hud.talking = talking
+	hud.talking = locked
 	hud.push = pan_push
-	hud.can_left = yaw < YAW_LIMIT - 0.5
-	hud.can_right = yaw > -YAW_LIMIT + 0.5
 	hud.can_up = pitch < PITCH_LIMIT - 0.5
 	hud.can_down = pitch > -PITCH_LIMIT + 0.5
 	hud.queue_redraw()
@@ -430,21 +652,24 @@ func _process(delta: float) -> void:
 	for s in spots:
 		var mat: StandardMaterial3D = s["mat"]
 		var base: Color = s["base"]
-		if s == hit:
+		var on: bool = has_hit and s["node"] == hit["node"]
+		if _is_door(s["data"]):
+			mat.albedo_color = Color(base, 0.25 if on else 0.0)
+		elif on:
 			mat.albedo_color = base.lightened(HOVER_BRIGHTEN) if base != Color.WHITE else Color(1.35, 1.35, 1.35)
 		else:
 			mat.albedo_color = base
 
-# During dialogue the hallway script swallows input, so nothing here fires
 func _unhandled_input(event: InputEvent) -> void:
+	if busy or focused:
+		return
 	var click: bool = event is InputEventMouseButton and event.pressed
 	var key: bool = event is InputEventKey and event.pressed and not event.echo
 	if (click and event.button_index == MOUSE_BUTTON_RIGHT) or (key and event.physical_keycode == KEY_Q):
 		get_viewport().set_input_as_handled()
 		exit_requested.emit()
 	elif (click and event.button_index == MOUSE_BUTTON_LEFT) or (key and event.physical_keycode == KEY_E):
-		var mouse := field.get_local_mouse_position()
-		var hit := _spot_at(mouse)
+		var hit := _spot_at(field.get_local_mouse_position())
 		if hit.is_empty():
 			return
 		var spot: Dictionary = hit["data"]
@@ -454,4 +679,4 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif spot.get("exit", false):
 			exit_requested.emit()
 		else:
-			inspected.emit(spot)
+			_examine(hit)
