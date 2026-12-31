@@ -110,7 +110,6 @@ class Hud extends Control:
 	var can_up := true
 	var can_down := true
 	var push := Vector2.ZERO
-	var yaw_radians := 0.0
 	var talking := false
 	var font: Font
 
@@ -422,7 +421,6 @@ func _process(delta: float) -> void:
 	hud.evidence_count = GameState.evidence.size()
 	hud.talking = talking
 	hud.push = pan_push
-	hud.yaw_radians = deg_to_rad(yaw)
 	hud.can_left = yaw < YAW_LIMIT - 0.5
 	hud.can_right = yaw > -YAW_LIMIT + 0.5
 	hud.can_up = pitch < PITCH_LIMIT - 0.5

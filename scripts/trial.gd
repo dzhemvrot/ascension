@@ -878,7 +878,7 @@ func _next_line() -> void:
 	text_label.add_theme_color_override("font_color", THOUGHT_COLOR if is_thought else Color.WHITE)
 	if is_thought:
 		_focus_speaker("Asahi", true)
-		_set_emotion("Asahi" if is_thought else line["speaker"], line.get("emotion", "idle"))
+		_set_emotion("Asahi", line.get("emotion", "idle"))
 	else:
 		_focus_speaker(line["speaker"], false)
 	_start_typing(line["text"])

@@ -19,6 +19,8 @@ func _ready() -> void:
 	_find_doorways(false)
 	_add_lamps()
 
+var _tile_tex: ImageTexture = null
+
 func _material(color: Color, tile := 0.0, glow := false) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = color
@@ -26,6 +28,15 @@ func _material(color: Color, tile := 0.0, glow := false) -> StandardMaterial3D:
 	if glow:
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	if tile > 0.0:
+		mat.albedo_texture = _tile_texture()
+		mat.uv1_triplanar = true
+		mat.uv1_world_triplanar = true
+		mat.uv1_scale = Vector3.ONE / tile
+	return mat
+
+# Builds the tile picture once, then reuses it everywhere
+func _tile_texture() -> ImageTexture:
+	if _tile_tex == null:
 		var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 3
@@ -34,11 +45,8 @@ func _material(color: Color, tile := 0.0, glow := false) -> StandardMaterial3D:
 				var v := 0.7 if x < 2 or y < 2 else rng.randf_range(0.93, 1.0)
 				img.set_pixel(x, y, Color(v, v, v))
 		img.generate_mipmaps()
-		mat.albedo_texture = ImageTexture.create_from_image(img)
-		mat.uv1_triplanar = true
-		mat.uv1_world_triplanar = true
-		mat.uv1_scale = Vector3.ONE / tile
-	return mat
+		_tile_tex = ImageTexture.create_from_image(img)
+	return _tile_tex
 
 func _box(parent: Node, pos: Vector3, size: Vector3, mat: Material) -> MeshInstance3D:
 	var mesh := BoxMesh.new()
