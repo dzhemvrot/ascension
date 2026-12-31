@@ -78,6 +78,7 @@ func _ready():
 	rooms = preload("res://scripts/room_manager.gd").new()
 	add_child(rooms)
 	add_child(preload("res://scripts/facility_decor.gd").new())
+	SaveManager.apply(self)
 
 # ---------- Helpers ----------
 

@@ -42,6 +42,7 @@ func _build_menu() -> void:
 	column.add_child(spacer)
 
 	_add_button(column, "New Game", _on_new_game)
+	_add_button(column, "Load Game", func(): SaveMenu.open_window(self))
 	_add_button(column, "Settings", _open_settings)
 	_add_button(column, "Quit", _on_quit)
 

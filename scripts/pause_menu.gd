@@ -290,6 +290,9 @@ func _show_page(index: int) -> void:
 			var settings := SettingsMenu.new()
 			settings.build(ACCENT)
 			list.add_child(settings)
+			var saves := SaveMenu.new()
+			saves.build(get_parent())
+			list.add_child(saves)
 
 			var sep := HSeparator.new()
 			list.add_child(sep)
