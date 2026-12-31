@@ -493,7 +493,7 @@ I looked around again. None of those possibilities made me feel particularly bet
 
 I took another look around the room. Now that the initial confusion had started to wear off, I figured I should probably try to understand where I was. Sitting around and panicking wasn't going to accomplish much. ...Although, admittedly, I wasn't entirely sure what else I was supposed to do.
 
-\[Explanation of the 2d scene investigation controls\]
+\[Explanation of the 2.5d scene investigation controls\]
 
 I started with the bed. It was a fairly ordinary single bed, with a white frame and neatly arranged sheets. Nothing particularly remarkable about it. There was a small bedside table next to it, though, with a digital clock sitting on top.
 
@@ -727,6 +727,377 @@ He seemed remarkably cheerful considering the circumstances. Maybe he was just r
   * Haruki: "Oh\! Maybe there's a lounge or something\!"  
   * Hiyori: "Let's look around. There might be signs."  
   * The three of us started walking down the hallway.
+
+At first, there wasn't much to see.
+
+The doors looked exactly the same as the ones near our rooms. White walls, polished floors, and small numbers beside each door. Whoever designed this place apparently had a very limited imagination.
+
+Haruki walked a little ahead of us, looking around with considerably more enthusiasm than the situation probably deserved.
+
+Haruki: "Hey, look\! There's a sign\!"
+
+Hiyori: "Where?"
+
+Haruki: "Over there\!"
+
+He pointed toward a small sign mounted on the wall.
+
+**DINING HALL →**
+
+"...Oh."
+
+Well, that was convenient.
+
+Hiyori: "Good. At least we know there's somewhere to eat."
+
+Haruki: "And somewhere to sit down\! Maybe we can have breakfast together."
+
+Hiyori: "Assuming they actually have food."
+
+Haruki: "They have a kitchen, right? It'd be pretty weird to build a dining hall without one."
+
+Asahi: "I guess..."
+
+I wasn't sure why we were discussing the quality of the kitchen in a place none of us recognized, but somehow it felt better than standing around wondering how we'd gotten there.
+
+Maybe that was the point.
+
+If we kept talking about ordinary things, then the situation might start feeling ordinary, too.
+
+...That was probably wishful thinking.
+
+We followed the sign.
+
+Hiyori: "Well, there we go."
+
+Haruki: "Should we check the dining hall first?"
+
+Hiyori: "Sure. Maybe someone else is already there."
+
+I nodded.
+
+It seemed like a reasonable place to start.
+
+As we approached the dining hall, I noticed something.
+
+There were no windows.
+
+Not in the hallway, not in the rooms we'd passed, and not here.
+
+I hadn't really paid attention to it before, but now that I'd noticed, it was difficult to ignore.
+
+Asahi: "...Hey."
+
+Hiyori: "What?"
+
+Asahi: "Have you noticed there aren't any windows?"
+
+She looked around.
+
+Hiyori: "Yeah. I noticed."
+
+Haruki: "Maybe we're underground?"
+
+Hiyori: "Could be."
+
+Haruki: "Oh."
+
+He didn't sound particularly bothered by that possibility.
+
+I, on the other hand, wasn't sure how I felt about it.
+
+An underground building would explain the lack of windows, but it also raised a few questions.
+
+Like where it was.
+
+And why we'd been brought here.
+
+And why I couldn't remember anything about it.
+
+...I decided not to think about that too much for the moment.
+
+The door was open.
+
+Inside was a fairly spacious room with several tables arranged in neat rows. There were chairs around each one, a counter along the far wall, and a set of double doors leading into what I assumed was the kitchen.
+
+It looked like a cafeteria.
+
+A very clean, very empty cafeteria.
+
+Haruki: "Whoa\! This is pretty nice\!"
+
+Hiyori: "It's a dining hall."
+
+Haruki: "I know, but look at all the tables\! There's enough room for everyone."
+
+Asahi: "Everyone?"
+
+Haruki: "Well, all fifteen of us. If there are fifteen people, we can all sit together."
+
+He said it as though he'd already decided that the other twelve people were going to be our friends.
+
+I couldn't help smiling a little.
+
+Haruki really was an optimistic guy.
+
+Hiyori walked toward the counter and looked over it.
+
+Hiyori: "There's a kitchen behind here."
+
+Asahi: "Can we go in?"
+
+Hiyori: "Why not?"
+
+She pushed open the door.
+
+The kitchen was just as clean as the dining hall. Stainless steel counters, cabinets, sinks, and a few large appliances. Everything looked perfectly normal.
+
+There was even a refrigerator.
+
+* **Object: Refrigerator**  
+  * Hiyori opened it.  
+  * Hiyori: "...Oh."  
+  * Haruki: "What is it?"  
+  * Hiyori: "It's stocked."  
+  * Haruki: "Really?"  
+  * He hurried over.  
+  * Haruki: "That's great\! There's food\!"  
+  * Hiyori: "Yeah. But..."  
+  * She frowned.  
+  * Hiyori: "I don't know how fresh any of this is."  
+  * Asahi: "Is there a date on it?"  
+  * Hiyori: "Some of it. I don't see anything obvious."  
+  * She shut the refrigerator.  
+  * Hiyori: "Well, at least we won't starve immediately."  
+  * Haruki: "That's a pretty low standard."
+
+I looked around the kitchen.
+
+There were utensils, dishes, ingredients, and even a few containers neatly arranged on the shelves.
+
+It seemed like whoever had prepared this place had thought of everything.
+
+Except, apparently, explaining why we were here.
+
+Asahi: "Do you think someone lives here?"
+
+Hiyori: "Someone must maintain it."
+
+Haruki: "Maybe the staff are just hiding somewhere?"
+
+Hiyori: "Then they could come out and tell us where we are."
+
+Haruki: "Right..."
+
+His smile faded a little.
+
+I felt bad for him.
+
+He was trying to find something reassuring in the situation, and I wasn't helping.
+
+Maybe we should at least try to find the other people before jumping to conclusions.
+
+Asahi: "Let's keep looking."
+
+Hiyori: "Yeah."
+
+Haruki: "Right\! There might be someone who knows what's going on\!"
+
+We returned to the hallway.
+
+And almost immediately, we heard a voice.
+
+???: "Hey. You three."
+
+We stopped.
+
+A boy was standing near the junction, leaning against the wall with his arms crossed.
+
+He had dark hair, a relaxed posture, and an expression that suggested he'd already decided the day wasn't going to be particularly enjoyable.
+
+He looked at us for a moment.
+
+???: "You look lost."
+
+Hiyori: "We're trying to find out where we are."
+
+???: "Join the club."
+
+Asahi: "You just woke up here, too?"
+
+???: "Unless I sleepwalk into places with questionable interior design, yeah."
+
+Haruki: "Oh\! So you're another one of us\!"
+
+The boy sighed.
+
+???: "Another one of what?"
+
+Haruki: "Another person who doesn't know what's going on\!"
+
+???: "That's pretty depressing."
+
+Hiyori: "Do you know anyone else?"
+
+???: "A few."
+
+He pushed himself away from the wall.
+
+???: "There's a girl down the hall who's been trying to figure out if the doors are locked. Another one looks like she's about to start crying any second."
+
+Hiyori: "What's your name?"
+
+He looked at her.
+
+???: "Ren Kurose."
+
+Asahi: "I'm Asahi Arata."
+
+Haruki: "Amamiya Haruki\!"
+
+Hiyori: "Ozawa Hiyori."
+
+Ren: "Right. Nice to meet you. Or whatever."
+
+He glanced toward the dining hall.
+
+Ren: "You checked the kitchen?"
+
+Hiyori: "Yeah."
+
+Ren: "Anything useful?"
+
+Hiyori: "Food."
+
+Ren: "Great. We can eat while we're trapped in an unidentified building."
+
+Hiyori: "We don't know that we're trapped."
+
+Ren: "The lack of windows is a pretty convincing start."
+
+...I didn't really have an answer to that.
+
+Ren seemed to notice.
+
+Ren: "Relax. I'm not saying we're definitely trapped. I'm saying it's weird."
+
+Haruki: "Well, we should probably keep looking before we decide anything\!"
+
+Ren: "Sure. Whatever makes you feel better."
+
+Haruki: "Hey, there's nothing wrong with being optimistic\!"
+
+Ren: "I didn't say there was."
+
+...I had a feeling this guy was going to be difficult to talk to.
+
+Still, I couldn't say he was wrong about everything.
+
+The lack of windows was strange. The fact that none of us could remember getting here was even stranger.
+
+And the longer I thought about it, the more I started wondering whether we should really be treating this like some kind of harmless misunderstanding.
+
+The silence that followed Ren's remark was interrupted by a faint sound coming from the hallway.
+
+Footsteps.
+
+We all turned toward the entrance.
+
+A girl had appeared at the end of the corridor. She walked with an unusually composed posture, her clothes neat and her hair carefully arranged. Even from a distance, she seemed considerably more put-together than the rest of us.
+
+She stopped when she noticed our group.
+
+For a moment, she simply looked at us, as though trying to determine whether we were worth approaching.
+
+Then she walked over.
+
+???: "I take it you're the other occupants of this facility?"
+
+Hiyori: "That's one way of putting it."
+
+The girl glanced around the dining hall, briefly examining the tables, the counter, and the kitchen entrance.
+
+???: "I see. So this is where everyone has gathered."
+
+Haruki: "Oh\! You found us\!"
+
+???: "Evidently."
+
+Her response was polite, although something about her tone made it difficult to tell whether she was being friendly or simply acknowledging an obvious fact.
+
+Asahi: "Um... Did you just wake up here, too?"
+
+???: "Yes. I woke up in one of the dormitory rooms. I attempted to find an exit, but the hallways seem to lead through a rather limited number of areas."
+
+Asahi: "I'm Asahi Arata. These are Ozawa Hiyori and Amamiya Haruki."
+
+Haruki: "Nice to meet you\!"
+
+???: "Shiori Takamine. Likewise."
+
+She gave a small nod.
+
+Shiori: "May I ask what you've discovered so far?"
+
+Hiyori: "Not much. Fifteen dormitory rooms, a dining hall, a kitchen, and a whole lot of unanswered questions."
+
+Shiori: "Fifteen rooms?"
+
+Asahi: "Yeah. We thought there might be fifteen people here."
+
+Shiori: "...Interesting."
+
+She adjusted her sleeve.
+
+Shiori: "We shouldn't draw conclusions without sufficient information, though."
+
+Ren: "Right. Because the complete absence of explanations is obviously a sign that everything is perfectly normal."
+
+Shiori: "I would appreciate it if you didn't put words in my mouth."
+
+Hiyori: "Can we not start arguing already?"
+
+Haruki: "Haha\! Well, at least we're all getting along\!"
+
+Ren: "Are we?"
+
+Haruki: "We're making progress\!"
+
+I couldn't help but smile a little.
+
+It was strange.
+
+We'd only known each other for a few minutes, and already it felt like everyone had a different idea of how we should handle the situation.
+
+Shiori seemed determined to approach everything logically. Ren seemed determined to question everything. Hiyori wanted us to actually do something, while Haruki was apparently trying to make sure nobody got too upset.
+
+And me?
+
+...Well, I was mostly trying not to look as confused as I felt.
+
+I glanced toward the entrance.
+
+If there really were fifteen people here, then we were still missing ten.
+
+I wondered what they were doing.
+
+Were they wandering around like we had been? Had they found each other already? Were some of them still asleep?
+
+...Or were they just as frightened as I was?
+
+I didn't have an answer.
+
+And I wasn't sure I wanted one.
+
+???: "HELLOOOOO?\!"
+
+A sudden voice echoed through the hallway.
+
+???: "Is anybody alive in here?\!"
+
+Ren: "Unfortunately."
+
+A boy came practically bounding into the dining hall.
 
 # Danganronpa: THH Prologue
 
