@@ -93,7 +93,7 @@ func _box(parent: Node, pos: Vector3, size: Vector3, mat: Material) -> MeshInsta
 
 func _restyle() -> void:
 	var wall := _textured("neutral_wall.jpeg", 2.0)
-	var ceiling := _textured("ceiling_panel.jpeg", 2.0)
+	var ceiling := _textured("ceiling_panel.jpeg", 8.0)
 	var trim := _material(TRIM)
 	var accent := _material(Color(0.15, 0.6, 0.55))
 	for child in host.get_children():
