@@ -36,7 +36,7 @@ func register_hall_door(at: Vector3, first_axis: Vector3, first_tile: String, se
 func room_for_door(item: Dictionary) -> String:
 	var sides: Array = item["room_sides"]
 	var axis: Vector3 = item["door_axis"]
-	var on_first_side := (host.player.global_position - item["pos"]).dot(axis) > 0.0
+	var on_first_side: bool = (host.player.global_position - item["pos"]).dot(axis) > 0.0
 	return str(sides[1] if on_first_side else sides[0])
 
 func open_from_hall(id: String) -> void:
