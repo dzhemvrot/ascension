@@ -105,6 +105,8 @@ Repository: ascension
 │   ├── pause_menu_bullets.gd.uid
 │   ├── pause_menu_upd.gd
 │   ├── pause_menu_upd.gd.uid
+│   ├── pause_menu_vn.gd
+│   ├── pause_menu_vn.gd.uid
 │   ├── room.gd
 │   ├── room.gd.uid
 │   ├── room_build.gd

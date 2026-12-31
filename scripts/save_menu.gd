@@ -22,6 +22,11 @@ func _refresh() -> void:
 	heading.add_theme_font_size_override("font_size", 30)
 	add_child(heading)
 
+	if host and not SaveManager.can_save(host):
+		var note := Label.new()
+		note.text = "Can't save at this exact moment. Close the menu, wait a second, then try again."
+		add_child(note)
+
 	for slot in range(1, SaveManager.SLOTS + 1):
 		var data := SaveManager.read(slot)
 		var row := HBoxContainer.new()
@@ -39,7 +44,8 @@ func _refresh() -> void:
 
 		if host:
 			var title := "Overwrite?" if confirm_slot == slot else "Save"
-			_button(row, title, _save.bind(slot, not data.is_empty()))
+			var save_button := _button(row, title, _save.bind(slot, not data.is_empty()))
+			save_button.disabled = not SaveManager.can_save(host)
 		_button(row, "Load", _load.bind(slot)).disabled = data.is_empty()
 
 func _button(parent: Node, text: String, action: Callable) -> Button:

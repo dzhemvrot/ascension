@@ -310,6 +310,7 @@ func _ready() -> void:
 	_build_ui()
 	_update_hp()
 	_play(case_data["intro"], _start_stage)
+	SaveManager.setup_vn(self)
 
 func _load_case() -> Dictionary:
 	var path := str(GameState.world.get("trial", ""))
@@ -909,7 +910,7 @@ func _auto_advance() -> void:
 	if not DialogueManager.auto_mode or not in_lines:
 		return
 	var serial := auto_serial
-	await get_tree().create_timer(DialogueManager.AUTO_ADVANCE_DELAY).timeout
+	await get_tree().create_timer(DialogueManager.AUTO_ADVANCE_DELAY, false).timeout
 	if serial == auto_serial and in_lines and not is_typing and DialogueManager.auto_mode:
 		_next_line()
 

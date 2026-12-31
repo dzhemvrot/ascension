@@ -111,7 +111,7 @@ func notify_line_finished_typing() -> void:
 	if not auto_mode or skip_mode:
 		return
 	var serial := _auto_serial
-	get_tree().create_timer(AUTO_ADVANCE_DELAY).timeout.connect(func():
+	get_tree().create_timer(AUTO_ADVANCE_DELAY, false).timeout.connect(func():
 		if serial == _auto_serial and auto_mode:
 			next_line())
 

@@ -19,6 +19,7 @@ func _ready():
 	DialogueManager.dialogue_finished.connect(_on_finished)
 	DialogueManager.load_dialogue("res://data/intro.json")
 	DialogueManager.next_line()
+	SaveManager.setup_vn(self)
 
 func _input(event):
 	if event is InputEventMouseButton \
