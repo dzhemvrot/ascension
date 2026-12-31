@@ -303,6 +303,7 @@ func _ready() -> void:
 	if case_data.is_empty():
 		_go_menu()
 		return
+	Music.play_pair("res://music/objection_to_silence.ogg", "res://music/wait_think.ogg")
 	stages = case_data["stages"]
 	dead_names = case_data.get("dead", GameState.dead).duplicate()
 	_build_ui()
@@ -942,6 +943,7 @@ func _start_stage() -> void:
 	_resume_debate()
 
 func _resume_debate() -> void:
+	Music.set_thinking(false)
 	debating = true
 	_set_debate_ui(true)
 	_spawn_statement()

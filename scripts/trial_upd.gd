@@ -364,6 +364,7 @@ func _next_statement() -> void:
 	var new_lines: Array = []
 	for thought in thoughts:
 		new_lines.append({"speaker": "Asahi", "text": thought, "thought": true})
+	Music.set_thinking(true)
 	_play(new_lines, _resume_debate)
 
 # The click that closes a text box must not also fire a shot
