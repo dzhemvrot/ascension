@@ -70,6 +70,7 @@ func _ready():
 	_build_player()
 	_build_ui()
 	_build_dialogue_ui()
+	add_child(preload("res://scripts/hallway_fx.gd").new())
 	add_child(preload("res://scripts/pause_menu_anim.gd").new())
 	add_child(preload("res://scripts/room_manager.gd").new())
 	add_child(preload("res://scripts/facility_decor.gd").new())

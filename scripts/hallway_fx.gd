@@ -1,0 +1,129 @@
+extends CanvasLayer
+
+# Reticle, lock-on and room transition for the 3D hallway.
+# Save as res://scripts/hallway_fx.gd. hallway_3d.gd adds it.
+
+const Room := preload("res://scripts/room.gd")
+const NORMAL_FOV := 75.0
+const FOCUS_FOV := 55.0
+
+var host: Node
+var reticle: Control
+var lock_on: Control
+var black: ColorRect
+var name_label: Label
+var zoomed := false
+
+func _ready() -> void:
+	layer = 6
+	host = get_parent()
+	lock_on = Room.LockOn.new()
+	lock_on.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(lock_on)
+
+	reticle = Room.Reticle.new()
+	reticle.accent = Color(Room.DEFAULT_ACCENT)
+	add_child(reticle)
+
+	name_label = Label.new()
+	name_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	name_label.offset_top = -80
+	name_label.offset_bottom = -44
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_size_override("font_size", 24)
+	name_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	name_label.add_theme_constant_override("outline_size", 8)
+	add_child(name_label)
+
+	black = ColorRect.new()
+	black.color = Color.BLACK
+	black.modulate.a = 0.0
+	black.set_anchors_preset(Control.PRESET_FULL_RECT)
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(black)
+
+func _process(_delta: float) -> void:
+	# Zoom back out once the text box from an examine has closed
+	if zoomed and not host.in_dialogue:
+		zoomed = false
+		var t := create_tween()
+		t.tween_property(host.camera, "fov", NORMAL_FOV, 0.3)
+		t.tween_callback(func(): host.busy = false)
+
+#	var free: bool = not (host.room or host.in_dialogue or host.busy)
+#	reticle.visible = free
+#	name_label.visible = free
+	host.prompt_label.visible = false
+	if not free:
+		return
+	reticle.position = get_viewport().get_visible_rect().size / 2.0
+	var icon := ""
+	var title := ""
+	if host.near_index != -1:
+		var item: Dictionary = host.interactables[host.near_index]
+		title = item["name"]
+		if item.has("room"):
+			icon = "door"
+		elif Cast.is_character(title):
+			icon = "talk"
+		else:
+			icon = "inspect"
+	reticle.hot = icon != ""
+	name_label.text = title
+	if reticle.icon != icon:
+		reticle.icon = icon
+		reticle.queue_redraw()
+
+# Called when you press E or click on something
+func press(item: Dictionary) -> void:
+	host.busy = true
+	var cam: Camera3D = host.camera
+	var target: Vector3 = item["pos"] + Vector3(0, 1.1, 0)
+	var to := target - cam.global_position
+	var yaw: float = host.player.rotation.y \
+		+ wrapf(atan2(-to.x, -to.z) - host.player.rotation.y, -PI, PI)
+	var pitch := atan2(to.y, Vector2(to.x, to.z).length())
+	var height := get_viewport().get_visible_rect().size.y
+	var box := height / (2.0 * to.length() * tan(deg_to_rad(cam.fov) / 2.0)) * 0.8
+
+	lock_on.visible = true
+	lock_on.modulate.a = 1.0
+	var t := create_tween()
+	t.tween_method(func(v: float):
+		lock_on.target = Rect2(cam.unproject_position(target) - Vector2(box, box) / 2.0, Vector2(box, box))
+		lock_on.progress = v, 0.0, 1.0, 0.3)
+	t.tween_interval(0.08)
+	t.tween_property(host.player, "rotation:y", yaw, 0.35).set_trans(Tween.TRANS_CUBIC)
+	t.parallel().tween_property(cam, "rotation:x", pitch, 0.35).set_trans(Tween.TRANS_CUBIC)
+	t.parallel().tween_property(lock_on, "modulate:a", 0.0, 0.25)
+	if not item.has("room"):
+		t.parallel().tween_property(cam, "fov", FOCUS_FOV, 0.35)
+	t.tween_callback(func():
+		lock_on.visible = false
+		host.pitch = pitch
+		if item.has("room"):
+			var id: String = item["room"]
+			var open: Callable = host.rooms.open_from_hall.bind(id) \
+				if item.get("from_hall", false) else host._enter_room.bind(id)
+			travel(cam, open)
+		else:
+			host.interact(item)
+			zoomed = true)
+
+# Zoom out, zoom in, black screen, then the next room builds itself
+func travel(cam: Camera3D, open: Callable) -> void:
+	host.busy = true
+	if host.room:
+		host.room.busy = true
+	var normal := cam.fov
+	var t := create_tween()
+	t.tween_property(cam, "fov", normal + 10.0, 0.2).set_trans(Tween.TRANS_SINE)
+	t.tween_property(cam, "fov", normal - 35.0, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(black, "modulate:a", 1.0, 0.35).set_ease(Tween.EASE_IN)
+	t.tween_callback(func():
+		cam.fov = normal
+		open.call()
+		host.room.build_in())
+	t.tween_interval(0.15)
+	t.tween_property(black, "modulate:a", 0.0, 0.25)
+	t.tween_callback(func(): host.busy = false)
