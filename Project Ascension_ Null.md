@@ -709,3 +709,886 @@ Asahi: "Not really. We were just about to look around."
 Haruki: "Oh\! Then I'll come with you."  
 Hiyori: "...Sure. The more people, the better."  
 He seemed remarkably cheerful considering the circumstances. Maybe he was just relieved to find other people. Honestly, I couldn't blame him.
+
+* **Character interaction: Haruki**  
+  * Haruki: "So, what should we do now?"  
+  * Hiyori: "Find everyone else, obviously."  
+  * Haruki: "Right\! There should be more people around here, shouldn't there?"  
+  * Asahi: "Well, there are fifteen rooms..."  
+  * Haruki: "Fifteen? Oh, that's quite a lot\!"  
+  * Hiyori: "Which means there could be twelve other people here. Assuming all the rooms are occupied."  
+  * Haruki: "Then we should introduce ourselves\! There's no point staying cooped up in our rooms."  
+  * Hiyori: "That's what I was thinking."  
+  * She glanced down the hallway.  
+  * Hiyori: "But knocking on every single door would take forever. There should be somewhere everyone can gather."  
+  * Asahi: "Somewhere like a common room?"  
+  * Haruki: "Oh\! Maybe there's a lounge or something\!"  
+  * Hiyori: "Let's look around. There might be signs."  
+  * The three of us started walking down the hallway.
+
+# Danganronpa: THH Prologue
+
+The massive high school towers over all the other buildings in this bustling urban area. It's like the school stands at the center of the entire world.
+
+It brings in top students from every field imaginable. A government-funded school of privilege. They say that if you come here and manage to graduate, you'll be set for life. With hundreds of years of tradition, it sends the cream of the crop into the work force every year. It was built to raise hope in the nation's future. Which makes Hope's Peak a pretty fitting name.
+
+There are two things you need to attend this school... One, you have to already be attending high school. Two, you have to be the very best at what you do. No ordinary student could enroll here. The only way in is if you're scouted by the school itself.
+
+And standing there at the gate of the ultimate school filled with the ultimate students...
+
+...was me.
+
+: Before we go any farther, I guess I should introduce myself. My name's Makoto Naegi.  
+: Voice Actor: Bryce Papenbrook
+
+As you can see, I'm nothing but a hopelessly average high school student. Average on the outside, average on the inside.
+
+I really don't have much going for me when it comes to grades, special abilities, even personality. I mean yeah, I have hobbies and stuff I like to do, but it's not like I'm a psychic or mutant or whatever. Like, if you asked me what my favorite song was, or my favorite movie or TV show... They'd all just be whatever's most popular at that particular moment. Even among the average, I'm completely average. So I can't even say I'm your "everyday hero" type. That's just who I am.
+
+Anyway, I figure it's always good to introduce yourself right off the bat. But if I have any kind of "strong point," so to speak... I'd say I'm a little more gung-ho than other people.
+
+I mean look at me. I'm completely ordinary, but still... Here I am, standing in front of the anything but ordinary Hope's Peak Academy.
+
+: I still can't believe I'm standing here. I wonder if someone like me can survive in a place like this...
+
+It's got this overwhelming presence...like it's trying to swallow me whole. But it's no wonder I would feel that way. What you have to understand is... Well, let me just tell you about the "preparation" I did last night to get ready for today.
+
+Hope's Peak only invites those students who are the truly elite in their field. It's such a popular topic, there are threads online dedicated to talking about the school's attendees. So to prepare, I looked up some of the those threads. And all I saw was talk about "ultimate" students, who were way beyond your average high schooler.
+
+For example, one incoming student is the "Ultimate Pop Sensation." I guess she's a high school girl who's also the lead singer for a pop group famous all over the country.
+
+There's also the "Ultimate Baseball Star." He was the cleanup hitter for the national high school champs. Pro teams already have their eyes on him.
+
+Then there's the "Ultimate Fashionista." She's been on the cover of tons of fashion magazines. She's what every high school girl wants to be.
+
+Oh, and they mentioned the "Ultimate Biker Gang Leader." The scary thing is, he's the de facto leader of every biker gang in Japan. Gangs everywhere love the guy.
+
+On top of that, there's the Ultimate Martial Artist, the Ultimate Fanfic Creator, the Ultimate Gambler, The Ultimate Swimming pro, the Ultimate Programmer, the Ultimate Clairvoyant, and then some. Reading that made me realize how totally powerless I was. It was the country's finest, top to bottom. I felt like a tame little house cat who'd wandered into a pride of lions.
+
+But still, there was something I couldn't stop thinking about. You see, there were a few students who I couldn't find any info on, no matter how much I looked. With all those "ultimate" students, I'm the only one without any kind of worthwhile talent. But then, what about those other new students who didn't seem to pop up anywhere.
+
+: Could they be just average students like me, without any talent or anything?
+
+That thought was kind of encouraging. I mean, I know I don't have much in the way of personality. But beyond that, there's an even bigger issue... How did such an unbelievably average student like me get picked to come to this "ultimate" high school? I mean, I guess there \*is\* a reason... You just have to take one glance at the acceptance letter they sent me to see why.
+
+"We recently held a lottery to select one ordinary student to attend our school. As a result, you have been selected, and we invite you to join us as the Ultimate Lucky Student."
+
+They spelled it out plain as day--I got invited by pure luck. Honestly, I probably would have been better off just declining their offer. But after hearing how graduating was a "guarantee for success" later in life, I just couldn't say no.
+
+But then, actually standing there in front of the school... I started to feel lost, like I didn't belong there. I could feel myself losing my nerve.
+
+: But still...I can't just stand here in front of the gate forever...
+
+Frozen in place, murmuring to myself, I looked down at the acceptance letter clutched in my hand. It said there'd be a meeting for all incoming students in the main hall at 8 a.m. The meeting still isn't for a little while, but...
+
+: I should probably just head in. Yeah... Yeah, let's do this\!
+
+I gathered up all my determination and tried to act like I'd done this a million times before. And I took my first step towards the main hall...
+
+: This is where we're supposed to meet, right? I guess I'm the first one here.
+
+There's a really elegant clock over in the corner. It says it's 7:10 a.m. The meeting doesn't start until 8 o'clock. So there's still a full 50 minutes left. It makes sense nobody else would be here yet...
+
+: I was so wound up, I got here way too early.
+
+I have plenty of time before the meeting. Just standing around waiting isn't exactly... I should take a look around the school. Maybe that'll help me calm down a little.
+
+: I \*am\* a student here now, so there shouldn't be any problem with me having a look around, right?
+
+It'll help me kill some time, if nothing else. Trying to play it cool, I took my first step into Hope's Peak Academy. It was also my first step toward starting a new life at a new school. At least, that's what I was hoping for.
+
+♪ Music cuts out. ♪
+
+: What the--\!?
+
+But the instant I took that first step forward... My view became warped, twisted. It was like some kind of delusion, melting away and mixing together into something else. Spinning, mixing, melting away, then spinning again... And the next moment...
+
+Everything went black.
+
+That was how it all began... And how life as I knew it came to an end. At that point I should have realized...
+
+The reason I was brought to Hope's Peak Academy wasn't because I had ultimate good luck.
+
+It was so I could experience ultimate despair.
+
+: ............Nng?
+
+: Wh-What...? Where am I?
+
+I woke up with my head resting on top of a hard wooden desk. My body feels...heavy. It's pretty normal for me to zonk off in the middle of some boring class or whatever, but... What was I doing asleep here just now? This isn't a classroom I've ever been in before.
+
+: What the heck is going on...?
+
+: Welcome to Hope's Peak Academy\! Firstly, we'd like to explain the basic controls. You can use the left stick to adjust your aim. You can also tap the touch screen to place the reticle. If you aim at an object you can interact with, you can press the X button... And presto\! You'll investigate that object. Use the directional buttons or the L and R buttons to adjust your viewpoint. Why don't you try looking around the classroom?
+
+: When you move the cursor over something that you can examine, you'll see this line with a magnifying glass trail out from the object. Then just push X to see what it is.
+
+It's a dangerous world we live in. I guess they have these to keep weirdos from just wandering in.
+
+In any normal classroom, that's where a window should be. But it looks like some kind of metal plate has been bolted over it. And if I were to knock on it... \*Bang bang\*
+
+: Yup. Definitely metal. Thick, too. Very solid.
+
+Wait, that's not what matters here. More importantly, why are there metal plates over the windows?
+
+It was just after 7 when I first got here. Has it really been almost and hour since then?
+
+The school \*is\* funded by the national government, so I guess it's not that weird to have TVs in here... Something feels...off. I wonder what it is...
+
+That's the desk I fell asleep on. I can still see a line of drool I must have left there.
+
+: I'll have to clean that up later...
+
+: An orientation guide...? It's some kind of cheap-looking pamphlet. And there's something handwritten on it.
+
+"The next semester is about to start. Starting today, this school will be your entire world."
+
+: What the hell? Is this someone's idea of a joke?
+
+: Okay, let's see. So what might have happened is...
+
+I got myself so wound up, I passed out in the main hall. And then someone carried me here...? If that's true it must mean... This is a classroom inside Hope's Peak.
+
+: But then if \*that's\* true...
+
+That just raises more questions. This is all really strange. I mean, those metal plates covering the windows... It's like it's a prison or something. None of this makes any sense...
+
+: I should probably head back to the main hall. It's already past the meeting time. There might be other students there now.  
+: You can leave the classroom by pressing the Circle button.
+
+: Jeez... This hallway is kind of weird, too.
+
+This is getting stranger by the second. I honestly have no idea what's going on...
+
+: Well, for now I'll just head to the main hall...  
+: Use the left stick to move through the hallway. Hold down the Circle button while moving to run.
+
+: Also, you can press the Triangle button to bring up a map. Press the Triangle button again to close the map. How convenient\!
+
+By the time I got back to the main hall...everyone else was already there.
+
+???: Whoa, hey\! Another new kid?
+
+: Huh? Then you guys are all...?
+
+???: Yeah... We're all new here. Today's supposed to be out first day of class.
+
+???: So counting him, that makes fifteen. Seems like a good cut-off point, but I wonder if this is everyone.  
+Standing before me were the "Ultimate Students" that had been hand-picked by the school. I looked around at everyone who'd gathered there, taking in their faces one at a time. Maybe I was just imagining it, but I swear I could feel a kind of aura coming from each of them...
+
+: Um...how's it going? My name's Makoto Naegi. Sorry I'm late. A bunch of stuff happened, and then all of a sudden I was just...asleep.
+
+: Whoa, you too?
+
+: Things just keep getting curiouser and curiouser...
+
+: So strange... I declare beyond a shadow of a doubt that this is a strange situation indeed\!  
+: Um...what are you talking about? I honestly have no idea what's going on right now.
+
+: Just a moment\! There's something else we must address\!
+
+: Makoto\! Your tardiness is unacceptable\! Surely you were aware the meeting was to start at 8 a.m. sharp\! To be late on your first day is unspeakable\! I must report you, and you must accept your due punishment\!
+
+: What's your problem? It's not like he \*wanted\* to be late. He didn't have any control over it.
+
+: Everyone just calm down\! Listen, why don't we all go around and introduce ourselves?
+
+: The hell\!? Now's no time for friggin' introductions\!
+
+: Maybe, but it may be good to at least find out who we all are before digging into the bigger problems here. I mean, how are we even supposed to talk to each other if we do not know each other's names?
+
+: That's a good point...
+
+: Okay, so let's get introductions out of the way, then we can move on to whatever else. Sound good?
+
+I'm still totally lost, but I think it's best to just focus on getting to know each other for now. So I guess this is as good a chance as I'm gonna get. I already looked everyone up on that Hope's Peak Academy thread online, but... I still don't really know what kind of people they actually are. Time to find out...
+
+I'll start by talking to those five over there.
+
+: Aim at a student and press the X button to talk to them. Each conversation is important to the overall story, so keep track of how they go.
+
+: I'm Kiyotaka Ishimaru. I believe in bold simplicity\! Let's work together on our educational crusade\!
+
+: Voice Actor: Sean Chiplock
+
+So that's Kiyotaka. According to what I saw about him on that thread... He went to a famous private school and won top honors every year. He's basically a flawless honor student... He's also known for the work he's done with his community's Public Morals Committee. They say he respects rules above all else, earning him the title of Ultimate Moral Compass.
+
+: Anyway, you can call me Taka. You said your name was Makoto Naegi, right?
+
+: That's a good name, a strong name\! You should thank your parents for giving you such an excellent name.
+
+: And to keep that name from losing its value, you must devote yourself every single day\!
+
+: Life is worth putting every ounce of effort into it\! Right? Right\!
+
+This guy is...kind of annoying.
+
+: N-not that you'll remember my n-name anyway, but...
+
+: I'm T-Toko... Toko Fukawa.
+
+: Voice Actress: Amanda Celine Miller
+
+Yeah, she wrote a novel when she was ten that got everyone talking and launched her literary career. Then two years ago she released "So Lingers the Ocean," a love story said to be her masterpiece. The book was such a hit with women that fishermen quickly shot to the top of every "Hottest Men" poll.
+
+Despite her age, she's won countless literary prizes and all her books are instant best-sellers. Which is why she's come to be known as the Ultimate Writing Prodigy. What else would you call such a young and talented author? But I figured she'd be a lovey-dovey type, what with her masterpiece being a romance and all...
+
+: ...
+
+: Wh-What? I-It's not polite to stare, you know.
+
+: Stop staring at me like I'm some filthy creature\!  
+: F-Filthy creature? No, I just thought--  
+: I-I know what you "just" thought...\! You just thought you've n-never seen such an ugly woman. You just th-thought it was sooo funny...\!  
+: N-No, that's not what I was thinking at all...
+
+: Don't bother trying to l-lie to me\! I know it's true. Otherwise, you... I know you can't stand looking at me\!
+
+: Wh-Whatever, I don't really care. I'm used to it.
+
+Wow, talk about an inferiority complex. I was waaay off about what a successful author would be like.
+
+: Hi, I'm Sayaka Maizono. I look forward to getting to know you\!
+
+: Voice Actress: Dorothy Elias-Fahn
+
+The way she moves is positively mesmerizing. And the pleasant scent I can't quite place... Sayaka Maizono... When I saw her name in that thread online, frankly I was pretty surprised.
+
+She's in a pop group famous across the country. In fact, she's their lead singer... As the Ultimate Pop Sensation, she's in high demand to appear on TV and in magazines everywhere. But actually, that's not the only reason I was so surprised to find out she'd be going to this school. I'm sure she doesn't remember, but... Well, never mind. No matter how you slice it, she's really beautiful. Almost like a doll or something...
+
+: I'm not a doll, you know. I'm alive\!  
+: Huh? Did you hear me\!?
+
+: I'm psychic.  
+: ...Huh?
+
+: Kidding\! I just have really good intuition.
+
+She's a sharp one...
+
+: Huh? Hey, by any chance...  
+: Now what?
+
+: ...Yeah, it must be. I'm sure of it. Hey, Makoto. Did--
+
+: Jeez, you guys\! How long do you plan to waste our valuable time with this ridiculous back-and-forth\!?
+
+: S-Sorry. Just got carried away, I guess...  
+: Self-introductions are for introducing yourself, not bumbling through a bunch of idle chit-chat\!  
+: Y-You're right.
+
+: Sorry, Makoto... We can talk about this later.
+
+It sounded like Sayaka really had something she wanted to say. But it's not like we'll never see each other again. Like she said, we can talk later.
+
+: Yo\! The name's Leon Kuwata. What's up?
+
+: Voice Actor: Grant George
+
+I recognize that name...
+
+He played for the national high school champs as their cleanup hitter. The Ultimate Baseball Star... And that superb athletic specimen is...
+
+: You? Seriously\!?
+
+: Huh? What's wrong?  
+: N-Nothing, I'm just...surprised. I figured with you being the Ultimate Baseball Star and all...  
+: What, were you expecting some kid with a shaved head?  
+: Shaved head...? No, I was just expecting more of a, you know, sporty-looking traditional baseball player type. I mean, when I found that article and picture of you online, that's how you looked then.
+
+: What\!? Aw man, you found that picture of me playing baseball? Seriously\!? I hate that picture\!
+
+: This is not cool. This is SO not cool... Seriously, I'm like, mega embarrassed right now. I didn't have a choice, okay? Shaving you head like that is part of national championship regulations\!
+
+: But now I refuse to cut my hair. And I'm not gonna dye it back to normal either\!
+
+: Actually, can I be totally honest with you?
+
+: I don't like baseball. Like, at all. I've never gone to a single practice.
+
+He's never practiced, and he was still his team's star player? He's some kind of prodigy...
+
+: And as soon as I got accepted here, I quit baseball for good\! I have my own dream for the future\!  
+: A dream...for the future?
+
+: My only path in life is getting into music\! You can feel that star-quality aura I have, right?
+
+: I'm gonna be a singer, so all I need is a songwriter and someone on guitar, and we're set\!
+
+: This new version of me that's chasing after my dream is, like...super cool to the max\!
+
+I can't believe what I'm hearing. I never imagined I'd hear something like that from a baseball all-star...
+
+: I...am Hifumi Yamada. But if you want to call me by my nickname, "The Alpha and the Omega\!" I don't mind.
+
+: Voice Actor: Lucien Dodge  
+: By the way, how much do you know about the world of 2D art?  
+: World of...2D?
+
+: Well, in that world, I am well known and supremely well regarded as the Ultimate Fanfic Creator.
+
+: I once sold 10,000 copies of one of my fan comics at a school festival. The event has passed into legend...
+
+: Some of them didn't get it, of course, saying I'd "tainted" the event. How stupid can you be\!?
+
+That's too bad about them. But selling 10,000 copies like that is definitely pretty remarkable.
+
+: The words of such idiots mean nothing to me. I am like Van Gogh--utterly underappreciated in my time. I am a soldier, serving night and day to destroy all mindless preconceptions about fan fiction. I'm sure if you were to observe my work, Mr. Naegi, you would comprehend its greatness immediately.
+
+: For my work is filled with deepest meaning...  
+: What...what kind of meaning?
+
+: It's about embracing our basest urges...
+
+I don't think I want to comprehend it…
+
+Okay, now to talk to those five people over there.
+
+: Name's Mondo Owada. Nice to fuckin' meetcha.
+
+: Voice Actor: Keith Silverstein
+
+Mondo Owada, huh? Which means...
+
+He's the current leader of the largest biker gang in Japan. He's earned respect, ever awe, from every gang in the country. He's the Ultimate Biker Gang Leader...
+
+: ...Umm...Nice to meet you, too.
+
+: Hell yeah.
+
+I'd better be careful around him. One wrong word and I could wake up at the bottom of the sea...
+
+: Hiii\! I'm Junko Enoshima. Charmed, I'm sure\!
+
+: Voice Actress: Amanda Celine Miller
+
+Anybody would recognize this one...
+
+She's got more charm and presence than any high school girl in the country. She's the Ultimate Fashionista. I've seen her on tons of magazine covers, but...
+
+: I feel like that doesn't quite match up to reality.
+
+: Huh...?
+
+: Oh, are you talking about my cover photos and junk?
+
+: Ahaha, well of course\! Those are totally photoshopped.  
+: Photoshopped...?  
+: Yeah, you know--edited to hell and back. With like, computers and junk?  
+: Oh, so they aren't real...
+
+: Come on, don't act so surprised\! You're gonna make me all depressed.
+
+: It's totally normal these days to photoshop the crap out of cover photos. If you're surprised by that, you'd be totally blown away by a certain dangerous little diva of ours...
+
+: They make the eyes and junk super big, and tweak the skin so it looks all ceramic and porcelain.  
+: Oh...
+
+So many dreams are getting crushed today...
+
+: ...  
+: ...  
+: ...  
+: Um... Can I ask you your name?
+
+: ...My name is...Kyoko Kirigiri.
+
+: Voice Actress: Erica Harlacher
+
+She's pretty tight-lipped, huh? Oh but you know... Her name didn't show up anywhere in that Hope's Peak Academy thread.
+
+And I did see that there were students like me... Ones who didn't have any real identity or presence. Could this girl be one of them...?
+
+: Um, so...what are you doing at this school?
+
+: What's that supposed to mean?  
+: No, I just meant... Getting invited here means you're some kind of "ultimate" something, right? So what ultimate something are you?
+
+: ...Why should I tell you?  
+: Huh...? Well...I guess you don't have to tell me.
+
+: No, I \*don't\* have to tell you. So I'm not going to.
+
+Nothing about her turned up online, so I was thinking maybe she got picked by chance like me, but...
+
+Her face is like an iron mask. If she doesn't want to tell me anything, no point in asking.
+
+: Hello, nice to meet you. I'm Chihiro Fujisaki...
+
+: Voice Actress: Dorothy Elias-Fahn  
+: Sorry, I get kinda embarrassed whenever I introduce myself like this...
+
+: Anyway, I hope we can get along...  
+: Same here. Nice to meet you.
+
+: ...Huh? Maybe it's just my imagination, but...have we met before?  
+: Um, I don't think so. We just met for the first time. Which is why I said "nice to meet you."
+
+: Oh, yeah. Good point. Sorry...  
+: Y-You don't have to apologize for that.
+
+: Oh, yeah...
+
+Chihiro Fujisaki is known for all the cutting-edge programs she's created. She's the Ultimate Programmer. She's also got that timid little bunny type thing going, which has endeared her to her legion of fans.
+
+: Hey, so listen...
+
+: I-I'm really sorry.  
+: Huh? What are you apologizing for now?  
+: Well, just cuz...you seem upset. You must be mad at me, right?  
+: No, not at all\! I was just lost in thought about something.
+
+: Huh? Lost in thought...?  
+: Yeah\! It had nothing to do with me being upset or anything.
+
+: Oh, that's good. I was afraid maybe you didn't like me.
+
+: Hehe... I'm glad\!
+
+...I'm starting to understand why her fans are so into her...
+
+: Heya\! I'm Aoi Asahina\! But my friends just call me Hina. 'Sup?
+
+: Voice Actress: Cassandra Morris
+
+Aoi Asahina... She's been breaking records in every competition she's been in since elementary school. She's even been chosen as an upcoming Olympic cadet. She is, without a doubt, the Ultimate Swimming Pro. The combination of her ability, appearance, and, um... proportions has been widely discussed online...
+
+: So uh...what was your name again? Sorry, totally forgot\!  
+: Makoto Naegi.
+
+: Oh yeah, I knew it was something like that\!  
+: No, not "something" like that. It \*is\* that...  
+: Sure, sure, got it\! Here, I'll hammer it into my brain right now\!
+
+: Makoto...Naegi... Makoto...Naegi...
+
+She just kept repeating my name and moving her finger across her palm like she was writing something...
+
+: What are you doing?
+
+: You don't know? If you wanna remember someone's name, you gotta write it on your hand three times\!  
+: I've never heard of that before in my life...
+
+: Hey, by the way...how do you spell your last name?  
+: You spell it exactly like it sounds.  
+: Umm......
+
+: Well, I have no idea. Hahaha\! I'll just figure it out later and write it down.
+
+: Anyway, glad to meet ya\!  
+: S-Sure, same here...
+
+Well, one thing I learned is she's totally easygoing and bursting with energy.
+
+Those four over there are the only ones left.
+
+: I am Sakura Ogami.
+
+: Voice Actress: Jessica Gee-George
+
+Oh jeez, I almost asked her if she was a guy... The day I say something like that out loud is the day I get turned into a human meatball... But now I remember. She competed in a martial arts tournament in America and won, despite being a girl. She's the Ultimate Martial Artist. She's fought in over 400 matches, and never lost a single one.
+
+That thread also said a bit more about her... Some call her Ogre; some even think she's the closest known relative to the primates--the famed missing link. "Any incoming Hope's Peak students who are reading this, let me warn you right now... If you value your life, avoid her at all costs."
+
+Standing in front of her now, I don't think they were exaggerating about that...
+
+: Hey, you.  
+: Huh? Y-Yes\!?
+
+I snapped to attention without even realizing it. Then she started to poke and prod at my body...
+
+: Um...what are you...?
+
+: Muscular quality and quantity is right around that of an extremely ordinary high school student...
+
+: Hmph. What a shame. You're not at all fit to act as my training partner.
+
+I'm not sure that's such a shame for me...
+
+: Name's Byakuya Togami.
+
+: Voice Actor: Jason Wishnov  
+: Hi, uh...nice to meet you.  
+: ...
+
+That's the most half-assed introduction I've ever heard... But there isn't really anything I can do about it. Even among the ultimate students, this one is special. Byakuya Togami... He's the heir apparent of his family's massive financial conglomerate. He's already started managing business operations, and his own personal assets are, well, vast. His title of Ultimate Affluent Progeny is completely accurate. He's the definition of "exceptional." That's everything I learned about him from that Hope's Peak Academy thread online.
+
+: We're done with introductions, right? How much longer are you going to stand there? Go away. I'm sick of looking at you.
+
+His aura says to me, "You and I will never stand on the same level." Like a king in training...
+
+: I'm Yasuhiro Hagakure--Hiro for short\! Take it easy, yeah? I know I will\!
+
+: Voice Actor: Kaiji Tang
+
+Yasuhiro Hagakure, known as "Supernova" in the psychic community. The trend-setting Ultimate Clairvoyant... Honestly, I don't really get all that fortune-telling stuff. It's pretty much beyond me. Still, I can't help wondering if there's any truth to it.
+
+: Ahh... Okay, I give up.  
+: Huh? What happened?  
+: I saw it. I looked right at it... Seriously, I totally saw it\!  
+: ...Saw what?  
+: A guardian angel with a crazy perm chasing after Bigfoot running off with a skyfish in its mouth. And that guardian angel...is YOUR guardian angel\!
+
+: Nah, I'm just kiddin'. But hey, we should grab some brewskis sometime and get real deep into Lemuria and its civilization.  
+: What? We're not allowed to drink\! We're in high school\!
+
+: Oh, I'm actually 21\. I've been held back a few times, see, and...well, it's a long story.
+
+A few times...? Yeah, I bet that \*is\* a long story.
+
+: I do not think we have been introduced. I am Celestia Ludenburg.
+
+: Voice Actress: Marieve Herington  
+: Celestia...Luden...huh?
+
+: Ludenburg. It is my name. But if you don't mind, I would prefer for you to call me Celeste.  
+: Um...you \*are\* Japanese, right?
+
+: Of course. Why do you ask?  
+: If you don't mind...could you tell me your real name?
+
+: Heh-heh. I don't know what you are talking about. Celestia Ludenburg \*is\* my real name. But as I mentioned, I would much rather you call me Celeste.
+
+She's polite, but pretty forceful at the same time. I don't think she wants to say any more about it... I guess the rumors in that thread were right about her...
+
+The self-styled "Celestia Ludenburg," she's the Ultimate Gambler who's never lost a bet. Other than her obvious love of gothic lolita clothes, everything about her is wrapped in a veil of lies. They say she entered an won an underground gambling tournament, earning the title "Queen of Liars." She totally cleaned out the other players, taking their life savings and laughing as she did it.
+
+: I look forward to getting to know you better.  
+: Heh-heh-heh...
+
+That smile is beyond deceptive. I'd better watch myself around her...
+
+And with that, all the introductions are done. Hmm... Even though they're all "ultimate," they each have their own individual sort of...um...something.
+
+: Okay, time to get down to business. This is no time to stand around making friends like a bunch of dull-eyed baboons.  
+: Oh, that's true. I think someone said something about a bigger problem or something? What was that about?
+
+: Well, you see...
+
+: Makoto, you said a bunch of stuff happened and then you were "just asleep," right? Well, the same is true for all of us.  
+: What? Seriously\!?
+
+: Just after each of us got to the main hall, we lost consciousness. And when we came to, we were somewhere here in the school\! That's what happened to you right?  
+: B-But that's just...weird\! That every one of us would get knocked out like that...
+
+: Exactly\! That's why we're all freakin' out\!
+
+: And that's not the only thing. You saw where all the windows in the classes and hallways were, right?
+
+: But instead of normal glass windows, it was a bunch of big metal plates\! What's that about\!?
+
+: Plus, all my stuff's missing\! Even my cellphone...
+
+: Yeah, you're right. I haven't seen my PDA anywhere, either...
+
+: And then there's the main hall here. The front exit is completely blocked by some giant metal hatch.
+
+: But there wasn't anything like that when I first got here...\!
+
+: What the heck\!? What's it doing there\!?
+
+: Maybe we got caught up in some kinda, like, you know...crime or something?
+
+: What, like...a kidnapping? You think maybe someone grabbed us and hauled us off and we're not actually at school?
+
+: Come on, don't think like that. Cheer up\! I bet this is all just part of the school's orientation procedure.
+
+: Yeah, I'm sure that's it\! So I'm just gonna take it easy for a little bit.
+
+: Oh... So you think they wanted to do something to surprise us?
+
+: Huh. Well if that's all it is, it's nap time for me.
+
+: I was up way too late last night, so I could use a little shuteye.
+
+I could feel everyone's tension evaporating...
+
+But then...it began.
+
+\*Ding dong, bing bong\*
+
+♪ Music cuts out. ♪
+
+: Ahem\! Ahem\! Testing, testing\! Mike check, one two\! This is a test of the school broadcast system\! Am I on? Can everyone hear me? Okay, well then...\!
+
+The voice seemed totally out of place. It was so playful, so completely unconcerned... I couldn't help but feel a deep, unnerving dread at the sound of it. It was like hearing someone laugh at the scene of an accident.
+
+: Ahh, to all incoming students\! I would like to begin the entrance ceremony at...right now\! Please make your way to the gymnasium at your earliest convenience. ...That's all. I'll be waiting\!
+
+: ...What. The. Hell was that just now?  
+: Well then, if you'll excuse me... \*leaves\*
+
+: H-Hey\! What, you're gonna take off just like that\!?
+
+: Ohh yeah, now I get it\! This whole thing was just to get us all pumped for the entrance ceremony\!  
+: Man, thank god it was all a joke. I'd be totally freaked if this was real\!  
+: Alright, guess I'll head out too. Wonder what they got planned for us next... \*leaves\*  
+: Damn, I was totally looking forward to that nap too. Why'd they have to go and kill the mood? \*leaves\*  
+: W-Wait for me\! I wanna go with you\! \*leaves\*  
+: That is that, then. I will see you all there. \*leaves\*  
+: N-Not that anyone cares, but I-I'm gonna go too... \*leaves\*
+
+Everyone took off for the gym, but I was frozen where I stood. That uneasy feeling I'd had before... I couldn't get it out of my mind. And it looked like I wasn't the only one...
+
+: This...this doesn't seem right.
+
+: Yeah, that announcement was totally weird.
+
+: Maybe, but just staying put doesn't mean we'll be safe. Besides, aren't you guys just a little bit curious to find out what's going on around here?
+
+: If we do not move forward, we learn nothing. The only choice is to push ahead.
+
+I...I guess she's right. But still... I'm kinda--no, really nervous. We don't have a choice. We have to go.
+
+: They said to go to the gym, right?  
+: God, I had no idea this Hope's Peak Academy place was gonna be such a pain in my balls. It really ain't that much different from the time I spent in juvie. Hell, this place is even worse\!
+
+: And why isn't there anyone here? Walking through the halls, I didn't see a single person...
+
+: Isn't that like, seriously not good?
+
+: Th-They're just trying to spook us\! They'll take those metal plates down later, I'm sure of it...
+
+: All we can do now is hope for the best and prepare for the worst. Nothing ventured, nothing gained.
+
+: Well hell, it ain't like I'm scared or nothin'. Let's just get this over with\!  
+: Hey\! Where's whoever called us here\!? \*leaves\*  
+: Mondo, stop\! No running\! \*leaves\*  
+: I too shall go. \*leaves\*  
+: H-Hey, wait\! Don't leave me here all alone\! \*leaves\*  
+: Okay, time for some more tutorial action\! You can press the Triangle button to observe the room you're in. Observing will display what people and objects you can interact with. Sorry for the late notice\!
+
+Still filled with uneasy dread, I did what the announcement said and went to the gym. And I saw what was waiting for us there...
+
+: Oh. It really does look like an entrance ceremony...
+
+: See? Told ya\! It's totally normal entrance ceremony stuff.
+
+Hiro was right. But in a way, that just emphasized how completely \*not\* normal all of us were.
+
+♪ Music cuts out. ♪
+
+???: Hey there, howdy, hello\! Is everyone here? Good\! Then let's get things rolling\!
+
+: Huh? A teddy bear?  
+: I'm not a teddy bear\! I...am...Monokuma\! And I am this school's headmaster\!
+
+It was the strangest thing I'd ever seen. Right before my eyes, it was... What I was seeing was... It was...utterly incomprehensible.
+
+: Voice Actor: Brian Beacock  
+: Nice to meet you all\!
+
+Such a bright voice and carefree attitude was completely out of place. And all that anxiety I'd been carrying with me suddenly transformed into outright fear.
+
+: Wh--? Waaaaaah\! That teddy bear can talk\!
+
+: Calm down\! I'm sure there's just a speaker inside it.
+
+: I told you already, I'm not a teddy bear...
+
+: I'm Monokuma\! And I'm your headmaster\!  
+: Waaaaah\! It moved\!
+
+: Seriously man, calm down\! It's prolly just a remote control toy or somethin'.
+
+: How dare you compare me to a child's plaything\! You've cut me deep. Deeper than the Mariana Trench...
+
+: My remote control system is so complex, even the folks at NASA can't recreate or even comprehend it\!  
+: Ah, but don't make me say stuff that might destroy NASA's dreams. I just couldn't BEAR that\!
+
+: "Bear" that? Really? You are...unfortunate.  
+: Now then, moving on\! We really must hurry and get started...
+
+: Giving up already? No other stupid bear puns?  
+: Quiet down now, quiet down. Ah, okay, so...\!
+
+: He has abandoned the gag...  
+: Everyone stand at attention and bow\! And...good morning\!
+
+: Good morning\!\!\!
+
+: Y-You don't have to s-say it back...
+
+: Now then, let us commence with a most noteworthy and memorable entrance ceremony\! First, let's talk a bit about what your school life here will be like. Now, ah, make no mistake--you few students, so full of potential, represent the hope of the world. And to protect such splendid hope...
+
+: ...you will all live a communal life together solely within the confines of this school. Everyone will live in harmony together, and adhere to the rules and regulations of the school.
+
+Huh...?
+
+: Ah, now then...regarding the end date for this communal life...  
+: There isn't one\! In other words, you'll all be here until the day you die\! Such is the school life you've been assigned.
+
+: Wh-What did he just say? Until the day we d-die...?
+
+: Oh, but fear not\! We have quite an abundant budget, so you won't lack for all the common conveniences.
+
+: That's the least of our worries right now\!
+
+: Yeah, what the hell? You're saying I have to live here forever? You're screwing with us, right?
+
+: I am not screwing with you\! I am no liar, of that you can be 100% sure.  
+: Ah, and just for your information...you're completely cut off from the outside world. So you don't have to worry about that dirty dirty land beyond these walls ever again\!  
+: Cut off...? So all those metal plates all over the school...
+
+: They're there to keep us trapped in here?
+
+: That's exactly what they're there for. No matter how much you may yell and scream for help...help will not come. So with all of that in mind, feel free to live out your life here with reckless abandon\!
+
+: Come on, what the hell is this? I don't care if the school or whoever else is behind it all, this is just a really bad joke.
+
+: Yeah\! Cut this shit out\! It isn't funny anymore\!
+
+: You keep saying this is a lie, or a joke. A bunch of skeptics, all of you.
+
+: But I guess you can't help it, huh? You all grew up in an age where you're taught to doubt your neighbor... Well you'll have plenty of time to find out whether or not what I say is true. And when that time comes, you'll see with your own eyeballs that I speak the undeniable truth.
+
+: Having to live here forever would be...quite the problem.
+
+: Come, now. What's the matter with all of you? You decided of your own free will to attend Hope's Peak Academy, didn't you? And now, before the entrance ceremony is even finished, you've already decided you want to leave?  
+: Oh but you know... I guess I did forget to mention one thing. There \*is\* one way for you to leave the school...  
+: R-Really...?
+
+: As headmaster, I've crafted a special clause for those of you who would like to leave\! I call it...the Graduation Clause\!  
+: Now, let me tell you about this fun little rule. As I mentioned, in order to maintain an environment of harmony here, we rely on a communal lifestyle. And if someone were to disrupt that harmony, they and they alone would be allowed to leave the school. That, my students, is the Graduation Clause\!
+
+: What do you mean by "disrupt the harmony"?
+
+: Puhuhu... Well, you know... If one person were to murder another.  
+: M-Murder\!?  
+: Stabbing, strangling, bludgeoning, crushing, hacking, drowning, igniting, how you do it doesn't matter. You must kill someone if you want to leave. It's as simple as that.
+
+: The rest is up to you. Give it your all to achieve the best outcome in the worst way possible.
+
+A chill shot down my spine... "You must kill someone if you want to leave." As soon as I heard those words, my blood went cold.
+
+: Puhuhu. I bet \*that\* got your brain juices flowing\! Beats the heck out of a human catching a salmon, huh? Like I said before, you guys are the hope of the world. But you know... Taking that hope and seeing it get murdered creates a darkened shadow of despair.
+
+: And I just find that so...darn...exciting\!
+
+: What the hell are you talking about\!? To kill each other is...It's\!
+
+: To kill each other is to kill each other. I'm sure there's a dictionary here somewhere if you need it.
+
+: We know what it means, that's not the problem\! Why do we have to kill each other\!?
+
+: Yeah\! Stop blabbering on with all this nonsense\! Just let us go home already\!  
+: ...Blabbering?
+
+: Blabbering, blabbering, what do you mean blabbering\!? Stop blabbering on about blabbering on\! You guys just don't get it do you? "Let us go, let us go\!" You keep on saying the same thing over and over and over and over...\! Listen. From this moment on, this school is your home, your life, your world. Got it?
+
+: And you can kill as much as you wanna kill\! So go ahead, go on a kill-kill-killing spree\!
+
+: Alright, come on... How long are you gonna keep this up?  
+: Eh?  
+: You got us, okay? You scared the hell out of us. So you can go ahead and reveal the trick now.  
+: Reveal the trick...?  
+: Yeah, cuz I mean... Y'know, this is all some kinda trick and all, right? So uh, like...
+
+: Dude, shut the hell up and get outta my way.
+
+Shoving Hiro aside, Mondo placed himself in front of Monokuma, his voice rumbling like thunder.
+
+: Listen up, asshole\! This shit's gone way too far\! What the hell kinda joke IS this\!?
+
+: Joke? What, you mean like your hair?
+
+: FFFUUUUUUUUUUUU--\!
+
+Mondo roared out, and then there was a sudden BOOM\! It was the sound of the floorboards as he kicked off and launched himself into the air. He flew at Monokuma, fast and straight as a bullet. He'd locked on to his target...
+
+\*Crash\*
+
+ (Conversation)
+
+: Gotcha, you little piece of shit\! I dunno if you're a toy or a stuffed animal or whatever the hell\! Either way, I'm gonna rip you to fuckin' shreds\!
+
+: Waah\! Violence against the headmaster is in violation of school regulations\!
+
+: Shut the fuck up\! Let me outta here, or I swear to Christ...
+
+♪ Music cuts out, a beeping is heard instead. ♪
+
+: ...
+
+: What, no smartass comeback this time\!?  
+: ...
+
+♪ Beeping is getting faster. ♪
+
+: Stop that goddamn beeping and SAY SOMETHING\!
+
+: Watch out\! Get rid of it\!
+
+♪ Beeping gets even faster. ♪
+
+: Huh...?  
+: Hurry up and throw it\!
+
+I dunno if her ferocity stunned him into silence or what, but without a word he did what he was told. He...threw Monokuma. And as soon as he did...\!
+
+\*KABOOM\!\*
+
+: The hell\!? Th-That sure as shit wasn't a joke. It blew the hell up...
+
+There was a painful ringing in my ears, and I could smell gunpowder. Explosions might happen all the time in movies or whatever, but when it's in real life... I'd never seen anything like it.
+
+: But you know... This means that the teddy bear's been destroyed, right?
+
+: I told you, I'm not a teddy bear\! I'm Monokuma\!
+
+: Uwah\! There's another one...?
+
+: You son of a bitch\! You seriously tried to kill me just now\!
+
+: Well, yes. I was serious about trying to kill you. You did violate one of the school regulations, after all. I'll let you off with a warning this time, but you'd better be careful from now on. Any naughty boy or girl who violates my rules won't get off with just a little swat on the butt.
+
+: H-Hey... So does this mean there's like, a bunch more of you around here somewhere?  
+: Monokumas have been placed all throughout the school, yes. Plus, don't forget the surveillance cameras installed everywhere. And if you're caught breaking any rules, well... you all just saw what happened, right?  
+: Puhuhu... And I won't be so forgiving with my punishment next time. So don't let it happen again\!
+
+: Th-That's not even punishment. That's just...wrong...  
+: Now then, lastly... To commemorate your joyous entry into our school, I have a little something for you...
+
+: This is our official student handbook\! Pretty cool, huh? As you can see, it's fully digital. So naturally, we call it... The e-Handbook\!
+
+: Ahem. Yes, well, moving on... This handbook is absolutely vital to a healthy school life, so don't lose it\! When you start it up, it will display your name. Always make sure you have the right one\!  
+: Now, this is not your everyday notebook. It has so many more uses than that\!  
+: Also, it's completely waterproof. Splash it, wash it, drown it, it'll keep on ticking\! And thanks to its space-age design, it can withstand an impact force of up to ten tons. Very resistant\! It contains all of our school regulations, so make sure you review them thoroughly\!
+
+: You'll hear me say this a lot, but any violation of school regulations will not be tolerated.  
+: Rules restrict, yes, but they also protect. Society, for example, would be utter chaos without laws.
+
+: The same thing applies here\! Which is why it's crucial we have strict punishments in place for violators. Okay, well...that brings our entrance ceremony to a close\! Please enjoy your abundantly dreary school life\! And...see ya\!
+
+And with that, he was gone, leaving us all in a state of shock.
+
+: So, guys... How would you define what we just experienced?  
+: How...? Why...? I don't understand any of this...  
+: We have to l-live here forever...? Or...k-kill?
+
+: Wh-What...? What just happened\!?
+
+: Everyone, we need to just calm down. First, let's just take a second to summarize everything we just heard. Based on what Monokuma said, we essentially have two choice. Choice number one is that we each stay here, living a "communal life" together until the day we die. And the other choice is...
+
+: If we want to get out of here alive, we have to kill someone. Right?
+
+: But...killing someone... That's...
+
+: We were abducted out of nowhere and stuffed into this place meant to look like a school. And now we're supposed to start killing each other? This is...  
+: This is...this is just...\! What IS this\!?
+
+: A lie, is what it is. All these ridiculous things we've heard... This all has to be fake\!
+
+: Right now it doesn't really matter if it's real or fake. What matters is...
+
+: Is there anyone here who's seriously considering all this...?
+
+♪ Music fades out. ♪
+
+To that, nobody had a response... Keeping quiet myself, I looked around at the others.
+
+They all stared at one another, trying to gauge each other's thoughts. I could almost taste the hostility. And that's when it hit me. I realized the true terror hidden within the rules Monokuma had laid out. "You must kill someone if you want to leave." Those words had planted vicious thoughts deep within each of us. Each of us became suspicious of everyone else. We were forced to wonder, "Is somebody going to betray us?"
+
+And that was how my new school life began... This school, which had come out of nowhere to raise my hopes so high... It's \*not\* a school of hope.
+
+It's...a school of despair.
