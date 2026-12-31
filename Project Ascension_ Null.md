@@ -207,7 +207,7 @@
 ### Kaito Shiranui (不知火 海斗) (Male)
 
 * **Role**: Overseer of **Project Ascension**  
-* **Personality**: Calm, composed, casually sarcastic, approachable.  
+* **Personality**: Calm, composed, casually sarcastic, approachable. Man in early 20s, about 25 years old.  
 * **Appearance**: Casual but distinctive. His approachable appearance should contrast with the disturbing nature of his job. Kaito should look like someone who could casually strike up a conversation with the participants.   
 * **Affiliation**: The six organizers of the Killing Game.  
 * **Personality:** Clever, adaptable, and observant. Good at reading people. Casual and conversational, often treating the Killing Game like an ordinary job. Initially indifferent to the participants and their circumstances. Morally passive and reluctant to take responsibility.  
@@ -261,19 +261,21 @@
 
 ## Facility
 
-| Building | Large enclosed complex |
-| :---: | :---: |
-| Floors | Three |
-| First floor | Communal facilities |
-| Second floor | Residential facilities |
-| Third floor | Specialized and administrative facilities |
-| Dormitories | 15 individual rooms |
-| Overseer | Kaito, physically present |
-| Organizers | Remote, never physically present |
-| Surveillance | Extensive camera network |
-| Investigations | Participants investigate independently |
-| Trials | Dedicated trial chamber on the 1st floor |
-| Restricted areas | Administrative and security facilities |
+### 1st floor
+
+(From left to right, up to bottom)  
+Everything is connected by a single, U-shaped hallway, starting from the dorms and ending with the storehouse.
+
+* 15 dorm rooms  
+* Storehouse  
+* Kitchen  
+* Dining hall  
+* Elevator to the Trial chamber  
+* Stairs to the 2nd floor (blocked by gate)  
+* Laundry  
+* Garden
+
+## 
 
 ## 
 
