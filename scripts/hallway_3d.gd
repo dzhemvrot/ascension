@@ -194,9 +194,6 @@ func _add_dorm_plate(number: int, door_col: int, door_row: int, faces_south: boo
 		"name": "Room " + str(number),
 		"text": str(special.get(str(number), fallback)),
 	})
-	# The player's own room can be entered (its layout is "room_15" in rooms.json)
-	if number == int(_world("player_room", 15)):
-		interactables.back()["room"] = "room_" + str(number)
 
 # Things you can look at that are not clues (stairs, elevator, ...)
 func _build_props() -> void:
@@ -568,6 +565,9 @@ func _enter_room(id: String) -> void:
 	prompt_label.text = ""
 
 func _exit_room() -> void:
+	fx.travel(room.camera, _finish_room_exit)
+
+func _finish_room_exit() -> void:
 	room.queue_free()
 	room = null
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED

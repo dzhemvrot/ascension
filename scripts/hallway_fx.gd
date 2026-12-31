@@ -123,7 +123,8 @@ func travel(cam: Camera3D, open: Callable) -> void:
 	t.tween_callback(func():
 		cam.fov = normal
 		open.call()
-		host.room.build_in())
+		if host.room:
+			host.room.build_in())
 	t.tween_interval(0.15)
 	t.tween_property(black, "modulate:a", 0.0, 0.25)
 	t.tween_callback(func(): host.busy = false)
