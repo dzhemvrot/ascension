@@ -474,6 +474,7 @@ func _check_action_triggers() -> void:
 func _on_room_entered(id: String) -> void:
 	if id == "dining_hall":
 		Story.note("Entered Dining Hall")
+		call_deferred("_check_action_triggers")
 
 func _on_room_exited(id: String) -> void:
 	if id == "room_15":
@@ -714,14 +715,19 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 
 func _on_line_shown(speaker, text) -> void:
 	location_label.visible = false
-	if not room and character_nodes.has(str(speaker)):
-		_pan_dialogue_to_speaker(str(speaker))
+	var speaker_name := str(speaker)
+	if character_nodes.has(speaker_name):
+		character_nodes[speaker_name].visible = false
+	if room and is_instance_valid(room) and Cast.is_character(speaker_name):
+		room.set_spot_visible(speaker_name, false)
+	if not room and character_nodes.has(speaker_name):
+		_pan_dialogue_to_speaker(speaker_name)
 	dlg_speaker.text = speaker
 	var line: Dictionary = DialogueManager.current_line
 	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
-	if not room and character_nodes.has(speaker):
-		_show_character_portrait(speaker, str(line.get("emotion", "idle")))
+	if not room and character_nodes.has(speaker_name):
+		_show_character_portrait(speaker_name, str(line.get("emotion", "idle")))
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
 
