@@ -114,6 +114,7 @@ func typing_duration(text: String, base_per_char := BASE_SECONDS_PER_CHARACTER) 
 # or restoring a save at a non-dialogue screen).
 func cancel_typing() -> void:
 	_typing_serial += 1
+	_auto_serial += 1
 	if typing_tween and typing_tween.is_running():
 		typing_tween.kill()
 	typing_tween = null
