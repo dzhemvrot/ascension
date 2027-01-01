@@ -111,7 +111,8 @@ func _ready():
 	GameState.evidence_added.connect(_on_evidence_added)
 	if not in_dialogue:
 		call_deferred("_maybe_start_investigation_complete")
-		call_deferred("_check_action_triggers")
+		if restoring_save or str(_world("start_room", "")).is_empty():
+			call_deferred("_check_action_triggers")
 	var start_room := str(_world("start_room", ""))
 	if not restoring_save and not start_room.is_empty():
 		call_deferred("_enter_start_room", start_room)
@@ -451,6 +452,8 @@ func _trigger_requirements_met(item: Dictionary) -> bool:
 func _check_action_triggers() -> void:
 	if in_dialogue or busy:
 		return
+	if room and is_instance_valid(room) and room.get("building") == true:
+		return
 	for item in interactables:
 		if not item.has("trigger_after"):
 			continue
@@ -644,7 +647,9 @@ func _input(event):
 # Used by the hallway AND by the room hotspots (room_manager.gd).
 func interact(item: Dictionary) -> void:
 	var completion_key := str(item.get("story_note", item["name"]))
-	var already_talked := Story.chapter_done.has(completion_key) or Story.chapter_done.has(str(item["name"]))
+	var talk_key := _talk_key(completion_key)
+	var already_talked := Story.chapter_done.has(talk_key)
+	Story.note(talk_key)
 	Story.note(item["name"])
 	if item.has("story_note"):
 		Story.note(str(item["story_note"]))
@@ -850,9 +855,14 @@ func begin_gathering_sequence() -> void:
 		return
 	gathering_sequence_started = true
 	room.set_reticle_suppressed(true)
-	await get_tree().create_timer(3.0).timeout
+	while is_instance_valid(room) and room.get("building") == true:
+		await get_tree().process_frame
+	if is_instance_valid(room):
+		room.set("busy", true)
+	await get_tree().create_timer(1.0).timeout
 	if not is_instance_valid(room) or str(Story.phase().get("world", "")) != "res://data/prologue_gathering_world.json":
 		return
+	room.set("busy", false)
 	room.hide_all_character_spots()
 	_start_dialogue([{
 		"speaker": "Asahi",
@@ -870,6 +880,8 @@ func _on_dialogue_finished() -> void:
 	if pending_after == AFTER_GATHERING_INTRO:
 		pending_after = ""
 		in_dialogue = false
+		Story.note("Kaito")
+		Story.note(_talk_key("Kaito"))
 		var kaito_lines := _gathering_kaito_dialogue()
 		if kaito_lines.is_empty():
 			push_warning("The Prologue gathering has no Kaito dialogue.")
@@ -1020,3 +1032,7 @@ func _confirm_pretrial_checkpoint() -> void:
 		pretrial_checkpoint.queue_free()
 	pretrial_checkpoint = null
 	Story.advance()
+
+# A name for "this conversation, in this part of the story"
+func _talk_key(who: String) -> String:
+	return "talked:" + str(Story.phase().get("world", "")) + "|" + who

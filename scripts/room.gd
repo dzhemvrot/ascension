@@ -56,6 +56,7 @@ var focused := false        # zoomed in on something
 var home := Vector3.ZERO    # yaw, pitch, fov before zooming in
 var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
 var inspected_names: Array = []
+var building := false
 var dialogue_hidden_states: Array = []
 var reticle_suppressed := false
 var dialogue_camera_tween: Tween
@@ -769,6 +770,11 @@ func _icon_for(data: Dictionary) -> String:
 
 func _process(delta: float) -> void:
 	var talking := _talking()
+	if talking:
+		_hide_all_character_spots()
+		for state in dialogue_hidden_states:
+			if is_instance_valid(state["node"]):
+				state["node"].visible = false
 	if focused and not busy and not talking:
 		_unfocus()
 	elif not talking and not busy:
