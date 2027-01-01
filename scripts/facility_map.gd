@@ -2,51 +2,66 @@ class_name FacilityMap
 extends RefCounted
 
 # ONE place that describes the facility's layout.
+# Rows may have different lengths; the map builder and map UI use each row's
+# actual width. The layout below follows the first-floor reference plan.
 
-const CELL := 2.0               # size of one map square, in meters
-const WALL_H := 3.0             # wall height, in meters
+const CELL := 2.0
+const WALL_H := 3.0
 
-# Every row must have exactly 33 characters.
-# #=wall  .=corridor/door gap  D=dorm  K=kitchen  W=warehouse
-# H=dining hall  G=garden  T=trial waiting room  E=elevator
-# L=laundry  S=stairs
+# #=wall .=hallway D=dorm b=private dorm bathroom
+# K=kitchen W=storehouse H=dining hall G=garden
+# B=library C=communal WC I=infirmary O=lounge
+# T=trial waiting chamber E=elevator L=laundry S=stairs
 const ROWS := [
-	"#################################",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#D###D###D###D###D###D###D###D###",
-	"#...............................#",
-	"#...............................#",
-	"#D###D###D###D###D###D###D###...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#############################...#",
-	"#WWW#KKKKKKKKHHHHHHHHHHHHHHH#...#",
-	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...#",
-	"#WWW#KKKKKKK#HHHHHHHHHHHHHHHH...#",
-	"#WWW#########HHHHHHHHHHHHHHHH...#",
-	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#",
-	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
-	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
-	"#W#########################H#...#",
-	"#...TTTTTTTT#GGGGGGGGGGGGGGG#...#",
-	"#...#TTTTTTT#GGGGGGGGGGGGGGG#...#",
-	"#...#########GGGGGGGGGGGGGGGG...#",
-	"#.........SS#GGGGGGGGGGGGGGG#...#",
-	"#...........#GGGGGGGGGGGGGGG#...#",
-	"#...#########GGGGGGGGGGGGGGG#...#",
-	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
-	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
-	"#...#######L#################...#",
-	"#...............................#",
-	"#...............................#",
-	"#################################",
+	"#############################################",
+	"#################################  ##########",
+	"##DD##DD##DD##DD##DD##DD##DD##DD#  #BBBBBBB##",
+	"##DD##DD##DD##DD##DD##DD##DD##DD#  #BBBBBBB##",
+	"##bb##bb##bb##bb##bb##bb##bb##bb#  #BBBBBBB##",
+	"##.###.###.###.###.###.###.###.##  #BBBBBBB##",
+	"#                            ......#BBBBBBB##",
+	"##.###.###.###.###.###.###.##......#BBBBBBB##",
+	"##DD##DD##DD##DD##DD##DD##DD#......#BBBBBBB##",
+	"##DD##DD##DD##DD##DD##DD##DD#......#BBBBBBB##",
+	"##bb##bb##bb##bb##bb##bb##bb#......#BBBBBBB##",
+	"#############################......#BBBBBBB##",
+	"#....#########################.....#BBBBBBB##",
+	"#....#KKKKKKK##HHHHHHHHHHHHHH#.....####.#####",
+	"#....#KKKKKKK.#HHHHHHHHHHHHHH#.....##########",
+	"#....#KKKKKKK##HHHHHHHHHHHHHH#.....#CCC CCC##",
+	"#....#########.HHHHHHHHHHHHHH#......CCC CCC##",
+	"#....         .HHHHHHHHHHHHHH#.....#CCC CCC##",
+	"#....#########.HHHHHHHHHHHHHH#.....##########",
+	"#....WWWWWWWW#.HHHHHHHHHHHHHH#.....         #",
+	"#....WWWWWWWW#.HHHHHHHHHHHHHH#.....##########",
+	"#....WWWWWWWW..###############.....#IIIIIII##",
+	"#....WWWWWWWW#########.#######.....#IIIIIII##",
+	"#....WWWWWWWW##GGGGGGGGGGGGGG#......IIIIIII##",
+	"#....##########GGGGGGGGGGGGGG#.....#IIIIIII##",
+	"#....#########.#GGGGGGGGGGGGG#.....#IIIIIII##",
+	"#....#TTTTTT.#E#GGGGGGGGGGGGG#.....##########",
+	"#....#TTTTTT##E#GGGGGGGGGGGGG#.....##########",
+	"#....###########GGGGGGGGGGGGG#.....#OOOOOOO##",
+	"#....####.#####GGGGGGGGGGGGGG#......OOOOOOO##",
+	"#....#LLLLLLL#################.....#OOOOOOO##",
+	"#...........................................#",
+	"#############################################"
 ]
 
-# Name shown for each floor type
 const AREA_NAMES := {
-	".": "Corridor", "D": "Dormitory", "K": "Kitchen", "W": "Warehouse",
-	"H": "Dining Hall", "G": "Garden", "T": "Mysterious Room", "L": "Laundry Room", "S": "Stairs",
+	".": "Corridor",
+	"D": "Dormitory",
+	"b": "Dormitory Bathroom",
+	"K": "Kitchen",
+	"W": "Storehouse",
+	"H": "Dining Hall",
+	"G": "Garden",
+	"B": "Library",
+	"C": "Communal WC",
+	"I": "Infirmary",
+	"O": "Lounge",
+	"T": "Trial Waiting Chamber",
+	"E": "Elevator",
+	"L": "Laundry Room",
+	"S": "Stairs",
 }
