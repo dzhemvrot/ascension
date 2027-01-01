@@ -47,6 +47,7 @@ static func save(slot: int, host: Node) -> bool:
 		"evidence": GameState.evidence,
 		"body_found": GameState.body_found,
 		"mysterious_room_unlocked": GameState.mysterious_room_unlocked,
+		"mysterious_room_sequence_started": GameState.mysterious_room_sequence_started,
 		"dead": GameState.dead,
 		"seen": DialogueManager._seen,
 	})
@@ -132,6 +133,7 @@ static func load_slot(slot: int, tree: SceneTree) -> void:
 	GameState.evidence = data["evidence"]
 	GameState.body_found = data["body_found"]
 	GameState.mysterious_room_unlocked = data.get("mysterious_room_unlocked", false)
+	GameState.mysterious_room_sequence_started = data.get("mysterious_room_sequence_started", false)
 	GameState.dead = data["dead"]
 	DialogueManager.load_lines([])
 	DialogueManager._seen = data["seen"]
