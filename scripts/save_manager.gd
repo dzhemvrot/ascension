@@ -224,7 +224,7 @@ static func _apply_trial(host: Node, data: Dictionary) -> void:
 	host._update_bullet_hud()
 	if data["vote"]:
 		host.in_lines = false
-		host.typing_tween.kill()
+		DialogueManager.cancel_typing()
 		host.is_typing = false
 		host.speaker_label.text = data["speaker"]
 		host.text_label.text = data["text"]
