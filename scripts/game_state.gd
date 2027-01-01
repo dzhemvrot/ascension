@@ -94,5 +94,7 @@ func prepare_for_trial_test() -> void:
 		if body.has(key):
 			found.append(body[key])
 	for ev in found:
-		# Added quietly on purpose, so you don't get a popup for each one
-		evidence.append({"id": ev["id"], "title": ev["title"], "description": ev["description"]})
+		# Added quietly on purpose, so you don't get a popup for each one.
+		# Preserve the autopsy as the first entry if another clue shares its ID.
+		if not has_evidence(ev["id"]):
+			evidence.append({"id": ev["id"], "title": ev["title"], "description": ev["description"]})
