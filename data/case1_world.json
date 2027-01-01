@@ -90,6 +90,7 @@
 	"inspect_text": "I forced myself to look at him more closely.", "thought": true,
 	"autopsy_evidence": {
 	  "id": "toma_injuries",
+	  "art": "res://truthbullets/autopsy.jpeg",
 	  "title": "Autopsy Report",
 	  "description": "A single heavy blow to the front of his head. His hands are clean, with no bruises. He never fought back. His palms were open, as if he'd been trying to calm someone down. He has been dead for several hours, so it happened late at night."
 	},

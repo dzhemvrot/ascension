@@ -240,7 +240,8 @@ Repository: ascension
 │   ├── rubber_floor.jpeg
 │   └── rubber_floor.jpeg.import
 ├── truthbullets
-│   └── autopsy.jpeg
+│   ├── autopsy.jpeg
+│   └── autopsy.jpeg.import
 ├── ui
 ├── .editorconfig
 ├── .gitattributes
