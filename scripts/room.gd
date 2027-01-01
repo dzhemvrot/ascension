@@ -326,6 +326,7 @@ func _add_box(parent: Node, pos: Vector3, size: Vector3, color: Color, build_rol
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.material_override = mat
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.position = pos
 	node.set_meta("room_build_role", build_role)
 	parent.add_child(node)
