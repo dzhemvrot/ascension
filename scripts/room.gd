@@ -64,6 +64,9 @@ var dialogue_home_yaw := 0.0
 var dialogue_scene_home_yaw := 0.0
 var dialogue_last_speaker := ""
 var dialogue_base_right := Vector3.RIGHT
+var dialogue_last_portrait_character := ""
+var dialogue_last_portrait_position := Vector3.ZERO
+var dialogue_last_portrait_side := 0
 
 
 # A bare copy of the facility for facility_decor.gd to decorate
@@ -561,13 +564,40 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 	_pan_dialogue_to_speaker(speaker)
 	dialogue_portraits.present(speaker, str(DialogueManager.current_line.get("emotion", "idle")), side)
 
+func _dialogue_group_center() -> Vector3:
+	var positions := {}
+	for line in DialogueManager.lines:
+		var speaker := str(line.get("speaker", ""))
+		for entry in spots:
+			if str(entry["data"].get("name", "")) == speaker and not positions.has(speaker):
+				positions[speaker] = entry["node"].global_position
+				break
+	if positions.is_empty():
+		return eye
+	var total := Vector3.ZERO
+	for at in positions.values():
+		total += at
+	return total / float(positions.size())
+
 func _dialogue_side_for(speaker: String) -> int:
 	if not dialogue_camera_active:
 		dialogue_base_right = camera.global_transform.basis.x
 	for entry in spots:
-		if str(entry["data"].get("name", "")) == speaker:
-			var node: Node3D = entry["node"]
-			return -1 if dialogue_base_right.dot(node.global_position - eye) < 0.0 else 1
+		if str(entry["data"].get("name", "")) != speaker:
+			continue
+		var node: Node3D = entry["node"]
+		var side := dialogue_last_portrait_side
+		if dialogue_last_portrait_character != speaker:
+			var reference := _dialogue_group_center() if dialogue_last_portrait_character == "" else dialogue_last_portrait_position
+			var horizontal := dialogue_base_right.dot(node.global_position - reference)
+			if absf(horizontal) < 0.05:
+				side = -dialogue_last_portrait_side if dialogue_last_portrait_side != 0 else 1
+			else:
+				side = -1 if horizontal < 0.0 else 1
+			dialogue_last_portrait_character = speaker
+			dialogue_last_portrait_position = node.global_position
+			dialogue_last_portrait_side = side
+		return side
 	return 1
 
 func _set_dialogue_yaw(value: float) -> void:
@@ -643,6 +673,9 @@ func _show_hidden_spot() -> void:
 func _hide_portrait() -> void:
 	dialogue_portraits.clear()
 	dialogue_last_speaker = ""
+	dialogue_last_portrait_character = ""
+	dialogue_last_portrait_position = Vector3.ZERO
+	dialogue_last_portrait_side = 0
 	_show_hidden_spot()
 	_restore_dialogue_view()
 
