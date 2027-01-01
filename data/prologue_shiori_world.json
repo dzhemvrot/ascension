@@ -152,7 +152,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Do you know anyone else?"
+					"text": "Do you know anyone else?",
+					"emotion": "think"
 				},
 				{
 					"speaker": "Ren",
@@ -164,7 +165,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "What's your name?"
+					"text": "What's your name?",
+					"emotion": "think"
 				},
 				{
 					"speaker": "Ren",
@@ -200,7 +202,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "We don't know that we're trapped."
+					"text": "We don't know that we're trapped.",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Ren",
@@ -258,7 +261,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "That's one way of putting it."
+					"text": "That's one way of putting it.",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Asahi",
@@ -322,7 +326,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Can we not start arguing already?"
+					"text": "Can we not start arguing already?",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Haruki",
