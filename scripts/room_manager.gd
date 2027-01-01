@@ -42,7 +42,7 @@ func is_room_allowed(id: String) -> bool:
 		return true
 	if id in ["garden", "warehouse", "laundry", "mysterious_room"]:
 		return false
-	if Story.step < 2 and id in ["dining_hall", "kitchen"]:
+	if Story.step < 3 and id in ["dining_hall", "kitchen"]:
 		return false
 	return id in ["dining_hall", "kitchen"]
 
