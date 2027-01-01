@@ -2,12 +2,22 @@
 	"lines": [
 		{
 			"speaker": "Asahi",
-			"text": "The first thing I noticed was the ceiling. It was white.",
+			"text": "The first thing I noticed was the ceiling.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Not that there was anything particularly interesting about that. It was just a ceiling.",
+			"text": "It was white.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Not that there was anything particularly interesting about that.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "It was just a ceiling.",
 			"thought": true
 		},
 		{
@@ -77,7 +87,17 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I tried to remember. What had I been doing before this? Where had I been?",
+			"text": "I tried to remember.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "What had I been doing before this?",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Where had I been?",
 			"thought": true
 		},
 		{
@@ -107,12 +127,27 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I swallowed. Okay. Calm down. There had to be an explanation.",
+			"text": "I swallowed.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Maybe I'd been brought here for some kind of event. M-Maybe this is a prank.",
+			"text": "Okay. Calm down.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "There had to be an explanation.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Maybe I'd been brought here for some kind of event.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "M-Maybe this is a prank.",
 			"thought": true
 		},
 		{
@@ -122,7 +157,12 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I looked around again. None of those possibilities made me feel particularly better.",
+			"text": "I looked around again.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "None of those possibilities made me feel particularly better.",
 			"thought": true
 		},
 		{
@@ -162,7 +202,17 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "That wasn't a useful thought. I knew that. But it was difficult to stop thinking it.",
+			"text": "That wasn't a useful thought.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I knew that.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "But it was difficult to stop thinking it.",
 			"thought": true
 		},
 		{
