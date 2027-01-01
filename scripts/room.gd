@@ -788,7 +788,12 @@ func _format_missing_inspections(missing: Array) -> String:
 		return names[0]
 	if names.size() == 2:
 		return names[0] + " and " + names[1]
-	return ", ".join(names.slice(0, names.size() - 1)) + ", and " + names.back()
+	var joined := ""
+	for i in range(names.size() - 1):
+		if i > 0:
+			joined += ", "
+		joined += names[i]
+	return joined + ", and " + names.back()
 
 func _exit_is_blocked() -> bool:
 	return not _missing_required_inspections().is_empty()
