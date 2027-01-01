@@ -454,6 +454,11 @@ func _check_action_triggers() -> void:
 		var completion_key := str(item.get("story_note", name))
 		if auto_triggered.get(name, false) or Story.chapter_done.has(completion_key):
 			auto_triggered[name] = true
+			character_unlocked[name] = true
+			if character_nodes.has(name) and is_instance_valid(character_nodes[name]):
+				character_nodes[name].visible = true
+			if room and is_instance_valid(room):
+				room.set_spot_visible(name, true)
 			continue
 		if not _trigger_requirements_met(item):
 			continue
