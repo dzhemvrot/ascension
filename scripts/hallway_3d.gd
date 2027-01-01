@@ -101,6 +101,7 @@ func _ready():
 	GameState.evidence_added.connect(_on_evidence_added)
 	if not in_dialogue:
 		call_deferred("_maybe_start_investigation_complete")
+		call_deferred("_check_action_triggers")
 	var start_room := str(_world("start_room", ""))
 	if not restoring_save and not start_room.is_empty():
 		call_deferred("_enter_start_room", start_room)
@@ -296,6 +297,21 @@ func _build_characters() -> void:
 	for c in _world("characters", []):
 		var pos := _cell_pos_from(c["pos"]) + Vector3(0, 1.0, 0)
 		var can_interact := bool(c.get("interactable", true))
+		var room_only := bool(c.get("room_only", false))
+		if room_only:
+			if not can_interact:
+				continue
+			var item := {
+				"pos": Vector3(pos.x, 0, pos.z),
+				"name": str(c["name"]),
+				"text": str(c.get("text", "")),
+				"room_only": true,
+			}
+			for key in ["dialogue", "role", "talk", "story_note", "trigger_after"]:
+				if c.has(key):
+					item[key] = c[key]
+			interactables.append(item)
+			continue
 		_build_character(c["name"], pos, Color(str(c["color"])), str(c.get("text", "")), can_interact)
 		if not can_interact:
 			continue
@@ -505,6 +521,8 @@ func _check_interactables() -> void:
 	var best_dist := INTERACT_DISTANCE
 	for i in range(interactables.size()):
 		var item: Dictionary = interactables[i]
+		if item.get("room_only", false):
+			continue
 		if item.has("trigger_after") and not _trigger_requirements_met(item):
 			continue
 		if item.has("room_sides") and rooms.room_for_door(item).is_empty():
@@ -810,6 +828,8 @@ func _on_room_inspected(spot: Dictionary) -> void:
 			lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
 	if not lines.is_empty():
 		_start_dialogue(lines)
+	else:
+		call_deferred("_check_action_triggers")
 
 # Called only after the player physically enters the unlocked Mysterious Room.
 # All canon dialogue stays in the case data; this script only sequences it.
