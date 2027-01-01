@@ -1067,7 +1067,7 @@ func _process(delta: float) -> void:
 	timer_label.modulate = Color(1, 0.4, 0.4) if left <= 10.0 else Color.WHITE
 	if stage_time_left <= 0.0:
 		debating = false
-		_play(case_data.get("time_up", case_data["game_over"]), _go_menu)
+		_play(case_data.get("time_up", case_data["game_over"]), _game_over)
 		return
 
 	if flight.is_empty():
@@ -1195,7 +1195,7 @@ func _wrong_shot() -> void:
 	hp -= 1
 	_update_hp()
 	if hp <= 0:
-		_play(case_data["game_over"], _go_menu)
+		_play(case_data["game_over"], _game_over)
 	else:
 		_play(case_data.get("wrong_shot", []), _resume_debate)
 
@@ -1359,8 +1359,45 @@ func _on_vote(suspect: String) -> void:
 		_set_progress(1.0)
 		_play(case_data["vote_correct"], _go_menu)
 	else:
-		_play(case_data["vote_wrong"], _go_menu)
+		_play(case_data["vote_wrong"], _game_over)
 
 func _go_menu() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	get_tree().change_scene_to_file.call_deferred("res://scenes/main_menu.tscn")
+
+# ---------- Game Over ----------
+
+func _game_over() -> void:
+	var screen := ColorRect.new()
+	screen.color = Color(0, 0, 0, 0.9)
+	screen.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(screen)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	screen.add_child(center)
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 16)
+	center.add_child(column)
+
+	var title := Label.new()
+	title.text = "GAME OVER"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 72)
+	column.add_child(title)
+
+	_add_button(column, "Retry", func():
+		screen.queue_free()
+		_retry())
+	_add_button(column, "Load Game", func(): SaveMenu.open_window(self))
+	_add_button(column, "Title Screen", _go_menu)
+
+# Restarts the part you failed, with full Influence
+func _retry() -> void:
+	hp = 3
+	_update_hp()
+	if stage_index >= stages.size():
+		_play(case_data["vote_prompt"], _show_vote)
+	else:
+		_start_stage()

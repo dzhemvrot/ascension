@@ -3,8 +3,7 @@
   "break_text": "REFUTED!",
   "break_shout": "No, that's wrong!",
   "time_up": [
-	{"speaker": "Kaito", "text": "Time's up. Nobody could make up their minds."},
-	{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."}
+	{"speaker": "Kaito", "text": "Time's up. Nobody could make up their minds."}
   ],
   "suspects": ["Hiyori", "Ren", "Sora", "Daichi", "Mei", "Yui"],
 
@@ -20,8 +19,7 @@
   ],
 
   "game_over": [
-	{"speaker": "Kaito", "text": "You've run out of trust. Nobody believes you anymore."},
-	{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."}
+	{"speaker": "Kaito", "text": "You've run out of trust. Nobody believes you anymore."}
   ],
 
   "vote_prompt": [
@@ -39,8 +37,7 @@
   ],
 
   "vote_wrong": [
-	{"speaker": "Kaito", "text": "Wrong. The real culprit walks free. Everyone else... well. You can imagine."},
-	{"speaker": "Kaito", "text": "GAME OVER. Returning to the main menu."}
+	{"speaker": "Kaito", "text": "Wrong. The real culprit walks free. Everyone else... well. You can imagine."}
   ],
 
   "stages": [
