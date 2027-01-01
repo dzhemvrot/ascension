@@ -1,10 +1,9 @@
 extends RefCounted
 
-# The room assembles itself: floor and lamps first, then furniture drops in,
-# then the walls rise, then the people appear. Input stays locked until done.
-# Save as res://scripts/room_build.gd
+# Room geometry is tagged when created; never infer structural roles from world-space
+# height or mesh dimensions. Global-position animation remains correct under transforms.
 
-const START := 0.25          # wait for the black screen to begin fading
+const START := 0.25
 const PROP_GAP := 0.12
 const WALL_SECONDS := 0.45
 
@@ -22,10 +21,9 @@ static func play(room) -> void:
 			if not node in people:
 				props.append(node)
 		elif node.mesh is BoxMesh:
-			var y: float = node.global_position.y
-			var lamp: bool = node.mesh.size.y < 0.1 and y > FacilityMap.WALL_H - 0.1
-			if y >= 0.0 and not lamp:
-				walls.append(node)   # floor and lamps stay visible
+			var role := str(node.get_meta("room_build_role", ""))
+			if role == "wall" or role == "ceiling":
+				walls.append(node)
 
 	var at := START
 	for node in walls:
@@ -56,12 +54,14 @@ static func _drop(node: Node3D, delay: float) -> void:
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 static func _rise(node: Node3D, delay: float) -> void:
-	var home := node.position.y
+	var home := node.global_position
+	var start := home
+	start.y = 0.0
 	node.visible = false
-	node.position.y = home - node.global_position.y   # start at floor level
+	node.global_position = start
 	node.scale.y = 0.01
 	var t := node.create_tween()
 	t.tween_interval(delay)
 	t.tween_callback(node.show)
-	t.tween_property(node, "position:y", home, WALL_SECONDS).set_trans(Tween.TRANS_CUBIC)
+	t.tween_property(node, "global_position", home, WALL_SECONDS).set_trans(Tween.TRANS_CUBIC)
 	t.parallel().tween_property(node, "scale:y", 1.0, WALL_SECONDS).set_trans(Tween.TRANS_CUBIC)
