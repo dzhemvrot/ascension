@@ -62,6 +62,11 @@ var pretrial_checkpoint: Control
 var dialogue_box: TextBox
 var dlg_speaker: Label
 var dlg_text: RichTextLabel
+var character_portrait: TextureRect
+var character_nodes: Dictionary = {}
+var portrait_character := ""
+var auto_triggered: Dictionary = {}
+var objective_label: Label
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -76,6 +81,7 @@ func _ready():
 	_build_body()
 	_build_characters()
 	_build_player()
+	_build_navigation_triggers()
 	_build_ui()
 	_build_dialogue_ui()
 	fx = preload("res://scripts/hallway_fx.gd").new()
@@ -290,7 +296,7 @@ func _build_characters() -> void:
 		if not can_interact:
 			continue
 		var item: Dictionary = interactables.back()
-		for key in ["dialogue", "role", "talk"]:
+		for key in ["dialogue", "role", "talk", "auto_trigger", "trigger_radius"]:
 			if c.has(key):
 				item[key] = c[key]
 
@@ -313,6 +319,8 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 		sprite.texture = art
 		sprite.pixel_size = 2.0 / art.get_height()
 		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
+
+	character_nodes[char_name] = sprite
 
 	var name_label := Label3D.new()
 	name_label.text = char_name
@@ -349,6 +357,44 @@ func _build_player() -> void:
 
 	add_child(player)
 
+func _build_navigation_triggers() -> void:
+	for trigger_data in _world("navigation_triggers", []):
+		var area := Area3D.new()
+		area.name = "NavigationTrigger"
+		area.position = _cell_pos_from(trigger_data.get("pos", [0, 0])) + Vector3(0, 1.0, 0)
+		area.collision_layer = 0
+		area.collision_mask = 1
+		var shape := CollisionShape3D.new()
+		var sphere := SphereShape3D.new()
+		sphere.radius = float(trigger_data.get("radius", 2.5))
+		shape.shape = sphere
+		area.add_child(shape)
+		add_child(area)
+		area.body_entered.connect(_on_navigation_trigger_entered.bind(
+			str(trigger_data.get("message", "")), area))
+
+func _on_navigation_trigger_entered(body: Node3D, message: String, area: Area3D) -> void:
+	if body != player:
+		return
+	if not message.is_empty() and is_instance_valid(objective_label):
+		objective_label.text = message
+	area.set_deferred("monitoring", false)
+
+func _check_auto_triggers() -> void:
+	if in_dialogue or room or busy:
+		return
+	for item in interactables:
+		if not item.get("auto_trigger", false):
+			continue
+		var name := str(item.get("name", ""))
+		if auto_triggered.get(name, false):
+			continue
+		var radius := float(item.get("trigger_radius", 3.5))
+		if player.global_position.distance_to(item["pos"]) <= radius:
+			auto_triggered[name] = true
+			interact(item)
+			return
+
 func _build_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -357,6 +403,14 @@ func _build_ui() -> void:
 	location_label.position = Vector2(20, 50)
 	location_label.add_theme_font_size_override("font_size", 24)
 	layer.add_child(location_label)
+
+	objective_label = Label.new()
+	objective_label.position = Vector2(20, 84)
+	objective_label.size = Vector2(760, 56)
+	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	objective_label.add_theme_font_size_override("font_size", 20)
+	objective_label.text = str(Story.phase().get("objective", ""))
+	layer.add_child(objective_label)
 
 	prompt_label = Label.new()
 	prompt_label.position = Vector2(40, 520)
@@ -395,6 +449,7 @@ func _physics_process(_delta):
 
 	_update_location()
 	_check_interactables()
+	_check_auto_triggers()
 
 func _update_location() -> void:
 	var col := int(floor(player.global_position.x / CELL))
@@ -527,6 +582,17 @@ func _build_dialogue_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	layer.layer = 3
+	character_portrait = TextureRect.new()
+	character_portrait.anchor_left = 0.04
+	character_portrait.anchor_right = 0.34
+	character_portrait.anchor_top = 0.12
+	character_portrait.anchor_bottom = 0.82
+	character_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	character_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	character_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	character_portrait.visible = false
+	layer.add_child(character_portrait)
+
 	dialogue_box = TextBox.new()
 	dialogue_box.visible = false
 	layer.add_child(dialogue_box)
@@ -548,10 +614,39 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 func _on_line_shown(speaker, text) -> void:
 	location_label.visible = false
 	dlg_speaker.text = speaker
-	dlg_text.text = TextBox.markup(text, speaker)
-	dlg_text.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
+	var line: Dictionary = DialogueManager.current_line
+	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
+	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
+	if character_nodes.has(speaker):
+		_show_character_portrait(speaker, str(line.get("emotion", "idle")))
+	elif speaker == "Asahi" and character_portrait.visible:
+		character_portrait.self_modulate = Color(0.62, 0.62, 0.68)
+	elif speaker == "":
+		character_portrait.visible = false
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
+
+func _show_character_portrait(who: String, emotion: String) -> void:
+	if portrait_character != who:
+		if character_nodes.has(portrait_character):
+			(character_nodes[portrait_character] as Node3D).visible = true
+		portrait_character = who
+	var art: Texture2D = Assets.sprite(who, emotion)
+	if art == null:
+		art = Assets.sprite(who)
+	if art != null:
+		character_portrait.texture = TextBox.trimmed(art)
+		character_portrait.visible = true
+		character_portrait.self_modulate = Color.WHITE
+	if character_nodes.has(who):
+		(character_nodes[who] as Node3D).visible = false
+
+func _hide_character_portrait() -> void:
+	if character_nodes.has(portrait_character):
+		(character_nodes[portrait_character] as Node3D).visible = true
+	portrait_character = ""
+	if is_instance_valid(character_portrait):
+		character_portrait.visible = false
 
 func _finish_typing() -> void:
 	DialogueManager.finish_typing(dlg_text)
@@ -569,6 +664,7 @@ func _on_dialogue_finished() -> void:
 		GameState.mysterious_room_unlocked = true
 	pending_after = ""
 	in_dialogue = false
+	_hide_character_portrait()
 	dialogue_box.visible = false
 	near_index = -1
 	location_label.visible = true
