@@ -56,6 +56,7 @@ var home := Vector3.ZERO    # yaw, pitch, fov before zooming in
 var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
 var portrait_name := ""
 var inspected_names: Array = []
+var dialogue_hidden_states: Array = []
 
 
 # A bare copy of the facility for facility_decor.gd to decorate
@@ -567,14 +568,20 @@ func _placeholder(who: String) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 func _hide_all_character_spots() -> void:
+	if not dialogue_hidden_states.is_empty():
+		return
 	for s in spots:
 		if Cast.is_character(str(s["data"].get("name", ""))):
-			s["node"].visible = false
+			var node: Node3D = s["node"]
+			dialogue_hidden_states.append({"node": node, "visible": node.visible})
+			node.visible = false
 
 func _show_hidden_spot() -> void:
-	for s in spots:
-		if Cast.is_character(str(s["data"].get("name", ""))):
-			s["node"].visible = true
+	for state in dialogue_hidden_states:
+		var node: Node3D = state["node"]
+		if is_instance_valid(node):
+			node.visible = bool(state["visible"])
+	dialogue_hidden_states.clear()
 	hidden_spot = null
 
 func _hide_portrait() -> void:
