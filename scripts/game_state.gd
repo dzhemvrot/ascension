@@ -11,6 +11,7 @@ var evidence: Array = []
 var body_found := false
 var mysterious_room_unlocked := false
 var mysterious_room_sequence_started := false
+var pretrial_checkpoint_ready := false
 var dead: Array = []          # short names ("Toma") of people who are dead right now
 var world: Dictionary = {}    # everything from the case's world file (clues, story text, ...)
 
@@ -76,6 +77,7 @@ func reset() -> void:
 	body_found = false
 	mysterious_room_unlocked = false
 	mysterious_room_sequence_started = false
+	pretrial_checkpoint_ready = false
 	dead.clear()
 	load_world()
 
