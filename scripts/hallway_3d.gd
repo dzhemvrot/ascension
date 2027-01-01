@@ -650,12 +650,17 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 
 func _on_line_shown(speaker, text) -> void:
 	location_label.visible = false
-	_pan_dialogue_to_speaker(str(speaker))
+	if room:
+		character_portrait.visible = false
+	else:
+		_pan_dialogue_to_speaker(str(speaker))
 	dlg_speaker.text = speaker
 	var line: Dictionary = DialogueManager.current_line
 	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
-	if character_nodes.has(speaker):
+	if room:
+		character_portrait.visible = false
+	elif character_nodes.has(speaker):
 		_show_character_portrait(speaker, str(line.get("emotion", "idle")))
 	elif speaker == "":
 		character_portrait.visible = false
@@ -702,6 +707,10 @@ func _pan_dialogue_to_speaker(who: String) -> void:
 	dialogue_camera_tween.tween_property(camera, "rotation:y", camera.rotation.y + camera_pan, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 func _restore_dialogue_camera() -> void:
+	if room:
+		busy = false
+		call_deferred("_check_action_triggers")
+		return
 	busy = true
 	if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
 		dialogue_camera_tween.kill()
