@@ -403,8 +403,7 @@ func _add_cutout(data: Dictionary) -> void:
 	elif tex != null:
 		mat = _flat_material(base)
 		mat.albedo_texture = tex
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALPHA_PREPASS
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
 		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		var img := tex.get_image()
 		if img != null:
