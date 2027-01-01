@@ -41,15 +41,23 @@ func is_dead(who: String) -> bool:
 			return true
 	return false
 
-func add_evidence(id: String, title: String, description: String) -> void:
-	if has_evidence(id):
-		return
+# Truth Bullets can only be collected after the body discovery starts Deadly Life.
+# Keeping this rule here protects every collection route (hallway, rooms, and future ones).
+func can_collect_evidence() -> bool:
+	return body_found
+
+func add_evidence(id: String, title: String, description: String) -> bool:
+	if not can_collect_evidence() or has_evidence(id):
+		return false
 	var item := {"id": id, "title": title, "description": description}
 	evidence.append(item)
 	evidence_added.emit(item)
+	return true
 
-# Call this when the player learns something new about evidence they already have
+# Call this when the player learns something new about evidence they already have.
 func update_evidence(id: String, description: String) -> void:
+	if not can_collect_evidence():
+		return
 	for item in evidence:
 		if item["id"] == id and item["description"] != description:
 			item["description"] = description
