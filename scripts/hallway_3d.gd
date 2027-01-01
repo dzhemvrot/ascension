@@ -478,8 +478,7 @@ func interact(item: Dictionary) -> void:
 		var lines: Array = [{"speaker": "Asahi", "text": item["text"], "thought": true}]
 		if item.has("evidence"):
 			var ev: Dictionary = item["evidence"]
-			if not GameState.has_evidence(ev["id"]):
-				GameState.add_evidence(ev["id"], ev["title"], ev["description"])
+			if GameState.add_evidence(ev["id"], ev["title"], ev["description"]):
 				lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
 		_start_dialogue(lines)
 
@@ -593,8 +592,7 @@ func _on_room_inspected(spot: Dictionary) -> void:
 			line["thought"] = true
 	if spot.has("evidence"):
 		var ev: Dictionary = spot["evidence"]
-		if not GameState.has_evidence(ev["id"]):
-			GameState.add_evidence(ev["id"], ev["title"], ev["description"])
+		if GameState.add_evidence(ev["id"], ev["title"], ev["description"]):
 			lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
 	if not lines.is_empty():
 		_start_dialogue(lines)
