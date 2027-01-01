@@ -229,6 +229,7 @@ func _ready() -> void:
 	_build_world()
 	for data in info.get("hotspots", []):
 		_add_cutout(data)
+	_validate_required_inspections()
 	_build_ui(str(info.get("name", "")))
 	DialogueManager.line_shown.connect(_on_line_shown)
 	get_viewport().warp_mouse.call_deferred(get_viewport().get_visible_rect().size / 2.0)
@@ -296,11 +297,11 @@ func _build_facility() -> void:
 			var cx := start * cell + width / 2.0
 			var cz := (row + 0.5) * cell
 			if ch == "#":
-				_add_box(shell, Vector3(cx, wall_h / 2.0, cz), Vector3(width, wall_h, cell), Color(0.75, 0.7, 0.6))
+				_add_box(shell, Vector3(cx, wall_h / 2.0, cz), Vector3(width, wall_h, cell), Color(0.75, 0.7, 0.6), "wall")
 			elif ch != " ":
-				_add_box(shell, Vector3(cx, -0.1, cz), Vector3(width, 0.2, cell), FLOOR_COLORS.get(ch, Color(0.4, 0.4, 0.4)))
+				_add_box(shell, Vector3(cx, -0.1, cz), Vector3(width, 0.2, cell), FLOOR_COLORS.get(ch, Color(0.4, 0.4, 0.4)), "floor")
 				if ch != "G":
-					_add_box(shell, Vector3(cx, wall_h + 0.1, cz), Vector3(width, 0.2, cell), Color(0.8, 0.8, 0.82))
+					_add_box(shell, Vector3(cx, wall_h + 0.1, cz), Vector3(width, 0.2, cell), Color(0.8, 0.8, 0.82), "ceiling")
 	shell.add_child(Decor.new())
 	scene_pivot = Node3D.new()
 	scene_pivot.position = eye
@@ -308,7 +309,7 @@ func _build_facility() -> void:
 	shell.position = -eye
 	scene_pivot.add_child(shell)
 
-func _add_box(parent: Node, pos: Vector3, size: Vector3, color: Color) -> void:
+func _add_box(parent: Node, pos: Vector3, size: Vector3, color: Color, build_role: String) -> void:
 	var mesh := BoxMesh.new()
 	mesh.size = size
 	var mat := StandardMaterial3D.new()
@@ -317,6 +318,7 @@ func _add_box(parent: Node, pos: Vector3, size: Vector3, color: Color) -> void:
 	node.mesh = mesh
 	node.material_override = mat
 	node.position = pos
+	node.set_meta("room_build_role", build_role)
 	parent.add_child(node)
 
 func _flat_material(color: Color) -> StandardMaterial3D:
@@ -751,17 +753,51 @@ func _process(delta: float) -> void:
 		else:
 			mat.albedo_color = base
 
-func _exit_is_blocked() -> bool:
+func _validate_required_inspections() -> void:
+	var hotspot_names: Array = []
+	for data in info.get("hotspots", []):
+		hotspot_names.append(str(data.get("name", "")))
+	for required_name in info.get("required_inspections", []):
+		var name := str(required_name)
+		if not hotspot_names.has(name):
+			push_error("Required inspection '%s' has no hotspot in room '%s'." % [name, room_id])
+			continue
+		if not view.get("spots", {}).has(name):
+			push_error("Required inspection '%s' has no room-view position in room '%s'." % [name, room_id])
+			continue
+		var instantiated := false
+		for entry in spots:
+			if str(entry["data"].get("name", "")) == name and is_instance_valid(entry["node"]):
+				instantiated = true
+				break
+		if not instantiated:
+			push_error("Required inspection '%s' did not create an interactable hotspot in room '%s'." % [name, room_id])
+
+func _missing_required_inspections() -> Array:
+	var missing: Array = []
 	for required_name in info.get("required_inspections", []):
 		if not inspected_names.has(str(required_name)):
-			return true
-	return false
+			missing.append(str(required_name))
+	return missing
+
+func _format_missing_inspections(missing: Array) -> String:
+	var names: Array[String] = []
+	for item in missing:
+		names.append("the " + str(item))
+	if names.size() == 1:
+		return names[0]
+	if names.size() == 2:
+		return names[0] + " and " + names[1]
+	return ", ".join(names.slice(0, names.size() - 1)) + ", and " + names.back()
+
+func _exit_is_blocked() -> bool:
+	return not _missing_required_inspections().is_empty()
 
 func _request_exit() -> void:
-	if _exit_is_blocked():
-		var locked_text := str(info.get("exit_locked_text", ""))
-		if not locked_text.is_empty():
-			get_parent()._start_dialogue([{"speaker": "Asahi", "text": locked_text, "thought": true}])
+	var missing := _missing_required_inspections()
+	if not missing.is_empty():
+		var locked_text := "I still need to inspect %s." % _format_missing_inspections(missing)
+		get_parent()._start_dialogue([{"speaker": "Asahi", "text": locked_text, "thought": true}])
 		return
 	exit_requested.emit()
 
