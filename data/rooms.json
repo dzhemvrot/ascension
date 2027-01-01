@@ -16,10 +16,8 @@
 		  1.0
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."
-		  }
+		  {"speaker": "Asahi", "text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."},
+		  {"speaker": "Asahi", "text": "The mattress is surprisingly comfortable. The sheets feel clean, too."}
 		]
 	  },
 	  {
@@ -36,10 +34,8 @@
 		  0.3
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "A digital clock. The display reads 8:42."
-		  }
+		  {"speaker": "Asahi", "text": "A digital clock. The display reads 8:42."},
+		  {"speaker": "Asahi", "text": "No date. No indication of whether it's morning or evening. I can't even tell if it's displaying the correct time."}
 		]
 	  },
 	  {
@@ -75,14 +71,9 @@
 		  0.22
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "A simple card, with my name and a number printed in the center. 15."
-		  },
-		  {
-			"speaker": "Asahi",
-			"text": "...Fifteen?"
-		  }
+		  {"speaker": "Asahi", "text": "A simple card, with my name and a number printed in the center. 15."},
+		  {"speaker": "Asahi", "text": "...Fifteen?"},
+		  {"speaker": "Asahi", "text": "I'm not sure what that's supposed to mean. Maybe a room number?"}
 		],
 		"evidence": {
 		  "id": "room_card",
@@ -104,10 +95,9 @@
 		  3
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "Opening it reveals a small collection of clothes, all neatly folded and arranged. They look like my usual clothes, although I can't remember packing any of them."
-		  }
+		  {"speaker": "Asahi", "text": "Opening it reveals a small collection of clothes, all neatly folded and arranged."},
+		  {"speaker": "Asahi", "text": "They look like my usual clothes, although I can't remember packing any of them."},
+		  {"speaker": "Asahi", "text": "...Had someone brought my belongings here?"}
 		]
 	  },
 	  {
@@ -124,10 +114,9 @@
 		  1.1
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "My hair is a mess. I look tired, too... not that I can blame myself."
-		  }
+		  {"speaker": "Asahi", "text": "My hair is a mess. I look tired, too... not that I can blame myself."},
+		  {"speaker": "Asahi", "text": "I look normal. Just an ordinary high-school student."},
+		  {"speaker": "Asahi", "text": "...Well, that isn't particularly reassuring."}
 		]
 	  },
 	  {
