@@ -416,6 +416,40 @@ When the player completes a chapter, a screen with outlines of every participant
 
 ## Visuals
 
+### Textbox
+
+#### Daily Life & Investigation HUD
+
+* **Top-Left BGM & Chapter Ticker**: A diagonal yellow-and-black corner banner houses a guitar icon and scrolling music track title, paired with a small tab in the right corner showing the current chapter and time of day (e.g., Daytime, Nighttime).  
+* **Top-Right Level & Exp Gauge**: A circular emblem displays the player's current level surrounded by a segmented ring meter that fills with experience points from walking and investigating.  
+* **Bottom Dialogue Box**: A wide, semi-transparent black bar spans the bottom of the screen with a subtle checkered halftone pattern on the left.  
+* **Vertical Nameplate**: The speaker's name sits inside a bright yellow vertical tab docked along the left edge of the dialogue box rather than horizontally above the text.
+
+#### Nonstop Debate UI
+
+* **Bottom-Left Truth Bullet Cylinder**: A large, stylized revolver cylinder sits in the lower-left corner, rotating to display loaded Truth Bullets (evidence) in a horizontal banner extending to the right.  
+* **Top-Right Status Gauges**: Two slanted, glowing bars track Influence (health) and Concentration (focus) beneath a digital countdown timer.  
+* **Bottom-Right Speaker Cut-In**: A tilted rectangular portrait frame displays the currently speaking student's face and name.  
+* **Kinetic Typography**: During Nonstop Debates, spoken dialogue flies across the 3D courtroom space in bold, warped fonts, with Weak Spots highlighted in bright yellow or orange text for the player to shoot.
+
+#### Pause menu
+
+* **Top Header Bar**: A sleek, angled dark-gray bar spans the top edge, displaying a bright pink pixel icon and the active section title (e.g., Top, Participants, Map) on the left, alongside a symbol and the logo on the right.  
+* **Bottom Control Footer**: A dark horizontal bar along the bottom displays button prompts for navigation, confirmation, and closing the menu.
+
+##### Home ("Top") Screen Layout
+
+* **Left Navigation Stack**: Seven vertical menu options (Map, Truth Bullets, Presents, Report Card, Regulations, Pet, System) sit stacked on the left, each paired with a miniature 8-bit icon.  
+* **Active Tab Highlight**: Selecting a tab highlights it with a slanted, glowing magenta/pink cursor bar and shifts the text slightly to the right.  
+* **Right Preview Window**: A large, rounded dark-tinted window on the right displays animated 8-bit pixel art corresponding to the hovered tab: a pixelated map for Map, or a magnifying glass for Truth Bullets.  
+* **Bottom Description Ticker**. A black text box beneath the preview window summarizes the selected menu's function in crisp white sans-serif text.
+
+##### Key Sub-Menu Visuals
+
+* **Participants**: Features a character select grid of 8-bit pixel portraits. Opening a student's card splits the screen into a purple-and-black data table on the left and a large full-color bust portrait on the right.  
+* **Truth Bullets**: Uses a yellow-and-black split layout with a scrollable list of evidence titles on the left, an item photo preview on the upper right, and a white-on-black text box below detailing the clue.  
+* **Map**: Displays a neon-green wireframe blueprint of the current island or building on the left, paired with a location list, fast-travel trigger (Go outside).
+
 ### Nonstop Debate
 
 **A Nonstop Debate** is visually presented as a fast-paced, circular courtroom argument where 3D camera pans track 2D character cutouts while stylized dialogue text flies across the screen.
