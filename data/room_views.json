@@ -12,7 +12,7 @@
   "garden": {"view": [25.0, 23.0], "face": 75, "spots": {
 	"Tree": [19.5, 22.0], "Bench": [22.5, 25.0], "Dining Hall": [27.5, 20.09, 0], "Corridor": [28.91, 22.5, -90]}},
   "mysterious_room": {"view": [8.0, 21.2], "face": -90, "spots": {
-	"Chairs": [10.0, 20.5], "Heavy Doors": [11.95, 21.0, -90], "Corridor": [4.09, 20.5, 90]}},
+	"Chairs": [10.0, 20.5], "Elevator Doors": [11.95, 21.0, -90], "Corridor": [4.09, 20.5, 90]}},
   "laundry": {"view": [10.6, 26.7], "face": 90, "spots": {
 	"Washing Machine": [5.6, 26.5], "Heavy Iron": [9.3, 26.3], "Body": [7.6, 27.0], "Corridor": [11.5, 28.91, 180]}}
 }
