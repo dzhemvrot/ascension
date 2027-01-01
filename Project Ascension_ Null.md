@@ -444,7 +444,7 @@ When the player completes a chapter, a screen with outlines of every participant
 
 ##### Home ("Top") Screen Layout
 
-* **Left Navigation Stack**: Seven vertical menu options (Map, Truth Bullets, Presents, Report Card, Regulations, Pet, System) sit stacked on the left, each paired with a miniature 8-bit icon.  
+* **Left Navigation Stack**: Vertical menu options (Map, Truth Bullets, Participants, Rules, System) sit stacked on the left, each paired with a miniature 8-bit icon.  
 * **Active Tab Highlight**: Selecting a tab highlights it with a slanted, glowing magenta/pink cursor bar and shifts the text slightly to the right.  
 * **Right Preview Window**: A large, rounded dark-tinted window on the right displays animated 8-bit pixel art corresponding to the hovered tab: a pixelated map for Map, or a magnifying glass for Truth Bullets.  
 * **Bottom Description Ticker**. A black text box beneath the preview window summarizes the selected menu's function in crisp white sans-serif text.
