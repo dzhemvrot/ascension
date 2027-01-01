@@ -20,6 +20,8 @@ var room: CanvasLayer
 # What should happen when a dialogue box closes
 const AFTER_BODY_FOUND := "body_found"
 const AFTER_INVESTIGATION_COMPLETE := "investigation_complete"
+const AFTER_TRIAL_GATHERING := "trial_gathering"
+const AFTER_ELEVATOR_DESCENT := "elevator_descent"
 
 # Floor color for each floor type
 var floor_colors := {
@@ -55,6 +57,8 @@ var typing_tween: Tween
 var body_item: Dictionary = {}
 var pending_after := ""
 var trial_transition_started := false
+var mysterious_room_sequence_started := false
+var pretrial_checkpoint: Control
 var dialogue_box: TextBox
 var dlg_speaker: Label
 var dlg_text: RichTextLabel
@@ -543,6 +547,8 @@ func _on_typing_finished() -> void:
 
 func _on_dialogue_finished() -> void:
 	var investigation_complete := pending_after == AFTER_INVESTIGATION_COMPLETE
+	var gathering_finished := pending_after == AFTER_TRIAL_GATHERING
+	var elevator_finished := pending_after == AFTER_ELEVATOR_DESCENT
 	if pending_after == AFTER_BODY_FOUND:
 		_on_body_found()
 	if investigation_complete:
@@ -556,6 +562,16 @@ func _on_dialogue_finished() -> void:
 	# Investigation completion only unlocks the Mysterious Room. The player must
 	# physically travel there; it must never advance directly into the trial.
 	if investigation_complete:
+		return
+	if gathering_finished:
+		var elevator_lines: Array = _world("elevator_descent_dialogue", [])
+		if elevator_lines.is_empty():
+			_show_pretrial_checkpoint()
+		else:
+			_start_dialogue(elevator_lines, AFTER_ELEVATOR_DESCENT)
+		return
+	if elevator_finished:
+		_show_pretrial_checkpoint()
 		return
 
 	# The final required Truth Bullet triggers Kaito's existing ready scene.
@@ -600,3 +616,63 @@ func _on_room_inspected(spot: Dictionary) -> void:
 			lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
 	if not lines.is_empty():
 		_start_dialogue(lines)
+
+# Called only after the player physically enters the unlocked Mysterious Room.
+# All canon dialogue stays in the case data; this script only sequences it.
+func begin_mysterious_room_sequence() -> void:
+	if mysterious_room_sequence_started or trial_transition_started:
+		return
+	if not GameState.mysterious_room_unlocked:
+		return
+	mysterious_room_sequence_started = true
+	var gathering_lines: Array = _world("trial_gathering_dialogue", [])
+	if gathering_lines.is_empty():
+		push_warning("Mysterious Room has no trial_gathering_dialogue in the case data.")
+		_show_pretrial_checkpoint()
+	else:
+		_start_dialogue(gathering_lines, AFTER_TRIAL_GATHERING)
+
+# The checkpoint deliberately does not start the trial automatically.
+# The player must confirm after saving/preparing. Skill loadouts are a later system.
+func _show_pretrial_checkpoint() -> void:
+	if is_instance_valid(pretrial_checkpoint):
+		return
+	var overlay := ColorRect.new()
+	overlay.color = Color(0.02, 0.02, 0.04, 0.88)
+	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	overlay.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size = Vector2(620, 280)
+	center.add_child(panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 18)
+	panel.add_child(column)
+	var heading := Label.new()
+	heading.text = "BEFORE THE CLASS TRIAL"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 30)
+	column.add_child(heading)
+	var note := Label.new()
+	note.text = "Save your progress from the pause menu before proceeding. Skill loadout preparation will be available when the Skills system is implemented."
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	column.add_child(note)
+	var proceed := Button.new()
+	proceed.text = "Begin Class Trial"
+	proceed.custom_minimum_size = Vector2(0, 54)
+	proceed.pressed.connect(_confirm_pretrial_checkpoint)
+	column.add_child(proceed)
+	pretrial_checkpoint = overlay
+	add_child(overlay)
+
+func _confirm_pretrial_checkpoint() -> void:
+	if trial_transition_started:
+		return
+	trial_transition_started = true
+	if is_instance_valid(pretrial_checkpoint):
+		pretrial_checkpoint.queue_free()
+	pretrial_checkpoint = null
+	Story.advance()
