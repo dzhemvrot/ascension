@@ -350,7 +350,8 @@
 			],
 			"trigger_after": [
 				"Ren"
-			]
+			],
+			"room_only": true
 		}
 	],
 	"props": [],
