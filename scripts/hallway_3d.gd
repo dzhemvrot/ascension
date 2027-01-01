@@ -428,7 +428,6 @@ func _build_navigation_barriers() -> void:
 		body.name = "InvisibleNavigationBarrier"
 		body.position = at + Vector3(0, height / 2.0, 0)
 		body.collision_layer = 1
-		body.collision_mask = 0
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()
 		box.size = Vector3(float(dimensions[0]), height, float(dimensions[1]))
