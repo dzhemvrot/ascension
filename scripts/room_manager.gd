@@ -89,6 +89,11 @@ func _to_hall(pos: Vector3, yaw: float) -> void:
 func _on_back() -> void:
 	if current == "room_15":
 		pending_room_exit = "room_15"
+		for item in host.interactables:
+			if str(item.get("name", "")) == "Hiyori":
+				var to_hiyori: Vector3 = item["pos"] - hall_pos
+				hall_yaw = atan2(-to_hiyori.x, -to_hiyori.z)
+				break
 	if history.is_empty():
 		host.fx.travel(host.room.camera, _to_hall.bind(hall_pos, hall_yaw))
 	else:
