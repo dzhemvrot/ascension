@@ -263,17 +263,14 @@
 
 ### 1st floor
 
-(From left to right, up to bottom)  
-Everything is connected by a single, U-shaped hallway, starting from the dorms and ending with the storehouse.
+* Top left: 15 dorm rooms, each with its own bathroom. There are 8 in the top row and 7 below, facing each other across a hallway.  
+* Top right: a big library, with two shared toilets (WCs) under it.  
+* Middle: the storehouse, kitchen and dining hall, side by side.  
+* Bottom middle: a large garden, right under the dining hall.  
+* Bottom right: the infirmary, with the lounge below it.  
+* Bottom left: the trial waiting room, the elevator, some stairs and the laundry room.
 
-* 15 dorm rooms  
-* Storehouse  
-* Kitchen  
-* Dining hall  
-* Elevator to the Trial chamber  
-* Stairs to the 2nd floor (blocked by gate)  
-* Laundry  
-* Garden
+One long pink hallway starts at the dorms, goes down the right side, runs along the bottom and comes back up the left to the storehouse. A short side branch leads past the WCs.
 
 ## 
 
