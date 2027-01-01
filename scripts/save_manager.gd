@@ -74,7 +74,9 @@ static func _trial_data(host: Node) -> Dictionary:
 		"vote": host.vote_panel.visible,
 		"speaker": host.speaker_label.text,
 		"text": host.text_label.text,
-		"lines": host.lines.slice(maxi(host.line_index - 1, 0)),
+		"lines": host.lines,
+		"line_index": maxi(host.line_index - 1, 0),
+		"source": DialogueManager._current_path,
 		"after": str(host.on_lines_done.get_method()),
 		"typing": host.is_typing,
 	}
@@ -222,7 +224,7 @@ static func _apply_trial(host: Node, data: Dictionary) -> void:
 	host._update_bullet_hud()
 	if data["vote"]:
 		host.in_lines = false
-		host.typing_tween.kill()
+		DialogueManager.cancel_typing()
 		host.is_typing = false
 		host.speaker_label.text = data["speaker"]
 		host.text_label.text = data["text"]
@@ -230,7 +232,8 @@ static func _apply_trial(host: Node, data: Dictionary) -> void:
 		host._focus_speaker(data["speaker"], false)
 		host._show_vote()
 		return
-	host._play(data["lines"], Callable(host, data["after"]))
+	host._play(data["lines"], Callable(host, data["after"]),
+		str(data.get("source", "")), int(data.get("line_index", 0)))
 	if data["after"] == "_resume_debate":
 		Music.set_thinking(true)
 	if not data["typing"]:
