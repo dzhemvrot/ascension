@@ -13,6 +13,8 @@ var current := ""
 var history: Array = []   # rooms walked through, so Q goes back one
 var hall_pos: Vector3
 var hall_yaw := -PI / 2.0
+var pending_kitchen_return := false
+var pending_room_exit := ""
 
 func _ready() -> void:
 	host = get_parent()
@@ -61,6 +63,7 @@ func _open(id: String) -> void:
 	host.room = room
 	host.add_child(room)
 	host.prompt_label.text = ""
+	host._on_room_entered(id)
 	# Keeps the pause menu map showing the right room
 	if room.info.has("cell"):
 		var at: Array = room.info["cell"]
@@ -84,6 +87,8 @@ func _to_hall(pos: Vector3, yaw: float) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_back() -> void:
+	if current == "room_15":
+		pending_room_exit = "room_15"
 	if history.is_empty():
 		host.fx.travel(host.room.camera, _to_hall.bind(hall_pos, hall_yaw))
 	else:
@@ -91,6 +96,8 @@ func _on_back() -> void:
 		host.fx.travel(host.room.camera, _open.bind(previous))
 
 func _on_door(spot: Dictionary) -> void:
+	if current == "kitchen" and str(spot.get("to", "")) == "dining_hall":
+		pending_kitchen_return = true
 	if spot.has("to"):
 		if not history.is_empty() and history.back() == spot["to"]:
 			history.pop_back()
@@ -113,4 +120,15 @@ func _on_inspected(spot: Dictionary) -> void:
 		if item["name"] == spot["use"]:
 			host.interact(item)
 			return
-	push_warning("No interactable named " + str(spot["use"]))
+	if not Cast.is_character(str(spot["use"])):
+		push_warning("No interactable named " + str(spot["use"]))
+
+
+func after_transition() -> void:
+	if not pending_room_exit.is_empty():
+		var exited := pending_room_exit
+		pending_room_exit = ""
+		host._on_room_exited(exited)
+	if pending_kitchen_return:
+		pending_kitchen_return = false
+		host._on_returned_from_kitchen()
