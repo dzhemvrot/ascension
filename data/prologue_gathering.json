@@ -157,44 +157,24 @@
 			"text": "It's the one I've got for you right now."
 		},
 		{
-			"speaker": "Toma",
-			"text": "You said murder is governed by the rules. What happens if someone does it?"
+			"speaker": "Akira",
+			"text": "And what happens if someone actually tries to leave?"
 		},
 		{
 			"speaker": "Kaito",
-			"text": "A body is discovered, an investigation takes place, and then there's a trial. You'll be expected to identify the person responsible. The blackened."
+			"text": "Then they'd be breaking the first rule. I'd rather not spend the day dealing with that."
 		},
 		{
-			"speaker": "Yui",
-			"text": "A... trial?"
-		},
-		{
-			"speaker": "Kaito",
-			"text": "If the group votes correctly, the blackened is executed. If you vote incorrectly, the blackened gets to leave. Everyone else is executed instead."
-		},
-		{
-			"speaker": "Hiyori",
-			"text": "You can't be serious."
+			"speaker": "Akira",
+			"text": "You think saying it casually makes it any less of a threat?"
 		},
 		{
 			"speaker": "Kaito",
-			"text": "I'm afraid I am. If someone commits murder and survives the trial, they're allowed to leave. One person can kill up to two participants during this game."
-		},
-		{
-			"speaker": "Shiori",
-			"text": "And the investigation period? Who decides when it ends?"
+			"text": "No. I think repeating myself won't make it more useful."
 		},
 		{
 			"speaker": "Kaito",
-			"text": "I do. There's no fixed timer. We'll hold the trial when I decide you're ready."
-		},
-		{
-			"speaker": "Sora",
-			"text": "So we're supposed to live together, hope nobody kills anyone, and trust you to be fair?"
-		},
-		{
-			"speaker": "Kaito",
-			"text": "That's the general idea. I wouldn't overcomplicate it."
+			"text": "That's all for the starting rules. You're free to explore the areas that aren't restricted. I'll be around if you need me."
 		},
 		{
 			"speaker": "Asahi",
