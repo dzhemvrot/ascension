@@ -57,6 +57,7 @@ var home := Vector3.ZERO    # yaw, pitch, fov before zooming in
 var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
 var inspected_names: Array = []
 var dialogue_hidden_states: Array = []
+var reticle_suppressed := false
 var dialogue_camera_tween: Tween
 var dialogue_camera_active := false
 var dialogue_home_yaw := 0.0
@@ -665,15 +666,18 @@ func _placeholder(who: String) -> Texture2D:
 	img.fill_rect(Rect2i(60, 20, 80, 90), col.lightened(0.4))
 	return ImageTexture.create_from_image(img)
 
+func set_reticle_suppressed(suppressed: bool) -> void:
+	reticle_suppressed = suppressed
+	if is_instance_valid(reticle):
+		reticle.visible = not suppressed
+
 func hide_all_character_spots() -> void:
 	_hide_all_character_spots()
-	if is_instance_valid(reticle):
-		reticle.visible = false
+	set_reticle_suppressed(true)
 
 func restore_character_spots() -> void:
 	_show_hidden_spot()
-	if is_instance_valid(reticle):
-		reticle.visible = true
+	set_reticle_suppressed(false)
 
 func _hide_all_character_spots() -> void:
 	if not dialogue_hidden_states.is_empty():
@@ -786,7 +790,7 @@ func _process(delta: float) -> void:
 	var has_hit := not hit.is_empty()
 
 	reticle.position = mouse
-	reticle.visible = not locked
+	reticle.visible = not locked and not reticle_suppressed
 	reticle.hot = has_hit
 	reticle.flip = mouse.x > field.size.x - 190.0
 	var icon := _icon_for(hit["data"]) if has_hit else ""
