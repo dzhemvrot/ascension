@@ -350,6 +350,7 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 	sprite.pixel_size = 0.006
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.shaded = false
+	sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	sprite.position = pos
 	add_child(sprite)
 
