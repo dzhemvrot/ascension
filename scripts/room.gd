@@ -354,7 +354,9 @@ func _add_cutout(data: Dictionary) -> void:
 		return
 	if GameState.is_dead(spot_name):
 		return
-	if data.has("use") and not data.get("always", false) and not _in_world(str(data["use"])):
+	var gathering_world := str(data.get("phase_world", ""))
+	var is_gathering_cutout := not gathering_world.is_empty() and str(Story.phase().get("world", "")) == gathering_world
+	if data.has("use") and not data.get("always", false) and not _in_world(str(data["use"])) and not is_gathering_cutout:
 		return
 	var placed: Dictionary = view.get("spots", {})
 	if not placed.has(spot_name):
@@ -563,7 +565,12 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 		return
 	var side := _dialogue_side_for(speaker)
 	_pan_dialogue_to_speaker(speaker)
-	dialogue_portraits.present(speaker, str(DialogueManager.current_line.get("emotion", "idle")), side)
+	var emotion := str(DialogueManager.current_line.get("emotion", "idle"))
+	call_deferred("_present_dialogue_portrait", speaker, emotion, side)
+
+func _present_dialogue_portrait(speaker: String, emotion: String, side: int) -> void:
+	if _talking() and is_instance_valid(dialogue_portraits):
+		dialogue_portraits.present(speaker, emotion, side)
 
 func _dialogue_group_center() -> Vector3:
 	var positions := {}
