@@ -10,6 +10,7 @@ var portrait_pic: TextureRect
 var typing_tween: Tween
 var is_typing := false
 var scene_finished := false
+var history_view: CanvasLayer
 
 func _ready():
 	_build_layout()
@@ -18,6 +19,8 @@ func _ready():
 	DialogueManager.load_dialogue(str(Story.phase().get("dialogue", "res://data/intro.json")))
 	DialogueManager.next_line()
 	SaveManager.setup_vn(self)
+	history_view = preload("res://scripts/dialogue_history.gd").new()
+	add_child(history_view)
 
 func _input(event):
 	if event is InputEventMouseButton \

@@ -37,6 +37,7 @@ var player: CharacterBody3D
 var camera: Camera3D
 var fx
 var rooms
+var history_view: CanvasLayer
 var pitch := 0.0
 var busy := false
 var prompt_label: Label
@@ -78,6 +79,8 @@ func _ready():
 	rooms = preload("res://scripts/room_manager.gd").new()
 	add_child(rooms)
 	add_child(preload("res://scripts/facility_decor.gd").new())
+	history_view = preload("res://scripts/dialogue_history.gd").new()
+	add_child(history_view)
 	SaveManager.apply(self)
 
 # ---------- Helpers ----------

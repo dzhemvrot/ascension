@@ -57,6 +57,7 @@ var cursor_hidden := false
 var bullets: Array = []           # evidence loaded into the cylinder
 var selected_bullet := 0
 var glance_serial := 0
+var history_view: CanvasLayer
 
 # Plain dialogue lines (click to continue)
 var lines: Array = []
@@ -311,6 +312,10 @@ func _ready() -> void:
 	_update_hp()
 	_play(case_data["intro"], _start_stage)
 	SaveManager.setup_vn(self)
+	history_view = preload("res://scripts/dialogue_history.gd").new()
+	history_view.allow_wheel = false
+	history_view.can_open_check = func(): return in_lines or vote_panel.visible
+	add_child(history_view)
 
 func _load_case() -> Dictionary:
 	var path := str(GameState.world.get("trial", ""))
@@ -853,6 +858,7 @@ func _next_line() -> void:
 	var line: Dictionary = lines[line_index]
 	line_index += 1
 	speaker_label.text = line["speaker"]
+	DialogueManager.record(str(line.get("speaker", "")), str(line.get("text", "")), bool(line.get("thought", false)))
 	# A line with "thought": true is Asahi thinking: blue text and a close-up on him
 	var is_thought: bool = line.get("thought", false)
 	text_label.add_theme_color_override("default_color", TextBox.color_for(line))

@@ -81,20 +81,22 @@ func next_line() -> void:
 	current_line = line
 	index += 1
 
-	history.append({
-		"speaker": str(line.get("speaker", "")),
-		"text": str(line.get("text", "")),
-		"thought": bool(line.get("thought", false)),
-	})
-	if history.size() > MAX_HISTORY:
-		history.pop_front()
-	history_changed.emit()
+	record(str(line.get("speaker", "")), str(line.get("text", "")), bool(line.get("thought", false)))
 
 	line_shown.emit(line.get("speaker", ""), line.get("text", ""))
 
 	# Skip mode blows through lines already read
 	if skip_mode and current_line_seen:
 		call_deferred("next_line")
+
+# Adds a line to the history log without touching index/seen tracking.
+# Used directly by scenes (like the trial) whose own lines don't go
+# through next_line().
+func record(speaker: String, text: String, thought: bool = false) -> void:
+	history.append({"speaker": speaker, "text": text, "thought": thought})
+	if history.size() > MAX_HISTORY:
+		history.pop_front()
+	history_changed.emit()
 
 # How long a scene should spend typing this line. Zero while skipping a seen line.
 func typing_duration(text: String) -> float:
