@@ -119,7 +119,7 @@ func travel(cam: Camera3D, open: Callable) -> void:
 	var normal := cam.fov
 	var t := create_tween()
 	t.tween_property(cam, "fov", normal + 3.0, 0.14).set_trans(Tween.TRANS_SINE)
-	t.parallel().tween_property(black, "modulate:a", 0.42, 0.16).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(black, "modulate:a", 0.72, 0.16).set_trans(Tween.TRANS_SINE)
 	t.tween_callback(func():
 		cam.fov = normal
 		open.call()
