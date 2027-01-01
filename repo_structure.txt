@@ -157,22 +157,8 @@ Repository: ascension
 │   │   ├── idle.png
 │   │   └── idle.png.import
 │   ├── hiyori
-│   │   ├── annoyed.png
-│   │   ├── annoyed.png.import
-│   │   ├── despair.png
-│   │   ├── despair.png.import
-│   │   ├── glad.png
-│   │   ├── glad.png.import
 │   │   ├── idle.png
-│   │   ├── idle.png.import
-│   │   ├── point.png
-│   │   ├── point.png.import
-│   │   ├── sad.png
-│   │   ├── sad.png.import
-│   │   ├── shocked.png
-│   │   ├── shocked.png.import
-│   │   ├── think.png
-│   │   └── think.png.import
+│   │   └── idle.png.import
 │   ├── itsuki
 │   │   ├── idle.png
 │   │   └── idle.png.import
@@ -186,8 +172,7 @@ Repository: ascension
 │   │   ├── idle.png
 │   │   └── idle.png.import
 │   ├── ren
-│   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   └── idle.png
 │   ├── riko
 │   │   ├── idle.png
 │   │   └── idle.png.import
