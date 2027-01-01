@@ -321,6 +321,9 @@ func _ready() -> void:
 	stages = case_data["stages"]
 	dead_names = case_data.get("dead", GameState.dead).duplicate()
 	_build_ui()
+	DialogueManager.line_shown.connect(_on_trial_line_shown)
+	DialogueManager.dialogue_finished.connect(_on_trial_dialogue_finished)
+	DialogueManager.typing_finished.connect(_on_trial_typing_finished)
 	_update_hp()
 	_play(case_data["intro"], _start_stage)
 	SaveManager.setup_vn(self)
@@ -861,58 +864,55 @@ func _play(new_lines: Array, done: Callable) -> void:
 	on_lines_done = done
 	in_lines = true
 	debating = false
+	auto_serial += 1
 	glance_serial += 1
 	_clear_chunks()
 	_set_debate_ui(false)
+	DialogueManager.load_lines(new_lines)
 	_next_line()
 
 func _next_line() -> void:
-	auto_serial += 1
-	if line_index >= lines.size():
-		in_lines = false
-		on_lines_done.call()
+	if not in_lines:
 		return
-	var line: Dictionary = lines[line_index]
-	line_index += 1
-	speaker_label.text = line["speaker"]
-	DialogueManager.record(str(line.get("speaker", "")), str(line.get("text", "")), bool(line.get("thought", false)))
-	# A line with "thought": true is Asahi thinking: blue text and a close-up on him
-	var is_thought: bool = line.get("thought", false)
+	DialogueManager.next_line()
+
+func _on_trial_line_shown(speaker, text) -> void:
+	if not in_lines:
+		return
+	var line: Dictionary = DialogueManager.current_line
+	line_index = DialogueManager.index
+	speaker_label.text = str(speaker)
+	text_label.text = TextBox.markup(str(text), str(speaker))
 	text_label.add_theme_color_override("default_color", TextBox.color_for(line))
+	var is_thought: bool = bool(line.get("thought", false))
 	if is_thought:
 		_focus_speaker("Asahi", true)
 		_set_emotion("Asahi", line.get("emotion", "idle"))
 	else:
-		_focus_speaker(line["speaker"], false)
-	_start_typing(line["text"])
+		_focus_speaker(str(speaker), false)
+	is_typing = true
+	DialogueManager.start_typing(text_label, str(text), SECONDS_PER_CHARACTER)
+
+func _on_trial_typing_finished() -> void:
+	is_typing = false
+
+func _on_trial_dialogue_finished() -> void:
+	if not in_lines:
+		return
+	in_lines = false
+	is_typing = false
+	auto_serial += 1
+	var done := on_lines_done
+	on_lines_done = Callable()
+	if done.is_valid():
+		done.call()
 
 func _start_typing(text: String) -> void:
-	text_label.text = TextBox.markup(text, speaker_label.text)
-	text_label.visible_ratio = 0.0
 	is_typing = true
-	if typing_tween:
-		typing_tween.kill()
-	typing_tween = create_tween()
-	typing_tween.tween_property(text_label, "visible_ratio", 1.0,
-		DialogueManager.scaled_duration(text, SECONDS_PER_CHARACTER))
-	typing_tween.finished.connect(func():
-		is_typing = false
-		_auto_advance())
+	DialogueManager.start_typing(text_label, text, SECONDS_PER_CHARACTER)
 
 func _finish_typing() -> void:
-	if typing_tween:
-		typing_tween.kill()
-	text_label.visible_ratio = 1.0
-	is_typing = false
-	_auto_advance()
-
-func _auto_advance() -> void:
-	if not DialogueManager.auto_mode or not in_lines:
-		return
-	var serial := auto_serial
-	await get_tree().create_timer(DialogueManager.AUTO_ADVANCE_DELAY, false).timeout
-	if serial == auto_serial and in_lines and not is_typing and DialogueManager.auto_mode:
-		_next_line()
+	DialogueManager.finish_typing(text_label)
 
 # ---------- Statement markup ----------
 # In the JSON, weak points are written {word|evidence_id}.
