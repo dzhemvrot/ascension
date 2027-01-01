@@ -55,6 +55,7 @@ var focused := false        # zoomed in on something
 var home := Vector3.ZERO    # yaw, pitch, fov before zooming in
 var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
 var portrait_name := ""
+var inspected_names: Array = []
 
 
 # A bare copy of the facility for facility_decor.gd to decorate
@@ -405,10 +406,10 @@ func _add_cutout(data: Dictionary) -> void:
 
 func _build_ui(room_name: String) -> void:
 	portrait = TextureRect.new()
-	portrait.anchor_left = 0.1
-	portrait.anchor_right = 0.9
-	portrait.anchor_top = 0.05
-	portrait.anchor_bottom = 1.75
+	portrait.anchor_left = 0.25
+	portrait.anchor_right = 0.75
+	portrait.anchor_top = 0.03
+	portrait.anchor_bottom = 0.92
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -519,6 +520,9 @@ func _examine(entry: Dictionary) -> void:
 			lock_on.visible = false
 			busy = false
 			focused = true
+			var inspected_name := str(entry["data"].get("name", ""))
+			if not inspected_names.has(inspected_name):
+				inspected_names.append(inspected_name)
 			inspected.emit(entry["data"])))
 
 func _unfocus() -> void:
@@ -530,16 +534,17 @@ func _unfocus() -> void:
 # ---------- Talking sprites ----------
 
 func _on_line_shown(speaker: String, _text: String) -> void:
+	_hide_all_character_spots()
 	if speaker == "":
 		return
-	# Asahi is the narrator: whoever he is talking to stays on screen, dimmed
+	# Asahi is the narrator; keep the current portrait at normal brightness.
 	if speaker == "Asahi" or not Cast.is_character(speaker):
-		portrait.self_modulate = Color(0.6, 0.6, 0.65)
+		portrait.self_modulate = Color.WHITE
 		return
 	var tex: Texture2D = Assets.sprite(speaker, str(DialogueManager.current_line.get("emotion", "idle")))
 	if tex == null:
 		tex = _placeholder(speaker)
-	portrait.texture = TextBox.trimmed(tex)
+	portrait.texture = TextBox.crop(tex, 0.72, 0.68)
 	portrait.self_modulate = Color.WHITE
 	if speaker != portrait_name:
 		portrait_name = speaker
@@ -561,9 +566,15 @@ func _placeholder(who: String) -> Texture2D:
 	img.fill_rect(Rect2i(60, 20, 80, 90), col.lightened(0.4))
 	return ImageTexture.create_from_image(img)
 
+func _hide_all_character_spots() -> void:
+	for s in spots:
+		if Cast.is_character(str(s["data"].get("name", ""))):
+			s["node"].visible = false
+
 func _show_hidden_spot() -> void:
-	if is_instance_valid(hidden_spot):
-		hidden_spot.visible = true
+	for s in spots:
+		if Cast.is_character(str(s["data"].get("name", ""))):
+			s["node"].visible = true
 	hidden_spot = null
 
 func _hide_portrait() -> void:
@@ -696,7 +707,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		if spot.has("to") or spot.has("back"):
 			door_used.emit(spot)
 		elif spot.get("exit", false):
-			exit_requested.emit()
+			var required: Array = info.get("required_inspections", [])
+			var missing := false
+			for required_name in required:
+				if not inspected_names.has(str(required_name)):
+					missing = true
+					break
+			if missing:
+				var locked_text := str(info.get("exit_locked_text", ""))
+				if not locked_text.is_empty():
+					get_parent()._start_dialogue([{"speaker": "Asahi", "text": locked_text, "thought": true}])
+			else:
+				exit_requested.emit()
 		else:
 			_examine(hit)
 
