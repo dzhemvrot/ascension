@@ -550,10 +550,9 @@ func _unfocus() -> void:
 
 func _on_line_shown(speaker: String, _text: String) -> void:
 	_hide_all_character_spots()
-	if speaker == "":
-		return
-	# Asahi is the narrator; keep the current portrait at normal brightness.
-	if speaker == "Asahi" or not Cast.is_character(speaker):
+	if speaker == "" or speaker == "Asahi" or not Cast.is_character(speaker):
+		portrait.visible = false
+		portrait_name = ""
 		portrait.self_modulate = Color.WHITE
 		return
 	_pan_dialogue_to_speaker(speaker)
