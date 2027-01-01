@@ -45,6 +45,9 @@ var text_speed_mult := 1.0   # speed: 0.5 = half speed, 2.0 = double speed
 var _seen: Dictionary = {}
 var _current_path := ""
 var _auto_serial := 0   # bumped on every line, so an old auto-advance timer can't fire late
+var typing_tween: Tween
+var typing_active := false
+var _typing_serial := 0
 
 func load_dialogue(path: String) -> void:
 	var file := FileAccess.open(path, FileAccess.READ)
@@ -99,10 +102,49 @@ func record(speaker: String, text: String, thought: bool = false) -> void:
 	history_changed.emit()
 
 # How long a scene should spend typing this line. Zero while skipping a seen line.
-func typing_duration(text: String) -> float:
+func typing_duration(text: String, base_per_char := BASE_SECONDS_PER_CHARACTER) -> float:
 	if skip_mode and current_line_seen:
 		return 0.0
-	return scaled_duration(text)
+	return scaled_duration(text, base_per_char)
+
+# Shared typewriter used by the VN, hallway and trial presenters.
+# The scene supplies its own RichTextLabel; timing and completion stay here.
+func start_typing(target: RichTextLabel, text: String,
+		base_per_char := BASE_SECONDS_PER_CHARACTER) -> void:
+	if not is_instance_valid(target):
+		return
+	if typing_tween and typing_tween.is_running():
+		typing_tween.kill()
+	_typing_serial += 1
+	var serial := _typing_serial
+	typing_active = true
+	target.visible_ratio = 0.0
+	typing_tween = target.create_tween()
+	typing_tween.tween_property(target, "visible_ratio", 1.0,
+		typing_duration(text, base_per_char))
+	typing_tween.finished.connect(func():
+		_complete_typing(serial))
+
+func finish_typing(target: RichTextLabel) -> void:
+	if not is_instance_valid(target):
+		return
+	if not typing_active:
+		target.visible_ratio = 1.0
+		return
+	_typing_serial += 1
+	if typing_tween and typing_tween.is_running():
+		typing_tween.kill()
+	target.visible_ratio = 1.0
+	typing_active = false
+	typing_tween = null
+	notify_line_finished_typing()
+
+func _complete_typing(serial: int) -> void:
+	if serial != _typing_serial:
+		return
+	typing_active = false
+	typing_tween = null
+	notify_line_finished_typing()
 
 # Same, but ignores skip mode. For dialogue that doesn't go through this manager.
 func scaled_duration(text: String, base_per_char := BASE_SECONDS_PER_CHARACTER) -> float:
