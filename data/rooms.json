@@ -159,6 +159,29 @@
 				]
 			},
 			{
+				"name": "Bathroom",
+				"color": "#a9c7cf",
+				"pos": [
+					0,
+					1,
+					0
+				],
+				"size": [
+					1.2,
+					1
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "There's a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "Everything is clean, almost as if nobody has ever used it."
+					}
+				]
+			},
+			{
 				"name": "Door",
 				"color": "#8b5a33",
 				"pos": [
