@@ -67,6 +67,8 @@ var character_nodes: Dictionary = {}
 var character_unlocked: Dictionary = {}
 var dialogue_last_speaker := ""
 var dialogue_base_right := Vector3.RIGHT
+var dialogue_last_target_yaw := 0.0
+var dialogue_has_target := false
 var dialogue_last_portrait_character := ""
 var dialogue_last_portrait_position := Vector3.ZERO
 var dialogue_last_portrait_side := 0
@@ -689,6 +691,8 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 		dialogue_base_camera_yaw = camera.rotation.y
 		dialogue_base_pitch = camera.rotation.x
 		dialogue_base_right = player.global_transform.basis.x
+		dialogue_last_target_yaw = 0.0
+		dialogue_has_target = false
 		dialogue_last_speaker = ""
 		dialogue_last_portrait_character = ""
 		dialogue_last_portrait_position = Vector3.ZERO
@@ -763,8 +767,11 @@ func _pan_dialogue_to_speaker(who: String) -> void:
 	var to_speaker := speaker_node.global_position - camera.global_position
 	var target_yaw := atan2(-to_speaker.x, -to_speaker.z)
 	var current_yaw := player.rotation.y + camera.rotation.y
-	var delta_yaw := wrapf(target_yaw - current_yaw, -PI, PI)
+	var reference_yaw := dialogue_last_target_yaw if dialogue_has_target else current_yaw
+	var delta_yaw := wrapf(target_yaw - reference_yaw, -PI, PI)
 	var limited_yaw := clampf(delta_yaw, -deg_to_rad(22.0), deg_to_rad(22.0))
+	dialogue_last_target_yaw = target_yaw
+	dialogue_has_target = true
 	if absf(limited_yaw) < deg_to_rad(0.5):
 		return
 	# Move toward the speaker's area once per speaker change, not on every line.
