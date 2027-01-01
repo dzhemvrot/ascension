@@ -16,6 +16,11 @@
 						"Room 14",
 						"Hiyori"
 					]
+				},
+				{
+					"title": "The Gathering",
+					"type": "vn",
+					"dialogue": "res://data/prologue_gathering.json"
 				}
 			]
 		},
