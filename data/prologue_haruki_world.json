@@ -1,0 +1,102 @@
+{
+	"player_start": [
+		25.5,
+		6
+	],
+	"player_room": 15,
+	"dorm_default_text": "I wonder whether everyone has their own room.",
+	"dorm_texts": {
+		"13": "Another identical door. There's a number beside it, just like the others.",
+		"14": "Someone should be staying here. I wonder if they're awake yet.",
+		"15": "That's my room. Or, at least, the room I woke up in."
+	},
+	"characters": [
+		{
+			"name": "Hiyori",
+			"pos": [
+				22.5,
+				5.5
+			],
+			"color": "#d98033",
+			"interactable": false
+		},
+		{
+			"name": "Haruki",
+			"pos": [
+				19.5,
+				5.5
+			],
+			"color": "#d9a64a",
+			"dialogue": [
+				{
+					"speaker": "Haruki",
+					"text": "Oh! Hey! There are people here!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Huh?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Thank goodness. I was starting to think I was the only one!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You're not. We just woke up here, too."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Really? You don't remember how you got here either?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "No. Not at all."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "That's strange..."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well, at least we're not alone, right? I'm Haruki, by the way. Amamiya Haruki."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I'm Asahi Arata."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Ozawa Hiyori."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Nice to meet you both!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Yeah. Likewise."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "So, have you figured anything out yet?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Not really. We were just about to look around."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh! Then I'll come with you."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...Sure. The more people, the better."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He seemed remarkably cheerful considering the circumstances. Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
+				}
+			]
+		}
+	]
+}
