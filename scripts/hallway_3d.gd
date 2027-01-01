@@ -657,7 +657,7 @@ func _on_line_shown(speaker, text) -> void:
 	DialogueManager.start_typing(dlg_text, text)
 
 func _show_character_portrait(who: String, emotion: String) -> void:
-		portrait_character = who
+	portrait_character = who
 	var art: Texture2D = Assets.sprite(who, emotion)
 	if art == null:
 		art = Assets.sprite(who)
