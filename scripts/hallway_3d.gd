@@ -328,7 +328,7 @@ func _build_characters() -> void:
 			continue
 		_build_character(c["name"], pos, Color(str(c["color"])), str(c.get("text", "")), can_interact)
 		var char_name := str(c["name"])
-		var unlocked := not c.has("trigger_after") or _trigger_requirements_met(c)
+		var unlocked: bool = not c.has("trigger_after") or _trigger_requirements_met(c)
 		character_unlocked[char_name] = unlocked
 		if character_nodes.has(char_name):
 			character_nodes[char_name].visible = unlocked
