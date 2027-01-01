@@ -111,6 +111,9 @@ func _build() -> void:
 		b.kind = KINDS[i]
 		b.color = COLORS[i]
 		b.custom_minimum_size.y = 62
+		b.disabled = _page_unavailable(i)
+		if b.disabled:
+			b.modulate = Color(1.0, 1.0, 1.0, 0.32)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.add_theme_font_size_override("font_size", 38)
 		var box := _style(Color.TRANSPARENT)
@@ -139,7 +142,12 @@ func _build() -> void:
 
 # ---------- Navigation ----------
 
+func _page_unavailable(index: int) -> bool:
+	return Story.chapter == 0 and index in [0, 1, 2]
+
 func _select(i: int) -> void:
+	if _page_unavailable(i):
+		return
 	current = i
 	for j in range(buttons.size()):
 		buttons[j].text = PAGES[j][0] if j == i else ""
@@ -151,11 +159,15 @@ func _select(i: int) -> void:
 	mark.queue_redraw()
 
 func _open(i: int) -> void:
+	if _page_unavailable(i):
+		return
 	at_top = false
 	rule_index = 0
 	_show_page(i)
 
 func _show_top() -> void:
+	if _page_unavailable(current):
+		current = 3
 	at_top = true
 	profile_open = false
 	_clear_preview()
@@ -176,9 +188,13 @@ func _back() -> void:
 func _toggle() -> void:
 	if not panel.visible:
 		at_top = true
+		if _page_unavailable(current):
+			current = 3
 	super()
 
 func _show_page(index: int) -> void:
+	if _page_unavailable(index):
+		return
 	if at_top:
 		_show_top()
 		return

@@ -44,7 +44,7 @@ var field: Control
 var hud: Hud
 var reticle: Reticle
 var lock_on: LockOn
-var portrait: TextureRect
+var dialogue_portraits: Control
 var spots: Array = []       # each: {"node", "size", "data", "mat", "base", "image"?}
 var yaw := 0.0              # degrees
 var pitch := 0.0
@@ -55,13 +55,19 @@ var busy := false           # the camera is moving, ignore input
 var focused := false        # zoomed in on something
 var home := Vector3.ZERO    # yaw, pitch, fov before zooming in
 var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
-var portrait_name := ""
 var inspected_names: Array = []
 var dialogue_hidden_states: Array = []
 var dialogue_camera_tween: Tween
 var dialogue_camera_active := false
 var dialogue_home_yaw := 0.0
 var dialogue_scene_home_yaw := 0.0
+var dialogue_last_speaker := ""
+var dialogue_base_right := Vector3.RIGHT
+var dialogue_last_target_yaw := 0.0
+var dialogue_has_target := false
+var dialogue_last_portrait_character := ""
+var dialogue_last_portrait_position := Vector3.ZERO
+var dialogue_last_portrait_side := 0
 
 
 # A bare copy of the facility for facility_decor.gd to decorate
@@ -276,11 +282,14 @@ func _build_facility() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.05, 0.05, 0.08)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.8, 0.8, 0.9)
+	env.ambient_light_energy = 0.7
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
 	world.add_child(world_env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, 30, 0)
+	sun.light_energy = 0.8
 	world.add_child(sun)
 
 	var cell := FacilityMap.CELL
@@ -317,6 +326,7 @@ func _add_box(parent: Node, pos: Vector3, size: Vector3, color: Color, build_rol
 	var node := MeshInstance3D.new()
 	node.mesh = mesh
 	node.material_override = mat
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	node.position = pos
 	node.set_meta("room_build_role", build_role)
 	parent.add_child(node)
@@ -339,6 +349,9 @@ func _in_world(item_name: String) -> bool:
 
 func _add_cutout(data: Dictionary) -> void:
 	var spot_name := str(data.get("name", ""))
+	if data.has("to") and get_parent().rooms != null \
+			and not get_parent().rooms.is_room_allowed(str(data["to"])):
+		return
 	if GameState.is_dead(spot_name):
 		return
 	if data.has("use") and not data.get("always", false) and not _in_world(str(data["use"])):
@@ -391,6 +404,8 @@ func _add_cutout(data: Dictionary) -> void:
 		mat = _flat_material(base)
 		mat.albedo_texture = tex
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_ALPHA_PREPASS
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		var img := tex.get_image()
 		if img != null:
 			if img.is_compressed():
@@ -422,16 +437,9 @@ func _add_cutout(data: Dictionary) -> void:
 	spots.append(entry)
 
 func _build_ui(room_name: String) -> void:
-	portrait = TextureRect.new()
-	portrait.anchor_left = 0.25
-	portrait.anchor_right = 0.75
-	portrait.anchor_top = 0.03
-	portrait.anchor_bottom = 0.92
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	portrait.visible = false
-	add_child(portrait)
+	dialogue_portraits = preload("res://scripts/dialogue_portraits.gd").new()
+	dialogue_portraits.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(dialogue_portraits)
 
 	hud = Hud.new()
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -553,41 +561,71 @@ func _unfocus() -> void:
 func _on_line_shown(speaker: String, _text: String) -> void:
 	_hide_all_character_spots()
 	if speaker == "" or speaker == "Asahi" or not Cast.is_character(speaker):
-		portrait.visible = false
-		portrait_name = ""
-		portrait.self_modulate = Color.WHITE
 		return
+	var side := _dialogue_side_for(speaker)
 	_pan_dialogue_to_speaker(speaker)
-	var tex: Texture2D = Assets.sprite(speaker, str(DialogueManager.current_line.get("emotion", "idle")))
-	if tex == null:
-		tex = _placeholder(speaker)
-	portrait.texture = TextBox.crop(tex, 0.72, 0.68)
-	portrait.self_modulate = Color.WHITE
-	if speaker != portrait_name:
-		portrait_name = speaker
-		portrait.visible = true
-		portrait.modulate.a = 0.0
-		var t := create_tween()
-		t.tween_property(portrait, "modulate:a", 1.0, 0.2)
+	dialogue_portraits.present(speaker, str(DialogueManager.current_line.get("emotion", "idle")), side)
+
+func _dialogue_group_center() -> Vector3:
+	var positions := {}
+	for line in DialogueManager.lines:
+		var speaker := str(line.get("speaker", ""))
+		for entry in spots:
+			if str(entry["data"].get("name", "")) == speaker and not positions.has(speaker):
+				positions[speaker] = entry["node"].global_position
+				break
+	if positions.is_empty():
+		return eye
+	var total := Vector3.ZERO
+	for at in positions.values():
+		total += at
+	return total / float(positions.size())
+
+func _dialogue_side_for(speaker: String) -> int:
+	if not dialogue_camera_active:
+		dialogue_base_right = camera.global_transform.basis.x
+	for entry in spots:
+		if str(entry["data"].get("name", "")) != speaker:
+			continue
+		var node: Node3D = entry["node"]
+		var side := dialogue_last_portrait_side
+		if dialogue_last_portrait_character != speaker:
+			var reference := _dialogue_group_center() if dialogue_last_portrait_character == "" else dialogue_last_portrait_position
+			var horizontal := dialogue_base_right.dot(node.global_position - reference)
+			if absf(horizontal) < 0.05:
+				side = -dialogue_last_portrait_side if dialogue_last_portrait_side != 0 else 1
+			else:
+				side = -1 if horizontal < 0.0 else 1
+			dialogue_last_portrait_character = speaker
+			dialogue_last_portrait_position = node.global_position
+			dialogue_last_portrait_side = side
+		return side
+	return 1
 
 func _set_dialogue_yaw(value: float) -> void:
 	yaw = value
 	camera.rotation_degrees = Vector3(pitch, yaw, 0)
 
 func _pan_dialogue_to_speaker(speaker: String) -> void:
-	if focused:
+	if speaker == dialogue_last_speaker:
 		return
 	for entry in spots:
 		if str(entry["data"].get("name", "")) != speaker:
 			continue
+		dialogue_last_speaker = speaker
 		if not dialogue_camera_active:
 			dialogue_camera_active = true
 			dialogue_home_yaw = yaw
 			dialogue_scene_home_yaw = scene_pivot.rotation.y
 		var to_speaker: Vector3 = entry["node"].position - eye
 		var target_yaw := rad_to_deg(atan2(-to_speaker.x, -to_speaker.z))
-		var delta_yaw := wrapf(target_yaw - yaw, -180.0, 180.0)
-		var pan := clampf(delta_yaw, -16.0, 16.0)
+		var reference_yaw := dialogue_last_target_yaw if dialogue_has_target else yaw
+		var delta_yaw := wrapf(target_yaw - reference_yaw, -180.0, 180.0)
+		var pan := clampf(delta_yaw, -22.0, 22.0)
+		dialogue_last_target_yaw = target_yaw
+		dialogue_has_target = true
+		if absf(pan) < 0.5:
+			return
 		if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
 			dialogue_camera_tween.kill()
 		dialogue_camera_tween = create_tween()
@@ -608,7 +646,10 @@ func _restore_dialogue_view() -> void:
 	dialogue_camera_tween.set_parallel(true)
 	dialogue_camera_tween.tween_method(_set_dialogue_yaw, yaw, dialogue_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", dialogue_scene_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
-	dialogue_camera_tween.chain().tween_callback(func(): busy = false)
+	dialogue_camera_tween.chain().tween_callback(func():
+		busy = false
+		dialogue_last_speaker = ""
+		dialogue_has_target = false)
 
 func _placeholder(who: String) -> Texture2D:
 	var col := Cast.color_of(who)
@@ -636,8 +677,12 @@ func _show_hidden_spot() -> void:
 	hidden_spot = null
 
 func _hide_portrait() -> void:
-	portrait.visible = false
-	portrait_name = ""
+	dialogue_portraits.clear()
+	dialogue_last_speaker = ""
+	dialogue_has_target = false
+	dialogue_last_portrait_character = ""
+	dialogue_last_portrait_position = Vector3.ZERO
+	dialogue_last_portrait_side = 0
 	_show_hidden_spot()
 	_restore_dialogue_view()
 
@@ -707,7 +752,7 @@ func _process(delta: float) -> void:
 	if focused and not busy and not talking:
 		_unfocus()
 	elif not talking and not busy:
-		if portrait.visible:
+		if dialogue_portraits.has_active():
 			_hide_portrait()
 		else:
 			_show_hidden_spot()
