@@ -83,6 +83,12 @@ func present(who: String, emotion: String, side: int) -> void:
 
 	if is_instance_valid(active_tween) and active_tween.is_running():
 		active_tween.kill()
+	if active_character != "":
+		var current_portrait: TextureRect = left_portrait if active_side < 0 else right_portrait
+		var inactive_portrait: TextureRect = right_portrait if active_side < 0 else left_portrait
+		current_portrait.position.x = _onscreen_x(active_side, current_portrait)
+		current_portrait.visible = true
+		inactive_portrait.visible = false
 
 	var outgoing: TextureRect = null
 	var outgoing_side := active_side
