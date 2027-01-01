@@ -49,7 +49,8 @@
 					"type": "explore",
 					"world": "res://data/prologue_gathering_world.json",
 					"goal": [
-						"Kaito"
+						"Kaito",
+						"Ceiling Camera"
 					]
 				}
 			]
