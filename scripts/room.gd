@@ -600,12 +600,14 @@ func _restore_dialogue_view() -> void:
 	if not dialogue_camera_active:
 		return
 	dialogue_camera_active = false
+	busy = true
 	if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
 		dialogue_camera_tween.kill()
 	dialogue_camera_tween = create_tween()
 	dialogue_camera_tween.set_parallel(true)
 	dialogue_camera_tween.tween_method(_set_dialogue_yaw, yaw, dialogue_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", dialogue_scene_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	dialogue_camera_tween.chain().tween_callback(func(): busy = false)
 
 func _placeholder(who: String) -> Texture2D:
 	var col := Cast.color_of(who)
