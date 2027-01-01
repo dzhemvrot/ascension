@@ -1,7 +1,7 @@
 {
 	"player_start": [
-		25.5,
-		6
+		29.5,
+		15
 	],
 	"player_room": 15,
 	"dorm_default_text": "I wonder whether everyone has their own room.",
@@ -14,8 +14,8 @@
 		{
 			"name": "Hiyori",
 			"pos": [
-				22.5,
-				5.5
+				20.5,
+				14.5
 			],
 			"color": "#d98033",
 			"interactable": false,
@@ -24,8 +24,8 @@
 		{
 			"name": "Haruki",
 			"pos": [
-				19.5,
-				5.5
+				22.5,
+				14.5
 			],
 			"color": "#d9a64a",
 			"dialogue": [
@@ -109,8 +109,8 @@
 		{
 			"name": "Ren",
 			"pos": [
-				16.5,
-				5.5
+				24.5,
+				14.5
 			],
 			"color": "#59616d",
 			"dialogue": [
@@ -250,8 +250,8 @@
 		{
 			"name": "Shiori",
 			"pos": [
-				13.5,
-				5.5
+				26.5,
+				14.5
 			],
 			"color": "#a99abf",
 			"dialogue": [
