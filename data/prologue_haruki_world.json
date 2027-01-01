@@ -226,7 +226,7 @@
         9.5
       ],
       "radius": 2.8,
-      "message": "Follow this corridor to the Dining Hall door. Then enter the Kitchen and inspect the Fridge."
+      "message": "Follow this corridor and enter the Dining Hall."
     },
     {
       "pos": [
@@ -234,7 +234,7 @@
         13.5
       ],
       "radius": 2.8,
-      "message": "You're at the Dining Hall/Kitchen junction. Enter the Kitchen and inspect the Fridge."
+      "message": "The Dining Hall door is nearby."
     }
   ],
   "navigation_barriers": [
