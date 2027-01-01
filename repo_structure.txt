@@ -7,6 +7,10 @@ Repository: ascension
 │   ├── chapters.json
 │   ├── intro.json
 │   ├── participants.json
+│   ├── prologue_gathering_world.json
+│   ├── prologue_haruki_world.json
+│   ├── prologue_ren_world.json
+│   ├── prologue_shiori_world.json
 │   ├── prologue_world.json
 │   ├── room_views.json
 │   ├── rooms.json
@@ -85,6 +89,8 @@ Repository: ascension
 │   ├── dialogue_history.gd.uid
 │   ├── dialogue_manager.gd
 │   ├── dialogue_manager.gd.uid
+│   ├── dialogue_portraits.gd
+│   ├── dialogue_portraits.gd.uid
 │   ├── evidence_popup.gd
 │   ├── evidence_popup.gd.uid
 │   ├── facility_decor.gd
