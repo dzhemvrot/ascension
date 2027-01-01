@@ -1,0 +1,232 @@
+{
+	"lines": [
+		{
+			"speaker": "Asahi",
+			"text": "Hiyori and I made our way along the corridor. Doors opened one after another. People stepped out, just as confused as we were.",
+			"thought": true
+		},
+		{
+			"speaker": "Hiyori",
+			"text": "There are fifteen rooms. If we're all here, that should be everyone."
+		},
+		{
+			"speaker": "Haruki",
+			"text": "Oh! There are more people. Good. I was starting to think I'd have to figure this out alone."
+		},
+		{
+			"speaker": "Ren",
+			"text": "You say that like having fifteen confused people is automatically better."
+		},
+		{
+			"speaker": "Haruki",
+			"text": "It's better than one! Probably."
+		},
+		{
+			"speaker": "Shiori",
+			"text": "We should establish what we know before jumping to conclusions. Does anyone remember being brought here?"
+		},
+		{
+			"speaker": "Yuto",
+			"text": "Nope. Last thing I remember, I was doing my own thing. Next thing I know, strange room. Not my usual kind of morning."
+		},
+		{
+			"speaker": "Nao",
+			"text": "I don't remember either."
+		},
+		{
+			"speaker": "Riko",
+			"text": "Then we should check the rooms and the building systematically. Panicking won't make the situation clearer."
+		},
+		{
+			"speaker": "Akira",
+			"text": "And standing around waiting for whoever did this to explain themselves won't help, either."
+		},
+		{
+			"speaker": "Mei",
+			"text": "Let's not assume the worst just yet. Everyone seems safe at the moment."
+		},
+		{
+			"speaker": "Daichi",
+			"text": "Safe? We don't even know where we are. We should find a way out."
+		},
+		{
+			"speaker": "Yui",
+			"text": "C-can we not talk about being trapped? Please?"
+		},
+		{
+			"speaker": "Toma",
+			"text": "Take a breath. Nobody here knows what's happening. We can work it out without making this worse."
+		},
+		{
+			"speaker": "Sora",
+			"text": "Well, at least we're all in the same situation. That's something we can start with."
+		},
+		{
+			"speaker": "Itsuki",
+			"text": "Fifteen doors. Fifteen strangers. Someone arranged the number. Numbers usually mean someone wanted them counted."
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I looked around. Fifteen of us, all high-school age. None of us seemed to know why we'd been brought here.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Then someone approached from the far end of the corridor. He didn't look like a guard. He looked like he was arriving for work.",
+			"thought": true
+		},
+		{
+			"speaker": "Kaito",
+			"text": "Morning. Or afternoon. I haven't checked. Anyway, looks like everyone's up."
+		},
+		{
+			"speaker": "Akira",
+			"text": "Who are you? Did you bring us here?"
+		},
+		{
+			"speaker": "Kaito",
+			"text": "Kaito Shiranui. I'll be overseeing things while you're here. You can consider me your point of contact."
+		},
+		{
+			"speaker": "Ren",
+			"text": "Overseeing what, exactly?"
+		},
+		{
+			"speaker": "Kaito",
+			"text": "Right. The important part. You're in a Killing Game."
+		},
+		{
+			"speaker": "Yuto",
+			"text": "...A what?"
+		},
+		{
+			"speaker": "Kaito",
+			"text": "A Killing Game. There are fifteen participants. You're staying in this facility, and the rules are fairly straightforward. I'll go through them once. Try to keep up."
+		},
+		{
+			"speaker": "Asahi",
+			"text": "He said it like he was explaining the schedule for a school trip.",
+			"thought": true
+		},
+		{
+			"speaker": "Kaito",
+			"text": "First: you must live inside the designated facility. Leaving without authorization is prohibited. You can interact, form groups, organize activities, and use the facilities."
+		},
+		{
+			"speaker": "Kaito",
+			"text": "Second: violence isn't universally prohibited. Murder, however, is governed by the rules. That includes intentionally causing someone's death indirectly, or deliberately causing what might look like an accident."
+		},
+		{
+			"speaker": "Mei",
+			"text": "You're talking about this as if it's actually going to happen..."
+		},
+		{
+			"speaker": "Kaito",
+			"text": "Third: don't damage or tamper with the facility, its infrastructure, security systems, surveillance equipment, or the organizers' property."
+		},
+		{
+			"speaker": "Kaito",
+			"text": "Fourth: you aren't allowed to directly contact or interfere with the organizers. I administer the game and enforce its rules."
+		},
+		{
+			"speaker": "Kaito",
+			"text": "Fifth: follow my instructions when they concern the administration of the Killing Game."
+		},
+		{
+			"speaker": "Kaito",
+			"text": "Sixth: you're free to explore the facility and any area that hasn't been explicitly restricted."
+		},
+		{
+			"speaker": "Daichi",
+			"text": "You expect us to just accept that?"
+		},
+		{
+			"speaker": "Akira",
+			"text": "No. You expect us to believe you kidnapped fifteen people and now you're giving us house rules? Let us out."
+		},
+		{
+			"speaker": "Kaito",
+			"text": "I wouldn't recommend trying to leave. But the rule is the rule. Unauthorized exit isn't permitted."
+		},
+		{
+			"speaker": "Akira",
+			"text": "That's not an answer."
+		},
+		{
+			"speaker": "Kaito",
+			"text": "It's the one I've got for you right now."
+		},
+		{
+			"speaker": "Toma",
+			"text": "You said murder is governed by the rules. What happens if someone does it?"
+		},
+		{
+			"speaker": "Kaito",
+			"text": "A body is discovered, an investigation takes place, and then there's a trial. You'll be expected to identify the person responsible. The blackened."
+		},
+		{
+			"speaker": "Yui",
+			"text": "A... trial?"
+		},
+		{
+			"speaker": "Kaito",
+			"text": "If the group votes correctly, the blackened is executed. If you vote incorrectly, the blackened gets to leave. Everyone else is executed instead."
+		},
+		{
+			"speaker": "Hiyori",
+			"text": "You can't be serious."
+		},
+		{
+			"speaker": "Kaito",
+			"text": "I'm afraid I am. If someone commits murder and survives the trial, they're allowed to leave. One person can kill up to two participants during this game."
+		},
+		{
+			"speaker": "Shiori",
+			"text": "And the investigation period? Who decides when it ends?"
+		},
+		{
+			"speaker": "Kaito",
+			"text": "I do. There's no fixed timer. We'll hold the trial when I decide you're ready."
+		},
+		{
+			"speaker": "Sora",
+			"text": "So we're supposed to live together, hope nobody kills anyone, and trust you to be fair?"
+		},
+		{
+			"speaker": "Kaito",
+			"text": "That's the general idea. I wouldn't overcomplicate it."
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Nobody answered him. Some looked angry. Some looked frightened. I couldn't tell what I looked like.",
+			"thought": true
+		},
+		{
+			"speaker": "Itsuki",
+			"text": "There's a little black circle above the corridor. Is that a camera?"
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I followed their gaze. A small lens sat almost flush with the ceiling. I hadn't noticed it before.",
+			"thought": true
+		},
+		{
+			"speaker": "Akira",
+			"text": "You've been watching us?"
+		},
+		{
+			"speaker": "Kaito",
+			"text": "The facility has security equipment. I did mention not tampering with it."
+		},
+		{
+			"speaker": "Asahi",
+			"text": "The lens didn't move. It didn't need to. For the first time, I wondered who else might be watching.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Fifteen strangers. One overseer. A building we couldn't leave. And rules that made no sense unless someone expected us to kill each other.",
+			"thought": true
+		}
+	]
+}
