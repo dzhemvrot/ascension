@@ -85,9 +85,11 @@ func prepare_for_trial_test() -> void:
 		return
 	mark_body_found()
 	var found: Array = []
+	var body: Dictionary = world.get("body", {})
+	if body.has("autopsy_evidence"):
+		found.append(body["autopsy_evidence"])
 	for clue in world.get("clues", []):
 		found.append(clue["evidence"])
-	var body: Dictionary = world.get("body", {})
 	for key in ["found_evidence", "injuries_evidence"]:
 		if body.has(key):
 			found.append(body[key])
