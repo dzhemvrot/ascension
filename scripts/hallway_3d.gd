@@ -698,6 +698,7 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 		dialogue_last_portrait_position = Vector3.ZERO
 		dialogue_last_portrait_side = 0
 		dialogue_portraits.clear()
+		_hide_all_character_models()
 	in_dialogue = true
 	prompt_label.text = ""
 	message_label.text = ""
@@ -750,8 +751,9 @@ func _show_character_portrait(who: String, emotion: String) -> void:
 	dialogue_portraits.present(who, emotion, side)
 
 func _hide_all_character_models() -> void:
-	# World sprites remain present during dialogue; the portraits are an overlay.
-	pass
+	for node in character_nodes.values():
+		if is_instance_valid(node):
+			node.visible = false
 
 func _restore_all_character_models() -> void:
 	for who in character_nodes:
