@@ -5,6 +5,9 @@
   "player_room": 15,
   "required_evidence": ["toma_injuries", "iron", "washing_machine", "toma_notebook"],
 
+  "trial_gathering_dialogue": [],
+  "elevator_descent_dialogue": [],
+
   "dorm_default_text": "Room {n}. Nobody's inside.",
   "dorm_texts": {
 	"15": "This is my room."
