@@ -117,10 +117,7 @@ class MapView extends Control:
 	func _draw() -> void:
 		if regions.is_empty():
 			return
-		var map_width := 0
-		for line in rows:
-			map_width = maxi(map_width, line.length())
-		var grid := Vector2(map_width, rows.size())
+		var grid := Vector2(rows[0].length(), rows.size())
 		cell = minf(size.x / grid.x, size.y / grid.y) * ZOOMS[zoom]
 		var focus: Vector2 = regions[selected]["center"]
 		origin = (size - grid * cell) / 2.0 if zoom == 0 else size / 2.0 - focus * cell
