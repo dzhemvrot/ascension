@@ -403,6 +403,8 @@ func _check_action_triggers() -> void:
 			auto_triggered[name] = true
 			continue
 		auto_triggered[name] = true
+		if room and is_instance_valid(room):
+			room.set_spot_visible(name, true)
 		interact(item)
 		return
 
