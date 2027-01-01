@@ -188,6 +188,8 @@ func _back() -> void:
 func _toggle() -> void:
 	if not panel.visible:
 		at_top = true
+		if _page_unavailable(current):
+			current = 3
 	super()
 
 func _show_page(index: int) -> void:
