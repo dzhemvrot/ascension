@@ -281,6 +281,33 @@ Everything is connected by a single, U-shaped hallway, starting from the dorms a
 
 ## Chapters
 
+1. Prologue  
+2. Chapter 1  
+   1. Daily Life  
+   2. Deadly Life (Investigation)  
+   3. Trial  
+3. Chapter 2  
+   1. Daily Life  
+   2. Deadly Life (Investigation)  
+   3. Trial  
+4. Chapter 3  
+   1. Daily Life  
+   2. Deadly Life (Investigation)  
+   3. Trial  
+5. Chapter 4  
+   1. Daily Life  
+   2. Deadly Life (Investigation)  
+   3. Trial  
+6. Chapter 5  
+   1. Daily Life  
+   2. Deadly Life (Investigation)  
+   3. Trial  
+7. Chapter 6  
+   1. TBD (Daily Life?)  
+   2. TBD (Deadly Life / Investigation?)  
+   3. TBD (Class Trial?)  
+8. Epilogue
+
 ### Prologue
 
 1. **Asahi wakes up disoriented**. No memory of the abduction itself. Asahi's first sensory impressions of the facility: unfamiliar room, dormitory-style, no obvious captor yet. This immediately puts the reader in his uncertainty rather than explaining the premise to them.  
