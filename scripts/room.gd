@@ -277,10 +277,10 @@ func _build_facility() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
-	shell.add_child(world_env)
+	world.add_child(world_env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, 30, 0)
-	shell.add_child(sun)
+	world.add_child(sun)
 
 	var cell := FacilityMap.CELL
 	var wall_h := FacilityMap.WALL_H
