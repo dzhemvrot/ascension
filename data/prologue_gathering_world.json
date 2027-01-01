@@ -183,11 +183,11 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Leaving without authorization is prohibited. You're free to interact, form groups,"
+					"text": "Leaving without authorization is prohibited."
 				},
 				{
 					"speaker": "Kaito",
-					"text": "organize activities, and use the facility's amenities."
+					"text": "You're free to interact, form groups, organize activities, and use the facility's amenities."
 				},
 				{
 					"speaker": "Ren",
@@ -203,11 +203,7 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "That includes intentionally causing someone's death directly or indirectly,"
-				},
-				{
-					"speaker": "Kaito",
-					"text": "including deliberately causing a fatal accident."
+					"text": "That includes intentionally causing someone's death directly or indirectly, including deliberately causing a fatal accident."
 				},
 				{
 					"speaker": "Haruki",
@@ -219,11 +215,11 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Rule three. Do not deliberately damage, disable, or tamper with facility infrastructure,"
+					"text": "Rule three."
 				},
 				{
 					"speaker": "Kaito",
-					"text": "security systems, surveillance equipment, or any other property belonging to the organizers."
+					"text": "Do not deliberately damage, disable, or tamper with facility infrastructure, security systems, surveillance equipment, or any other property belonging to the organizers."
 				},
 				{
 					"speaker": "Shiori",
@@ -243,29 +239,21 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Rule six. You're free to investigate the facility and explore any area that isn't explicitly"
-				},
-				{
-					"speaker": "Kaito",
-					"text": "restricted."
+					"text": "Rule six. You're free to investigate the facility and explore any area that isn't explicitly restricted."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "He said it all so casually. As though he were explaining the rules of a building rather than telling",
+					"text": "He said it all so casually.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "us that murder was part of the arrangement.",
+					"text": "As though he were explaining the rules of a building rather than telling us that murder was part of the arrangement.",
 					"thought": true
 				},
 				{
 					"speaker": "Akira",
-					"text": "Hold on. You expect us to just accept this? You can't lock people up and tell them they have to play"
-				},
-				{
-					"speaker": "Akira",
-					"text": "along!"
+					"text": "Hold on. You expect us to just accept this? You can't lock people up and tell them they have to play along!"
 				},
 				{
 					"speaker": "Kaito",

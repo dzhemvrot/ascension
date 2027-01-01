@@ -111,21 +111,24 @@ func press(item: Dictionary) -> void:
 			host.interact(item)
 			zoomed = true)
 
-# Zoom out, zoom in, black screen, then the next room builds itself
+# A short, soft transition conceals room swaps without a hard cut or full blackout.
 func travel(cam: Camera3D, open: Callable) -> void:
 	host.busy = true
 	if host.room:
 		host.room.busy = true
 	var normal := cam.fov
 	var t := create_tween()
-	t.tween_property(cam, "fov", normal + 10.0, 0.2).set_trans(Tween.TRANS_SINE)
-	t.tween_property(cam, "fov", normal - 35.0, 0.35).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	t.parallel().tween_property(black, "modulate:a", 1.0, 0.35).set_ease(Tween.EASE_IN)
+	t.tween_property(cam, "fov", normal + 3.0, 0.14).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(black, "modulate:a", 0.72, 0.16).set_trans(Tween.TRANS_SINE)
 	t.tween_callback(func():
 		cam.fov = normal
 		open.call()
 		if host.room:
 			host.room.build_in())
-	t.tween_interval(0.15)
-	t.tween_property(black, "modulate:a", 0.0, 0.25)
-	t.tween_callback(func(): host.busy = false)
+	t.tween_interval(0.08)
+	t.tween_property(black, "modulate:a", 0.0, 0.22).set_trans(Tween.TRANS_SINE)
+	t.tween_callback(func():
+		host.busy = false
+		if is_instance_valid(host.rooms):
+			host.rooms.after_transition()
+		host.call_deferred("_check_action_triggers"))

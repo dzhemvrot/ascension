@@ -67,6 +67,10 @@ var character_nodes: Dictionary = {}
 var portrait_character := ""
 var auto_triggered: Dictionary = {}
 var objective_label: Label
+var dialogue_camera_tween: Tween
+var dialogue_base_player_yaw := 0.0
+var dialogue_base_camera_yaw := 0.0
+var dialogue_base_pitch := 0.0
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -97,6 +101,7 @@ func _ready():
 	GameState.evidence_added.connect(_on_evidence_added)
 	if not in_dialogue:
 		call_deferred("_maybe_start_investigation_complete")
+		call_deferred("_check_action_triggers")
 	var start_room := str(_world("start_room", ""))
 	if not restoring_save and not start_room.is_empty():
 		call_deferred("_enter_start_room", start_room)
@@ -118,8 +123,14 @@ func _world(key: String, fallback = null):
 # Some Prologue phases begin inside an already-authored room view (Room 15).
 # A loaded save takes precedence, so resuming never forces the player back inside.
 func _enter_start_room(id: String) -> void:
-	if is_instance_valid(rooms) and room == null:
-		fx.travel(camera, rooms.open_from_hall.bind(id))
+	if not is_instance_valid(rooms) or room != null:
+		return
+	# Story already covers the scene swap. Open the authored 2.5D room directly
+	# underneath that cover so the player never sees an intermediate hallway spawn.
+	rooms.open_from_hall(id)
+	if is_instance_valid(room):
+		room.call("build_in")
+		call_deferred("_check_action_triggers")
 
 func _check_map() -> void:
 	var first: String = MAP[0]
@@ -292,11 +303,26 @@ func _build_characters() -> void:
 	for c in _world("characters", []):
 		var pos := _cell_pos_from(c["pos"]) + Vector3(0, 1.0, 0)
 		var can_interact := bool(c.get("interactable", true))
+		var room_only := bool(c.get("room_only", false))
+		if room_only:
+			if not can_interact:
+				continue
+			var item := {
+				"pos": Vector3(pos.x, 0, pos.z),
+				"name": str(c["name"]),
+				"text": str(c.get("text", "")),
+				"room_only": true,
+			}
+			for key in ["dialogue", "role", "talk", "story_note", "trigger_after"]:
+				if c.has(key):
+					item[key] = c[key]
+			interactables.append(item)
+			continue
 		_build_character(c["name"], pos, Color(str(c["color"])), str(c.get("text", "")), can_interact)
 		if not can_interact:
 			continue
 		var item: Dictionary = interactables.back()
-		for key in ["dialogue", "role", "talk", "auto_trigger", "trigger_radius"]:
+		for key in ["dialogue", "role", "talk", "story_note", "trigger_after"]:
 			if c.has(key):
 				item[key] = c[key]
 
@@ -380,20 +406,43 @@ func _on_navigation_trigger_entered(body: Node3D, message: String, area: Area3D)
 		objective_label.text = message
 	area.set_deferred("monitoring", false)
 
-func _check_auto_triggers() -> void:
-	if in_dialogue or room or busy:
+func _trigger_requirements_met(item: Dictionary) -> bool:
+	var required: Array = item.get("trigger_after", [])
+	for action in required:
+		if not Story.chapter_done.has(str(action)):
+			return false
+	return not required.is_empty()
+
+func _check_action_triggers() -> void:
+	if in_dialogue or busy:
 		return
 	for item in interactables:
-		if not item.get("auto_trigger", false):
+		if not item.has("trigger_after"):
 			continue
 		var name := str(item.get("name", ""))
-		if auto_triggered.get(name, false):
-			continue
-		var radius := float(item.get("trigger_radius", 3.5))
-		if player.global_position.distance_to(item["pos"]) <= radius:
+		var completion_key := str(item.get("story_note", name))
+		if auto_triggered.get(name, false) or Story.chapter_done.has(completion_key):
 			auto_triggered[name] = true
-			interact(item)
-			return
+			continue
+		if not _trigger_requirements_met(item):
+			continue
+		auto_triggered[name] = true
+		if room and is_instance_valid(room):
+			room.set_spot_visible(name, true)
+		interact(item)
+		return
+
+func _on_room_entered(id: String) -> void:
+	if id == "dining_hall":
+		Story.note("Entered Dining Hall")
+
+func _on_room_exited(id: String) -> void:
+	if id == "room_15":
+		Story.note("Left Room 15")
+
+func _on_returned_from_kitchen() -> void:
+	Story.note("Returned from Kitchen")
+	_check_action_triggers()
 
 func _build_ui() -> void:
 	var layer := CanvasLayer.new()
@@ -449,7 +498,7 @@ func _physics_process(_delta):
 
 	_update_location()
 	_check_interactables()
-	_check_auto_triggers()
+	_check_action_triggers()
 
 func _update_location() -> void:
 	var col := int(floor(player.global_position.x / CELL))
@@ -478,6 +527,10 @@ func _check_interactables() -> void:
 	var best_dist := INTERACT_DISTANCE
 	for i in range(interactables.size()):
 		var item: Dictionary = interactables[i]
+		if item.get("room_only", false):
+			continue
+		if item.has("trigger_after") and not _trigger_requirements_met(item):
+			continue
 		if item.has("room_sides") and rooms.room_for_door(item).is_empty():
 			continue
 		var target_pos: Vector3 = item["pos"]
@@ -547,6 +600,8 @@ func _input(event):
 # Used by the hallway AND by the room hotspots (room_manager.gd).
 func interact(item: Dictionary) -> void:
 	Story.note(item["name"])
+	if item.has("story_note"):
+		Story.note(str(item["story_note"]))
 	if item.get("role", "") == "overseer":
 		_talk_to_overseer(item)
 	elif item.has("dialogue"):
@@ -583,10 +638,10 @@ func _build_dialogue_ui() -> void:
 	add_child(layer)
 	layer.layer = 3
 	character_portrait = TextureRect.new()
-	character_portrait.anchor_left = 0.04
-	character_portrait.anchor_right = 0.34
-	character_portrait.anchor_top = 0.12
-	character_portrait.anchor_bottom = 0.82
+	character_portrait.anchor_left = 0.28
+	character_portrait.anchor_right = 0.72
+	character_portrait.anchor_top = 0.03
+	character_portrait.anchor_bottom = 0.92
 	character_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	character_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	character_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -604,6 +659,11 @@ func _build_dialogue_ui() -> void:
 
 func _start_dialogue(lines: Array, after: String = "") -> void:
 	pending_after = after
+	if not in_dialogue:
+		dialogue_base_player_yaw = player.rotation.y
+		dialogue_base_camera_yaw = camera.rotation.y
+		dialogue_base_pitch = camera.rotation.x
+	_hide_all_character_models()
 	in_dialogue = true
 	prompt_label.text = ""
 	message_label.text = ""
@@ -614,37 +674,81 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 
 func _on_line_shown(speaker, text) -> void:
 	location_label.visible = false
+	if room:
+		character_portrait.visible = false
+	else:
+		_pan_dialogue_to_speaker(str(speaker))
 	dlg_speaker.text = speaker
 	var line: Dictionary = DialogueManager.current_line
 	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
-	if character_nodes.has(speaker):
-		_show_character_portrait(speaker, str(line.get("emotion", "idle")))
-	elif speaker == "Asahi" and character_portrait.visible:
-		character_portrait.self_modulate = Color(0.62, 0.62, 0.68)
-	elif speaker == "":
+	if room:
 		character_portrait.visible = false
+	elif character_nodes.has(speaker):
+		_show_character_portrait(speaker, str(line.get("emotion", "idle")))
+	else:
+		character_portrait.visible = false
+		portrait_character = ""
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
 
 func _show_character_portrait(who: String, emotion: String) -> void:
-	if portrait_character != who:
-		if character_nodes.has(portrait_character):
-			(character_nodes[portrait_character] as Node3D).visible = true
-		portrait_character = who
+	portrait_character = who
 	var art: Texture2D = Assets.sprite(who, emotion)
 	if art == null:
 		art = Assets.sprite(who)
 	if art != null:
-		character_portrait.texture = TextBox.trimmed(art)
+		character_portrait.texture = TextBox.crop(art, 0.72, 0.68)
 		character_portrait.visible = true
 		character_portrait.self_modulate = Color.WHITE
-	if character_nodes.has(who):
-		(character_nodes[who] as Node3D).visible = false
+
+func _hide_all_character_models() -> void:
+	for node in character_nodes.values():
+		if is_instance_valid(node):
+			node.visible = false
+
+func _restore_all_character_models() -> void:
+	for node in character_nodes.values():
+		if is_instance_valid(node):
+			node.visible = true
+
+func _pan_dialogue_to_speaker(who: String) -> void:
+	if not character_nodes.has(who) or not is_instance_valid(camera):
+		return
+	var speaker_node: Node3D = character_nodes[who]
+	var to_speaker := speaker_node.global_position - camera.global_position
+	var target_yaw := atan2(-to_speaker.x, -to_speaker.z)
+	var current_yaw := player.rotation.y + camera.rotation.y
+	var delta_yaw := wrapf(target_yaw - current_yaw, -PI, PI)
+	var limited_yaw := clampf(delta_yaw, -deg_to_rad(14.0), deg_to_rad(14.0))
+	# Most of the adjustment is the camera; the player/world orientation shifts less.
+	var scene_pan := limited_yaw * 0.25
+	var camera_pan := limited_yaw - scene_pan
+	if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
+		dialogue_camera_tween.kill()
+	dialogue_camera_tween = create_tween()
+	dialogue_camera_tween.set_parallel(true)
+	dialogue_camera_tween.tween_property(player, "rotation:y", player.rotation.y + scene_pan, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	dialogue_camera_tween.tween_property(camera, "rotation:y", camera.rotation.y + camera_pan, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+
+func _restore_dialogue_camera() -> void:
+	if room:
+		busy = false
+		call_deferred("_check_action_triggers")
+		return
+	busy = true
+	if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
+		dialogue_camera_tween.kill()
+	var tween := create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(player, "rotation:y", dialogue_base_player_yaw, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(camera, "rotation:y", dialogue_base_camera_yaw, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(camera, "rotation:x", dialogue_base_pitch, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	tween.chain().tween_callback(func():
+		busy = false
+		_check_action_triggers())
 
 func _hide_character_portrait() -> void:
-	if character_nodes.has(portrait_character):
-		(character_nodes[portrait_character] as Node3D).visible = true
 	portrait_character = ""
 	if is_instance_valid(character_portrait):
 		character_portrait.visible = false
@@ -666,6 +770,7 @@ func _on_dialogue_finished() -> void:
 	pending_after = ""
 	in_dialogue = false
 	_hide_character_portrait()
+	_restore_all_character_models()
 	objective_label.visible = true
 	dialogue_box.visible = false
 	near_index = -1
@@ -692,6 +797,8 @@ func _on_dialogue_finished() -> void:
 
 	if Story.goal_met():
 		Story.advance()
+		return
+	_restore_dialogue_camera()
 
 func _on_evidence_added(_item: Dictionary) -> void:
 	call_deferred("_maybe_start_investigation_complete")
@@ -728,6 +835,8 @@ func _on_room_inspected(spot: Dictionary) -> void:
 			lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
 	if not lines.is_empty():
 		_start_dialogue(lines)
+	else:
+		call_deferred("_check_action_triggers")
 
 # Called only after the player physically enters the unlocked Mysterious Room.
 # All canon dialogue stays in the case data; this script only sequences it.

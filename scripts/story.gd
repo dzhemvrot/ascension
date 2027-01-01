@@ -17,6 +17,7 @@ var chapters: Array = []
 var chapter := 0
 var step := 0
 var done: Array = []     # things interacted with during this phase
+var chapter_done: Array = [] # actions completed anywhere in the current chapter
 
 func _ready() -> void:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
@@ -40,6 +41,8 @@ func new_game() -> void:
 	GameState.reset()
 	chapter = 0
 	step = 0
+	done.clear()
+	chapter_done.clear()
 	_enter()
 
 func advance() -> void:
@@ -49,11 +52,14 @@ func advance() -> void:
 	if step >= chapters[chapter]["phases"].size():
 		chapter += 1
 		step = 0
+		chapter_done.clear()
 	_enter()
 
 func note(thing: String) -> void:
 	if not done.has(thing):
 		done.append(thing)
+	if not chapter_done.has(thing):
+		chapter_done.append(thing)
 
 func goal_met() -> bool:
 	var goal: Array = phase().get("goal", [])
@@ -68,7 +74,7 @@ func _enter() -> void:
 	done.clear()
 	var now := phase()
 	if now.is_empty():        # nothing written past this point
-		get_tree().change_scene_to_file.call_deferred(MENU)
+		_change_scene_smooth(MENU)
 		return
 	if now.get("new_case", false):
 		GameState.body_found = false
@@ -78,14 +84,32 @@ func _enter() -> void:
 		GameState.load_world(now["world"])
 	if now.has("music"):
 		Music.play(now["music"])
-	get_tree().change_scene_to_file.call_deferred(SCENES[now["type"]])
+	_change_scene_smooth(SCENES[now["type"]])
+
+func _change_scene_smooth(path: String) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 128
+	var cover := ColorRect.new()
+	cover.color = Color(0.02, 0.02, 0.03, 0.86)
+	cover.modulate.a = 0.0
+	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	layer.add_child(cover)
+	get_tree().root.add_child(layer)
+	var tween := layer.create_tween()
+	tween.tween_property(cover, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(func(): get_tree().change_scene_to_file(path))
+	tween.tween_interval(0.06)
+	tween.tween_property(cover, "modulate:a", 0.0, 0.22).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(func(): layer.queue_free())
 
 func state() -> Dictionary:
-	return {"chapter": chapter, "step": step, "done": done}
+	return {"chapter": chapter, "step": step, "done": done, "chapter_done": chapter_done}
 
 func restore(data: Dictionary) -> void:
 	chapter = int(data.get("chapter", 0))
 	step = int(data.get("step", 0))
 	done = data.get("done", []).duplicate()
+	chapter_done = data.get("chapter_done", done).duplicate()
 	if phase().has("world"):
 		GameState.load_world(phase()["world"])

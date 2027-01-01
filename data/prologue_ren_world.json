@@ -1,7 +1,7 @@
 {
 	"player_start": [
-		25.5,
-		6
+		29.5,
+		15
 	],
 	"player_room": 15,
 	"dorm_default_text": "I wonder whether everyone has their own room.",
@@ -14,18 +14,33 @@
 		{
 			"name": "Hiyori",
 			"pos": [
-				22.5,
-				5.5
+				20.5,
+				14.5
 			],
 			"color": "#d98033",
-			"interactable": false,
-			"dialogue": []
+			"interactable": true,
+			"dialogue": [
+				{
+					"speaker": "Hiyori",
+					"text": "There's a kitchen behind here."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Can we go in?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Why not?"
+				}
+			],
+			"story_note": "Dining Hall Conversation",
+			"room_only": true
 		},
 		{
 			"name": "Haruki",
 			"pos": [
-				19.5,
-				5.5
+				22.5,
+				14.5
 			],
 			"color": "#d9a64a",
 			"dialogue": [
@@ -107,8 +122,8 @@
 		{
 			"name": "Ren",
 			"pos": [
-				16.5,
-				5.5
+				24.5,
+				14.5
 			],
 			"color": "#59616d",
 			"dialogue": [
@@ -240,8 +255,15 @@
 					"speaker": "Asahi",
 					"text": "Still, I couldn't say he was wrong about everything."
 				}
-			]
+			],
+			"trigger_after": [
+				"Dining Hall Conversation",
+				"Fridge",
+				"Returned from Kitchen"
+			],
+			"room_only": true
 		}
 	],
-	"props": []
+	"props": [],
+	"start_room": "dining_hall"
 }

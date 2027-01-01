@@ -39,6 +39,7 @@ var view: Dictionary = {}
 var eye := Vector3.ZERO
 var camera: Camera3D
 var world: SubViewport
+var scene_pivot: Node3D
 var field: Control
 var hud: Hud
 var reticle: Reticle
@@ -55,6 +56,12 @@ var focused := false        # zoomed in on something
 var home := Vector3.ZERO    # yaw, pitch, fov before zooming in
 var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
 var portrait_name := ""
+var inspected_names: Array = []
+var dialogue_hidden_states: Array = []
+var dialogue_camera_tween: Tween
+var dialogue_camera_active := false
+var dialogue_home_yaw := 0.0
+var dialogue_scene_home_yaw := 0.0
 
 
 # A bare copy of the facility for facility_decor.gd to decorate
@@ -270,10 +277,10 @@ func _build_facility() -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	var world_env := WorldEnvironment.new()
 	world_env.environment = env
-	shell.add_child(world_env)
+	world.add_child(world_env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-55, 30, 0)
-	shell.add_child(sun)
+	world.add_child(sun)
 
 	var cell := FacilityMap.CELL
 	var wall_h := FacilityMap.WALL_H
@@ -294,8 +301,12 @@ func _build_facility() -> void:
 				_add_box(shell, Vector3(cx, -0.1, cz), Vector3(width, 0.2, cell), FLOOR_COLORS.get(ch, Color(0.4, 0.4, 0.4)))
 				if ch != "G":
 					_add_box(shell, Vector3(cx, wall_h + 0.1, cz), Vector3(width, 0.2, cell), Color(0.8, 0.8, 0.82))
-	world.add_child(shell)
 	shell.add_child(Decor.new())
+	scene_pivot = Node3D.new()
+	scene_pivot.position = eye
+	world.add_child(scene_pivot)
+	shell.position = -eye
+	scene_pivot.add_child(shell)
 
 func _add_box(parent: Node, pos: Vector3, size: Vector3, color: Color) -> void:
 	var mesh := BoxMesh.new()
@@ -400,15 +411,20 @@ func _add_cutout(data: Dictionary) -> void:
 		if door:
 			label.position.y = 0.2
 		node.add_child(label)
+	if data.has("use"):
+		for item in get_parent().interactables:
+			if str(item.get("name", "")) == str(data["use"]) and item.has("trigger_after") \
+					and not get_parent()._trigger_requirements_met(item):
+				node.visible = false
 	world.add_child(node)
 	spots.append(entry)
 
 func _build_ui(room_name: String) -> void:
 	portrait = TextureRect.new()
-	portrait.anchor_left = 0.1
-	portrait.anchor_right = 0.9
-	portrait.anchor_top = 0.05
-	portrait.anchor_bottom = 1.75
+	portrait.anchor_left = 0.25
+	portrait.anchor_right = 0.75
+	portrait.anchor_top = 0.03
+	portrait.anchor_bottom = 0.92
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -519,6 +535,9 @@ func _examine(entry: Dictionary) -> void:
 			lock_on.visible = false
 			busy = false
 			focused = true
+			var inspected_name := str(entry["data"].get("name", ""))
+			if not inspected_names.has(inspected_name):
+				inspected_names.append(inspected_name)
 			inspected.emit(entry["data"])))
 
 func _unfocus() -> void:
@@ -530,16 +549,17 @@ func _unfocus() -> void:
 # ---------- Talking sprites ----------
 
 func _on_line_shown(speaker: String, _text: String) -> void:
-	if speaker == "":
+	_hide_all_character_spots()
+	if speaker == "" or speaker == "Asahi" or not Cast.is_character(speaker):
+		portrait.visible = false
+		portrait_name = ""
+		portrait.self_modulate = Color.WHITE
 		return
-	# Asahi is the narrator: whoever he is talking to stays on screen, dimmed
-	if speaker == "Asahi" or not Cast.is_character(speaker):
-		portrait.self_modulate = Color(0.6, 0.6, 0.65)
-		return
+	_pan_dialogue_to_speaker(speaker)
 	var tex: Texture2D = Assets.sprite(speaker, str(DialogueManager.current_line.get("emotion", "idle")))
 	if tex == null:
 		tex = _placeholder(speaker)
-	portrait.texture = TextBox.trimmed(tex)
+	portrait.texture = TextBox.crop(tex, 0.72, 0.68)
 	portrait.self_modulate = Color.WHITE
 	if speaker != portrait_name:
 		portrait_name = speaker
@@ -547,11 +567,46 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 		portrait.modulate.a = 0.0
 		var t := create_tween()
 		t.tween_property(portrait, "modulate:a", 1.0, 0.2)
-		_show_hidden_spot()
-		for s in spots:
-			if s["data"]["name"] == speaker:
-				hidden_spot = s["node"]
-				hidden_spot.visible = false
+
+func _set_dialogue_yaw(value: float) -> void:
+	yaw = value
+	camera.rotation_degrees = Vector3(pitch, yaw, 0)
+
+func _pan_dialogue_to_speaker(speaker: String) -> void:
+	if focused:
+		return
+	for entry in spots:
+		if str(entry["data"].get("name", "")) != speaker:
+			continue
+		if not dialogue_camera_active:
+			dialogue_camera_active = true
+			dialogue_home_yaw = yaw
+			dialogue_scene_home_yaw = scene_pivot.rotation.y
+		var to_speaker: Vector3 = entry["node"].position - eye
+		var target_yaw := rad_to_deg(atan2(-to_speaker.x, -to_speaker.z))
+		var delta_yaw := wrapf(target_yaw - yaw, -180.0, 180.0)
+		var pan := clampf(delta_yaw, -16.0, 16.0)
+		if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
+			dialogue_camera_tween.kill()
+		dialogue_camera_tween = create_tween()
+		dialogue_camera_tween.set_parallel(true)
+		dialogue_camera_tween.tween_method(_set_dialogue_yaw, yaw, yaw + pan, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		# The environment follows most of the camera movement, leaving a subtle parallax shift.
+		dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", scene_pivot.rotation.y + deg_to_rad(pan * 0.25), 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		return
+
+func _restore_dialogue_view() -> void:
+	if not dialogue_camera_active:
+		return
+	dialogue_camera_active = false
+	busy = true
+	if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
+		dialogue_camera_tween.kill()
+	dialogue_camera_tween = create_tween()
+	dialogue_camera_tween.set_parallel(true)
+	dialogue_camera_tween.tween_method(_set_dialogue_yaw, yaw, dialogue_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", dialogue_scene_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	dialogue_camera_tween.chain().tween_callback(func(): busy = false)
 
 func _placeholder(who: String) -> Texture2D:
 	var col := Cast.color_of(who)
@@ -561,15 +616,28 @@ func _placeholder(who: String) -> Texture2D:
 	img.fill_rect(Rect2i(60, 20, 80, 90), col.lightened(0.4))
 	return ImageTexture.create_from_image(img)
 
+func _hide_all_character_spots() -> void:
+	if not dialogue_hidden_states.is_empty():
+		return
+	for s in spots:
+		if Cast.is_character(str(s["data"].get("name", ""))):
+			var node: Node3D = s["node"]
+			dialogue_hidden_states.append({"node": node, "visible": node.visible})
+			node.visible = false
+
 func _show_hidden_spot() -> void:
-	if is_instance_valid(hidden_spot):
-		hidden_spot.visible = true
+	for state in dialogue_hidden_states:
+		var node: Node3D = state["node"]
+		if is_instance_valid(node):
+			node.visible = bool(state["visible"])
+	dialogue_hidden_states.clear()
 	hidden_spot = null
 
 func _hide_portrait() -> void:
 	portrait.visible = false
 	portrait_name = ""
 	_show_hidden_spot()
+	_restore_dialogue_view()
 
 # ---------- Picking ----------
 
@@ -636,8 +704,12 @@ func _process(delta: float) -> void:
 	var talking := _talking()
 	if focused and not busy and not talking:
 		_unfocus()
-	elif portrait.visible and not talking and not busy:
-		_hide_portrait()
+	elif not talking and not busy:
+		if portrait.visible:
+			_hide_portrait()
+		else:
+			_show_hidden_spot()
+			_restore_dialogue_view()
 
 	var locked := talking or busy or focused
 	var mouse := field.get_local_mouse_position()
@@ -679,6 +751,25 @@ func _process(delta: float) -> void:
 		else:
 			mat.albedo_color = base
 
+func _exit_is_blocked() -> bool:
+	for required_name in info.get("required_inspections", []):
+		if not inspected_names.has(str(required_name)):
+			return true
+	return false
+
+func _request_exit() -> void:
+	if _exit_is_blocked():
+		var locked_text := str(info.get("exit_locked_text", ""))
+		if not locked_text.is_empty():
+			get_parent()._start_dialogue([{"speaker": "Asahi", "text": locked_text, "thought": true}])
+		return
+	exit_requested.emit()
+
+func set_spot_visible(spot_name: String, is_visible: bool) -> void:
+	for entry in spots:
+		if str(entry["data"].get("name", "")) == spot_name:
+			entry["node"].visible = is_visible
+
 func _unhandled_input(event: InputEvent) -> void:
 	if busy or focused:
 		return
@@ -686,7 +777,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key: bool = event is InputEventKey and event.pressed and not event.echo
 	if (click and event.button_index == MOUSE_BUTTON_RIGHT) or (key and event.physical_keycode == KEY_Q):
 		get_viewport().set_input_as_handled()
-		exit_requested.emit()
+		_request_exit()
 	elif (click and event.button_index == MOUSE_BUTTON_LEFT) or (key and event.physical_keycode == KEY_E):
 		var hit := _spot_at(field.get_local_mouse_position())
 		if hit.is_empty():
@@ -696,7 +787,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if spot.has("to") or spot.has("back"):
 			door_used.emit(spot)
 		elif spot.get("exit", false):
-			exit_requested.emit()
+			_request_exit()
 		else:
 			_examine(hit)
 
