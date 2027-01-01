@@ -217,11 +217,14 @@ func _face(who: String) -> Texture2D:
 func _make_word(parent: Node, c: Dictionary, font_scale: float) -> Label:
 	var l := super(parent, c, font_scale)
 	l.add_theme_font_size_override("font_size", int(WORD_FONT * 1.15 * font_scale))
-	if c["weak"]:
-		l.add_theme_color_override("font_color", ORANGE)
 	l.size = l.get_minimum_size()
 	l.pivot_offset = l.size / 2.0
 	return l
+	
+func _weak_color(kind: String) -> Color:
+	if kind == "blue" or kind == "memory":
+		return super(kind)
+	return ORANGE
 
 func _spawn_statement() -> void:
 	super()
@@ -305,7 +308,7 @@ func _shoot(p: Vector2, node: Label) -> void:
 # Miss: nothing. White word: it swallows the shot. Wrong weak spot: it glows red,
 # then the fail lines. Right weak spot: the break sequence.
 func _fire(p: Vector2) -> void:
-	if not debating or shot_pending or shot_cooldown > 0.0 or bullets.is_empty():
+	if not debating or shot_pending or shot_cooldown > 0.0:
 		return
 	if not Rect2(Vector2.ZERO, arena.size).has_point(p):
 		return
@@ -322,15 +325,22 @@ func _fire(p: Vector2) -> void:
 		if is_instance_valid(node):
 			_puff(node)
 		return
+	if hit.get("kind", "orange") == "memory":
+		_scan_memory(hit)
+		return
+	if bullets.is_empty():
+		return
 
 	var s: Dictionary = stages[stage_index]["statements"][statement_index]
-	var correct: bool = hit["id"] != "" and hit["id"] == bullets[selected_bullet]["id"]
+	var bullet: Dictionary = bullets[selected_bullet]
+	var correct: bool = _bullet_matches(hit, bullet)
 	shot_pending = true          # the text keeps moving, but stays on this statement
 	await _shoot(p, node)
 	var center: Vector2 = arena.get_global_transform().affine_inverse() \
 		* (node.get_global_transform() * (node.size / 2.0))
 	if correct:
 		shot_pending = false
+		_consume_if_memory(bullet)
 		debating = false         # the break takes over
 		_orb(center)
 		_flash(Color.WHITE)
@@ -342,6 +352,7 @@ func _fire(p: Vector2) -> void:
 		_update_hp()
 		_play(s.get("reply", []), _on_stage_cleared)
 	else:
+		_consume_if_memory(bullet)
 		_glow_red(node)
 		await get_tree().create_timer(0.9).timeout
 		shot_pending = false
@@ -408,7 +419,7 @@ func _break_statement() -> void:
 			letter.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			letter.add_theme_font_override("font", word_font)
 			letter.add_theme_font_size_override("font_size", font_size)
-			letter.add_theme_color_override("font_color", ORANGE if c["weak"] else Color.WHITE)
+			letter.add_theme_color_override("font_color", _weak_color(c.get("kind", "orange")) if c["weak"] else Color.WHITE)
 			arena.add_child(letter)
 			letter.position = to_arena * (node.get_global_transform() * Vector2(x, 0))
 			x += word_font.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x

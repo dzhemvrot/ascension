@@ -16,6 +16,8 @@ const HIT_PADDING := 8.0          # how forgiving the hitbox is, in pixels
 const SHOT_COOLDOWN := 0.3        # seconds between shots
 const MAX_STATEMENT_SECONDS := 20.0
 const WEAK_COLOR := "#ffd23f"
+const BLUE_WEAK_COLOR := Color(0.35, 0.65, 1.0)     # blue weak points: affirm, not contradict
+const MEMORY_WEAK_COLOR := Color(0.4, 0.95, 0.85)   # scan points: pull a one-use Memory Truth Bullet
 const THOUGHT_COLOR := Color(0.45, 0.7, 1.0)   # text color for Asahi's thoughts
 const SUBTITLE_Y := Vector2(0.52, 0.72)  # where normal statements fly (fraction of arena height)
 const RING_RADIUS := 6.5          # courtroom size, in meters
@@ -909,7 +911,14 @@ func _parse_statement(text: String) -> Array:
 	var last := 0
 	for m in regex.search_all(text):
 		_add_plain_words(result, text.substr(last, m.get_start() - last))
-		result.append({"text": m.get_string(1), "weak": true, "id": m.get_string(2)})
+		var raw_id := m.get_string(2)
+		var kind := "orange"
+		var id := raw_id
+		var split := raw_id.find(":")
+		if split != -1:
+			id = raw_id.substr(0, split)
+			kind = raw_id.substr(split + 1)
+		result.append({"text": m.get_string(1), "weak": true, "id": id, "kind": kind})
 		last = m.get_end()
 	_add_plain_words(result, text.substr(last))
 	return result
@@ -954,7 +963,7 @@ func _make_word(parent: Node, c: Dictionary, font_scale: float) -> Label:
 	var font_size := int((WEAK_FONT if weak else WORD_FONT) * font_scale)
 	l.add_theme_font_override("font", word_font)
 	l.add_theme_font_size_override("font_size", font_size)
-	l.add_theme_color_override("font_color", Color(WEAK_COLOR) if weak else Color.WHITE)
+	l.add_theme_color_override("font_color", _weak_color(c.get("kind", "orange")) if weak else Color.WHITE)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0))
 	l.add_theme_constant_override("outline_size", 10)
 	parent.add_child(l)
@@ -1004,7 +1013,7 @@ func _spawn_statement() -> void:
 		row_nodes.append(node)
 		row_w += node.size.x
 		row_h = maxf(row_h, node.size.y)
-		chunks.append({"node": node, "weak": c["weak"], "id": c["id"]})
+		chunks.append({"node": node, "weak": c["weak"], "id": c["id"], "kind": c.get("kind", "orange")})
 	rows.append({"nodes": row_nodes, "w": row_w, "h": row_h})
 
 	# 2. Place the words inside the block (this never changes afterwards)
@@ -1145,7 +1154,64 @@ func _update_bullet_hud() -> void:
 	if bullets.is_empty():
 		bullet_hud.text = "No evidence collected"
 	else:
-		bullet_hud.text = "Loaded: " + str(bullets[selected_bullet]["title"])
+		var b: Dictionary = bullets[selected_bullet]
+		var tag := "[Memory] " if b.get("memory", false) else ""
+		bullet_hud.text = "Loaded: " + tag + str(b["title"])
+
+func _weak_color(kind: String) -> Color:
+	match kind:
+		"blue":
+			return BLUE_WEAK_COLOR
+		"memory":
+			return MEMORY_WEAK_COLOR
+		_:
+			return Color(WEAK_COLOR)
+
+# Whether the loaded bullet actually answers this weak point. Memory Truth
+# Bullets (scanned from another student's testimony) can only refute a
+# standard (orange) point; they're never valid on a blue "affirm" point.
+func _bullet_matches(hit: Dictionary, bullet: Dictionary) -> bool:
+	if hit["id"] == "" or hit["id"] != bullet["id"]:
+		return false
+	if hit.get("kind", "orange") == "blue" and bullet.get("memory", false):
+		return false
+	return true
+
+# Scanning a memory point never costs Influence and never ends the debate:
+# it just slots a new (or refreshed) Memory Truth Bullet into the cylinder.
+func _scan_memory(hit: Dictionary) -> void:
+	var id: String = hit["id"]
+	if id == "":
+		_puff(hit["node"])
+		return
+	for b in bullets:
+		if b.get("memory", false) and b["id"] == id:
+			_puff(hit["node"])   # already holding this one
+			return
+	bullets.append({"id": id, "title": hit["node"].text, "memory": true})
+	selected_bullet = bullets.size() - 1
+	revolver.set_loaded(bullets.size(), selected_bullet)
+	_update_bullet_hud()
+	_scan_flash(hit["node"])
+
+func _scan_flash(node: Label) -> void:
+	_flash(MEMORY_WEAK_COLOR)
+	var t := create_tween()
+	t.tween_property(node, "scale", Vector2(1.3, 1.3), 0.1)
+	t.tween_property(node, "scale", Vector2.ONE, 0.15)
+
+# A Memory Truth Bullet is one-use: gone whether the shot landed or missed.
+# A miss means re-scanning the weak point to get it back.
+func _consume_if_memory(bullet: Dictionary) -> void:
+	if not bullet.get("memory", false):
+		return
+	var idx := bullets.find(bullet)
+	if idx == -1:
+		return
+	bullets.remove_at(idx)
+	selected_bullet = clampi(selected_bullet, 0, maxi(bullets.size() - 1, 0))
+	revolver.set_loaded(bullets.size(), selected_bullet, true)
+	_update_bullet_hud()
 
 # Returns the word under point p (arena coordinates), or {} if none.
 # The words ride on a tilted, moving block, so the point is converted into each word's own space.
@@ -1174,6 +1240,9 @@ func _fire(p: Vector2) -> void:
 	if not hit["weak"]:
 		_puff(hit["node"])          # an ordinary word, harmless
 		return
+	if hit.get("kind", "orange") == "memory":
+		_scan_memory(hit)
+		return
 	if bullets.is_empty():
 		return
 
@@ -1182,7 +1251,8 @@ func _fire(p: Vector2) -> void:
 	var node: Label = hit["node"]
 
 	debating = false                # freeze everything while the shot resolves
-	if hit["id"] != "" and hit["id"] == ev["id"]:
+	if _bullet_matches(hit, ev):
+		_consume_if_memory(ev)
 		# Correct: shatter the whole statement, then the cut-in
 		_flash(Color.WHITE)
 		_shake_camera()
@@ -1191,6 +1261,7 @@ func _fire(p: Vector2) -> void:
 		await _play_cutin()
 		_play(s.get("reply", []), _on_stage_cleared)
 	else:
+		_consume_if_memory(ev)
 		_flash(Color(0.9, 0.1, 0.1))
 		_shake_camera()
 		_shake(node)
@@ -1261,7 +1332,8 @@ func _shatter_all() -> void:
 	for c in chunks:
 		var node: Label = c["node"]
 		var weak: bool = c["weak"]
-		_shatter(node, Color(WEAK_COLOR) if weak else Color.WHITE, 30 if weak else 10)
+		var color: Color = _weak_color(c.get("kind", "orange")) if weak else Color.WHITE
+		_shatter(node, color, 30 if weak else 10)
 
 # ---------- The cut-in ----------
 
