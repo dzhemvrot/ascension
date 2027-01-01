@@ -607,6 +607,7 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 	in_dialogue = true
 	prompt_label.text = ""
 	message_label.text = ""
+	objective_label.visible = false
 	dialogue_box.visible = true
 	DialogueManager.load_lines(lines)
 	DialogueManager.next_line()
@@ -665,6 +666,7 @@ func _on_dialogue_finished() -> void:
 	pending_after = ""
 	in_dialogue = false
 	_hide_character_portrait()
+	objective_label.visible = true
 	dialogue_box.visible = false
 	near_index = -1
 	location_label.visible = true
