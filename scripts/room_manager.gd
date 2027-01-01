@@ -35,11 +35,24 @@ func register_hall_door(at: Vector3, first_axis: Vector3, first_tile: String, se
 		"room_sides": [first_room, second_room],
 	})
 
+func is_room_allowed(id: String) -> bool:
+	if Story.chapter != 0:
+		return true
+	if id == "room_15":
+		return true
+	if id in ["garden", "warehouse", "laundry", "mysterious_room"]:
+		return false
+	if Story.step < 2 and id in ["dining_hall", "kitchen"]:
+		return false
+	return id in ["dining_hall", "kitchen"]
+
 func room_for_door(item: Dictionary) -> String:
 	var sides: Array = item["room_sides"]
 	var axis: Vector3 = item["door_axis"]
 	var on_first_side: bool = (host.player.global_position - item["pos"]).dot(axis) > 0.0
 	var destination := str(sides[1] if on_first_side else sides[0])
+	if not is_room_allowed(destination):
+		return ""
 	if destination == "mysterious_room" and not GameState.mysterious_room_unlocked:
 		return ""
 	return destination
@@ -51,6 +64,8 @@ func open_from_hall(id: String) -> void:
 	_open(id)
 
 func _open(id: String) -> void:
+	if not is_room_allowed(id):
+		return
 	if id == "mysterious_room" and not GameState.mysterious_room_unlocked:
 		return
 	_close()
