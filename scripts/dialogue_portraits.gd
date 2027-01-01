@@ -3,8 +3,8 @@ extends Control
 # Two-sided dialogue portraits. The active speaker enters from their side of
 # the screen; the previous speaker exits fully in the direction of their side.
 
-const PORTRAIT_HEIGHT := 0.94
-const PORTRAIT_WIDTH := 0.48
+const PORTRAIT_HEIGHT := 1.02
+const PORTRAIT_WIDTH := 0.49
 const SLIDE_SECONDS := 0.24
 
 var left_portrait: TextureRect
@@ -37,7 +37,7 @@ func _layout() -> void:
 		return
 	var w := size.x
 	var h := size.y * PORTRAIT_HEIGHT
-	var top := size.y * (1.0 - PORTRAIT_HEIGHT)
+	var top := size.y * 0.04
 	left_portrait.size = Vector2(w * PORTRAIT_WIDTH, h)
 	left_portrait.position = Vector2(0.0, top)
 	right_portrait.size = Vector2(w * PORTRAIT_WIDTH, h)
@@ -109,19 +109,20 @@ func present(who: String, emotion: String, side: int) -> void:
 		)
 		return
 
-	if outgoing != null:
-		var exit_tween := create_tween()
-		exit_tween.tween_property(outgoing, "position:x",
-			_offscreen_x(outgoing_side, outgoing), SLIDE_SECONDS)
-		exit_tween.tween_callback(func(): outgoing.visible = false)
-
 	incoming.texture = texture
 	incoming.position.x = _offscreen_x(normalized_side, incoming)
 	incoming.visible = true
-	var enter_tween := create_tween()
-	active_tween = enter_tween
-	enter_tween.tween_property(incoming, "position:x",
-		_onscreen_x(normalized_side, incoming), SLIDE_SECONDS)
+	var transition := create_tween()
+	active_tween = transition
+	if outgoing != null:
+		transition.tween_property(outgoing, "position:x",
+			_offscreen_x(outgoing_side, outgoing), SLIDE_SECONDS)
+		transition.parallel().tween_property(incoming, "position:x",
+			_onscreen_x(normalized_side, incoming), SLIDE_SECONDS)
+		transition.tween_callback(func(): outgoing.visible = false)
+	else:
+		transition.tween_property(incoming, "position:x",
+			_onscreen_x(normalized_side, incoming), SLIDE_SECONDS)
 
 func has_active() -> bool:
 	return active_character != ""
