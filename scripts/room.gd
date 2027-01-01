@@ -665,6 +665,16 @@ func _placeholder(who: String) -> Texture2D:
 	img.fill_rect(Rect2i(60, 20, 80, 90), col.lightened(0.4))
 	return ImageTexture.create_from_image(img)
 
+func hide_all_character_spots() -> void:
+	_hide_all_character_spots()
+	if is_instance_valid(reticle):
+		reticle.visible = false
+
+func restore_character_spots() -> void:
+	_show_hidden_spot()
+	if is_instance_valid(reticle):
+		reticle.visible = true
+
 func _hide_all_character_spots() -> void:
 	if not dialogue_hidden_states.is_empty():
 		return
