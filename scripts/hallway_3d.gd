@@ -516,6 +516,7 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 	DialogueManager.next_line()
 
 func _on_line_shown(speaker, text) -> void:
+	location_label.visible = false
 	dlg_speaker.text = speaker
 	dlg_text.text = TextBox.markup(text, speaker)
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
@@ -545,6 +546,7 @@ func _on_dialogue_finished() -> void:
 	in_dialogue = false
 	dialogue_box.visible = false
 	near_index = -1
+	location_label.visible = true
 
 func _on_room_inspected(spot: Dictionary) -> void:
 	var lines: Array = spot.get("lines", []).duplicate()

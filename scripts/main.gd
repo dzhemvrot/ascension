@@ -67,11 +67,10 @@ func _build_layout() -> void:
 	portrait = ColorRect.new()
 	portrait.anchor_left = 0.5
 	portrait.anchor_right = 0.5
-	portrait.anchor_bottom = 1.0
-	portrait.offset_left = -160
-	portrait.offset_right = 160
-	portrait.offset_top = 60
-	portrait.offset_bottom = -150
+	portrait.anchor_top = 0.05
+	portrait.anchor_bottom = 1.75      # close-up: the legs are below the screen
+	portrait.offset_left = -400
+	portrait.offset_right = 400
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(portrait)
 
@@ -104,7 +103,7 @@ func _on_line_shown(speaker, text):
 		portrait.visible = false
 		return
 	var art: Texture2D = Assets.sprite(speaker, DialogueManager.current_line.get("emotion", "idle"))
-	portrait_pic.texture = art
+	portrait_pic.texture = TextBox.trimmed(art) if art else null
 	portrait.color = Color.TRANSPARENT if art else Cast.color_of(speaker)
 	portrait_label.text = "" if art else speaker
 	portrait.visible = true

@@ -184,6 +184,8 @@ class Hud extends Control:
 	func _draw() -> void:
 		var w := size.x
 		var h := size.y
+		if talking:
+			return
 		var dark := Color(0.08, 0.08, 0.09, 0.8)
 		var sub := "%s    Evidence %d" % [chapter_text.capitalize(), evidence_count]
 		var tag_w := maxf(font.get_string_size(room_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x,
@@ -394,10 +396,10 @@ func _add_cutout(data: Dictionary) -> void:
 
 func _build_ui(room_name: String) -> void:
 	portrait = TextureRect.new()
-	portrait.anchor_left = 0.2
-	portrait.anchor_right = 0.8
-	portrait.anchor_top = 0.08
-	portrait.anchor_bottom = 1.35        # legs run off the screen, behind the text box
+	portrait.anchor_left = 0.1
+	portrait.anchor_right = 0.9
+	portrait.anchor_top = 0.05
+	portrait.anchor_bottom = 1.75
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -528,7 +530,7 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 	var tex: Texture2D = Assets.sprite(speaker, str(DialogueManager.current_line.get("emotion", "idle")))
 	if tex == null:
 		tex = _placeholder(speaker)
-	portrait.texture = tex
+	portrait.texture = TextBox.trimmed(tex)
 	portrait.self_modulate = Color.WHITE
 	if speaker != portrait_name:
 		portrait_name = speaker

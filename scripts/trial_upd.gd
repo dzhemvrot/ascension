@@ -102,22 +102,7 @@ func _build_ui() -> void:
 	super()
 	topic_label.visible = false
 	influence_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# Influence bar tucked under the timer
-	var gauge: Control = influence_bar.get_parent()
-	gauge.offset_top = 66
-	gauge.offset_left = -360
-	gauge.offset_right = -60
-	(gauge.get_child(0) as Control).visible = false
-	influence_bar.custom_minimum_size = Vector2(300, 14)
-	var fill := StyleBoxFlat.new()
-	fill.bg_color = Color(0.9, 0.1, 0.9)
-	influence_bar.add_theme_stylebox_override("fill", fill)
-	var back := StyleBoxFlat.new()
-	back.bg_color = Color(0.08, 0.05, 0.08)
-	back.border_color = Color.WHITE
-	back.set_border_width_all(2)
-	influence_bar.add_theme_stylebox_override("background", back)
-	gauge.rotation = 0.05
+	add_child(InfluenceHud.new(self))
 
 func _build_strip() -> void:
 	strip = SlantStrip.new()
@@ -208,10 +193,7 @@ func _draw_deco() -> void:
 func _face(who: String) -> Texture2D:
 	var art := Assets.sprite(who)
 	if art:
-		var crop := AtlasTexture.new()
-		crop.atlas = art
-		crop.region = Rect2(0, 0, art.get_width(), art.get_height() * 0.28)
-		return crop
+		return TextBox.crop(art, 0.77, 0.24)
 	var full := _make_cutout(who).get_image()
 	return ImageTexture.create_from_image(full.get_region(Rect2i(30, 0, 140, 170)))
 	
@@ -554,3 +536,20 @@ func _play_cutin() -> void:
 	await out.finished
 	black_bg.queue_free()
 	cutin.visible = false
+
+
+func _focus_speaker(who: String, close: bool) -> void:
+	super(who, close)
+	if not members.has(who) or members[who]["dead"]:
+		return
+	var spr: Sprite3D = members[who]["sprite"]
+	var used := TextBox.used_rect(spr.texture)
+	var tall := used.size.y * spr.pixel_size
+	var top := spr.position.y + (spr.texture.get_height() / 2.0 - used.position.y) * spr.pixel_size
+	var seen := tall * (1.0 if debating else 0.85)   # smaller number = closer
+	var away := Vector2(spr.position.x, spr.position.z).length()
+	var middle := top + tall * 0.06 - seen / 2.0
+	cam_tween.tween_property(camera, "fov", rad_to_deg(2.0 * atan(seen / 2.0 / away)), 0.4) \
+		.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	cam_tween.tween_property(camera, "rotation:x", atan2(middle - 1.6, away), 0.4) \
+		.set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)

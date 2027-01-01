@@ -91,6 +91,8 @@ Repository: ascension
 │   ├── hallway_3d.gd.uid
 │   ├── hallway_fx.gd
 │   ├── hallway_fx.gd.uid
+│   ├── influence_hud.gd
+│   ├── influence_hud.gd.uid
 │   ├── main.gd
 │   ├── main.gd.uid
 │   ├── main_menu.gd
