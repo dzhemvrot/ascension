@@ -98,5 +98,15 @@
 				}
 			]
 		}
+	],
+	"props": [
+		{
+			"name": "Dining Hall Sign",
+			"pos": [
+				29.5,
+				11
+			],
+			"text": "A small sign points down the corridor. DINING HALL →"
+		}
 	]
 }
