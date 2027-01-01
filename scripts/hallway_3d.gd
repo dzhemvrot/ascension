@@ -686,8 +686,9 @@ func _on_line_shown(speaker, text) -> void:
 		character_portrait.visible = false
 	elif character_nodes.has(speaker):
 		_show_character_portrait(speaker, str(line.get("emotion", "idle")))
-	elif speaker == "":
+	else:
 		character_portrait.visible = false
+		portrait_character = ""
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
 
