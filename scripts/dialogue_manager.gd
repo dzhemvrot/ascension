@@ -18,6 +18,7 @@ signal line_shown(speaker, text)
 signal dialogue_finished
 signal history_changed
 signal modes_changed
+signal typing_finished
 
 const BASE_SECONDS_PER_CHARACTER := 0.03
 const AUTO_ADVANCE_DELAY := 1.2   # seconds to linger on a finished line before auto-advancing
@@ -137,6 +138,7 @@ func finish_typing(target: RichTextLabel) -> void:
 	target.visible_ratio = 1.0
 	typing_active = false
 	typing_tween = null
+	typing_finished.emit()
 	notify_line_finished_typing()
 
 func _complete_typing(serial: int) -> void:
@@ -144,6 +146,7 @@ func _complete_typing(serial: int) -> void:
 		return
 	typing_active = false
 	typing_tween = null
+	typing_finished.emit()
 	notify_line_finished_typing()
 
 # Same, but ignores skip mode. For dialogue that doesn't go through this manager.
