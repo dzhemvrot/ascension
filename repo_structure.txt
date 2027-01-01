@@ -150,8 +150,22 @@ Repository: ascension
 │   │   ├── idle.png
 │   │   └── idle.png.import
 │   ├── hiyori
+│   │   ├── annoyed.png
+│   │   ├── annoyed.png.import
+│   │   ├── despair.png
+│   │   ├── despair.png.import
+│   │   ├── glad.png
+│   │   ├── glad.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── point.png
+│   │   ├── point.png.import
+│   │   ├── sad.png
+│   │   ├── sad.png.import
+│   │   ├── shocked.png
+│   │   ├── shocked.png.import
+│   │   ├── think.png
+│   │   └── think.png.import
 │   ├── itsuki
 │   │   ├── idle.png
 │   │   └── idle.png.import
@@ -177,11 +191,27 @@ Repository: ascension
 │   │   ├── idle.png
 │   │   └── idle.png.import
 │   ├── toma
+│   │   ├── calming.png
+│   │   ├── calming.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── shock.png
+│   │   ├── shock.png.import
+│   │   ├── think.png
+│   │   └── think.png.import
 │   ├── yui
+│   │   ├── crying.png
+│   │   ├── crying.png.import
+│   │   ├── despair.png
+│   │   ├── despair.png.import
+│   │   ├── distressed.png
+│   │   ├── distressed.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── shout.png
+│   │   ├── shout.png.import
+│   │   ├── shriek.png
+│   │   └── shriek.png.import
 │   └── yuto
 │       ├── idle.png
 │       └── idle.png.import
