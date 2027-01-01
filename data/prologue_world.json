@@ -22,7 +22,8 @@
 			"dialogue": [
 				{
 					"speaker": "Hiyori",
-					"text": "Who are you?"
+					"text": "Who are you?",
+					"emotion": "surprised"
 				},
 				{
 					"speaker": "Asahi",
@@ -30,7 +31,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Your name. What's your name?"
+					"text": "Your name. What's your name?",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Asahi",
@@ -54,7 +56,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Do you know where we are?"
+					"text": "Do you know where we are?",
+					"emotion": "think"
 				},
 				{
 					"speaker": "Asahi",
@@ -70,7 +73,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "...You too?"
+					"text": "...You too?",
+					"emotion": "surprised"
 				},
 				{
 					"speaker": "Asahi",
@@ -78,7 +82,11 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Hiyori looked back at the room she'd just left, then down the hallway. For a moment, she seemed to be thinking about something."
+					"text": "Hiyori looked back at the room she'd just left, then down the hallway."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, she seemed to be thinking about something."
 				},
 				{
 					"speaker": "Hiyori",
@@ -98,7 +106,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "...I see. Well, standing around here isn't going to tell us anything. We should probably look around."
+					"text": "...I see. Well, standing around here isn't going to tell us anything. We should probably look around.",
+					"emotion": "think"
 				},
 				{
 					"speaker": "Asahi",
@@ -117,7 +126,10 @@
 					"speaker": "Hiyori",
 					"text": "Come on. Let's see if anyone else is around."
 				}
-			]
+			],
+			"auto_trigger": true,
+			"trigger_radius": 3.8
 		}
-	]
+	],
+	"props": []
 }
