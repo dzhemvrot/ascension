@@ -642,8 +642,11 @@ func _process(delta: float) -> void:
 	var talking := _talking()
 	if focused and not busy and not talking:
 		_unfocus()
-	elif portrait.visible and not talking and not busy:
-		_hide_portrait()
+	elif not talking and not busy:
+		if portrait.visible:
+			_hide_portrait()
+		else:
+			_show_hidden_spot()
 
 	var locked := talking or busy or focused
 	var mouse := field.get_local_mouse_position()
