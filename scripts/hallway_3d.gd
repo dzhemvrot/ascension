@@ -636,6 +636,7 @@ func begin_mysterious_room_sequence() -> void:
 # The checkpoint deliberately does not start the trial automatically.
 # The player must confirm after saving/preparing. Skill loadouts are a later system.
 func _show_pretrial_checkpoint() -> void:
+	GameState.pretrial_checkpoint_ready = true
 	if is_instance_valid(pretrial_checkpoint):
 		return
 	var overlay := ColorRect.new()
@@ -673,6 +674,7 @@ func _confirm_pretrial_checkpoint() -> void:
 	if trial_transition_started:
 		return
 	trial_transition_started = true
+	GameState.pretrial_checkpoint_ready = false
 	if is_instance_valid(pretrial_checkpoint):
 		pretrial_checkpoint.queue_free()
 	pretrial_checkpoint = null
