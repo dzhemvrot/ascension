@@ -46,11 +46,7 @@
 					},
 					{
 						"speaker": "Asahi",
-						"text": "No date. No indication of whether it's morning or evening. I can't even tell if it's displaying the"
-					},
-					{
-						"speaker": "Asahi",
-						"text": "correct time."
+						"text": "No date. No indication of whether it's morning or evening. I can't even tell if it's displaying the correct time."
 					}
 				]
 			},
@@ -195,7 +191,17 @@
 				"exit": true,
 				"turn": -90
 			}
-		]
+		],
+		"required_inspections": [
+			"Bed",
+			"Clock",
+			"Desk",
+			"Card",
+			"Wardrobe",
+			"Mirror",
+			"Bathroom"
+		],
+		"exit_locked_text": "I need to take in my surroundings before I move anywhere."
 	},
 	"dining_hall": {
 		"name": "Dining Hall",
@@ -319,7 +325,8 @@
 					1.6,
 					2
 				],
-				"use": "Hiyori"
+				"use": "Hiyori",
+				"always": true
 			},
 			{
 				"name": "Kaito",
@@ -414,6 +421,52 @@
 					15,
 					-90
 				]
+			},
+			{
+				"name": "Haruki",
+				"color": "#d9a64a",
+				"art": "res://sprites/haruki/idle.png",
+				"pos": [
+					-0.2,
+					0.95,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2
+				],
+				"always": true
+			},
+			{
+				"name": "Ren",
+				"color": "#59616d",
+				"art": "res://sprites/ren/idle.png",
+				"pos": [
+					1.3,
+					0.95,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2
+				],
+				"use": "Ren",
+				"always": true
+			},
+			{
+				"name": "Shiori",
+				"color": "#a99abf",
+				"art": "res://sprites/shiori/idle.png",
+				"pos": [
+					2.8,
+					0.95,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2
+				],
+				"use": "Shiori"
 			}
 		]
 	},
