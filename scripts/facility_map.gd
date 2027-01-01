@@ -6,47 +6,48 @@ extends RefCounted
 const CELL := 2.0               # size of one map square, in meters
 const WALL_H := 3.0             # wall height, in meters
 
-# Every row must have exactly 33 characters.
+# Every row must have exactly 43 characters.
 # #=wall  .=corridor/door gap  D=dorm  K=kitchen  W=warehouse
 # H=dining hall  G=garden  T=trial waiting room  E=elevator
-# L=laundry  S=stairs
+# L=laundry  S=stairs  Y=library  C=communal WC  I=infirmary  O=lounge
 const ROWS := [
-	"#################################",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#",
-	"#D###D###D###D###D###D###D###D###",
-	"#...............................#",
-	"#...............................#",
-	"#D###D###D###D###D###D###D###...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#",
-	"#############################...#",
-	"#WWW#KKKKKKKKHHHHHHHHHHHHHHH#...#",
-	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...#",
-	"#WWW#KKKKKKK#HHHHHHHHHHHHHHHH...#",
-	"#WWW#########HHHHHHHHHHHHHHHH...#",
-	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#",
-	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
-	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...#",
-	"#W#########################H#...#",
-	"#...TTTTTTTT#GGGGGGGGGGGGGGG#...#",
-	"#...#TTTTTTT#GGGGGGGGGGGGGGG#...#",
-	"#...#########GGGGGGGGGGGGGGGG...#",
-	"#.........SS#GGGGGGGGGGGGGGG#...#",
-	"#...........#GGGGGGGGGGGGGGG#...#",
-	"#...#########GGGGGGGGGGGGGGG#...#",
-	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
-	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#",
-	"#...#######L#################...#",
-	"#...............................#",
-	"#...............................#",
-	"#################################",
+	"###########################################",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#YYYYYYYYY#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#YYYYYYYYY#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#YYYYYYYYY#",
+	"#D###D###D###D###D###D###D###D###YYYYYYYYY#",
+	"#...............................#YYYYYYYYY#",
+	"#...............................#YYYYYYYYY#",
+	"#D###D###D###D###D###D###D###...#YYYYYYYYY#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#YYYYYYYYY#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#YYYYYYYYY#",
+	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#YYYYYYYYY#",
+	"#############################...#YYYYYYYYY#",
+	"#WWW#KKKKKKKKHHHHHHHHHHHHHHH#...YYYYYYYYYY#",
+	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...YYYYYYYYYY#",
+	"#WWW#KKKKKKK#HHHHHHHHHHHHHHHH...###########",
+	"#WWW#########HHHHHHHHHHHHHHHH...#CCCC#CCCC#",
+	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#CCCC#CCCC#",
+	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...####C####C#",
+	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#.............#",
+	"#W#########################H#.............#",
+	"#...TTTTTTTT#GGGGGGGGGGGGGGG#...###########",
+	"#...#TTTTTTT#GGGGGGGGGGGGGGG#...#IIIIIIIII#",
+	"#...#########GGGGGGGGGGGGGGG#...#IIIIIIIII#",
+	"#.........SS#GGGGGGGGGGGGGGGG...IIIIIIIIII#",
+	"#...........#GGGGGGGGGGGGGGGG...IIIIIIIIII#",
+	"#...#########GGGGGGGGGGGGGGG#...#IIIIIIIII#",
+	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...###########",
+	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#OOOOOOOOO#",
+	"#...#######L#################...OOOOOOOOOO#",
+	"#...............................OOOOOOOOOO#",
+	"#...............................#OOOOOOOOO#",
+	"###########################################",
 ]
 
 # Name shown for each floor type
 const AREA_NAMES := {
 	".": "Corridor", "D": "Dormitory", "K": "Kitchen", "W": "Warehouse",
 	"H": "Dining Hall", "G": "Garden", "T": "Mysterious Room", "L": "Laundry Room", "S": "Stairs",
+	"Y": "Library", "C": "Communal WC", "I": "Infirmary", "O": "Lounge",
 }
