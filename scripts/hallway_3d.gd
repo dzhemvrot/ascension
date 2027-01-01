@@ -325,7 +325,7 @@ func _build_characters() -> void:
 				"text": str(c.get("text", "")),
 				"room_only": true,
 			}
-			for key in ["dialogue", "role", "talk", "story_note", "trigger_after"]:
+			for key in ["dialogue", "role", "talk", "story_note", "trigger_after", "repeat_dialogue"]:
 				if c.has(key):
 					item[key] = c[key]
 			interactables.append(item)
@@ -339,7 +339,7 @@ func _build_characters() -> void:
 		if not can_interact:
 			continue
 		var item: Dictionary = interactables.back()
-		for key in ["dialogue", "role", "talk", "story_note", "trigger_after"]:
+		for key in ["dialogue", "role", "talk", "story_note", "trigger_after", "repeat_dialogue"]:
 			if c.has(key):
 				item[key] = c[key]
 
