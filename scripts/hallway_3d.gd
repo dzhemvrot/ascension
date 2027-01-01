@@ -123,8 +123,14 @@ func _world(key: String, fallback = null):
 # Some Prologue phases begin inside an already-authored room view (Room 15).
 # A loaded save takes precedence, so resuming never forces the player back inside.
 func _enter_start_room(id: String) -> void:
-	if is_instance_valid(rooms) and room == null:
-		fx.travel(camera, rooms.open_from_hall.bind(id))
+	if not is_instance_valid(rooms) or room != null:
+		return
+	# Story already covers the scene swap. Open the authored 2.5D room directly
+	# underneath that cover so the player never sees an intermediate hallway spawn.
+	rooms.open_from_hall(id)
+	if is_instance_valid(room):
+		room.build_in()
+		call_deferred("_check_action_triggers")
 
 func _check_map() -> void:
 	var first: String = MAP[0]
