@@ -170,7 +170,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "You're saying we're trapped here?"
+					"text": "You're saying we're trapped here?",
+					"emotion": "surprised"
 				},
 				{
 					"speaker": "Kaito",
