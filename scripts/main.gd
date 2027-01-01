@@ -15,7 +15,7 @@ func _ready():
 	_build_layout()
 	DialogueManager.line_shown.connect(_on_line_shown)
 	DialogueManager.dialogue_finished.connect(_on_finished)
-	DialogueManager.load_dialogue("res://data/intro.json")
+	DialogueManager.load_dialogue(str(Story.phase().get("dialogue", "res://data/intro.json")))
 	DialogueManager.next_line()
 	SaveManager.setup_vn(self)
 
@@ -110,4 +110,4 @@ func _on_line_shown(speaker, text):
 
 func _on_finished():
 	scene_finished = true
-	get_tree().change_scene_to_file.call_deferred("res://scenes/hallway3d.tscn")
+	Story.advance()

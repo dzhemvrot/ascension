@@ -1,0 +1,23 @@
+{
+	"player_start": [
+		29.5,
+		15.0
+	],
+	"player_room": 15,
+	"characters": [
+		{
+			"name": "Hiyori",
+			"pos": [
+				20.5,
+				14.5
+			],
+			"color": "#d98033",
+			"dialogue": [
+				{
+					"speaker": "Hiyori",
+					"text": "[[TEST CONTENT. Talking to me ends Daily Life.]]"
+				}
+			]
+		}
+	]
+}

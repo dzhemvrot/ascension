@@ -1,0 +1,91 @@
+extends Node
+
+# Autoload as "Story". Knows which chapter and phase the game is in.
+# The order of the game lives in res://data/chapters.json.
+# Phase types: "vn" (needs "dialogue"), "explore" (needs "world"), "trial" (needs "world").
+# An explore phase can have "goal": names of things to interact with before moving on.
+
+const PATH := "res://data/chapters.json"
+const SCENES := {
+	"vn": "res://scenes/main.tscn",
+	"explore": "res://scenes/hallway3d.tscn",
+	"trial": "res://scenes/trial.tscn",
+}
+const MENU := "res://scenes/main_menu.tscn"
+
+var chapters: Array = []
+var chapter := 0
+var step := 0
+var done: Array = []     # things interacted with during this phase
+
+func _ready() -> void:
+	var data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+	if data is Dictionary and data.has("chapters"):
+		chapters = data["chapters"]
+	else:
+		push_error("Could not read " + PATH)
+
+func phase() -> Dictionary:
+	if chapter >= chapters.size():
+		return {}
+	return chapters[chapter]["phases"][step]
+
+func chapter_label() -> String:
+	return str(chapters[chapter]["title"]).to_upper() if chapter < chapters.size() else ""
+
+func phase_label() -> String:
+	return str(phase().get("title", "")).to_upper()
+
+func new_game() -> void:
+	GameState.reset()
+	chapter = 0
+	step = 0
+	_enter()
+
+func advance() -> void:
+	if chapter >= chapters.size():
+		return
+	step += 1
+	if step >= chapters[chapter]["phases"].size():
+		chapter += 1
+		step = 0
+	_enter()
+
+func note(thing: String) -> void:
+	if not done.has(thing):
+		done.append(thing)
+
+func goal_met() -> bool:
+	var goal: Array = phase().get("goal", [])
+	if goal.is_empty():
+		return false
+	for thing in goal:
+		if not done.has(thing):
+			return false
+	return true
+
+func _enter() -> void:
+	done.clear()
+	var now := phase()
+	if now.is_empty():        # nothing written past this point
+		get_tree().change_scene_to_file.call_deferred(MENU)
+		return
+	if now.get("new_case", false):
+		GameState.body_found = false
+		GameState.evidence.clear()
+		EvidencePopup.queue.clear()
+	if now.has("world"):
+		GameState.load_world(now["world"])
+	if now.has("music"):
+		Music.play(now["music"])
+	get_tree().change_scene_to_file.call_deferred(SCENES[now["type"]])
+
+func state() -> Dictionary:
+	return {"chapter": chapter, "step": step, "done": done}
+
+func restore(data: Dictionary) -> void:
+	chapter = int(data.get("chapter", 0))
+	step = int(data.get("step", 0))
+	done = data.get("done", []).duplicate()
+	if phase().has("world"):
+		GameState.load_world(phase()["world"])

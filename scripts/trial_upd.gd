@@ -88,6 +88,21 @@ class BulletText extends Node2D:
 		draw_set_transform(Vector2.ZERO)
 
 
+# ---------- Moving on after a correct vote ----------
+
+func _on_vote(suspect: String) -> void:
+	if suspect != case_data["culprit"]:
+		super(suspect)
+		return
+	vote_panel.visible = false
+	_set_progress(1.0)
+	_play(case_data["vote_correct"], _next_phase)
+
+# A named method, so saving during these lines still works
+func _next_phase() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	Story.advance()
+
 # ---------- Layout ----------
 
 func _build_courtroom() -> void:

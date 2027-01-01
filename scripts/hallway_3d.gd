@@ -462,6 +462,7 @@ func _input(event):
 # Does whatever pressing E on this thing should do.
 # Used by the hallway AND by the room hotspots (room_manager.gd).
 func interact(item: Dictionary) -> void:
+	Story.note(item["name"])
 	if item.get("role", "") == "overseer":
 		_talk_to_overseer(item)
 	elif item.has("dialogue"):
@@ -541,14 +542,17 @@ func _on_dialogue_finished() -> void:
 	if pending_after == AFTER_BODY_FOUND:
 		_on_body_found()
 	elif pending_after == AFTER_START_TRIAL:
-		get_tree().change_scene_to_file.call_deferred("res://scenes/trial.tscn")
+		Story.advance()
 	pending_after = ""
 	in_dialogue = false
 	dialogue_box.visible = false
 	near_index = -1
 	location_label.visible = true
+	if Story.goal_met():
+		Story.advance()
 
 func _on_room_inspected(spot: Dictionary) -> void:
+	Story.note(str(spot.get("name", "")))
 	var lines: Array = spot.get("lines", []).duplicate()
 	for line in lines:
 		if line.get("speaker") == "Asahi":

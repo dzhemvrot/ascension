@@ -201,7 +201,7 @@ func _build_rules() -> void:
 	description.text = "A / D: previous or next rule."
 	_clear_preview()
 	var rules: Array = RULES.duplicate()
-	if GameState.body_found:
+	if GameState.body_found or Story.chapter > 1:
 		rules.append_array(LATER_RULES)
 	rules.append("The organizers may add or change rules once the overseer announces them.")
 	rule_index = posmod(rule_index, rules.size())

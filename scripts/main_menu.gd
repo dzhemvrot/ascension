@@ -91,8 +91,7 @@ func _open_settings() -> void:
 	settings_panel.visible = true
 
 func _on_new_game() -> void:
-	GameState.reset()
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	Story.new_game()
 
 func _on_quit() -> void:
 	get_tree().quit()

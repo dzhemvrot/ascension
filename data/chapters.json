@@ -1,0 +1,47 @@
+{
+	"chapters": [
+		{
+			"title": "Prologue",
+			"phases": [
+				{
+					"title": "Awakening",
+					"type": "vn",
+					"dialogue": "res://data/intro.json"
+				},
+				{
+					"title": "Exploration",
+					"type": "explore",
+					"world": "res://data/prologue_world.json",
+					"goal": [
+						"Room 14",
+						"Hiyori"
+					]
+				}
+			]
+		},
+		{
+			"title": "Chapter 1",
+			"phases": [
+				{
+					"title": "Daily Life",
+					"type": "explore",
+					"world": "res://data/test_case1_daily.json",
+					"goal": [
+						"Hiyori"
+					],
+					"new_case": true
+				},
+				{
+					"title": "Deadly Life",
+					"type": "explore",
+					"world": "res://data/case1_world.json"
+				},
+				{
+					"title": "Class Trial",
+					"type": "trial",
+					"world": "res://data/case1_world.json"
+				}
+			]
+		}
+	]
+}

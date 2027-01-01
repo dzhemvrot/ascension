@@ -1,0 +1,61 @@
+{
+	"player_start": [
+		25.5,
+		6.0
+	],
+	"player_room": 15,
+	"dorm_default_text": "I wonder whether everyone has their own room.",
+	"dorm_texts": {
+		"13": "Another identical door. There's a number beside it, just like the others.",
+		"14": "Someone should be staying here. I wonder if they're awake yet.",
+		"15": "That's my room. Or, at least, the room I woke up in."
+	},
+	"characters": [
+		{
+			"name": "Hiyori",
+			"pos": [
+				22.5,
+				5.5
+			],
+			"color": "#d98033",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "Um, Hiyori?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "What?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Do you have any idea how you got here?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "No. I already told you that."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Right. Sorry."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...I don't remember anything after yesterday evening. I was at home, and then..."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Never mind. It's not like thinking about it is going to help."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yeah..."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Let's just find someone who knows what's going on."
+				}
+			]
+		}
+	]
+}

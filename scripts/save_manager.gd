@@ -42,6 +42,7 @@ static func save(slot: int, host: Node) -> bool:
 		"trial": data = _trial_data(host)
 	data.merge({
 		"scene": kind,
+		"story": Story.state(),
 		"time": Time.get_datetime_string_from_system(false, true),
 		"evidence": GameState.evidence,
 		"body_found": GameState.body_found,
@@ -124,6 +125,7 @@ static func load_slot(slot: int, tree: SceneTree) -> void:
 	if data.is_empty():
 		return
 	GameState.reset()
+	Story.restore(data.get("story", {}))
 	GameState.evidence = data["evidence"]
 	GameState.body_found = data["body_found"]
 	GameState.dead = data["dead"]

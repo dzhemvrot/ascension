@@ -203,10 +203,8 @@ func _draw_normal() -> void:
 
 # Chapter and time of day, top right
 func _draw_chapter(w: float) -> void:
-	var scene := get_tree().current_scene
-	var intro := scene != null and scene.scene_file_path.ends_with("main.tscn")
-	var chapter := "PROLOGUE" if intro else "CASE %02d" % int(GameState.world.get("case_number", 1))
-	var part := "INVESTIGATION" if GameState.body_found else "DAILY LIFE"
+	var chapter := Story.chapter_label()
+	var part := "INVESTIGATION" if GameState.body_found else Story.phase_label()
 	draw_colored_polygon(PackedVector2Array([Vector2(w - 290, 14), Vector2(w, 14), Vector2(w, 44), Vector2(w - 270, 44)]), CREAM)
 	draw_colored_polygon(PackedVector2Array([Vector2(w - 260, 44), Vector2(w, 44), Vector2(w, 74), Vector2(w - 240, 74)]), YELLOW)
 	_string(Vector2(w - 210, 37), chapter, 22, INK)
