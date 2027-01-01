@@ -378,7 +378,7 @@ Everything is connected by a single, U-shaped hallway, starting from the dorms a
 * **Circumstances**: Asahi notices the three threads line up: Ren's hidden notes, Daichi's partially-breached security access, and a detail in Akira's note nobody connected before. Together they lead the four survivors into a restricted area and to records showing the real stakes: the "winner leaves" rule was never going to be honored. The experiment's actual endpoint, once the organizers conclude no one is developing Absolute-comparable ability, is to terminate it entirely, meaning every remaining participant, "winner" included, was slated for disposal once the data was collected. Even surviving and "winning" was never going to grant them worth in the organizers' eyes. They corner Kaito with it. He doesn't have the full picture either, since he's never known the organizers' true purpose, but he doesn't deny the possibility, and that uncertainty is itself the last straw. This is where he makes his open admission: he's been undermining things for a while, and now he's doing it openly, no more hiding it from them or the organizers. Daichi's half-finished sabotage plus Kaito's insider access combine to make an escape attempt actually survivable.  
 * **Survivors:**  
   * Asahi Arata  
-  * Kozawa Hiyori  
+  * Ozawa Hiyori  
   * Mei Hanazawa    
   * Itsuki Tsukishima  
   * \+ Kaito Shiranui
