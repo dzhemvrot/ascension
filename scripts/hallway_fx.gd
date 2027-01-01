@@ -106,6 +106,8 @@ func press(item: Dictionary) -> void:
 		lock_on.visible = false
 		host.pitch = pitch
 		if enters_room:
+			if room_id == "dining_hall" and Story.chapter == 0 and Story.step == 2:
+				Story.note("Dining Hall Door")
 			travel(cam, host.rooms.open_from_hall.bind(room_id))
 		else:
 			host.interact(item)
