@@ -709,6 +709,7 @@ func _process(delta: float) -> void:
 			_hide_portrait()
 		else:
 			_show_hidden_spot()
+			_restore_dialogue_view()
 
 	var locked := talking or busy or focused
 	var mouse := field.get_local_mouse_position()
