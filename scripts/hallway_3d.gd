@@ -398,7 +398,9 @@ func _check_action_triggers() -> void:
 		if not item.has("trigger_after"):
 			continue
 		var name := str(item.get("name", ""))
-		if auto_triggered.get(name, false) or not _trigger_requirements_met(item):
+		var completion_key := str(item.get("story_note", name))
+		if auto_triggered.get(name, false) or Story.chapter_done.has(completion_key) or not _trigger_requirements_met(item):
+			auto_triggered[name] = true
 			continue
 		auto_triggered[name] = true
 		interact(item)
