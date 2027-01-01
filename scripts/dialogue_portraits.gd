@@ -3,8 +3,8 @@ extends Control
 # Two-sided dialogue portraits. The active speaker enters from their side of
 # the screen; the previous speaker exits fully in the direction of their side.
 
-const PORTRAIT_HEIGHT := 1.02
 const PORTRAIT_WIDTH := 0.49
+const DIALOGUE_BOX_HEIGHT := 150.0
 const SLIDE_SECONDS := 0.24
 
 var left_portrait: TextureRect
@@ -36,8 +36,8 @@ func _layout() -> void:
 	if not is_instance_valid(left_portrait) or not is_instance_valid(right_portrait):
 		return
 	var w := size.x
-	var h := size.y * PORTRAIT_HEIGHT
 	var top := size.y * 0.06
+	var h := maxf(0.0, size.y - DIALOGUE_BOX_HEIGHT - top)
 	left_portrait.size = Vector2(w * PORTRAIT_WIDTH, h)
 	left_portrait.position = Vector2(0.0, top)
 	right_portrait.size = Vector2(w * PORTRAIT_WIDTH, h)
@@ -57,8 +57,8 @@ func _texture_for(who: String, emotion: String) -> Texture2D:
 	var used := img.get_used_rect()
 	if used.size.x <= 0 or used.size.y <= 0:
 		return art
-	# Keep the full width and the upper 80% of the figure; the dialogue box masks the lower edge around the thighs.
-	var crop_height := maxi(1, int(round(used.size.y * 0.8)))
+	# Keep the full width and the upper 64% of the figure, ending around the thighs.
+	var crop_height := maxi(1, int(round(used.size.y * 0.64)))
 	var crop := AtlasTexture.new()
 	crop.atlas = art
 	crop.region = Rect2(used.position, Vector2(used.size.x, crop_height))
