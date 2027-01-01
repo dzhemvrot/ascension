@@ -16,6 +16,7 @@ func _ready():
 	_build_layout()
 	DialogueManager.line_shown.connect(_on_line_shown)
 	DialogueManager.dialogue_finished.connect(_on_finished)
+	DialogueManager.typing_finished.connect(_on_typing_finished)
 	DialogueManager.load_dialogue(str(Story.phase().get("dialogue", "res://data/intro.json")))
 	DialogueManager.next_line()
 	SaveManager.setup_vn(self)
@@ -37,22 +38,14 @@ func _on_click() -> void:
 		DialogueManager.next_line()
 
 func _finish_typing() -> void:
-	if typing_tween:
-		typing_tween.kill()
-	text_label.visible_ratio = 1.0
-	is_typing = false
-	DialogueManager.notify_line_finished_typing()
+	DialogueManager.finish_typing(text_label)
 
 func _start_typing(text: String) -> void:
-	text_label.visible_ratio = 0.0
 	is_typing = true
-	if typing_tween:
-		typing_tween.kill()
-	typing_tween = create_tween()
-	typing_tween.tween_property(text_label, "visible_ratio", 1.0, DialogueManager.typing_duration(text))
-	typing_tween.finished.connect(func():
-		is_typing = false
-		DialogueManager.notify_line_finished_typing())
+	DialogueManager.start_typing(text_label, text)
+
+func _on_typing_finished() -> void:
+	is_typing = false
 
 func _build_layout() -> void:
 	# The old nodes in main.tscn are no longer used

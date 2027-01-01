@@ -18,6 +18,7 @@ signal line_shown(speaker, text)
 signal dialogue_finished
 signal history_changed
 signal modes_changed
+signal typing_finished
 
 const BASE_SECONDS_PER_CHARACTER := 0.03
 const AUTO_ADVANCE_DELAY := 1.2   # seconds to linger on a finished line before auto-advancing
@@ -45,8 +46,12 @@ var text_speed_mult := 1.0   # speed: 0.5 = half speed, 2.0 = double speed
 var _seen: Dictionary = {}
 var _current_path := ""
 var _auto_serial := 0   # bumped on every line, so an old auto-advance timer can't fire late
+var typing_tween: Tween
+var typing_active := false
+var _typing_serial := 0
 
 func load_dialogue(path: String) -> void:
+	cancel_typing()
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		push_error("Could not open file: " + path)
@@ -63,6 +68,7 @@ func load_dialogue(path: String) -> void:
 # Without a source_id, one is made from the content, so the same lines count as
 # "seen" wherever they appear, and different lines never share seen-status.
 func load_lines(new_lines: Array, source_id: String = "") -> void:
+	cancel_typing()
 	lines = new_lines
 	index = 0
 	if source_id == "":
@@ -99,10 +105,61 @@ func record(speaker: String, text: String, thought: bool = false) -> void:
 	history_changed.emit()
 
 # How long a scene should spend typing this line. Zero while skipping a seen line.
-func typing_duration(text: String) -> float:
+func typing_duration(text: String, base_per_char := BASE_SECONDS_PER_CHARACTER) -> float:
 	if skip_mode and current_line_seen:
 		return 0.0
-	return scaled_duration(text)
+	return scaled_duration(text, base_per_char)
+
+# Stop a typewriter without scheduling auto-advance (used when changing scenes
+# or restoring a save at a non-dialogue screen).
+func cancel_typing() -> void:
+	_typing_serial += 1
+	_auto_serial += 1
+	if typing_tween and typing_tween.is_running():
+		typing_tween.kill()
+	typing_tween = null
+	typing_active = false
+
+# Shared typewriter used by the VN, hallway and trial presenters.
+# The scene supplies its own RichTextLabel; timing and completion stay here.
+func start_typing(target: RichTextLabel, text: String,
+		base_per_char := BASE_SECONDS_PER_CHARACTER) -> void:
+	if not is_instance_valid(target):
+		return
+	if typing_tween and typing_tween.is_running():
+		typing_tween.kill()
+	_typing_serial += 1
+	var serial := _typing_serial
+	typing_active = true
+	target.visible_ratio = 0.0
+	typing_tween = target.create_tween()
+	typing_tween.tween_property(target, "visible_ratio", 1.0,
+		typing_duration(text, base_per_char))
+	typing_tween.finished.connect(func():
+		_complete_typing(serial))
+
+func finish_typing(target: RichTextLabel) -> void:
+	if not is_instance_valid(target):
+		return
+	if not typing_active:
+		target.visible_ratio = 1.0
+		return
+	_typing_serial += 1
+	if typing_tween and typing_tween.is_running():
+		typing_tween.kill()
+	target.visible_ratio = 1.0
+	typing_active = false
+	typing_tween = null
+	typing_finished.emit()
+	notify_line_finished_typing()
+
+func _complete_typing(serial: int) -> void:
+	if serial != _typing_serial:
+		return
+	typing_active = false
+	typing_tween = null
+	typing_finished.emit()
+	notify_line_finished_typing()
 
 # Same, but ignores skip mode. For dialogue that doesn't go through this manager.
 func scaled_duration(text: String, base_per_char := BASE_SECONDS_PER_CHARACTER) -> float:
