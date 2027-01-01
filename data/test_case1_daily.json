@@ -1,22 +1,29 @@
 {
-	"player_start": [
-		29.5,
-		15.0
-	],
+	"player_start": [29.5, 15.0],
 	"player_room": 15,
 	"characters": [
 		{
 			"name": "Hiyori",
-			"pos": [
-				20.5,
-				14.5
-			],
+			"pos": [29.5, 9.0],
 			"color": "#d98033",
 			"dialogue": [
-				{
-					"speaker": "Hiyori",
-					"text": "[[TEST CONTENT. Talking to me ends Daily Life.]]"
-				}
+				{"speaker": "Hiyori", "text": "[[PLACEHOLDER: Hiyori's daily life scene.]]"}
+			]
+		},
+		{
+			"name": "Yui",
+			"pos": [30.5, 12.0],
+			"color": "#9a7fd1",
+			"dialogue": [
+				{"speaker": "Yui", "text": "[[PLACEHOLDER: Yui is scared and acting strange.]]"}
+			]
+		},
+		{
+			"name": "Toma",
+			"pos": [30.5, 18.0],
+			"color": "#5f7f8f",
+			"dialogue": [
+				{"speaker": "Toma", "text": "[[PLACEHOLDER: Toma is worried about someone.]]"}
 			]
 		}
 	]
