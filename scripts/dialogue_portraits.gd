@@ -3,7 +3,7 @@ extends Control
 # Dialogue portraits enter from alternating sides but settle at screen center.
 # Separate left/right slots and side state are retained for future staging.
 
-const PORTRAIT_WIDTH := 1.2
+const PORTRAIT_WIDTH := 1.5
 const DIALOGUE_BOX_HEIGHT := 150.0
 const SLIDE_SECONDS := 0.24
 
@@ -36,8 +36,8 @@ func _layout() -> void:
 	if not is_instance_valid(left_portrait) or not is_instance_valid(right_portrait):
 		return
 	var w := size.x
-	# Full source art is scaled to nearly the viewport height and may extend behind the dialogue box.
-	var h := size.y * 1.4
+	# Full source art is enlarged beyond the viewport and may extend behind the dialogue box.
+	var h := size.y * 1.8
 	var portrait_width := w * PORTRAIT_WIDTH
 	left_portrait.size = Vector2(portrait_width, h)
 	right_portrait.size = Vector2(portrait_width, h)
