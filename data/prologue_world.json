@@ -134,8 +134,9 @@
 					"text": "Come on. Let's see if anyone else is around."
 				}
 			],
-			"auto_trigger": true,
-			"trigger_radius": 6.5
+			"trigger_after": [
+				"Left Room 15"
+			]
 		}
 	],
 	"props": []
