@@ -39,6 +39,8 @@ const TONES := {
 	"nervous": {"font": 0.95, "speed": 1.0, "tilt": 2.0, "wobble": 2.2, "pulse": false},
 }
 
+const HOLD_SECONDS := 0.45   # how long to hold on a weak point to memorize it
+
 # ---------- State ----------
 var case_data: Dictionary = {}
 var stages: Array = []
@@ -60,6 +62,10 @@ var bullets: Array = []           # evidence loaded into the cylinder
 var selected_bullet := 0
 var glance_serial := 0
 var history_view: CanvasLayer
+var charging := false
+var charge_done := false
+var charge_hit: Dictionary = {}
+var charge_time := 0.0
 
 # Plain dialogue lines (click to continue)
 var lines: Array = []
@@ -110,6 +116,7 @@ var cutin_shout: Label
 # The aiming reticle that follows the mouse
 class Reticle extends Control:
 	var kick_amount := 0.0
+	var charge := 0.0   # 0..1 while holding on a weak point, for the memorize gesture
 
 	func _init() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -132,6 +139,9 @@ class Reticle extends Control:
 		draw_line(Vector2(0, -10), Vector2(0, 10), c, 4.0)
 		for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
 			draw_line(d * (r + 12.0), d * (r - 8.0), c, 3.0)
+		if charge > 0.0:
+			draw_arc(Vector2.ZERO, r - 9.0, -PI / 2.0, -PI / 2.0 + TAU * charge,
+				32, Color(0.4, 0.95, 0.85), 5.0)
 
 
 # Flickering static lines over the arena
@@ -775,7 +785,7 @@ func _build_debate_ui() -> void:
 	hud.add_child(revolver)
 
 	var hint := Label.new()
-	hint.text = "Aim: mouse    Fire: click / Space    Switch evidence: Q E, wheel, 1-9"
+	hint.text = "Aim: mouse    Fire: tap    Hold on a weak point: memorize it (not blue)    Switch evidence: Q E, wheel, 1-9"
 	hint.position = Vector2(40, 66)
 	hint.add_theme_font_size_override("font_size", 18)
 	hint.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -829,11 +839,16 @@ func _input(event: InputEvent) -> void:
 		else:
 			_next_line()
 		return
-	if debating and event is InputEventKey and event.pressed and not event.echo:
-		var key: int = event.physical_keycode
-		if key == KEY_SPACE:
-			_fire(arena.get_local_mouse_position())
-		elif key == KEY_E:
+	if not debating or not (event is InputEventKey):
+		return
+	var key: int = event.physical_keycode
+	if key == KEY_SPACE:
+		if event.pressed and not event.echo:
+			_start_charge(arena.get_local_mouse_position())
+		elif not event.pressed:
+			_release_charge(arena.get_local_mouse_position())
+	elif event.pressed and not event.echo:
+		if key == KEY_E:
 			_cycle_bullet(1)
 		elif key == KEY_Q:
 			_cycle_bullet(-1)
@@ -1071,6 +1086,22 @@ func _next_statement() -> void:
 
 func _process(delta: float) -> void:
 	shot_cooldown = maxf(0.0, shot_cooldown - delta)
+	if charging and not charge_done:
+		if not debating or charge_hit.is_empty() or not is_instance_valid(charge_hit.get("node")):
+			charging = false
+			charge_time = 0.0
+		else:
+			var current := _chunk_at(arena.get_local_mouse_position())
+			var on_target: bool = not current.is_empty() and current.get("node") == charge_hit.get("node")
+			var chargeable: bool = charge_hit["weak"] and charge_hit.get("kind", "orange") != "blue"
+			if on_target and chargeable:
+				charge_time += delta
+				if charge_time >= HOLD_SECONDS:
+					charge_done = true
+					_scan_memory(charge_hit)
+			else:
+				charge_time = 0.0   # drifted off the word; pauses, doesn't cancel the hold
+	reticle.charge = (charge_time / HOLD_SECONDS) if (charging and not charge_done) else 0.0
 	_update_cursor()
 	if not debating:
 		return
@@ -1129,14 +1160,16 @@ func _update_cursor() -> void:
 # ---------- Aiming and shooting ----------
 
 func _on_arena_input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.pressed:
-		match event.button_index:
-			MOUSE_BUTTON_LEFT:
-				_fire(event.position)
-			MOUSE_BUTTON_WHEEL_UP:
-				_cycle_bullet(-1)
-			MOUSE_BUTTON_WHEEL_DOWN:
-				_cycle_bullet(1)
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				_start_charge(event.position)
+			else:
+				_release_charge(event.position)
+		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_cycle_bullet(-1)
+		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_cycle_bullet(1)
 
 func _cycle_bullet(step: int) -> void:
 	if bullets.is_empty():
@@ -1146,9 +1179,24 @@ func _cycle_bullet(step: int) -> void:
 func _select_bullet(idx: int) -> void:
 	if idx < 0 or idx >= bullets.size():
 		return
-	selected_bullet = idx
+	if idx != selected_bullet:
+		idx = _forget_memory_if_switching(idx)
+	selected_bullet = clampi(idx, 0, maxi(bullets.size() - 1, 0))
 	revolver.set_loaded(bullets.size(), selected_bullet)
 	_update_bullet_hud()
+
+# A Memory Truth Bullet only survives while it stays loaded and selected;
+# moving away from it in the cylinder forgets it.
+func _forget_memory_if_switching(target_idx: int) -> int:
+	if selected_bullet >= bullets.size():
+		return target_idx
+	var current: Dictionary = bullets[selected_bullet]
+	if not current.get("memory", false):
+		return target_idx
+	bullets.remove_at(selected_bullet)
+	if target_idx > selected_bullet:
+		target_idx -= 1
+	return target_idx
 
 func _update_bullet_hud() -> void:
 	if bullets.is_empty():
@@ -1159,13 +1207,9 @@ func _update_bullet_hud() -> void:
 		bullet_hud.text = "Loaded: " + tag + str(b["title"])
 
 func _weak_color(kind: String) -> Color:
-	match kind:
-		"blue":
-			return BLUE_WEAK_COLOR
-		"memory":
-			return MEMORY_WEAK_COLOR
-		_:
-			return Color(WEAK_COLOR)
+	if kind == "blue":
+		return BLUE_WEAK_COLOR
+	return Color(WEAK_COLOR)
 
 # Whether the loaded bullet actually answers this weak point. Memory Truth
 # Bullets (scanned from another student's testimony) can only refute a
@@ -1182,12 +1226,10 @@ func _bullet_matches(hit: Dictionary, bullet: Dictionary) -> bool:
 func _scan_memory(hit: Dictionary) -> void:
 	var id: String = hit["id"]
 	if id == "":
-		_puff(hit["node"])
 		return
 	for b in bullets:
 		if b.get("memory", false) and b["id"] == id:
-			_puff(hit["node"])   # already holding this one
-			return
+			return   # already holding this one
 	bullets.append({"id": id, "title": hit["node"].text, "memory": true})
 	selected_bullet = bullets.size() - 1
 	revolver.set_loaded(bullets.size(), selected_bullet)
@@ -1236,12 +1278,9 @@ func _fire(p: Vector2) -> void:
 
 	var hit := _chunk_at(p)
 	if hit.is_empty():
-		return                      # missed everything, no penalty
-	if not hit["weak"]:
-		_puff(hit["node"])          # an ordinary word, harmless
 		return
-	if hit.get("kind", "orange") == "memory":
-		_scan_memory(hit)
+	if not hit["weak"]:
+		_puff(hit["node"])
 		return
 	if bullets.is_empty():
 		return
@@ -1250,10 +1289,9 @@ func _fire(p: Vector2) -> void:
 	var s: Dictionary = stages[stage_index]["statements"][statement_index]
 	var node: Label = hit["node"]
 
-	debating = false                # freeze everything while the shot resolves
+	debating = false
 	if _bullet_matches(hit, ev):
 		_consume_if_memory(ev)
-		# Correct: shatter the whole statement, then the cut-in
 		_flash(Color.WHITE)
 		_shake_camera()
 		_shatter_all()
@@ -1267,6 +1305,28 @@ func _fire(p: Vector2) -> void:
 		_shake(node)
 		await get_tree().create_timer(0.6).timeout
 		_wrong_shot()
+		
+func _start_charge(pos: Vector2) -> void:
+	if not debating or shot_cooldown > 0.0 or charging:
+		return
+	if not Rect2(Vector2.ZERO, arena.size).has_point(pos):
+		return
+	charging = true
+	charge_done = false
+	charge_time = 0.0
+	charge_hit = _chunk_at(pos)
+
+# Release either completes a tap-fire (if the hold never finished) or does
+# nothing (if it already turned into a memorized bullet).
+func _release_charge(pos: Vector2) -> void:
+	if not charging:
+		return
+	charging = false
+	var already_scanned := charge_done
+	charge_done = false
+	charge_hit = {}
+	if not already_scanned:
+		_fire(pos)
 
 func _wrong_shot() -> void:
 	hp -= 1

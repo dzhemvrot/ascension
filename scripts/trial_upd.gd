@@ -222,7 +222,7 @@ func _make_word(parent: Node, c: Dictionary, font_scale: float) -> Label:
 	return l
 	
 func _weak_color(kind: String) -> Color:
-	if kind == "blue" or kind == "memory":
+	if kind == "blue":
 		return super(kind)
 	return ORANGE
 
@@ -325,23 +325,20 @@ func _fire(p: Vector2) -> void:
 		if is_instance_valid(node):
 			_puff(node)
 		return
-	if hit.get("kind", "orange") == "memory":
-		_scan_memory(hit)
-		return
 	if bullets.is_empty():
 		return
 
 	var s: Dictionary = stages[stage_index]["statements"][statement_index]
 	var bullet: Dictionary = bullets[selected_bullet]
 	var correct: bool = _bullet_matches(hit, bullet)
-	shot_pending = true          # the text keeps moving, but stays on this statement
+	shot_pending = true
 	await _shoot(p, node)
 	var center: Vector2 = arena.get_global_transform().affine_inverse() \
 		* (node.get_global_transform() * (node.size / 2.0))
 	if correct:
 		shot_pending = false
 		_consume_if_memory(bullet)
-		debating = false         # the break takes over
+		debating = false
 		_orb(center)
 		_flash(Color.WHITE)
 		_shake_camera()
