@@ -72,7 +72,6 @@ var dialogue_has_target := false
 var dialogue_last_portrait_character := ""
 var dialogue_last_portrait_position := Vector3.ZERO
 var dialogue_last_portrait_side := 0
-var portrait_character := ""
 var auto_triggered: Dictionary = {}
 var objective_label: Label
 var dialogue_camera_tween: Tween
@@ -310,7 +309,7 @@ func _on_body_found() -> void:
 #   "role": "overseer" (uses "talk": before_body / missing_evidence / ready)
 func _build_characters() -> void:
 	for c in _world("characters", []):
-		var pos := _cell_pos_from(c["pos"]) + Vector3(0, 1.0, 0)
+		var pos := _cell_pos_from(c["pos"]) + Vector3(0, 0.85, 0)
 		var can_interact := bool(c.get("interactable", true))
 		var room_only := bool(c.get("room_only", false))
 		if room_only:
@@ -348,7 +347,7 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 
 	var sprite := Sprite3D.new()
 	sprite.texture = ImageTexture.create_from_image(img)
-	sprite.pixel_size = 0.005
+	sprite.pixel_size = 0.006
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	sprite.shaded = false
 	sprite.position = pos
@@ -357,7 +356,7 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 	var art := Assets.sprite(char_name)
 	if art:
 		sprite.texture = art
-		sprite.pixel_size = 2.0 / art.get_height()
+		sprite.pixel_size = 2.4 / art.get_height()
 		sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 
 	character_nodes[char_name] = sprite
