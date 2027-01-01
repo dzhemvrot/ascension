@@ -55,7 +55,6 @@ var busy := false           # the camera is moving, ignore input
 var focused := false        # zoomed in on something
 var home := Vector3.ZERO    # yaw, pitch, fov before zooming in
 var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
-var portrait_name := ""
 var inspected_names: Array = []
 var dialogue_hidden_states: Array = []
 var dialogue_camera_tween: Tween
@@ -64,6 +63,8 @@ var dialogue_home_yaw := 0.0
 var dialogue_scene_home_yaw := 0.0
 var dialogue_last_speaker := ""
 var dialogue_base_right := Vector3.RIGHT
+var dialogue_last_target_yaw := 0.0
+var dialogue_has_target := false
 var dialogue_last_portrait_character := ""
 var dialogue_last_portrait_position := Vector3.ZERO
 var dialogue_last_portrait_side := 0
@@ -605,7 +606,7 @@ func _set_dialogue_yaw(value: float) -> void:
 	camera.rotation_degrees = Vector3(pitch, yaw, 0)
 
 func _pan_dialogue_to_speaker(speaker: String) -> void:
-	if focused or speaker == dialogue_last_speaker:
+	if speaker == dialogue_last_speaker:
 		return
 	for entry in spots:
 		if str(entry["data"].get("name", "")) != speaker:
@@ -617,8 +618,11 @@ func _pan_dialogue_to_speaker(speaker: String) -> void:
 			dialogue_scene_home_yaw = scene_pivot.rotation.y
 		var to_speaker: Vector3 = entry["node"].position - eye
 		var target_yaw := rad_to_deg(atan2(-to_speaker.x, -to_speaker.z))
-		var delta_yaw := wrapf(target_yaw - yaw, -180.0, 180.0)
+		var reference_yaw := dialogue_last_target_yaw if dialogue_has_target else yaw
+		var delta_yaw := wrapf(target_yaw - reference_yaw, -180.0, 180.0)
 		var pan := clampf(delta_yaw, -22.0, 22.0)
+		dialogue_last_target_yaw = target_yaw
+		dialogue_has_target = true
 		if absf(pan) < 0.5:
 			return
 		if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
@@ -643,7 +647,8 @@ func _restore_dialogue_view() -> void:
 	dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", dialogue_scene_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	dialogue_camera_tween.chain().tween_callback(func():
 		busy = false
-		dialogue_last_speaker = "")
+		dialogue_last_speaker = ""
+		dialogue_has_target = false)
 
 func _placeholder(who: String) -> Texture2D:
 	var col := Cast.color_of(who)
@@ -673,6 +678,7 @@ func _show_hidden_spot() -> void:
 func _hide_portrait() -> void:
 	dialogue_portraits.clear()
 	dialogue_last_speaker = ""
+	dialogue_has_target = false
 	dialogue_last_portrait_character = ""
 	dialogue_last_portrait_position = Vector3.ZERO
 	dialogue_last_portrait_side = 0
