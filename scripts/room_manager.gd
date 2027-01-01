@@ -37,7 +37,10 @@ func room_for_door(item: Dictionary) -> String:
 	var sides: Array = item["room_sides"]
 	var axis: Vector3 = item["door_axis"]
 	var on_first_side: bool = (host.player.global_position - item["pos"]).dot(axis) > 0.0
-	return str(sides[1] if on_first_side else sides[0])
+	var destination := str(sides[1] if on_first_side else sides[0])
+	if destination == "mysterious_room" and not GameState.mysterious_room_unlocked:
+		return ""
+	return destination
 
 func open_from_hall(id: String) -> void:
 	hall_pos = host.player.position
@@ -46,6 +49,8 @@ func open_from_hall(id: String) -> void:
 	_open(id)
 
 func _open(id: String) -> void:
+	if id == "mysterious_room" and not GameState.mysterious_room_unlocked:
+		return
 	_close()
 	current = id
 	var room = Room.new()
