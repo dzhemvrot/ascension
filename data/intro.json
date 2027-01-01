@@ -1,5 +1,64 @@
 {
-  "lines": [
-	{"speaker": "Asahi", "text": "The first thing I noticed was the ceiling. It was white.", "thought": true}
- ]
+	"lines": [
+		{
+			"speaker": "Asahi",
+			"text": "The first thing I noticed was the ceiling. It was white.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Not the familiar white of my bedroom. This ceiling was too clean. Too flat. There was a light humming somewhere above me.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I sat up. A narrow bed. A desk. A wardrobe. A door with a number on it. A dorm room, maybe.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I couldn't remember going to sleep here. I couldn't remember coming here at all.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "The last thing I could place clearly was yesterday evening. After that, nothing. No journey. No faces. No explanation.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I checked the door. It opened. No lock. No one waiting outside.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "A corridor stretched past a row of identical doors. More rooms. More people, probably. Whoever they were, they might know something.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I should have been thinking about who brought me here. Instead, my mind went somewhere more familiar.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Absolutes. People recognized by the government for being exceptionally good at something. People whose names meant something before they were even adults.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I wasn't one of them. I didn't have a talent anyone had ever considered exceptional. In a world that kept score that way, it was hard not to feel like I'd already fallen behind.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Maybe that was why I was here. No. I didn't know that. I didn't know anything.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Standing here guessing wouldn't help. I needed to find someone. Anyone.",
+			"thought": true
+		}
+	]
 }
