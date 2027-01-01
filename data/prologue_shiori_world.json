@@ -270,11 +270,15 @@
 				},
 				{
 					"speaker": "Shiori",
-					"text": "Yes. I woke up in one of the dormitory rooms. I attempted to find an exit,"
+					"text": "Yes."
 				},
 				{
 					"speaker": "Shiori",
-					"text": "but the hallways seem to lead through a rather limited number of areas."
+					"text": "I woke up in one of the dormitory rooms."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "I attempted to find an exit, but the hallways seem to lead through a rather limited number of areas."
 				},
 				{
 					"speaker": "Asahi",
@@ -294,11 +298,7 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Not much. Fifteen dormitory rooms, a dining hall, a kitchen,"
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "and a whole lot of unanswered questions."
+					"text": "Not much. Fifteen dormitory rooms, a dining hall, a kitchen, and a whole lot of unanswered questions."
 				},
 				{
 					"speaker": "Shiori",
@@ -314,11 +314,7 @@
 				},
 				{
 					"speaker": "Ren",
-					"text": "Right. Because the complete absence of explanations is obviously a sign that everything is perfectly"
-				},
-				{
-					"speaker": "Ren",
-					"text": "normal."
+					"text": "Right. Because the complete absence of explanations is obviously a sign that everything is perfectly normal."
 				},
 				{
 					"speaker": "Shiori",
@@ -343,16 +339,20 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "It was strange. We'd only known each other for a few minutes,",
+					"text": "It was strange.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "and already it felt like everyone had a different idea of how we should handle the situation.",
+					"text": "We'd only known each other for a few minutes, and already it felt like everyone had a different idea of how we should handle the situation.",
 					"thought": true
 				}
+			],
+			"trigger_after": [
+				"Ren"
 			]
 		}
 	],
-	"props": []
+	"props": [],
+	"start_room": "dining_hall"
 }
