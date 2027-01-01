@@ -22,7 +22,9 @@
 					"type": "explore",
 					"world": "res://data/prologue_haruki_world.json",
 					"goal": [
-						"Haruki"
+						"Haruki",
+						"Dining Hall Sign",
+						"Fridge"
 					]
 				},
 				{
