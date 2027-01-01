@@ -18,7 +18,8 @@
 				5.5
 			],
 			"color": "#d98033",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Haruki",
@@ -94,7 +95,13 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "He seemed remarkably cheerful considering the circumstances. Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
+					"text": "He seemed remarkably cheerful considering the circumstances.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Maybe he was just relieved to find other people. Honestly, I couldn't blame him.",
+					"thought": true
 				}
 			],
 			"interactable": false
@@ -145,15 +152,21 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Do you know anyone else?"
+					"text": "Do you know anyone else?",
+					"emotion": "think"
 				},
 				{
 					"speaker": "Ren",
-					"text": "A few. There's a girl down the hall who's been trying to figure out if the doors are locked. Another one looks like she's about to start crying any second."
+					"text": "A few. There's a girl down the hall who's been trying to figure out if the doors are locked."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Another one looks like she's about to start crying any second."
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "What's your name?"
+					"text": "What's your name?",
+					"emotion": "think"
 				},
 				{
 					"speaker": "Ren",
@@ -189,7 +202,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "We don't know that we're trapped."
+					"text": "We don't know that we're trapped.",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Ren",
@@ -197,7 +211,8 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I didn't really have an answer to that."
+					"text": "I didn't really have an answer to that.",
+					"thought": true
 				},
 				{
 					"speaker": "Ren",
@@ -221,7 +236,13 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I had a feeling this guy was going to be difficult to talk to. Still, I couldn't say he was wrong about everything."
+					"text": "I had a feeling this guy was going to be difficult to talk to.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Still, I couldn't say he was wrong about everything.",
+					"thought": true
 				}
 			],
 			"interactable": false
@@ -240,7 +261,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "That's one way of putting it."
+					"text": "That's one way of putting it.",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Asahi",
@@ -248,7 +270,11 @@
 				},
 				{
 					"speaker": "Shiori",
-					"text": "Yes. I woke up in one of the dormitory rooms. I attempted to find an exit, but the hallways seem to lead through a rather limited number of areas."
+					"text": "Yes. I woke up in one of the dormitory rooms. I attempted to find an exit,"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "but the hallways seem to lead through a rather limited number of areas."
 				},
 				{
 					"speaker": "Asahi",
@@ -268,7 +294,11 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Not much. Fifteen dormitory rooms, a dining hall, a kitchen, and a whole lot of unanswered questions."
+					"text": "Not much. Fifteen dormitory rooms, a dining hall, a kitchen,"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "and a whole lot of unanswered questions."
 				},
 				{
 					"speaker": "Shiori",
@@ -284,7 +314,11 @@
 				},
 				{
 					"speaker": "Ren",
-					"text": "Right. Because the complete absence of explanations is obviously a sign that everything is perfectly normal."
+					"text": "Right. Because the complete absence of explanations is obviously a sign that everything is perfectly"
+				},
+				{
+					"speaker": "Ren",
+					"text": "normal."
 				},
 				{
 					"speaker": "Shiori",
@@ -292,7 +326,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Can we not start arguing already?"
+					"text": "Can we not start arguing already?",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Haruki",
@@ -308,9 +343,16 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "It was strange. We'd only known each other for a few minutes, and already it felt like everyone had a different idea of how we should handle the situation."
+					"text": "It was strange. We'd only known each other for a few minutes,",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "and already it felt like everyone had a different idea of how we should handle the situation.",
+					"thought": true
 				}
 			]
 		}
-	]
+	],
+	"props": []
 }

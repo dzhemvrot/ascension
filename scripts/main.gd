@@ -91,7 +91,7 @@ func _build_layout() -> void:
 
 func _on_line_shown(speaker, text):
 	speaker_label.text = speaker
-	text_label.text = TextBox.markup(text, speaker)
+	text_label.text = TextBox.markup(text, speaker, bool(DialogueManager.current_line.get("thought", false)))
 	text_label.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
 	_start_typing(text)
 	# Asahi is the narrator, so he gets no portrait. Same when nobody is speaking.

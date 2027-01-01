@@ -33,7 +33,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "No. I already told you that."
+					"text": "No. I already told you that.",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Asahi",
@@ -41,11 +42,13 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "...I don't remember anything after yesterday evening. I was at home, and then..."
+					"text": "...I don't remember anything after yesterday evening. I was at home, and then...",
+					"emotion": "sad"
 				},
 				{
 					"speaker": "Asahi",
-					"text": "She suddenly stopped talking."
+					"text": "She suddenly stopped talking.",
+					"thought": true
 				},
 				{
 					"speaker": "Hiyori",
@@ -57,9 +60,12 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Let's just find someone who knows what's going on."
+					"text": "Let's just find someone who knows what's going on.",
+					"emotion": "think"
 				}
-			]
+			],
+			"auto_trigger": true,
+			"trigger_radius": 6.5
 		},
 		{
 			"name": "Haruki",
@@ -135,7 +141,11 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "He seemed remarkably cheerful considering the circumstances. Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
+					"text": "He seemed remarkably cheerful considering the circumstances."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
 				},
 				{
 					"speaker": "Haruki",
@@ -143,7 +153,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Find everyone else, obviously."
+					"text": "Find everyone else, obviously.",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Haruki",
@@ -183,13 +194,17 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Let's look around. There might be signs."
+					"text": "Let's look around. There might be signs.",
+					"emotion": "idea"
 				},
 				{
 					"speaker": "Asahi",
-					"text": "The three of us started walking down the hallway."
+					"text": "The three of us started walking down the hallway.",
+					"thought": true
 				}
-			]
+			],
+			"auto_trigger": true,
+			"trigger_radius": 5
 		}
 	],
 	"props": [
@@ -200,6 +215,24 @@
 				11
 			],
 			"text": "A small sign points down the corridor. DINING HALL →"
+		}
+	],
+	"navigation_triggers": [
+		{
+			"pos": [
+				29.5,
+				9.5
+			],
+			"radius": 2.8,
+			"message": "Follow this corridor to the Dining Hall sign. Then enter the Kitchen and inspect the Fridge."
+		},
+		{
+			"pos": [
+				14.5,
+				13.5
+			],
+			"radius": 2.8,
+			"message": "You're at the Dining Hall/Kitchen junction. Enter the Kitchen and inspect the Fridge."
 		}
 	]
 }

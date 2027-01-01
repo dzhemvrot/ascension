@@ -22,7 +22,8 @@
 			"dialogue": [
 				{
 					"speaker": "Hiyori",
-					"text": "Who are you?"
+					"text": "Who are you?",
+					"emotion": "surprised"
 				},
 				{
 					"speaker": "Asahi",
@@ -30,7 +31,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Your name. What's your name?"
+					"text": "Your name. What's your name?",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Asahi",
@@ -50,11 +52,13 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I gave her an awkward smile. She didn't return it."
+					"text": "I gave her an awkward smile. She didn't return it.",
+					"thought": true
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Do you know where we are?"
+					"text": "Do you know where we are?",
+					"emotion": "think"
 				},
 				{
 					"speaker": "Asahi",
@@ -70,15 +74,21 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "...You too?"
+					"text": "...You too?",
+					"emotion": "surprised"
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I nodded."
+					"text": "I nodded.",
+					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Hiyori looked back at the room she'd just left, then down the hallway. For a moment, she seemed to be thinking about something."
+					"text": "Hiyori looked back at the room she'd just left, then down the hallway."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, she seemed to be thinking about something."
 				},
 				{
 					"speaker": "Hiyori",
@@ -98,7 +108,13 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "...I see. Well, standing around here isn't going to tell us anything. We should probably look around."
+					"text": "...I see. Well, standing around here isn't going to tell us anything.",
+					"emotion": "think"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We should probably look around.",
+					"emotion": "think"
 				},
 				{
 					"speaker": "Asahi",
@@ -117,7 +133,10 @@
 					"speaker": "Hiyori",
 					"text": "Come on. Let's see if anyone else is around."
 				}
-			]
+			],
+			"auto_trigger": true,
+			"trigger_radius": 6.5
 		}
-	]
+	],
+	"props": []
 }

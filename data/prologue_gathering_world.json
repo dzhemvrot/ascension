@@ -11,7 +11,8 @@
 				13.5
 			],
 			"color": "#d98033",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Haruki",
@@ -20,7 +21,8 @@
 				13.5
 			],
 			"color": "#d9a64a",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Ren",
@@ -29,7 +31,8 @@
 				13.5
 			],
 			"color": "#59616d",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Shiori",
@@ -38,7 +41,8 @@
 				13.5
 			],
 			"color": "#a99abf",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Yuto",
@@ -47,7 +51,8 @@
 				15.5
 			],
 			"color": "#e5b34d",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Nao",
@@ -56,7 +61,8 @@
 				15.5
 			],
 			"color": "#8d9ba5",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Riko",
@@ -65,7 +71,8 @@
 				15.5
 			],
 			"color": "#bd7d9a",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Akira",
@@ -74,7 +81,8 @@
 				15.5
 			],
 			"color": "#a6424d",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Mei",
@@ -83,7 +91,8 @@
 				15.5
 			],
 			"color": "#d7b6c8",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Daichi",
@@ -92,7 +101,8 @@
 				17
 			],
 			"color": "#647b9d",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Yui",
@@ -101,7 +111,8 @@
 				17
 			],
 			"color": "#c5a6bf",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Sora",
@@ -110,7 +121,8 @@
 				17
 			],
 			"color": "#6b8da5",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Toma",
@@ -119,7 +131,8 @@
 				17
 			],
 			"color": "#7d7e87",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Itsuki",
@@ -128,7 +141,8 @@
 				17
 			],
 			"color": "#987fb4",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Kaito",
@@ -156,7 +170,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "You're saying we're trapped here?"
+					"text": "You're saying we're trapped here?",
+					"emotion": "surprised"
 				},
 				{
 					"speaker": "Kaito",
@@ -164,7 +179,15 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Rule one. There are fifteen participants in this game. You must reside within this facility. Leaving without authorization is prohibited. You're free to interact, form groups, organize activities, and use the facility's amenities."
+					"text": "Rule one. There are fifteen participants in this game. You must reside within this facility."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Leaving without authorization is prohibited. You're free to interact, form groups,"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "organize activities, and use the facility's amenities."
 				},
 				{
 					"speaker": "Ren",
@@ -176,7 +199,15 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Rule two. Violence isn't universally prohibited. Murder, however, is governed by the rules. That includes intentionally causing someone's death directly or indirectly, including deliberately causing a fatal accident."
+					"text": "Rule two. Violence isn't universally prohibited. Murder, however, is governed by the rules."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "That includes intentionally causing someone's death directly or indirectly,"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "including deliberately causing a fatal accident."
 				},
 				{
 					"speaker": "Haruki",
@@ -188,7 +219,11 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Rule three. Do not deliberately damage, disable, or tamper with facility infrastructure, security systems, surveillance equipment, or any other property belonging to the organizers."
+					"text": "Rule three. Do not deliberately damage, disable, or tamper with facility infrastructure,"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "security systems, surveillance equipment, or any other property belonging to the organizers."
 				},
 				{
 					"speaker": "Shiori",
@@ -196,7 +231,11 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Rule four. You cannot directly contact or interfere with the organizers. I'll administer the game and enforce its rules."
+					"text": "Rule four. You cannot directly contact or interfere with the organizers."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I'll administer the game and enforce its rules."
 				},
 				{
 					"speaker": "Kaito",
@@ -204,15 +243,29 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Rule six. You're free to investigate the facility and explore any area that isn't explicitly restricted."
+					"text": "Rule six. You're free to investigate the facility and explore any area that isn't explicitly"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "restricted."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "He said it all so casually. As though he were explaining the rules of a building rather than telling us that murder was part of the arrangement."
+					"text": "He said it all so casually. As though he were explaining the rules of a building rather than telling",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "us that murder was part of the arrangement.",
+					"thought": true
 				},
 				{
 					"speaker": "Akira",
-					"text": "Hold on. You expect us to just accept this? You can't lock people up and tell them they have to play along!"
+					"text": "Hold on. You expect us to just accept this? You can't lock people up and tell them they have to play"
+				},
+				{
+					"speaker": "Akira",
+					"text": "along!"
 				},
 				{
 					"speaker": "Kaito",
@@ -236,15 +289,25 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Nobody seemed to know what to say. Even Ren had gone quiet."
+					"text": "Nobody seemed to know what to say. Even Ren had gone quiet.",
+					"thought": true
 				},
 				{
 					"speaker": "Kaito",
-					"text": "That's everything for now. If you have questions about the facility, ask me. Otherwise, take some time to settle in."
+					"text": "That's everything for now. If you have questions about the facility, ask me."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Otherwise, take some time to settle in."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "As the group began to disperse, I glanced toward the ceiling. A tiny red light seemed to blink from a dark lens tucked into the corner.",
+					"text": "As the group began to disperse, I glanced toward the ceiling.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A tiny red light seemed to blink from a dark lens tucked into the corner.",
 					"thought": true
 				},
 				{
@@ -262,7 +325,15 @@
 				16.5,
 				13.5
 			],
-			"text": "A small black camera is mounted near the ceiling. Its lens is pointed toward the dining hall. I wonder if it's recording us."
+			"text": "A small black camera is mounted near the ceiling. Its lens is pointed toward the dining hall."
+		},
+		{
+			"name": "Ceiling Camera",
+			"pos": [
+				16.5,
+				13.5
+			],
+			"text": "I wonder if it's recording us."
 		}
 	]
 }

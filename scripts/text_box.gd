@@ -29,7 +29,7 @@ var body: RichTextLabel
 var face: TextureRect
 var _shown_name := "-"
 
-static func markup(text: String, speaker: String) -> String:
+static func markup(text: String, speaker: String, thought := false) -> String:
 	var out := text
 	for rule in [["\\*\\*(.+?)\\*\\*", ORANGE], ["\\[\\[(.+?)\\]\\]", GREEN]]:
 		var regex := RegEx.new()
@@ -37,6 +37,8 @@ static func markup(text: String, speaker: String) -> String:
 		out = regex.sub(out, "[color=%s]$1[/color]" % rule[1], true)
 	if speaker == "":          # system messages are out of character
 		out = "[color=%s]%s[/color]" % [GREEN, out]
+	elif thought:
+		out = "[color=#73b3ff]%s[/color]" % out
 	return out
 
 static func color_for(line: Dictionary) -> Color:
