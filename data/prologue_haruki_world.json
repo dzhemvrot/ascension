@@ -64,8 +64,11 @@
 					"emotion": "think"
 				}
 			],
-			"auto_trigger": true,
-			"trigger_radius": 6.5
+			"story_note": "Hiyori Hallway",
+			"trigger_after": [
+				"Room 13",
+				"Room 12"
+			]
 		},
 		{
 			"name": "Haruki",
@@ -203,8 +206,9 @@
 					"thought": true
 				}
 			],
-			"auto_trigger": true,
-			"trigger_radius": 5
+			"trigger_after": [
+				"Hiyori Hallway"
+			]
 		}
 	],
 	"props": [
