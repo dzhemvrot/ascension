@@ -6,29 +6,33 @@
 				{
 					"title": "Awakening",
 					"type": "vn",
-					"dialogue": "res://data/intro.json"
+					"dialogue": "res://data/intro.json",
+					"objective": "Look around Room 15 before leaving, then check Room 14 and meet Hiyori."
 				},
 				{
 					"title": "Room and Hallway",
 					"type": "explore",
 					"world": "res://data/prologue_world.json",
 					"goal": [
-						"Room 14",
-						"Hiyori"
+						"Room 13",
+						"Room 12",
+						"Hiyori Hallway",
+						"Haruki",
+						"Dining Hall Sign"
 					],
-					"objective": "Check Room 14, then meet Hiyori in the hallway."
+					"objective": "Inspect the nearby dorm doors, then talk to Hiyori. Haruki will join you. Follow the corridor to the Dining Hall sign."
 				},
 				{
 					"title": "Meeting Haruki",
 					"type": "explore",
 					"world": "res://data/prologue_haruki_world.json",
 					"goal": [
-						"Hiyori",
-						"Haruki",
-						"Dining Hall Sign",
-						"Fridge"
+						"Dining Hall Conversation",
+						"Fridge",
+						"Returned from Kitchen",
+						"Ren"
 					],
-					"objective": "Meet Haruki, follow the corridor to the Dining Hall sign, then enter the Kitchen and inspect the Fridge."
+					"objective": "Talk to Hiyori in the Dining Hall, inspect the Kitchen and Fridge, then return to the Dining Hall."
 				},
 				{
 					"title": "Meeting Ren",
@@ -36,7 +40,8 @@
 					"world": "res://data/prologue_ren_world.json",
 					"goal": [
 						"Ren"
-					]
+					],
+					"objective": "Meet Shiori in the Dining Hall."
 				},
 				{
 					"title": "Meeting Shiori",
