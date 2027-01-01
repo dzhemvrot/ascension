@@ -106,7 +106,12 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "...I see. Well, standing around here isn't going to tell us anything. We should probably look around.",
+					"text": "...I see. Well, standing around here isn't going to tell us anything.",
+					"emotion": "think"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We should probably look around.",
 					"emotion": "think"
 				},
 				{
