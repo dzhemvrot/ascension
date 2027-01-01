@@ -109,6 +109,8 @@ func _on_back() -> void:
 				var to_hiyori: Vector3 = item["pos"] - hall_pos
 				hall_yaw = atan2(-to_hiyori.x, -to_hiyori.z)
 				break
+	if current == "kitchen" and not history.is_empty() and history.back() == "dining_hall":
+		pending_kitchen_return = true
 	if history.is_empty():
 		host.fx.travel(host.room.camera, _to_hall.bind(hall_pos, hall_yaw))
 	else:
