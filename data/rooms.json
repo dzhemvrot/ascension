@@ -299,7 +299,8 @@
 		  1.5,
 		  1.5
 		],
-		"use": "Ceiling Camera"
+		"use": "Ceiling Camera",
+		"always": true
 	  },
 	  {
 		"name": "Garden",

@@ -317,9 +317,18 @@ func _flat_material(color: Color) -> StandardMaterial3D:
 func _is_door(data: Dictionary) -> bool:
 	return data.has("to") or data.has("back") or data.get("exit", false)
 
+# True if the current world file put this thing in the facility
+func _in_world(item_name: String) -> bool:
+	for item in get_parent().interactables:
+		if item["name"] == item_name:
+			return true
+	return false
+
 func _add_cutout(data: Dictionary) -> void:
 	var spot_name := str(data.get("name", ""))
 	if GameState.is_dead(spot_name):
+		return
+	if data.has("use") and not data.get("always", false) and not _in_world(str(data["use"])):
 		return
 	var placed: Dictionary = view.get("spots", {})
 	if not placed.has(spot_name):
