@@ -62,8 +62,11 @@ var pretrial_checkpoint: Control
 var dialogue_box: TextBox
 var dlg_speaker: Label
 var dlg_text: RichTextLabel
-var character_portrait: TextureRect
+var dialogue_portraits: Control
 var character_nodes: Dictionary = {}
+var character_unlocked: Dictionary = {}
+var dialogue_last_speaker := ""
+var dialogue_base_right := Vector3.RIGHT
 var portrait_character := ""
 var auto_triggered: Dictionary = {}
 var objective_label: Label
@@ -319,6 +322,11 @@ func _build_characters() -> void:
 			interactables.append(item)
 			continue
 		_build_character(c["name"], pos, Color(str(c["color"])), str(c.get("text", "")), can_interact)
+		var char_name := str(c["name"])
+		var unlocked := not c.has("trigger_after") or _trigger_requirements_met(c)
+		character_unlocked[char_name] = unlocked
+		if character_nodes.has(char_name):
+			character_nodes[char_name].visible = unlocked
 		if not can_interact:
 			continue
 		var item: Dictionary = interactables.back()
@@ -427,6 +435,9 @@ func _check_action_triggers() -> void:
 		if not _trigger_requirements_met(item):
 			continue
 		auto_triggered[name] = true
+		character_unlocked[name] = true
+		if character_nodes.has(name) and is_instance_valid(character_nodes[name]):
+			character_nodes[name].visible = true
 		if room and is_instance_valid(room):
 			room.set_spot_visible(name, true)
 		interact(item)
@@ -637,16 +648,9 @@ func _build_dialogue_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	layer.layer = 3
-	character_portrait = TextureRect.new()
-	character_portrait.anchor_left = 0.28
-	character_portrait.anchor_right = 0.72
-	character_portrait.anchor_top = 0.03
-	character_portrait.anchor_bottom = 0.92
-	character_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	character_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	character_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	character_portrait.visible = false
-	layer.add_child(character_portrait)
+	dialogue_portraits = preload("res://scripts/dialogue_portraits.gd").new()
+	dialogue_portraits.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(dialogue_portraits)
 
 	dialogue_box = TextBox.new()
 	dialogue_box.visible = false
@@ -663,7 +667,9 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 		dialogue_base_player_yaw = player.rotation.y
 		dialogue_base_camera_yaw = camera.rotation.y
 		dialogue_base_pitch = camera.rotation.x
-	_hide_all_character_models()
+		dialogue_base_right = player.global_transform.basis.x
+		dialogue_last_speaker = ""
+		dialogue_portraits.clear()
 	in_dialogue = true
 	prompt_label.text = ""
 	message_label.text = ""
@@ -674,54 +680,47 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 
 func _on_line_shown(speaker, text) -> void:
 	location_label.visible = false
-	if room:
-		character_portrait.visible = false
-	else:
+	if not room and character_nodes.has(str(speaker)):
 		_pan_dialogue_to_speaker(str(speaker))
 	dlg_speaker.text = speaker
 	var line: Dictionary = DialogueManager.current_line
 	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
-	if room:
-		character_portrait.visible = false
-	elif character_nodes.has(speaker):
+	if not room and character_nodes.has(speaker):
 		_show_character_portrait(speaker, str(line.get("emotion", "idle")))
-	else:
-		character_portrait.visible = false
-		portrait_character = ""
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
 
 func _show_character_portrait(who: String, emotion: String) -> void:
-	portrait_character = who
-	var art: Texture2D = Assets.sprite(who, emotion)
-	if art == null:
-		art = Assets.sprite(who)
-	if art != null:
-		character_portrait.texture = TextBox.crop(art, 0.72, 0.68)
-		character_portrait.visible = true
-		character_portrait.self_modulate = Color.WHITE
+	if not character_nodes.has(who):
+		return
+	var node: Node3D = character_nodes[who]
+	var side := -1 if dialogue_base_right.dot(node.global_position - player.global_position) < 0.0 else 1
+	dialogue_portraits.present(who, emotion, side)
 
 func _hide_all_character_models() -> void:
-	for node in character_nodes.values():
-		if is_instance_valid(node):
-			node.visible = false
+	# World sprites remain present during dialogue; the portraits are an overlay.
+	pass
 
 func _restore_all_character_models() -> void:
-	for node in character_nodes.values():
+	for who in character_nodes:
+		var node: Node3D = character_nodes[who]
 		if is_instance_valid(node):
-			node.visible = true
+			node.visible = bool(character_unlocked.get(who, true))
 
 func _pan_dialogue_to_speaker(who: String) -> void:
-	if not character_nodes.has(who) or not is_instance_valid(camera):
+	if who == dialogue_last_speaker or not character_nodes.has(who) or not is_instance_valid(camera):
 		return
+	dialogue_last_speaker = who
 	var speaker_node: Node3D = character_nodes[who]
 	var to_speaker := speaker_node.global_position - camera.global_position
 	var target_yaw := atan2(-to_speaker.x, -to_speaker.z)
 	var current_yaw := player.rotation.y + camera.rotation.y
 	var delta_yaw := wrapf(target_yaw - current_yaw, -PI, PI)
-	var limited_yaw := clampf(delta_yaw, -deg_to_rad(14.0), deg_to_rad(14.0))
-	# Most of the adjustment is the camera; the player/world orientation shifts less.
+	var limited_yaw := clampf(delta_yaw, -deg_to_rad(22.0), deg_to_rad(22.0))
+	if absf(limited_yaw) < deg_to_rad(0.5):
+		return
+	# Move toward the speaker's area once per speaker change, not on every line.
 	var scene_pan := limited_yaw * 0.25
 	var camera_pan := limited_yaw - scene_pan
 	if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
@@ -749,9 +748,8 @@ func _restore_dialogue_camera() -> void:
 		_check_action_triggers())
 
 func _hide_character_portrait() -> void:
-	portrait_character = ""
-	if is_instance_valid(character_portrait):
-		character_portrait.visible = false
+	dialogue_portraits.clear()
+	dialogue_last_speaker = ""
 
 func _finish_typing() -> void:
 	DialogueManager.finish_typing(dlg_text)
