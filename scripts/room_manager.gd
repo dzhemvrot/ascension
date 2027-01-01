@@ -68,6 +68,7 @@ func _open(id: String) -> void:
 		return
 	if id == "mysterious_room" and not GameState.mysterious_room_unlocked:
 		return
+	var returning_from_kitchen := current == "kitchen" and id == "dining_hall"
 	_close()
 	current = id
 	var room = Room.new()
@@ -79,6 +80,8 @@ func _open(id: String) -> void:
 	host.add_child(room)
 	host.prompt_label.text = ""
 	host._on_room_entered(id)
+	if returning_from_kitchen:
+		host._on_returned_from_kitchen()
 	# Keeps the pause menu map showing the right room
 	if room.info.has("cell"):
 		var at: Array = room.info["cell"]

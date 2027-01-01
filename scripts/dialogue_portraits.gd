@@ -1,9 +1,9 @@
 extends Control
 
-# Two-sided dialogue portraits. The active speaker enters from their side of
-# the screen; the previous speaker exits fully in the direction of their side.
+# Dialogue portraits enter from alternating sides but settle at screen center.
+# Separate left/right slots and side state are retained for future staging.
 
-const PORTRAIT_WIDTH := 0.49
+const PORTRAIT_WIDTH := 0.92
 const DIALOGUE_BOX_HEIGHT := 150.0
 const SLIDE_SECONDS := 0.24
 
@@ -36,12 +36,14 @@ func _layout() -> void:
 	if not is_instance_valid(left_portrait) or not is_instance_valid(right_portrait):
 		return
 	var w := size.x
-	var top := size.y * 0.06
-	var h := maxf(0.0, size.y - DIALOGUE_BOX_HEIGHT - top)
-	left_portrait.size = Vector2(w * PORTRAIT_WIDTH, h)
-	left_portrait.position = Vector2(0.0, top)
-	right_portrait.size = Vector2(w * PORTRAIT_WIDTH, h)
-	right_portrait.position = Vector2(w * (1.0 - PORTRAIT_WIDTH), top)
+	# Full source art is scaled to nearly the viewport height and may extend behind the dialogue box.
+	var h := size.y
+	var portrait_width := w * PORTRAIT_WIDTH
+	left_portrait.size = Vector2(portrait_width, h)
+	right_portrait.size = Vector2(portrait_width, h)
+	var centered_x := (w - portrait_width) * 0.5
+	left_portrait.position = Vector2(centered_x, 0.0)
+	right_portrait.position = Vector2(centered_x, 0.0)
 
 func _texture_for(who: String, emotion: String) -> Texture2D:
 	var art: Texture2D = Assets.sprite(who, emotion)
@@ -49,26 +51,14 @@ func _texture_for(who: String, emotion: String) -> Texture2D:
 		art = Assets.sprite(who)
 	if art == null:
 		return null
-	var img := art.get_image()
-	if img == null:
-		return art
-	if img.is_compressed():
-		img.decompress()
-	var used := img.get_used_rect()
-	if used.size.x <= 0 or used.size.y <= 0:
-		return art
-	# Keep the full width and the upper 64% of the figure, ending around the thighs.
-	var crop_height := maxi(1, int(round(used.size.y * 0.64)))
-	var crop := AtlasTexture.new()
-	crop.atlas = art
-	crop.region = Rect2(used.position, Vector2(used.size.x, crop_height))
-	return crop
+	# Do not crop: show the complete character artwork.
+	return art
 
 func _offscreen_x(side: int, picture: TextureRect) -> float:
 	return -picture.size.x - 24.0 if side < 0 else size.x + 24.0
 
-func _onscreen_x(side: int, picture: TextureRect) -> float:
-	return 0.0 if side < 0 else size.x - picture.size.x
+func _onscreen_x(_side: int, picture: TextureRect) -> float:
+	return (size.x - picture.size.x) * 0.5
 
 func present(who: String, emotion: String, side: int) -> void:
 	_layout()

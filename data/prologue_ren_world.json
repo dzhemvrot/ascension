@@ -1,311 +1,311 @@
 {
-	"player_start": [
-		29.5,
-		15
-	],
-	"player_room": 15,
-	"dorm_default_text": "I wonder whether everyone has their own room.",
-	"dorm_texts": {
-		"13": "Another identical door. There's a number beside it, just like the others.",
-		"14": "Someone should be staying here. I wonder if they're awake yet.",
-		"15": "That's my room. Or, at least, the room I woke up in."
-	},
-	"characters": [
-		{
-			"name": "Hiyori",
-			"pos": [
-				20.5,
-				14.5
-			],
-			"color": "#d98033",
-			"interactable": true,
-			"dialogue": [
-				{
-					"speaker": "Hiyori",
-					"text": "There's a kitchen behind here."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "Can we go in?"
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Why not?"
-				}
-			],
-			"story_note": "Dining Hall Conversation",
-			"room_only": true
-		},
-		{
-			"name": "Haruki",
-			"pos": [
-				22.5,
-				14.5
-			],
-			"color": "#d9a64a",
-			"dialogue": [
-				{
-					"speaker": "Haruki",
-					"text": "Oh! Hey! There are people here!"
-				},
-				{
-					"speaker": "Asahi",
-					"text": "Huh?"
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Thank goodness. I was starting to think I was the only one!"
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "You're not. We just woke up here, too."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Really? You don't remember how you got here either?"
-				},
-				{
-					"speaker": "Asahi",
-					"text": "No. Not at all."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "That's strange..."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Well, at least we're not alone, right? I'm Haruki, by the way. Amamiya Haruki."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "I'm Asahi Arata."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Ozawa Hiyori."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Nice to meet you both!"
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Yeah. Likewise."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "So, have you figured anything out yet?"
-				},
-				{
-					"speaker": "Asahi",
-					"text": "Not really. We were just about to look around."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Oh! Then I'll come with you."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "...Sure. The more people, the better."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "He seemed remarkably cheerful considering the circumstances."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
-				}
-			],
-			"interactable": false
-		},
-		{
-			"name": "Ren",
-			"pos": [
-				24.5,
-				14.5
-			],
-			"color": "#59616d",
-			"dialogue": [
-				{
-					"speaker": "Ren",
-					"text": "Hey. You three."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "We're trying to find out where we are."
-				},
-				{
-					"speaker": "Ren",
-					"text": "Join the club."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "You just woke up here, too?"
-				},
-				{
-					"speaker": "Ren",
-					"text": "Unless I sleepwalk into places with questionable interior design, yeah."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Oh! So you're another one of us!"
-				},
-				{
-					"speaker": "Ren",
-					"text": "Another one of what?"
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Another person who doesn't know what's going on!"
-				},
-				{
-					"speaker": "Ren",
-					"text": "That's pretty depressing."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Do you know anyone else?",
-					"emotion": "think"
-				},
-				{
-					"speaker": "Ren",
-					"text": "A few. There's a girl down the hall who's been trying to figure out if the doors are locked."
-				},
-				{
-					"speaker": "Ren",
-					"text": "Another one looks like she's about to start crying any second."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "What's your name?",
-					"emotion": "think"
-				},
-				{
-					"speaker": "Ren",
-					"text": "Ren Kurose."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "I'm Asahi Arata."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Amamiya Haruki!"
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Ozawa Hiyori."
-				},
-				{
-					"speaker": "Ren",
-					"text": "Right. Nice to meet you. Or whatever."
-				},
-				{
-					"speaker": "Ren",
-					"text": "You checked the kitchen?"
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Yeah."
-				},
-				{
-					"speaker": "Ren",
-					"text": "Great. We can eat while we're trapped in an unidentified building."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "We don't know that we're trapped.",
-					"emotion": "annoyed"
-				},
-				{
-					"speaker": "Ren",
-					"text": "The lack of windows is a pretty convincing start."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "I didn't really have an answer to that.",
-					"thought": true
-				},
-				{
-					"speaker": "Ren",
-					"text": "Relax. I'm not saying we're definitely trapped. I'm saying it's weird."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Well, we should probably keep looking before we decide anything!"
-				},
-				{
-					"speaker": "Ren",
-					"text": "Sure. Whatever makes you feel better."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Hey, there's nothing wrong with being optimistic!"
-				},
-				{
-					"speaker": "Ren",
-					"text": "I didn't say there was."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "I had a feeling this guy was going to be difficult to talk to."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "Still, I couldn't say he was wrong about everything."
-				}
-			],
-			"trigger_after": [
-				"Dining Hall Conversation",
-				"Fridge",
-				"Returned from Kitchen"
-			],
-			"room_only": true
-		}
-	],
-	"props": [],
-	"start_room": "dining_hall",
-	"navigation_barriers": [
-		{
-			"pos": [
-				30.5,
-				12
-			],
-			"size": [
-				7,
-				0.35
-			]
-		},
-		{
-			"pos": [
-				30.5,
-				19.5
-			],
-			"size": [
-				7,
-				0.35
-			]
-		},
-		{
-			"pos": [
-				13,
-				16.5
-			],
-			"size": [
-				0.35,
-				2.4
-			]
-		},
-		{
-			"pos": [
-				27.5,
-				20
-			],
-			"size": [
-				2.4,
-				0.35
-			]
-		}
-	]
+  "player_start": [
+    29.5,
+    15
+  ],
+  "player_room": 15,
+  "dorm_default_text": "I wonder whether everyone has their own room.",
+  "dorm_texts": {
+    "13": "Another identical door. There's a number beside it, just like the others.",
+    "14": "Someone should be staying here. I wonder if they're awake yet.",
+    "15": "That's my room. Or, at least, the room I woke up in."
+  },
+  "characters": [
+    {
+      "name": "Hiyori",
+      "pos": [
+        20.5,
+        14.5
+      ],
+      "color": "#d98033",
+      "interactable": true,
+      "dialogue": [
+        {
+          "speaker": "Hiyori",
+          "text": "There's a kitchen behind here."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "Can we go in?"
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "Why not?"
+        }
+      ],
+      "story_note": "Dining Hall Conversation",
+      "room_only": true
+    },
+    {
+      "name": "Haruki",
+      "pos": [
+        22.5,
+        14.5
+      ],
+      "color": "#d9a64a",
+      "dialogue": [
+        {
+          "speaker": "Haruki",
+          "text": "Oh! Hey! There are people here!"
+        },
+        {
+          "speaker": "Asahi",
+          "text": "Huh?"
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Thank goodness. I was starting to think I was the only one!"
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "You're not. We just woke up here, too."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Really? You don't remember how you got here either?"
+        },
+        {
+          "speaker": "Asahi",
+          "text": "No. Not at all."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "That's strange..."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Well, at least we're not alone, right? I'm Haruki, by the way. Amamiya Haruki."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "I'm Asahi Arata."
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "Ozawa Hiyori."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Nice to meet you both!"
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "Yeah. Likewise."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "So, have you figured anything out yet?"
+        },
+        {
+          "speaker": "Asahi",
+          "text": "Not really. We were just about to look around."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Oh! Then I'll come with you."
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "...Sure. The more people, the better."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "He seemed remarkably cheerful considering the circumstances."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
+        }
+      ],
+      "interactable": false
+    },
+    {
+      "name": "Ren",
+      "pos": [
+        24.5,
+        14.5
+      ],
+      "color": "#59616d",
+      "dialogue": [
+        {
+          "speaker": "Ren",
+          "text": "Hey. You three."
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "We're trying to find out where we are."
+        },
+        {
+          "speaker": "Ren",
+          "text": "Join the club."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "You just woke up here, too?"
+        },
+        {
+          "speaker": "Ren",
+          "text": "Unless I sleepwalk into places with questionable interior design, yeah."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Oh! So you're another one of us!"
+        },
+        {
+          "speaker": "Ren",
+          "text": "Another one of what?"
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Another person who doesn't know what's going on!"
+        },
+        {
+          "speaker": "Ren",
+          "text": "That's pretty depressing."
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "Do you know anyone else?",
+          "emotion": "think"
+        },
+        {
+          "speaker": "Ren",
+          "text": "A few. There's a girl down the hall who's been trying to figure out if the doors are locked."
+        },
+        {
+          "speaker": "Ren",
+          "text": "Another one looks like she's about to start crying any second."
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "What's your name?",
+          "emotion": "think"
+        },
+        {
+          "speaker": "Ren",
+          "text": "Ren Kurose."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "I'm Asahi Arata."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Amamiya Haruki!"
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "Ozawa Hiyori."
+        },
+        {
+          "speaker": "Ren",
+          "text": "Right. Nice to meet you. Or whatever."
+        },
+        {
+          "speaker": "Ren",
+          "text": "You checked the kitchen?"
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "Yeah."
+        },
+        {
+          "speaker": "Ren",
+          "text": "Great. We can eat while we're trapped in an unidentified building."
+        },
+        {
+          "speaker": "Hiyori",
+          "text": "We don't know that we're trapped.",
+          "emotion": "annoyed"
+        },
+        {
+          "speaker": "Ren",
+          "text": "The lack of windows is a pretty convincing start."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "I didn't really have an answer to that.",
+          "thought": true
+        },
+        {
+          "speaker": "Ren",
+          "text": "Relax. I'm not saying we're definitely trapped. I'm saying it's weird."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Well, we should probably keep looking before we decide anything!"
+        },
+        {
+          "speaker": "Ren",
+          "text": "Sure. Whatever makes you feel better."
+        },
+        {
+          "speaker": "Haruki",
+          "text": "Hey, there's nothing wrong with being optimistic!"
+        },
+        {
+          "speaker": "Ren",
+          "text": "I didn't say there was."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "I had a feeling this guy was going to be difficult to talk to."
+        },
+        {
+          "speaker": "Asahi",
+          "text": "Still, I couldn't say he was wrong about everything."
+        }
+      ],
+      "trigger_after": [
+        "Dining Hall Conversation",
+        "Fridge",
+        "Returned from Kitchen"
+      ],
+      "room_only": true
+    }
+  ],
+  "props": [],
+  "start_room": "dining_hall",
+  "navigation_barriers": [
+    {
+      "pos": [
+        30.5,
+        12
+      ],
+      "size": [
+        7,
+        0.35
+      ]
+    },
+    {
+      "pos": [
+        30.5,
+        19.5
+      ],
+      "size": [
+        7,
+        0.35
+      ]
+    },
+    {
+      "pos": [
+        13,
+        16.5
+      ],
+      "size": [
+        0.35,
+        2.4
+      ]
+    },
+    {
+      "pos": [
+        27.5,
+        20
+      ],
+      "size": [
+        2.4,
+        0.35
+      ]
+    }
+  ]
 }
