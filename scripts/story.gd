@@ -17,6 +17,7 @@ var chapters: Array = []
 var chapter := 0
 var step := 0
 var done: Array = []     # things interacted with during this phase
+var chapter_done: Array = [] # actions completed anywhere in the current chapter
 
 func _ready() -> void:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
@@ -40,6 +41,8 @@ func new_game() -> void:
 	GameState.reset()
 	chapter = 0
 	step = 0
+	done.clear()
+	chapter_done.clear()
 	_enter()
 
 func advance() -> void:
@@ -49,11 +52,14 @@ func advance() -> void:
 	if step >= chapters[chapter]["phases"].size():
 		chapter += 1
 		step = 0
+		chapter_done.clear()
 	_enter()
 
 func note(thing: String) -> void:
 	if not done.has(thing):
 		done.append(thing)
+	if not chapter_done.has(thing):
+		chapter_done.append(thing)
 
 func goal_met() -> bool:
 	var goal: Array = phase().get("goal", [])
@@ -81,11 +87,12 @@ func _enter() -> void:
 	get_tree().change_scene_to_file.call_deferred(SCENES[now["type"]])
 
 func state() -> Dictionary:
-	return {"chapter": chapter, "step": step, "done": done}
+	return {"chapter": chapter, "step": step, "done": done, "chapter_done": chapter_done}
 
 func restore(data: Dictionary) -> void:
 	chapter = int(data.get("chapter", 0))
 	step = int(data.get("step", 0))
 	done = data.get("done", []).duplicate()
+	chapter_done = data.get("chapter_done", done).duplicate()
 	if phase().has("world"):
 		GameState.load_world(phase()["world"])
