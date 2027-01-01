@@ -85,8 +85,9 @@ func present(who: String, emotion: String, side: int) -> void:
 		active_tween.kill()
 
 	var outgoing: TextureRect = null
+	var outgoing_side := active_side
 	if active_character != "":
-		outgoing = left_portrait if active_side < 0 else right_portrait
+		outgoing = left_portrait if outgoing_side < 0 else right_portrait
 
 	active_character = who
 	active_side = normalized_side
@@ -111,7 +112,7 @@ func present(who: String, emotion: String, side: int) -> void:
 	if outgoing != null:
 		var exit_tween := create_tween()
 		exit_tween.tween_property(outgoing, "position:x",
-			_offscreen_x(active_side * -1, outgoing), SLIDE_SECONDS)
+			_offscreen_x(outgoing_side, outgoing), SLIDE_SECONDS)
 		exit_tween.tween_callback(func(): outgoing.visible = false)
 
 	incoming.texture = texture
