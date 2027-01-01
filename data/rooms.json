@@ -344,6 +344,166 @@
 		"use": "Kaito"
 	  },
 	  {
+		"name": "Yuto",
+		"color": "#ffffff",
+		"art": "res://sprites/yuto/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Yuto",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Nao",
+		"color": "#ffffff",
+		"art": "res://sprites/nao/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Nao",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Riko",
+		"color": "#ffffff",
+		"art": "res://sprites/riko/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Riko",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Akira",
+		"color": "#ffffff",
+		"art": "res://sprites/akira/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Akira",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Mei",
+		"color": "#ffffff",
+		"art": "res://sprites/mei/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Mei",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Daichi",
+		"color": "#ffffff",
+		"art": "res://sprites/daichi/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Daichi",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Yui",
+		"color": "#ffffff",
+		"art": "res://sprites/yui/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Yui",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Sora",
+		"color": "#ffffff",
+		"art": "res://sprites/sora/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Sora",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Toma",
+		"color": "#ffffff",
+		"art": "res://sprites/toma/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Toma",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
+		"name": "Itsuki",
+		"color": "#ffffff",
+		"art": "res://sprites/itsuki/idle.png",
+		"pos": [
+		  0,
+		  0.8,
+		  -0.6
+		],
+		"size": [
+		  1.6,
+		  2.5
+		],
+		"use": "Itsuki",
+		"phase_world": "res://data/prologue_gathering_world.json"
+	  },
+	  {
 		"name": "Ceiling Camera",
 		"color": "#222222",
 		"art": "res://objects/common/camera.png",
@@ -451,6 +611,7 @@
 		  2.5
 		],
 		"use": "Ren",
+		"phase_world": "res://data/prologue_gathering_world.json",
 		"always": false
 	  },
 	  {
@@ -466,7 +627,8 @@
 		  1.6,
 		  2.5
 		],
-		"use": "Shiori"
+		"use": "Shiori",
+		"phase_world": "res://data/prologue_gathering_world.json"
 	  }
 	]
   },
