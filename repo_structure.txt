@@ -3,10 +3,13 @@ Repository: ascension
 ├── data
 │   ├── case1_trial.json
 │   ├── case1_world.json
+│   ├── chapters.json
 │   ├── intro.json
 │   ├── participants.json
+│   ├── prologue_world.json
 │   ├── room_views.json
-│   └── rooms.json
+│   ├── rooms.json
+│   └── test_case1_daily.json
 ├── music
 │   ├── contradiction_stinger.ogg
 │   ├── contradiction_stinger.ogg.import
@@ -77,6 +80,8 @@ Repository: ascension
 │   ├── assets.gd.uid
 │   ├── cast.gd
 │   ├── cast.gd.uid
+│   ├── dialogue_history.gd
+│   ├── dialogue_history.gd.uid
 │   ├── dialogue_manager.gd
 │   ├── dialogue_manager.gd.uid
 │   ├── evidence_popup.gd
@@ -123,6 +128,8 @@ Repository: ascension
 │   ├── settings.gd.uid
 │   ├── settings_menu.gd
 │   ├── settings_menu.gd.uid
+│   ├── story.gd
+│   ├── story.gd.uid
 │   ├── text_box.gd
 │   ├── text_box.gd.uid
 │   ├── trial.gd
