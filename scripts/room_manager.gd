@@ -42,7 +42,9 @@ func is_room_allowed(id: String) -> bool:
 		return true
 	if id in ["garden", "warehouse", "laundry", "mysterious_room"]:
 		return false
-	if Story.step < 3 and id in ["dining_hall", "kitchen"]:
+	if id == "dining_hall" and Story.step < 2:
+		return false
+	if id == "kitchen" and Story.step < 3:
 		return false
 	return id in ["dining_hall", "kitchen"]
 
@@ -159,3 +161,5 @@ func after_transition() -> void:
 	if pending_kitchen_return:
 		pending_kitchen_return = false
 		host._on_returned_from_kitchen()
+	if Story.chapter == 0 and Story.step == 2 and Story.goal_met():
+		Story.advance()
