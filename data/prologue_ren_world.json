@@ -18,8 +18,22 @@
 				5.5
 			],
 			"color": "#d98033",
-			"interactable": false,
-			"dialogue": []
+			"interactable": true,
+			"dialogue": [
+				{
+					"speaker": "Hiyori",
+					"text": "There's a kitchen behind here."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Can we go in?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Why not?"
+				}
+			],
+			"story_note": "Dining Hall Conversation"
 		},
 		{
 			"name": "Haruki",
@@ -240,8 +254,14 @@
 					"speaker": "Asahi",
 					"text": "Still, I couldn't say he was wrong about everything."
 				}
+			],
+			"trigger_after": [
+				"Dining Hall Conversation",
+				"Fridge",
+				"Returned from Kitchen"
 			]
 		}
 	],
-	"props": []
+	"props": [],
+	"start_room": "dining_hall"
 }
