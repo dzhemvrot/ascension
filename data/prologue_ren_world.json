@@ -33,7 +33,8 @@
 					"text": "Why not?"
 				}
 			],
-			"story_note": "Dining Hall Conversation"
+			"story_note": "Dining Hall Conversation",
+			"room_only": true
 		},
 		{
 			"name": "Haruki",
@@ -259,7 +260,8 @@
 				"Dining Hall Conversation",
 				"Fridge",
 				"Returned from Kitchen"
-			]
+			],
+			"room_only": true
 		}
 	],
 	"props": [],
