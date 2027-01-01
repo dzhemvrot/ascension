@@ -9,6 +9,7 @@ const FIRST_CASE := "res://data/case1_world.json"
 
 var evidence: Array = []
 var body_found := false
+var mysterious_room_unlocked := false
 var dead: Array = []          # short names ("Toma") of people who are dead right now
 var world: Dictionary = {}    # everything from the case's world file (clues, story text, ...)
 
@@ -72,6 +73,7 @@ func has_evidence(id: String) -> bool:
 func reset() -> void:
 	evidence.clear()
 	body_found = false
+	mysterious_room_unlocked = false
 	dead.clear()
 	load_world()
 
@@ -83,12 +85,16 @@ func prepare_for_trial_test() -> void:
 		return
 	mark_body_found()
 	var found: Array = []
+	var body: Dictionary = world.get("body", {})
+	if body.has("autopsy_evidence"):
+		found.append(body["autopsy_evidence"])
 	for clue in world.get("clues", []):
 		found.append(clue["evidence"])
-	var body: Dictionary = world.get("body", {})
 	for key in ["found_evidence", "injuries_evidence"]:
 		if body.has(key):
 			found.append(body[key])
 	for ev in found:
-		# Added quietly on purpose, so you don't get a popup for each one
-		evidence.append({"id": ev["id"], "title": ev["title"], "description": ev["description"]})
+		# Added quietly on purpose, so you don't get a popup for each one.
+		# Preserve the autopsy as the first entry if another clue shares its ID.
+		if not has_evidence(ev["id"]):
+			evidence.append({"id": ev["id"], "title": ev["title"], "description": ev["description"]})
