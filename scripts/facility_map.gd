@@ -41,7 +41,7 @@ const ROWS := [
 	"#....#########.#GGGGGGGGGGGGG#.....#IIIIIII##",
 	"#....#TTTTTT.#E#GGGGGGGGGGGGG#.....##########",
 	"#....#TTTTTT##E#GGGGGGGGGGGGG#.....##########",
-	"#....#########S#GGGGGGGGGGGGG#.....#OOOOOOO##",
+	"#....###########GGGGGGGGGGGGG#.....#OOOOOOO##",
 	"#....####.#####GGGGGGGGGGGGGG#......OOOOOOO##",
 	"#....#LLLLLLL#################.....#OOOOOOO##",
 	"#...........................................#",
