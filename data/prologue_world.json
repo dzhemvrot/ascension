@@ -1,9 +1,10 @@
 {
 	"player_start": [
 		25.5,
-		6.0
+		6
 	],
 	"player_room": 15,
+	"start_room": "room_15",
 	"dorm_default_text": "I wonder whether everyone has their own room.",
 	"dorm_texts": {
 		"13": "Another identical door. There's a number beside it, just like the others.",
@@ -42,6 +43,10 @@
 				{
 					"speaker": "Hiyori",
 					"text": "...I don't remember anything after yesterday evening. I was at home, and then..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "You don't remember anything after that?"
 				},
 				{
 					"speaker": "Hiyori",
