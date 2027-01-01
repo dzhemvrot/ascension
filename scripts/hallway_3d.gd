@@ -22,6 +22,7 @@ const AFTER_BODY_FOUND := "body_found"
 const AFTER_INVESTIGATION_COMPLETE := "investigation_complete"
 const AFTER_TRIAL_GATHERING := "trial_gathering"
 const AFTER_ELEVATOR_DESCENT := "elevator_descent"
+const AFTER_GATHERING_INTRO := "gathering_intro"
 
 # Floor color for each floor type
 var floor_colors := {
@@ -73,6 +74,7 @@ var dialogue_last_portrait_character := ""
 var dialogue_last_portrait_position := Vector3.ZERO
 var dialogue_last_portrait_side := 0
 var auto_triggered: Dictionary = {}
+var gathering_sequence_started := false
 var objective_label: Label
 var dialogue_camera_tween: Tween
 var dialogue_base_player_yaw := 0.0
@@ -139,6 +141,8 @@ func _enter_start_room(id: String) -> void:
 	if is_instance_valid(room):
 		room.call("build_in")
 		call_deferred("_check_action_triggers")
+		if str(Story.phase().get("world", "")) == "res://data/prologue_gathering_world.json":
+			call_deferred("begin_gathering_sequence")
 
 func _check_map() -> void:
 	var first: String = MAP[0]
@@ -639,13 +643,18 @@ func _input(event):
 # Does whatever pressing E on this thing should do.
 # Used by the hallway AND by the room hotspots (room_manager.gd).
 func interact(item: Dictionary) -> void:
+	var completion_key := str(item.get("story_note", item["name"]))
+	var already_talked := Story.chapter_done.has(completion_key) or Story.chapter_done.has(str(item["name"]))
 	Story.note(item["name"])
 	if item.has("story_note"):
 		Story.note(str(item["story_note"]))
 	if item.get("role", "") == "overseer":
 		_talk_to_overseer(item)
 	elif item.has("dialogue"):
-		_start_dialogue(item["dialogue"], item.get("after", ""))
+		var lines: Array = item["dialogue"]
+		if already_talked:
+			lines = item.get("repeat_dialogue", _last_character_dialogue(lines, str(item["name"])))
+		_start_dialogue(lines, item.get("after", ""))
 	else:
 		var lines: Array = [{"speaker": "Asahi", "text": item["text"], "thought": true}]
 		if item.has("evidence"):
@@ -653,6 +662,13 @@ func interact(item: Dictionary) -> void:
 			if GameState.add_evidence(ev["id"], ev["title"], ev["description"]):
 				lines.append({"speaker": "", "text": "Evidence added: " + ev["title"]})
 		_start_dialogue(lines)
+
+func _last_character_dialogue(lines: Array, character_name: String) -> Array:
+	for i in range(lines.size() - 1, -1, -1):
+		var line: Dictionary = lines[i]
+		if str(line.get("speaker", "")) == character_name:
+			return [line]
+	return [lines.back()] if not lines.is_empty() else []
 
 # The overseer says different things depending on how far along you are
 func _talk_to_overseer(item: Dictionary) -> void:
@@ -705,6 +721,8 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 		dialogue_last_portrait_side = 0
 		dialogue_portraits.clear()
 		_hide_all_character_models()
+		if room and is_instance_valid(room):
+			room.hide_all_character_spots()
 	in_dialogue = true
 	prompt_label.text = ""
 	message_label.text = ""
@@ -827,7 +845,40 @@ func _finish_typing() -> void:
 func _on_typing_finished() -> void:
 	is_typing = false
 
+func begin_gathering_sequence() -> void:
+	if gathering_sequence_started or not is_instance_valid(room):
+		return
+	gathering_sequence_started = true
+	if is_instance_valid(room.reticle):
+		room.reticle.visible = false
+	await get_tree().create_timer(3.0).timeout
+	if not is_instance_valid(room) or str(Story.phase().get("world", "")) != "res://data/prologue_gathering_world.json":
+		return
+	room.hide_all_character_spots()
+	_start_dialogue([{
+		"speaker": "Asahi",
+		"text": "Everyone gathered in the hall.",
+		"thought": true
+	}], AFTER_GATHERING_INTRO)
+
+func _gathering_kaito_dialogue() -> Array:
+	for character in _world("characters", []):
+		if str(character.get("name", "")) == "Kaito":
+			return character.get("dialogue", [])
+	return []
+
 func _on_dialogue_finished() -> void:
+	if pending_after == AFTER_GATHERING_INTRO:
+		pending_after = ""
+		in_dialogue = false
+		var kaito_lines := _gathering_kaito_dialogue()
+		if kaito_lines.is_empty():
+			push_warning("The Prologue gathering has no Kaito dialogue.")
+			if room and is_instance_valid(room):
+				room.restore_character_spots()
+			return
+		_start_dialogue(kaito_lines)
+		return
 	var investigation_complete := pending_after == AFTER_INVESTIGATION_COMPLETE
 	var gathering_finished := pending_after == AFTER_TRIAL_GATHERING
 	var elevator_finished := pending_after == AFTER_ELEVATOR_DESCENT
@@ -838,6 +889,8 @@ func _on_dialogue_finished() -> void:
 	pending_after = ""
 	in_dialogue = false
 	_hide_character_portrait()
+	if room and is_instance_valid(room):
+		room.restore_character_spots()
 	_restore_all_character_models()
 	objective_label.visible = true
 	dialogue_box.visible = false
