@@ -53,9 +53,9 @@ var is_typing := false
 var typing_tween: Tween
 var body_item: Dictionary = {}
 var pending_after := ""
-var dialogue_box: Panel
+var dialogue_box: TextBox
 var dlg_speaker: Label
-var dlg_text: Label
+var dlg_text: RichTextLabel
 
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -467,7 +467,7 @@ func interact(item: Dictionary) -> void:
 	elif item.has("dialogue"):
 		_start_dialogue(item["dialogue"], item.get("after", ""))
 	else:
-		var lines: Array = [{"speaker": "Asahi", "text": item["text"]}]
+		var lines: Array = [{"speaker": "Asahi", "text": item["text"], "thought": true}]
 		if item.has("evidence"):
 			var ev: Dictionary = item["evidence"]
 			if not GameState.has_evidence(ev["id"]):
@@ -498,35 +498,11 @@ func _build_dialogue_ui() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	layer.layer = 3
-
-	dialogue_box = Panel.new()
-	dialogue_box.anchor_left = 0.0
-	dialogue_box.anchor_right = 1.0
-	dialogue_box.anchor_top = 1.0
-	dialogue_box.anchor_bottom = 1.0
-	dialogue_box.offset_left = 60
-	dialogue_box.offset_right = -60
-	dialogue_box.offset_top = -165
-	dialogue_box.offset_bottom = -16
+	dialogue_box = TextBox.new()
 	dialogue_box.visible = false
 	layer.add_child(dialogue_box)
-
-	dlg_speaker = Label.new()
-	dlg_speaker.position = Vector2(22, 10)
-	dlg_speaker.add_theme_font_size_override("font_size", 22)
-	dialogue_box.add_child(dlg_speaker)
-
-	dlg_text = Label.new()
-	dlg_text.anchor_right = 1.0
-	dlg_text.anchor_bottom = 1.0
-	dlg_text.offset_left = 22
-	dlg_text.offset_right = -22
-	dlg_text.offset_top = 46
-	dlg_text.offset_bottom = -10
-	dlg_text.add_theme_font_size_override("font_size", 20)
-	dlg_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dialogue_box.add_child(dlg_text)
-
+	dlg_speaker = dialogue_box.name_label
+	dlg_text = dialogue_box.body
 	DialogueManager.line_shown.connect(_on_line_shown)
 	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
 
@@ -541,7 +517,8 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 
 func _on_line_shown(speaker, text) -> void:
 	dlg_speaker.text = speaker
-	dlg_text.text = text
+	dlg_text.text = TextBox.markup(text, speaker)
+	dlg_text.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
 	dlg_text.visible_ratio = 0.0
 	is_typing = true
 	if typing_tween:
@@ -571,6 +548,9 @@ func _on_dialogue_finished() -> void:
 
 func _on_room_inspected(spot: Dictionary) -> void:
 	var lines: Array = spot.get("lines", []).duplicate()
+	for line in lines:
+		if line.get("speaker") == "Asahi":
+			line["thought"] = true
 	if spot.has("evidence"):
 		var ev: Dictionary = spot["evidence"]
 		if not GameState.has_evidence(ev["id"]):

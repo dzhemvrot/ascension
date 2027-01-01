@@ -54,7 +54,7 @@
 		{"speaker": "Hiyori", "text": "It happened in the laundry room, {late at night}."},
 		{"speaker": "Ren", "text": "Obviously a {fight|toma_injuries}. Someone strong {overpowered him}.",
 		  "reply": [
-			{"speaker": "Asahi", "text": "Wait. Toma's injuries don't match that."},
+			{"speaker": "Asahi", "text": "Wait. **Toma's injuries** don't match that."},
 			{"speaker": "Asahi", "text": "One blow to the head. No bruises on his hands, no defensive wounds. He never fought back."},
 			{"speaker": "Ren", "text": "...Tch. Fine. So it wasn't a brawl."}
 		  ]},

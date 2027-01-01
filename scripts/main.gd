@@ -1,8 +1,7 @@
 extends Control
 
-@onready var speaker_label = $SpeakerLabel
-@onready var text_label = $TextLabel
-@onready var next_button = $NextButton
+var speaker_label: Label
+var text_label: RichTextLabel
 
 var portrait: ColorRect
 var portrait_label: Label
@@ -14,7 +13,6 @@ var scene_finished := false
 
 func _ready():
 	_build_layout()
-	next_button.visible = false  # Not needed anymore, we click instead
 	DialogueManager.line_shown.connect(_on_line_shown)
 	DialogueManager.dialogue_finished.connect(_on_finished)
 	DialogueManager.load_dialogue("res://data/intro.json")
@@ -43,7 +41,6 @@ func _finish_typing() -> void:
 	DialogueManager.notify_line_finished_typing()
 
 func _start_typing(text: String) -> void:
-	text_label.text = text
 	text_label.visible_ratio = 0.0
 	is_typing = true
 	if typing_tween:
@@ -54,17 +51,11 @@ func _start_typing(text: String) -> void:
 		is_typing = false
 		DialogueManager.notify_line_finished_typing())
 
-func _place(node: Control, left: float, top: float, right: float, bottom: float) -> void:
-	node.anchor_left = 0.0
-	node.anchor_right = 1.0
-	node.anchor_top = 1.0
-	node.anchor_bottom = 1.0
-	node.offset_left = left
-	node.offset_top = top
-	node.offset_right = right
-	node.offset_bottom = bottom
-
 func _build_layout() -> void:
+	# The old nodes in main.tscn are no longer used
+	for old in get_children():
+		old.visible = false
+
 	# Placeholder background
 	var bg := ColorRect.new()
 	bg.color = Color(0.12, 0.14, 0.2)
@@ -76,12 +67,11 @@ func _build_layout() -> void:
 	portrait = ColorRect.new()
 	portrait.anchor_left = 0.5
 	portrait.anchor_right = 0.5
-	portrait.anchor_top = 0.0
 	portrait.anchor_bottom = 1.0
-	portrait.offset_left = -120
-	portrait.offset_right = 120
+	portrait.offset_left = -160
+	portrait.offset_right = 160
 	portrait.offset_top = 60
-	portrait.offset_bottom = -260
+	portrait.offset_bottom = -150
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(portrait)
 
@@ -99,36 +89,24 @@ func _build_layout() -> void:
 	portrait_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	portrait.add_child(portrait_pic)
 
-	# Dark box behind the text
-	var box := Panel.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box := TextBox.new()
 	add_child(box)
-	_place(box, 40, -240, -40, -20)
-
-	# Put background, portrait and box behind the text
-	move_child(bg, 0)
-	move_child(portrait, 1)
-	move_child(box, 2)
-
-	# Speaker name
-	_place(speaker_label, 70, -225, -70, -190)
-	speaker_label.add_theme_font_size_override("font_size", 30)
-
-	# Main text
-	_place(text_label, 70, -180, -70, -30)
-	text_label.add_theme_font_size_override("font_size", 26)
-	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	speaker_label = box.name_label
+	text_label = box.body
 
 func _on_line_shown(speaker, text):
 	speaker_label.text = speaker
+	text_label.text = TextBox.markup(text, speaker)
+	text_label.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
 	_start_typing(text)
-	# Asahi is the narrator, so he gets no portrait. Everyone else does.
-	if speaker == "Asahi":
+	# Asahi is the narrator, so he gets no portrait. Same when nobody is speaking.
+	if speaker == "Asahi" or speaker == "":
 		portrait.visible = false
 		return
-	portrait_pic.texture = Assets.sprite(speaker, DialogueManager.current_line.get("emotion", "idle"))
-	portrait.color = Cast.color_of(speaker)
-	portrait_label.text = speaker
+	var art: Texture2D = Assets.sprite(speaker, DialogueManager.current_line.get("emotion", "idle"))
+	portrait_pic.texture = art
+	portrait.color = Color.TRANSPARENT if art else Cast.color_of(speaker)
+	portrait_label.text = "" if art else speaker
 	portrait.visible = true
 
 func _on_finished():

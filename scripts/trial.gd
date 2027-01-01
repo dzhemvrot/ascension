@@ -77,9 +77,9 @@ var drift_tween: Tween
 # ---------- UI nodes ----------
 var topic_label: Label
 var influence_bar: ProgressBar
-var text_box: Panel
+var text_box: TextBox
 var speaker_label: Label
-var text_label: Label
+var text_label: RichTextLabel
 var arena: Control
 var debate_speaker: Label
 var noise: StaticOverlay
@@ -789,33 +789,10 @@ func _build_debate_ui() -> void:
 
 # The bottom text box used for plain dialogue
 func _build_text_box() -> void:
-	text_box = Panel.new()
-	text_box.anchor_left = 0.0
-	text_box.anchor_right = 1.0
-	text_box.anchor_top = 1.0
-	text_box.anchor_bottom = 1.0
-	text_box.offset_left = 40
-	text_box.offset_right = -40
-	text_box.offset_top = -240
-	text_box.offset_bottom = -20
-	text_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text_box = TextBox.new(true)
 	add_child(text_box)
-
-	speaker_label = Label.new()
-	speaker_label.position = Vector2(30, 15)
-	speaker_label.add_theme_font_size_override("font_size", 30)
-	text_box.add_child(speaker_label)
-
-	text_label = Label.new()
-	text_label.anchor_right = 1.0
-	text_label.anchor_bottom = 1.0
-	text_label.offset_left = 30
-	text_label.offset_right = -30
-	text_label.offset_top = 65
-	text_label.offset_bottom = -15
-	text_label.add_theme_font_size_override("font_size", 26)
-	text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text_box.add_child(text_label)
+	speaker_label = text_box.name_label
+	text_label = text_box.body
 
 func _add_button(parent: Node, label: String, action: Callable) -> void:
 	var b := Button.new()
@@ -878,7 +855,7 @@ func _next_line() -> void:
 	speaker_label.text = line["speaker"]
 	# A line with "thought": true is Asahi thinking: blue text and a close-up on him
 	var is_thought: bool = line.get("thought", false)
-	text_label.add_theme_color_override("font_color", THOUGHT_COLOR if is_thought else Color.WHITE)
+	text_label.add_theme_color_override("default_color", TextBox.color_for(line))
 	if is_thought:
 		_focus_speaker("Asahi", true)
 		_set_emotion("Asahi", line.get("emotion", "idle"))
@@ -887,7 +864,7 @@ func _next_line() -> void:
 	_start_typing(line["text"])
 
 func _start_typing(text: String) -> void:
-	text_label.text = text
+	text_label.text = TextBox.markup(text, speaker_label.text)
 	text_label.visible_ratio = 0.0
 	is_typing = true
 	if typing_tween:

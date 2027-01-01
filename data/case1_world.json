@@ -71,20 +71,20 @@
   "body": {
 	"pos": [7.5, 26.5],
 	"first_dialogue": [
-	  {"speaker": "Asahi", "text": "The laundry room was dark. Something lay on the floor between the machines."},
+	  {"speaker": "Asahi", "text": "The laundry room was dark. Something lay on the floor between the machines.", "thought": true},
 	  {"speaker": "Asahi", "text": "...Toma?"},
-	  {"speaker": "Asahi", "text": "He didn't move. I knew, before I even touched him, that he wasn't going to."},
+	  {"speaker": "Asahi", "text": "He didn't move. I knew, before I even touched him, that he wasn't going to.", "thought": true},
 	  {"speaker": "Hiyori", "text": "Asahi? What's wrong, why are you..."},
 	  {"speaker": "Hiyori", "text": "...No. No, no, no."},
 	  {"speaker": "Akira", "text": "What's all the noise? Did something..."},
 	  {"speaker": "Akira", "text": "...Damn it."},
-	  {"speaker": "Asahi", "text": "Three of us were standing there. Nobody said a word."},
+	  {"speaker": "Asahi", "text": "Three of us were standing there. Nobody said a word.", "thought": true},
 	  {"speaker": "Kaito", "text": "Attention, everyone. A body has been discovered."},
 	  {"speaker": "Kaito", "text": "The investigation period begins now. Look around as much as you like."},
-	  {"speaker": "Kaito", "text": "When I think you're ready, I'll call the class trial. Good luck. Or whatever."},
-	  {"speaker": "Asahi", "text": "He said it like he was reading it off a card. Maybe he was."}
+	  {"speaker": "Kaito", "text": "When I think you're ready, I'll call **the trial**. Good luck. Or whatever."},
+	  {"speaker": "Asahi", "text": "He said it like he was reading it off a card. Maybe he was.", "thought": true}
 	],
-	"inspect_text": "I forced myself to look at him more closely.",
+	"inspect_text": "I forced myself to look at him more closely.", "thought": true,
 	"injuries_evidence": {
 	  "id": "toma_injuries",
 	  "title": "Toma's Injuries",
@@ -104,7 +104,7 @@
 		],
 		"missing_evidence": [
 		  {"speaker": "Kaito", "text": "Already done? I don't think you've looked everywhere yet."},
-		  {"speaker": "Asahi", "text": "...He's right. I should search the laundry room, the dining hall, and Toma himself more carefully."}
+		  {"speaker": "Asahi", "text": "...He's right. I should search the laundry room, the dining hall, and Toma himself more carefully.", "thought": true}
 		],
 		"ready": [
 		  {"speaker": "Kaito", "text": "You look like you've got something. Ready for the trial?"},
