@@ -206,7 +206,8 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I didn't really have an answer to that."
+					"text": "I didn't really have an answer to that.",
+					"thought": true
 				},
 				{
 					"speaker": "Ren",
