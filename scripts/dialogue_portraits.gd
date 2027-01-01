@@ -3,7 +3,7 @@ extends Control
 # Dialogue portraits enter from alternating sides but settle at screen center.
 # Separate left/right slots and side state are retained for future staging.
 
-const PORTRAIT_WIDTH := 0.92
+const PORTRAIT_WIDTH := 1.2
 const DIALOGUE_BOX_HEIGHT := 150.0
 const SLIDE_SECONDS := 0.24
 
@@ -37,13 +37,14 @@ func _layout() -> void:
 		return
 	var w := size.x
 	# Full source art is scaled to nearly the viewport height and may extend behind the dialogue box.
-	var h := size.y
+	var h := size.y * 1.4
 	var portrait_width := w * PORTRAIT_WIDTH
 	left_portrait.size = Vector2(portrait_width, h)
 	right_portrait.size = Vector2(portrait_width, h)
 	var centered_x := (w - portrait_width) * 0.5
-	left_portrait.position = Vector2(centered_x, 0.0)
-	right_portrait.position = Vector2(centered_x, 0.0)
+	var lowered_y := size.y * 0.1
+	left_portrait.position = Vector2(centered_x, lowered_y)
+	right_portrait.position = Vector2(centered_x, lowered_y)
 
 func _texture_for(who: String, emotion: String) -> Texture2D:
 	var art: Texture2D = Assets.sprite(who, emotion)
