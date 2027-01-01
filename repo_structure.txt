@@ -144,8 +144,12 @@ Repository: ascension
 │   ├── asahi
 │   │   ├── idle.png
 │   │   ├── idle.png.import
+│   │   ├── isee.png
+│   │   ├── isee.png.import
 │   │   ├── refute.png
-│   │   └── refute.png.import
+│   │   ├── refute.png.import
+│   │   ├── think.png
+│   │   └── think.png.import
 │   ├── daichi
 │   │   ├── idle.png
 │   │   └── idle.png.import
@@ -235,6 +239,8 @@ Repository: ascension
 │   ├── neutral_wall.jpeg.import
 │   ├── rubber_floor.jpeg
 │   └── rubber_floor.jpeg.import
+├── truthbullets
+│   └── autopsy.jpeg
 ├── ui
 ├── .editorconfig
 ├── .gitattributes
