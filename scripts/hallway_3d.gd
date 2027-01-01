@@ -625,6 +625,7 @@ func begin_mysterious_room_sequence() -> void:
 	if not GameState.mysterious_room_unlocked:
 		return
 	mysterious_room_sequence_started = true
+	GameState.mysterious_room_sequence_started = true
 	var gathering_lines: Array = _world("trial_gathering_dialogue", [])
 	if gathering_lines.is_empty():
 		push_warning("Mysterious Room has no trial_gathering_dialogue in the case data.")
