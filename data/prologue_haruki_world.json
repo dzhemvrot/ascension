@@ -47,7 +47,8 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "She suddenly stopped talking."
+					"text": "She suddenly stopped talking.",
+					"thought": true
 				},
 				{
 					"speaker": "Hiyori",
