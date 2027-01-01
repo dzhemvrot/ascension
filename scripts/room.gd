@@ -401,6 +401,11 @@ func _add_cutout(data: Dictionary) -> void:
 		if door:
 			label.position.y = 0.2
 		node.add_child(label)
+	if data.has("use"):
+		for item in get_parent().interactables:
+			if str(item.get("name", "")) == str(data["use"]) and item.has("trigger_after") \
+					and not get_parent()._trigger_requirements_met(item):
+				node.visible = false
 	world.add_child(node)
 	spots.append(entry)
 
@@ -688,6 +693,25 @@ func _process(delta: float) -> void:
 		else:
 			mat.albedo_color = base
 
+func _exit_is_blocked() -> bool:
+	for required_name in info.get("required_inspections", []):
+		if not inspected_names.has(str(required_name)):
+			return true
+	return false
+
+func _request_exit() -> void:
+	if _exit_is_blocked():
+		var locked_text := str(info.get("exit_locked_text", ""))
+		if not locked_text.is_empty():
+			get_parent()._start_dialogue([{"speaker": "Asahi", "text": locked_text, "thought": true}])
+		return
+	exit_requested.emit()
+
+func set_spot_visible(spot_name: String, is_visible: bool) -> void:
+	for entry in spots:
+		if str(entry["data"].get("name", "")) == spot_name:
+			entry["node"].visible = is_visible
+
 func _unhandled_input(event: InputEvent) -> void:
 	if busy or focused:
 		return
@@ -695,7 +719,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var key: bool = event is InputEventKey and event.pressed and not event.echo
 	if (click and event.button_index == MOUSE_BUTTON_RIGHT) or (key and event.physical_keycode == KEY_Q):
 		get_viewport().set_input_as_handled()
-		exit_requested.emit()
+		_request_exit()
 	elif (click and event.button_index == MOUSE_BUTTON_LEFT) or (key and event.physical_keycode == KEY_E):
 		var hit := _spot_at(field.get_local_mouse_position())
 		if hit.is_empty():
@@ -705,18 +729,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if spot.has("to") or spot.has("back"):
 			door_used.emit(spot)
 		elif spot.get("exit", false):
-			var required: Array = info.get("required_inspections", [])
-			var missing := false
-			for required_name in required:
-				if not inspected_names.has(str(required_name)):
-					missing = true
-					break
-			if missing:
-				var locked_text := str(info.get("exit_locked_text", ""))
-				if not locked_text.is_empty():
-					get_parent()._start_dialogue([{"speaker": "Asahi", "text": locked_text, "thought": true}])
-			else:
-				exit_requested.emit()
+			_request_exit()
 		else:
 			_examine(hit)
 
