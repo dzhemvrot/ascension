@@ -64,7 +64,7 @@
 				}
 			],
 			"auto_trigger": true,
-			"trigger_radius": 3.8
+			"trigger_radius": 6.5
 		},
 		{
 			"name": "Haruki",
@@ -201,7 +201,7 @@
 				}
 			],
 			"auto_trigger": true,
-			"trigger_radius": 3.8
+			"trigger_radius": 5
 		}
 	],
 	"props": [
