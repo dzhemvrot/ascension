@@ -252,7 +252,11 @@ func _build_body() -> void:
 func _on_body_found() -> void:
 	var data: Dictionary = _world("body", {})
 	GameState.mark_body_found()
-	if data.has("found_evidence"):
+	# The autopsy is always the first Truth Bullet when Deadly Life begins.
+	if data.has("autopsy_evidence"):
+		var autopsy: Dictionary = data["autopsy_evidence"]
+		GameState.add_evidence(autopsy["id"], autopsy["title"], autopsy["description"])
+	elif data.has("found_evidence"):
 		var found: Dictionary = data["found_evidence"]
 		GameState.add_evidence(found["id"], found["title"], found["description"])
 	body_item.erase("dialogue")
