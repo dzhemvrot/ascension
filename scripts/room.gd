@@ -39,6 +39,7 @@ var view: Dictionary = {}
 var eye := Vector3.ZERO
 var camera: Camera3D
 var world: SubViewport
+var scene_pivot: Node3D
 var field: Control
 var hud: Hud
 var reticle: Reticle
@@ -57,6 +58,10 @@ var hidden_spot: Node3D     # cutout hidden while its big sprite is on screen
 var portrait_name := ""
 var inspected_names: Array = []
 var dialogue_hidden_states: Array = []
+var dialogue_camera_tween: Tween
+var dialogue_camera_active := false
+var dialogue_home_yaw := 0.0
+var dialogue_scene_home_yaw := 0.0
 
 
 # A bare copy of the facility for facility_decor.gd to decorate
@@ -296,8 +301,12 @@ func _build_facility() -> void:
 				_add_box(shell, Vector3(cx, -0.1, cz), Vector3(width, 0.2, cell), FLOOR_COLORS.get(ch, Color(0.4, 0.4, 0.4)))
 				if ch != "G":
 					_add_box(shell, Vector3(cx, wall_h + 0.1, cz), Vector3(width, 0.2, cell), Color(0.8, 0.8, 0.82))
-	world.add_child(shell)
 	shell.add_child(Decor.new())
+	scene_pivot = Node3D.new()
+	scene_pivot.position = eye
+	world.add_child(scene_pivot)
+	shell.position = -eye
+	scene_pivot.add_child(shell)
 
 func _add_box(parent: Node, pos: Vector3, size: Vector3, color: Color) -> void:
 	var mesh := BoxMesh.new()
@@ -547,6 +556,7 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 	if speaker == "Asahi" or not Cast.is_character(speaker):
 		portrait.self_modulate = Color.WHITE
 		return
+	_pan_dialogue_to_speaker(speaker)
 	var tex: Texture2D = Assets.sprite(speaker, str(DialogueManager.current_line.get("emotion", "idle")))
 	if tex == null:
 		tex = _placeholder(speaker)
@@ -558,6 +568,44 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 		portrait.modulate.a = 0.0
 		var t := create_tween()
 		t.tween_property(portrait, "modulate:a", 1.0, 0.2)
+
+func _set_dialogue_yaw(value: float) -> void:
+	yaw = value
+	camera.rotation_degrees = Vector3(pitch, yaw, 0)
+
+func _pan_dialogue_to_speaker(speaker: String) -> void:
+	if focused:
+		return
+	for entry in spots:
+		if str(entry["data"].get("name", "")) != speaker:
+			continue
+		if not dialogue_camera_active:
+			dialogue_camera_active = true
+			dialogue_home_yaw = yaw
+			dialogue_scene_home_yaw = scene_pivot.rotation.y
+		var to_speaker: Vector3 = entry["node"].position - eye
+		var target_yaw := rad_to_deg(atan2(-to_speaker.x, -to_speaker.z))
+		var delta_yaw := wrapf(target_yaw - yaw, -180.0, 180.0)
+		var pan := clampf(delta_yaw, -16.0, 16.0)
+		if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
+			dialogue_camera_tween.kill()
+		dialogue_camera_tween = create_tween()
+		dialogue_camera_tween.set_parallel(true)
+		dialogue_camera_tween.tween_method(_set_dialogue_yaw, yaw, yaw + pan, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		# The environment follows most of the camera movement, leaving a subtle parallax shift.
+		dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", scene_pivot.rotation.y + deg_to_rad(pan * 0.75), 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		return
+
+func _restore_dialogue_view() -> void:
+	if not dialogue_camera_active:
+		return
+	dialogue_camera_active = false
+	if is_instance_valid(dialogue_camera_tween) and dialogue_camera_tween.is_running():
+		dialogue_camera_tween.kill()
+	dialogue_camera_tween = create_tween()
+	dialogue_camera_tween.set_parallel(true)
+	dialogue_camera_tween.tween_method(_set_dialogue_yaw, yaw, dialogue_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", dialogue_scene_home_yaw, 0.26).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 func _placeholder(who: String) -> Texture2D:
 	var col := Cast.color_of(who)
@@ -588,6 +636,7 @@ func _hide_portrait() -> void:
 	portrait.visible = false
 	portrait_name = ""
 	_show_hidden_spot()
+	_restore_dialogue_view()
 
 # ---------- Picking ----------
 
