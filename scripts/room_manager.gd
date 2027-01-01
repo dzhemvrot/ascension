@@ -65,8 +65,11 @@ func _open(id: String) -> void:
 	if room.info.has("cell"):
 		var at: Array = room.info["cell"]
 		host.player.position = host._cell_pos(at[0], at[1]) + Vector3(0, 0.95, 0)
-	if id == "mysterious_room" and not GameState.mysterious_room_sequence_started:
-		host.call_deferred("begin_mysterious_room_sequence")
+	if id == "mysterious_room":
+		if GameState.pretrial_checkpoint_ready:
+			host.call_deferred("_show_pretrial_checkpoint")
+		elif not GameState.mysterious_room_sequence_started:
+			host.call_deferred("begin_mysterious_room_sequence")
 
 func _close() -> void:
 	if host.room:
