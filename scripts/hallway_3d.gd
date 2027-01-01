@@ -19,7 +19,6 @@ var room: CanvasLayer
 
 # What should happen when a dialogue box closes
 const AFTER_BODY_FOUND := "body_found"
-const AFTER_START_TRIAL := "start_trial"
 const AFTER_INVESTIGATION_COMPLETE := "investigation_complete"
 
 # Floor color for each floor type
@@ -540,7 +539,6 @@ func _on_typing_finished() -> void:
 
 func _on_dialogue_finished() -> void:
 	var investigation_complete := pending_after == AFTER_INVESTIGATION_COMPLETE
-	var start_trial := pending_after == AFTER_START_TRIAL
 	if pending_after == AFTER_BODY_FOUND:
 		_on_body_found()
 	if investigation_complete:
@@ -553,7 +551,7 @@ func _on_dialogue_finished() -> void:
 
 	# Investigation completion only unlocks the Mysterious Room. The player must
 	# physically travel there; it must never advance directly into the trial.
-	if investigation_complete or start_trial:
+	if investigation_complete:
 		return
 
 	# The final required Truth Bullet triggers Kaito's existing ready scene.
