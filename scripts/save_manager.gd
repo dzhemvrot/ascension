@@ -104,7 +104,8 @@ static func _hall_data(host: Node) -> Dictionary:
 	if host.room:
 		var r = host.room
 		data["view"] = {"yaw": r.yaw, "pitch": r.pitch, "fov": r.camera.fov, "focused": r.focused,
-			"home": [r.home.x, r.home.y, r.home.z], "portrait": r.portrait_name}
+			"home": [r.home.x, r.home.y, r.home.z], "portrait": r.portrait_name,
+			"inspected": r.inspected_names}
 	if host.in_dialogue:
 		data["talk"] = {"lines": DialogueManager.lines, "index": DialogueManager.index - 1,
 			"source": DialogueManager._current_path, "after": host.pending_after,
@@ -190,6 +191,7 @@ static func _apply_view(room: Node, view: Dictionary) -> void:
 	room.camera.rotation_degrees = Vector3(room.pitch, room.yaw, 0)
 	room.focused = view["focused"]
 	room.home = _vector(view["home"])
+	room.inspected_names = view.get("inspected", []).duplicate()
 	if view["portrait"] != "":
 		room._on_line_shown(view["portrait"], "")
 
