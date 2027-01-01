@@ -368,6 +368,11 @@ Everything is connected by a single, U-shaped hallway, starting from the dorms a
 
 ## Techicalities
 
+### Game Over
+
+Failing a trial triggers a standard Game Over and sends you back to retry or reload your save. There are no secret endings or extra cutscenes.  
+Wrong answers and minigame mistakes drain your Influence gauge. If it hits zero, you fail the trial and hit a Game Over screen; choosing not to retry kicks you to the title screen without wiping your overall save data. 
+
 ### Speech
 
 Textbox has a nameplate (toggleable on and off) and the textbox itself. All of the characters, including MC, speaks with white text, while the thoughts of MC are in blue. Additionally, some important information (bold in Markdown) are to be colored orange in-game, and some OOC info is in green.
