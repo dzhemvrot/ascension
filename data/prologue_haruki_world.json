@@ -196,7 +196,8 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "The three of us started walking down the hallway."
+					"text": "The three of us started walking down the hallway.",
+					"thought": true
 				}
 			],
 			"auto_trigger": true,
