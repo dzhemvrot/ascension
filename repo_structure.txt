@@ -161,10 +161,20 @@ Repository: ascension
 │   │   ├── annoyed.png.import
 │   │   ├── annoyedatyou.png
 │   │   ├── annoyedatyou.png.import
+│   │   ├── idea.png
+│   │   ├── idea.png.import
 │   │   ├── idle.png
 │   │   ├── idle.png.import
+│   │   ├── pumpedup.png
+│   │   ├── pumpedup.png.import
+│   │   ├── sad.png
+│   │   ├── sad.png.import
+│   │   ├── sad_teary.png
+│   │   ├── sad_teary.png.import
 │   │   ├── shocked.png
 │   │   ├── shocked.png.import
+│   │   ├── surprised.png
+│   │   ├── surprised.png.import
 │   │   ├── think.png
 │   │   └── think.png.import
 │   ├── itsuki
