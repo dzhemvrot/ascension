@@ -9,6 +9,7 @@ const FIRST_CASE := "res://data/case1_world.json"
 
 var evidence: Array = []
 var body_found := false
+var mysterious_room_unlocked := false
 var dead: Array = []          # short names ("Toma") of people who are dead right now
 var world: Dictionary = {}    # everything from the case's world file (clues, story text, ...)
 
@@ -72,6 +73,7 @@ func has_evidence(id: String) -> bool:
 func reset() -> void:
 	evidence.clear()
 	body_found = false
+	mysterious_room_unlocked = false
 	dead.clear()
 	load_world()
 
