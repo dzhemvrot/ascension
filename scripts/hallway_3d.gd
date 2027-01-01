@@ -67,6 +67,9 @@ var character_nodes: Dictionary = {}
 var character_unlocked: Dictionary = {}
 var dialogue_last_speaker := ""
 var dialogue_base_right := Vector3.RIGHT
+var dialogue_last_portrait_character := ""
+var dialogue_last_portrait_position := Vector3.ZERO
+var dialogue_last_portrait_side := 0
 var portrait_character := ""
 var auto_triggered: Dictionary = {}
 var objective_label: Label
@@ -688,6 +691,9 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 		dialogue_base_pitch = camera.rotation.x
 		dialogue_base_right = player.global_transform.basis.x
 		dialogue_last_speaker = ""
+		dialogue_last_portrait_character = ""
+		dialogue_last_portrait_position = Vector3.ZERO
+		dialogue_last_portrait_side = 0
 		dialogue_portraits.clear()
 	in_dialogue = true
 	prompt_label.text = ""
@@ -710,11 +716,34 @@ func _on_line_shown(speaker, text) -> void:
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
 
+func _dialogue_group_center() -> Vector3:
+	var positions := {}
+	for line in DialogueManager.lines:
+		var speaker := str(line.get("speaker", ""))
+		if character_nodes.has(speaker) and not positions.has(speaker):
+			positions[speaker] = character_nodes[speaker].global_position
+	if positions.is_empty():
+		return player.global_position
+	var total := Vector3.ZERO
+	for at in positions.values():
+		total += at
+	return total / float(positions.size())
+
 func _show_character_portrait(who: String, emotion: String) -> void:
 	if not character_nodes.has(who):
 		return
 	var node: Node3D = character_nodes[who]
-	var side := -1 if dialogue_base_right.dot(node.global_position - player.global_position) < 0.0 else 1
+	var side := dialogue_last_portrait_side
+	if dialogue_last_portrait_character != who:
+		var reference := _dialogue_group_center() if dialogue_last_portrait_character == "" else dialogue_last_portrait_position
+		var horizontal := dialogue_base_right.dot(node.global_position - reference)
+		if absf(horizontal) < 0.05:
+			side = -dialogue_last_portrait_side if dialogue_last_portrait_side != 0 else 1
+		else:
+			side = -1 if horizontal < 0.0 else 1
+		dialogue_last_portrait_character = who
+		dialogue_last_portrait_position = node.global_position
+		dialogue_last_portrait_side = side
 	dialogue_portraits.present(who, emotion, side)
 
 func _hide_all_character_models() -> void:
@@ -769,6 +798,9 @@ func _restore_dialogue_camera() -> void:
 func _hide_character_portrait() -> void:
 	dialogue_portraits.clear()
 	dialogue_last_speaker = ""
+	dialogue_last_portrait_character = ""
+	dialogue_last_portrait_position = Vector3.ZERO
+	dialogue_last_portrait_side = 0
 
 func _finish_typing() -> void:
 	DialogueManager.finish_typing(dlg_text)
