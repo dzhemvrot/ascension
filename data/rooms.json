@@ -75,11 +75,7 @@
 		  {"speaker": "Asahi", "text": "...Fifteen?"},
 		  {"speaker": "Asahi", "text": "I'm not sure what that's supposed to mean. Maybe a room number?"}
 		],
-		"evidence": {
-		  "id": "room_card",
-		  "title": "Room Card",
-		  "description": "A small card with my name and the number 15. It was lying on the desk in my room."
-		}
+
 	  },
 	  {
 		"name": "Wardrobe",
