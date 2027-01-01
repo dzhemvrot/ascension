@@ -90,7 +90,7 @@ func _change_scene_smooth(path: String) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 128
 	var cover := ColorRect.new()
-	cover.color = Color(0.02, 0.02, 0.03, 0.48)
+	cover.color = Color(0.02, 0.02, 0.03, 0.86)
 	cover.modulate.a = 0.0
 	cover.set_anchors_preset(Control.PRESET_FULL_RECT)
 	cover.mouse_filter = Control.MOUSE_FILTER_STOP
