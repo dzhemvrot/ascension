@@ -858,7 +858,7 @@ func _input(event: InputEvent) -> void:
 		elif key >= KEY_1 and key <= KEY_9:
 			_select_bullet(key - KEY_1)
 
-func _play(new_lines: Array, done: Callable) -> void:
+func _play(new_lines: Array, done: Callable, source_id: String = "", start_index: int = 0) -> void:
 	lines = new_lines
 	line_index = 0
 	on_lines_done = done
@@ -868,7 +868,8 @@ func _play(new_lines: Array, done: Callable) -> void:
 	glance_serial += 1
 	_clear_chunks()
 	_set_debate_ui(false)
-	DialogueManager.load_lines(new_lines)
+	DialogueManager.load_lines(new_lines, source_id)
+	DialogueManager.index = clampi(start_index, 0, new_lines.size())
 	_next_line()
 
 func _next_line() -> void:
