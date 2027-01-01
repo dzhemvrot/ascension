@@ -238,5 +238,37 @@
 			"radius": 2.8,
 			"message": "You're at the Dining Hall/Kitchen junction. Enter the Kitchen and inspect the Fridge."
 		}
+	],
+	"navigation_barriers": [
+		{
+			"pos": [
+				29.5,
+				12
+			],
+			"size": [
+				3,
+				0.35
+			]
+		},
+		{
+			"pos": [
+				13,
+				16.5
+			],
+			"size": [
+				0.35,
+				2.4
+			]
+		},
+		{
+			"pos": [
+				27.5,
+				20
+			],
+			"size": [
+				2.4,
+				0.35
+			]
+		}
 	]
 }
