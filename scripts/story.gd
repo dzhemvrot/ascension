@@ -101,7 +101,7 @@ func _change_scene_smooth(path: String) -> void:
 	tween.tween_callback(func(): get_tree().change_scene_to_file(path))
 	tween.tween_interval(0.06)
 	tween.tween_property(cover, "modulate:a", 0.0, 0.22).set_trans(Tween.TRANS_SINE)
-	tween.tween_callback(layer.queue_free)
+	tween.tween_callback(func(): layer.queue_free())
 
 func state() -> Dictionary:
 	return {"chapter": chapter, "step": step, "done": done, "chapter_done": chapter_done}
