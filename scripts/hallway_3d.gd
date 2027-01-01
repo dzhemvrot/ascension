@@ -491,7 +491,7 @@ func _talk_to_overseer(item: Dictionary) -> void:
 	elif not _evidence_ready():
 		_start_dialogue(talk.get("missing_evidence", []))
 	else:
-		_start_dialogue(talk.get("ready", []), AFTER_START_TRIAL)
+		_start_dialogue(talk.get("ready", []))
 
 # True when you have every piece of evidence the world file lists as "required_evidence"
 func _evidence_ready() -> bool:
