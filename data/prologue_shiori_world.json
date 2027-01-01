@@ -266,11 +266,11 @@
 				},
 				{
 					"speaker": "Shiori",
-					"text": "Yes. I woke up in one of the dormitory rooms. I attempted to find an exit"
+					"text": "Yes. I woke up in one of the dormitory rooms. I attempted to find an exit,"
 				},
 				{
 					"speaker": "Shiori",
-					"text": ", but the hallways seem to lead through a rather limited number of areas."
+					"text": "but the hallways seem to lead through a rather limited number of areas."
 				},
 				{
 					"speaker": "Asahi",
@@ -290,11 +290,11 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Not much. Fifteen dormitory rooms, a dining hall, a kitchen"
+					"text": "Not much. Fifteen dormitory rooms, a dining hall, a kitchen,"
 				},
 				{
 					"speaker": "Hiyori",
-					"text": ", and a whole lot of unanswered questions."
+					"text": "and a whole lot of unanswered questions."
 				},
 				{
 					"speaker": "Shiori",
@@ -338,12 +338,12 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "It was strange. We'd only known each other for a few minutes",
+					"text": "It was strange. We'd only known each other for a few minutes,",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": ", and already it felt like everyone had a different idea of how we should handle the situation.",
+					"text": "and already it felt like everyone had a different idea of how we should handle the situation.",
 					"thought": true
 				}
 			]
