@@ -20,6 +20,7 @@ var room: CanvasLayer
 # What should happen when a dialogue box closes
 const AFTER_BODY_FOUND := "body_found"
 const AFTER_START_TRIAL := "start_trial"
+const AFTER_INVESTIGATION_COMPLETE := "investigation_complete"
 
 # Floor color for each floor type
 var floor_colors := {
@@ -538,23 +539,24 @@ func _on_typing_finished() -> void:
 	is_typing = false
 
 func _on_dialogue_finished() -> void:
+	var investigation_complete := pending_after == AFTER_INVESTIGATION_COMPLETE
 	var start_trial := pending_after == AFTER_START_TRIAL
 	if pending_after == AFTER_BODY_FOUND:
 		_on_body_found()
+	if investigation_complete:
+		GameState.mysterious_room_unlocked = true
 	pending_after = ""
 	in_dialogue = false
 	dialogue_box.visible = false
 	near_index = -1
 	location_label.visible = true
 
-	# A scripted transition is a single progression action. Do not also evaluate
-	# the phase goal after Story.advance(), or one dialogue can skip two phases.
-	if start_trial:
-		Story.advance()
+	# Investigation completion only unlocks the Mysterious Room. The player must
+	# physically travel there; it must never advance directly into the trial.
+	if investigation_complete or start_trial:
 		return
 
-	# The final required Truth Bullet starts the overseer's existing ready scene.
-	# This is a scripted story beat, not a new player-facing interaction.
+	# The final required Truth Bullet triggers Kaito's existing ready scene.
 	if _maybe_start_investigation_complete():
 		return
 
@@ -565,7 +567,7 @@ func _on_evidence_added(_item: Dictionary) -> void:
 	call_deferred("_maybe_start_investigation_complete")
 
 func _maybe_start_investigation_complete() -> bool:
-	if trial_transition_started or in_dialogue or not GameState.body_found:
+	if trial_transition_started or GameState.mysterious_room_unlocked or in_dialogue or not GameState.body_found:
 		return false
 	if not GameState.world.has("required_evidence") or not _evidence_ready():
 		return false
@@ -581,7 +583,7 @@ func _maybe_start_investigation_complete() -> bool:
 		return false
 
 	trial_transition_started = true
-	_start_dialogue(lines, AFTER_START_TRIAL)
+	_start_dialogue(lines, AFTER_INVESTIGATION_COMPLETE)
 	return true
 
 func _on_room_inspected(spot: Dictionary) -> void:
