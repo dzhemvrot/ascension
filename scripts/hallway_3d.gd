@@ -509,6 +509,7 @@ func _build_dialogue_ui() -> void:
 	dlg_text = dialogue_box.body
 	DialogueManager.line_shown.connect(_on_line_shown)
 	DialogueManager.dialogue_finished.connect(_on_dialogue_finished)
+	DialogueManager.typing_finished.connect(_on_typing_finished)
 
 func _start_dialogue(lines: Array, after: String = "") -> void:
 	pending_after = after
@@ -524,22 +525,14 @@ func _on_line_shown(speaker, text) -> void:
 	dlg_speaker.text = speaker
 	dlg_text.text = TextBox.markup(text, speaker)
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
-	dlg_text.visible_ratio = 0.0
 	is_typing = true
-	if typing_tween:
-		typing_tween.kill()
-	typing_tween = create_tween()
-	typing_tween.tween_property(dlg_text, "visible_ratio", 1.0, DialogueManager.typing_duration(text))
-	typing_tween.finished.connect(func():
-		is_typing = false
-		DialogueManager.notify_line_finished_typing())
+	DialogueManager.start_typing(dlg_text, text)
 
 func _finish_typing() -> void:
-	if typing_tween:
-		typing_tween.kill()
-	dlg_text.visible_ratio = 1.0
+	DialogueManager.finish_typing(dlg_text)
+
+func _on_typing_finished() -> void:
 	is_typing = false
-	DialogueManager.notify_line_finished_typing()
 
 func _on_dialogue_finished() -> void:
 	if pending_after == AFTER_BODY_FOUND:
