@@ -849,8 +849,7 @@ func begin_gathering_sequence() -> void:
 	if gathering_sequence_started or not is_instance_valid(room):
 		return
 	gathering_sequence_started = true
-	if is_instance_valid(room.reticle):
-		room.reticle.visible = false
+	room.set_reticle_suppressed(true)
 	await get_tree().create_timer(3.0).timeout
 	if not is_instance_valid(room) or str(Story.phase().get("world", "")) != "res://data/prologue_gathering_world.json":
 		return
