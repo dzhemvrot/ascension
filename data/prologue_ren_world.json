@@ -18,7 +18,8 @@
 				5.5
 			],
 			"color": "#d98033",
-			"interactable": false
+			"interactable": false,
+			"dialogue": []
 		},
 		{
 			"name": "Haruki",
@@ -94,7 +95,11 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "He seemed remarkably cheerful considering the circumstances. Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
+					"text": "He seemed remarkably cheerful considering the circumstances."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
 				}
 			],
 			"interactable": false
@@ -149,7 +154,11 @@
 				},
 				{
 					"speaker": "Ren",
-					"text": "A few. There's a girl down the hall who's been trying to figure out if the doors are locked. Another one looks like she's about to start crying any second."
+					"text": "A few. There's a girl down the hall who's been trying to figure out if the doors are locked."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Another one looks like she's about to start crying any second."
 				},
 				{
 					"speaker": "Hiyori",
@@ -221,9 +230,14 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I had a feeling this guy was going to be difficult to talk to. Still, I couldn't say he was wrong about everything."
+					"text": "I had a feeling this guy was going to be difficult to talk to."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Still, I couldn't say he was wrong about everything."
 				}
 			]
 		}
-	]
+	],
+	"props": []
 }
