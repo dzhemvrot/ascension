@@ -34,7 +34,10 @@
         }
       ],
       "story_note": "Dining Hall Conversation",
-      "room_only": true
+      "room_only": true,
+      "trigger_after": [
+        "Entered Dining Hall"
+      ]
     },
     {
       "name": "Haruki",
