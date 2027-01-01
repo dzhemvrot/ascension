@@ -118,6 +118,8 @@ func _on_inspected(spot: Dictionary) -> void:
 		return
 	for item in host.interactables:
 		if item["name"] == spot["use"]:
+			if item.has("trigger_after") and not host._trigger_requirements_met(item):
+				return
 			host.interact(item)
 			return
 	if not Cast.is_character(str(spot["use"])):
