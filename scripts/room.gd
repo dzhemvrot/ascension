@@ -592,7 +592,7 @@ func _pan_dialogue_to_speaker(speaker: String) -> void:
 		dialogue_camera_tween.set_parallel(true)
 		dialogue_camera_tween.tween_method(_set_dialogue_yaw, yaw, yaw + pan, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 		# The environment follows most of the camera movement, leaving a subtle parallax shift.
-		dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", scene_pivot.rotation.y + deg_to_rad(pan * 0.75), 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		dialogue_camera_tween.tween_property(scene_pivot, "rotation:y", scene_pivot.rotation.y + deg_to_rad(pan * 0.25), 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 		return
 
 func _restore_dialogue_view() -> void:
