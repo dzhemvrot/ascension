@@ -7,7 +7,17 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Not that there was anything particularly interesting about that. It was just a ceiling. Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't quite identify.",
+			"text": "Not that there was anything particularly interesting about that. It was just a ceiling.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "quite identify.",
 			"thought": true
 		},
 		{
@@ -22,7 +32,17 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I tried to move, only to realize that I was lying on a bed. The mattress was surprisingly comfortable, and the sheets felt clean against my skin. There was a pillow beneath my head, a blanket covering my lower body, and—",
+			"text": "I tried to move, only to realize that I was lying on a bed.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "The mattress was surprisingly comfortable, and the sheets felt clean against my skin.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "There was a pillow beneath my head, a blanket covering my lower body, and—",
 			"thought": true
 		},
 		{
@@ -32,7 +52,12 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I sat up. The movement was sudden enough to make my head ache. I pressed a hand against my forehead and waited for the dizziness to subside.",
+			"text": "I sat up. The movement was sudden enough to make my head ache.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I pressed a hand against my forehead and waited for the dizziness to subside.",
 			"thought": true
 		},
 		{
@@ -42,7 +67,17 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Everything was arranged neatly, almost obsessively so. There wasn't much decoration, either. The walls were plain, the furniture was simple, and the only noticeable personal belongings were a few basic necessities arranged on the desk.",
+			"text": "Everything was arranged neatly, almost obsessively so. There wasn't much decoration, either.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "The walls were plain, the furniture was simple, and the only noticeable personal belongings were a",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "few basic necessities arranged on the desk.",
 			"thought": true
 		},
 		{
@@ -62,7 +97,12 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I closed my eyes and concentrated, searching through my memories for something that might explain the situation.",
+			"text": "I closed my eyes and concentrated, searching through my memories for something that might explain",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "the situation.",
 			"thought": true
 		},
 		{
@@ -72,7 +112,12 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "No, that wasn't entirely true. I could remember my ordinary life. School, familiar faces, mundane routines. Things that should have been easy to recall.",
+			"text": "No, that wasn't entirely true. I could remember my ordinary life.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "School, familiar faces, mundane routines. Things that should have been easy to recall.",
 			"thought": true
 		},
 		{
@@ -87,7 +132,12 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Maybe I'd been brought here for some kind of event. M-Maybe this is a prank. Maybe I'd simply forgotten something important.",
+			"text": "Maybe I'd been brought here for some kind of event. M-Maybe this is a prank.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Maybe I'd simply forgotten something important.",
 			"thought": true
 		},
 		{
@@ -97,12 +147,32 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I was used to hearing about Absolutes. People with exceptional abilities, recognized and celebrated for what they could do. Their achievements were everywhere. People talked about them as though talent were the measure of a person's worth.",
+			"text": "I was used to hearing about Absolutes. People with exceptional abilities",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I wasn't one of them. I didn't have a remarkable skill, or anything that made people look twice. I was ordinary. And when something strange happened, it was hard not to wonder why someone like me had been caught up in it.",
+			"text": ", recognized and celebrated for what they could do. Their achievements were everywhere.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "People talked about them as though talent were the measure of a person's worth.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I wasn't one of them. I didn't have a remarkable skill, or anything that made people look twice.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I was ordinary. And when something strange happened, it was hard not to wonder why someone like me",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "had been caught up in it.",
 			"thought": true
 		},
 		{
@@ -112,7 +182,17 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I took another look around the room. Now that the initial confusion had started to wear off, I figured I should probably try to understand where I was. Sitting around and panicking wasn't going to accomplish much.",
+			"text": "I took another look around the room. Now that the initial confusion had started to wear off",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": ", I figured I should probably try to understand where I was.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Sitting around and panicking wasn't going to accomplish much.",
 			"thought": true
 		},
 		{
