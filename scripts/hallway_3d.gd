@@ -399,8 +399,10 @@ func _check_action_triggers() -> void:
 			continue
 		var name := str(item.get("name", ""))
 		var completion_key := str(item.get("story_note", name))
-		if auto_triggered.get(name, false) or Story.chapter_done.has(completion_key) or not _trigger_requirements_met(item):
+		if auto_triggered.get(name, false) or Story.chapter_done.has(completion_key):
 			auto_triggered[name] = true
+			continue
+		if not _trigger_requirements_met(item):
 			continue
 		auto_triggered[name] = true
 		if room and is_instance_valid(room):
