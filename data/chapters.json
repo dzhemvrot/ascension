@@ -15,7 +15,8 @@
 					"goal": [
 						"Room 14",
 						"Hiyori"
-					]
+					],
+					"objective": "Check Room 14, then meet Hiyori in the hallway."
 				},
 				{
 					"title": "Meeting Haruki",
@@ -26,7 +27,8 @@
 						"Haruki",
 						"Dining Hall Sign",
 						"Fridge"
-					]
+					],
+					"objective": "Meet Haruki, follow the corridor to the Dining Hall sign, then enter the Kitchen and inspect the Fridge."
 				},
 				{
 					"title": "Meeting Ren",
