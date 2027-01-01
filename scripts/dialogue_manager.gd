@@ -51,6 +51,7 @@ var typing_active := false
 var _typing_serial := 0
 
 func load_dialogue(path: String) -> void:
+	cancel_typing()
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		push_error("Could not open file: " + path)
@@ -67,6 +68,7 @@ func load_dialogue(path: String) -> void:
 # Without a source_id, one is made from the content, so the same lines count as
 # "seen" wherever they appear, and different lines never share seen-status.
 func load_lines(new_lines: Array, source_id: String = "") -> void:
+	cancel_typing()
 	lines = new_lines
 	index = 0
 	if source_id == "":
@@ -107,6 +109,15 @@ func typing_duration(text: String, base_per_char := BASE_SECONDS_PER_CHARACTER) 
 	if skip_mode and current_line_seen:
 		return 0.0
 	return scaled_duration(text, base_per_char)
+
+# Stop a typewriter without scheduling auto-advance (used when changing scenes
+# or restoring a save at a non-dialogue screen).
+func cancel_typing() -> void:
+	_typing_serial += 1
+	if typing_tween and typing_tween.is_running():
+		typing_tween.kill()
+	typing_tween = null
+	typing_active = false
 
 # Shared typewriter used by the VN, hallway and trial presenters.
 # The scene supplies its own RichTextLabel; timing and completion stay here.
