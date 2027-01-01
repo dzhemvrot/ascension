@@ -54,6 +54,7 @@ var is_typing := false
 var typing_tween: Tween
 var body_item: Dictionary = {}
 var pending_after := ""
+var trial_transition_started := false
 var dialogue_box: TextBox
 var dlg_speaker: Label
 var dlg_text: RichTextLabel
@@ -82,6 +83,9 @@ func _ready():
 	history_view = preload("res://scripts/dialogue_history.gd").new()
 	add_child(history_view)
 	SaveManager.apply(self)
+	GameState.evidence_added.connect(_on_evidence_added)
+	if not in_dialogue:
+		call_deferred("_maybe_start_investigation_complete")
 
 # ---------- Helpers ----------
 
@@ -535,17 +539,51 @@ func _on_typing_finished() -> void:
 	is_typing = false
 
 func _on_dialogue_finished() -> void:
+	var start_trial := pending_after == AFTER_START_TRIAL
 	if pending_after == AFTER_BODY_FOUND:
 		_on_body_found()
-	elif pending_after == AFTER_START_TRIAL:
-		Story.advance()
 	pending_after = ""
 	in_dialogue = false
 	dialogue_box.visible = false
 	near_index = -1
 	location_label.visible = true
+
+	# A scripted transition is a single progression action. Do not also evaluate
+	# the phase goal after Story.advance(), or one dialogue can skip two phases.
+	if start_trial:
+		Story.advance()
+		return
+
+	# The final required Truth Bullet starts the overseer's existing ready scene.
+	# This is a scripted story beat, not a new player-facing interaction.
+	if _maybe_start_investigation_complete():
+		return
+
 	if Story.goal_met():
 		Story.advance()
+
+func _on_evidence_added(_item: Dictionary) -> void:
+	call_deferred("_maybe_start_investigation_complete")
+
+func _maybe_start_investigation_complete() -> bool:
+	if trial_transition_started or in_dialogue or not GameState.body_found:
+		return false
+	if not GameState.world.has("required_evidence") or not _evidence_ready():
+		return false
+
+	var lines: Array = GameState.world.get("investigation_complete_dialogue", [])
+	if lines.is_empty():
+		for character in _world("characters", []):
+			if character.get("role", "") == "overseer":
+				lines = character.get("talk", {}).get("ready", [])
+				break
+	if lines.is_empty():
+		push_warning("All required evidence found, but the case has no investigation-complete dialogue.")
+		return false
+
+	trial_transition_started = true
+	_start_dialogue(lines, AFTER_START_TRIAL)
+	return true
 
 func _on_room_inspected(spot: Dictionary) -> void:
 	Story.note(str(spot.get("name", "")))
