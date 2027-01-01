@@ -254,5 +254,15 @@
 				}
 			]
 		}
+	],
+	"props": [
+		{
+			"name": "Ceiling Camera",
+			"pos": [
+				16.5,
+				13.5
+			],
+			"text": "A small black camera is mounted near the ceiling. Its lens is pointed toward the dining hall. I wonder if it's recording us."
+		}
 	]
 }
