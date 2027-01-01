@@ -149,12 +149,12 @@ func _enter_start_room(id: String) -> void:
 			call_deferred("begin_gathering_sequence")
 
 func _check_map() -> void:
-	var first: String = MAP[0]
-	for row in range(MAP.size()):
-		var line: String = MAP[row]
-		if line.length() != first.length():
-			push_warning("Map row " + str(row) + " has " + str(line.length()) \
-				+ " characters, expected " + str(first.length()))
+	if MAP.is_empty():
+		push_error("Facility map is empty.")
+		return
+	for line in MAP:
+		if line.is_empty():
+			push_warning("Facility map contains an empty row.")
 
 func _add_box(pos: Vector3, size: Vector3, color: Color, solid: bool) -> void:
 	var mesh_instance := MeshInstance3D.new()
