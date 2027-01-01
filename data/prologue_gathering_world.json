@@ -1,0 +1,268 @@
+{
+	"player_start": [
+		25.5,
+		15
+	],
+	"characters": [
+		{
+			"name": "Hiyori",
+			"pos": [
+				20.5,
+				13.5
+			],
+			"color": "#d98033",
+			"interactable": false
+		},
+		{
+			"name": "Haruki",
+			"pos": [
+				22.5,
+				13.5
+			],
+			"color": "#d9a64a",
+			"interactable": false
+		},
+		{
+			"name": "Ren",
+			"pos": [
+				24.5,
+				13.5
+			],
+			"color": "#59616d",
+			"interactable": false
+		},
+		{
+			"name": "Shiori",
+			"pos": [
+				26.5,
+				13.5
+			],
+			"color": "#a99abf",
+			"interactable": false
+		},
+		{
+			"name": "Yuto",
+			"pos": [
+				19.5,
+				15.5
+			],
+			"color": "#e5b34d",
+			"interactable": false
+		},
+		{
+			"name": "Nao",
+			"pos": [
+				21.5,
+				15.5
+			],
+			"color": "#8d9ba5",
+			"interactable": false
+		},
+		{
+			"name": "Riko",
+			"pos": [
+				23.5,
+				15.5
+			],
+			"color": "#bd7d9a",
+			"interactable": false
+		},
+		{
+			"name": "Akira",
+			"pos": [
+				25.5,
+				15.5
+			],
+			"color": "#a6424d",
+			"interactable": false
+		},
+		{
+			"name": "Mei",
+			"pos": [
+				27,
+				15.5
+			],
+			"color": "#d7b6c8",
+			"interactable": false
+		},
+		{
+			"name": "Daichi",
+			"pos": [
+				20.5,
+				17
+			],
+			"color": "#647b9d",
+			"interactable": false
+		},
+		{
+			"name": "Yui",
+			"pos": [
+				22.5,
+				17
+			],
+			"color": "#c5a6bf",
+			"interactable": false
+		},
+		{
+			"name": "Sora",
+			"pos": [
+				24.5,
+				17
+			],
+			"color": "#6b8da5",
+			"interactable": false
+		},
+		{
+			"name": "Toma",
+			"pos": [
+				26.5,
+				17
+			],
+			"color": "#7d7e87",
+			"interactable": false
+		},
+		{
+			"name": "Itsuki",
+			"pos": [
+				18.5,
+				17
+			],
+			"color": "#987fb4",
+			"interactable": false
+		},
+		{
+			"name": "Kaito",
+			"pos": [
+				25.5,
+				14.5
+			],
+			"color": "#3373bf",
+			"dialogue": [
+				{
+					"speaker": "Kaito",
+					"text": "Okay. Since we're all here, let's get the administrative part out of the way."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I'm Kaito Shiranui. I'll be overseeing the game and handling the day-to-day arrangements."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The game?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "The Killing Game. That's what you've been brought here to participate in."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You're saying we're trapped here?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "That's the short version, yes."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Rule one. There are fifteen participants in this game. You must reside within this facility. Leaving without authorization is prohibited. You're free to interact, form groups, organize activities, and use the facility's amenities."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You make it sound like a summer camp."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I was going for orientation. Easier on the ears."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Rule two. Violence isn't universally prohibited. Murder, however, is governed by the rules. That includes intentionally causing someone's death directly or indirectly, including deliberately causing a fatal accident."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Wait. Murder?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Yes. Murder."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Rule three. Do not deliberately damage, disable, or tamper with facility infrastructure, security systems, surveillance equipment, or any other property belonging to the organizers."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Surveillance equipment?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Rule four. You cannot directly contact or interfere with the organizers. I'll administer the game and enforce its rules."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Rule five. Follow my instructions when they concern the administration of the Killing Game."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Rule six. You're free to investigate the facility and explore any area that isn't explicitly restricted."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He said it all so casually. As though he were explaining the rules of a building rather than telling us that murder was part of the arrangement."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Hold on. You expect us to just accept this? You can't lock people up and tell them they have to play along!"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I don't expect you to like it. I do expect you to understand the rules."
+				},
+				{
+					"speaker": "Akira",
+					"text": "That's not an answer! Who gave you the right to decide what happens to us?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I'm the overseer. The organizers put me in charge of administration. That's the answer I've got."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Who are these organizers?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Not people you'll be meeting. I handle the administration; that's the arrangement."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody seemed to know what to say. Even Ren had gone quiet."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "That's everything for now. If you have questions about the facility, ask me. Otherwise, take some time to settle in."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "As the group began to disperse, I glanced toward the ceiling. A tiny red light seemed to blink from a dark lens tucked into the corner.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked again. The light was gone. Maybe I'd imagined it.",
+					"thought": true
+				}
+			]
+		}
+	],
+	"props": [
+		{
+			"name": "Ceiling Camera",
+			"pos": [
+				16.5,
+				13.5
+			],
+			"text": "A small black camera is mounted near the ceiling. Its lens is pointed toward the dining hall. I wonder if it's recording us."
+		}
+	]
+}

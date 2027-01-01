@@ -9,12 +9,48 @@
 					"dialogue": "res://data/intro.json"
 				},
 				{
-					"title": "Exploration",
+					"title": "Room and Hallway",
 					"type": "explore",
 					"world": "res://data/prologue_world.json",
 					"goal": [
 						"Room 14",
 						"Hiyori"
+					]
+				},
+				{
+					"title": "Meeting Haruki",
+					"type": "explore",
+					"world": "res://data/prologue_haruki_world.json",
+					"goal": [
+						"Hiyori",
+						"Haruki",
+						"Dining Hall Sign",
+						"Fridge"
+					]
+				},
+				{
+					"title": "Meeting Ren",
+					"type": "explore",
+					"world": "res://data/prologue_ren_world.json",
+					"goal": [
+						"Ren"
+					]
+				},
+				{
+					"title": "Meeting Shiori",
+					"type": "explore",
+					"world": "res://data/prologue_shiori_world.json",
+					"goal": [
+						"Shiori"
+					]
+				},
+				{
+					"title": "The Gathering",
+					"type": "explore",
+					"world": "res://data/prologue_gathering_world.json",
+					"goal": [
+						"Kaito",
+						"Ceiling Camera"
 					]
 				}
 			]

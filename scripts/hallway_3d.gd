@@ -86,10 +86,14 @@ func _ready():
 	add_child(preload("res://scripts/facility_decor.gd").new())
 	history_view = preload("res://scripts/dialogue_history.gd").new()
 	add_child(history_view)
+	var restoring_save := not SaveManager.pending.is_empty()
 	SaveManager.apply(self)
 	GameState.evidence_added.connect(_on_evidence_added)
 	if not in_dialogue:
 		call_deferred("_maybe_start_investigation_complete")
+	var start_room := str(_world("start_room", ""))
+	if not restoring_save and not start_room.is_empty():
+		call_deferred("_enter_start_room", start_room)
 
 # ---------- Helpers ----------
 
@@ -104,6 +108,12 @@ func _cell_pos_from(at: Array) -> Vector3:
 # Reads one entry of the case's world file
 func _world(key: String, fallback = null):
 	return GameState.world.get(key, fallback)
+
+# Some Prologue phases begin inside an already-authored room view (Room 15).
+# A loaded save takes precedence, so resuming never forces the player back inside.
+func _enter_start_room(id: String) -> void:
+	if is_instance_valid(rooms) and room == null:
+		fx.travel(camera, rooms.open_from_hall.bind(id))
 
 func _check_map() -> void:
 	var first: String = MAP[0]
@@ -275,13 +285,16 @@ func _on_body_found() -> void:
 func _build_characters() -> void:
 	for c in _world("characters", []):
 		var pos := _cell_pos_from(c["pos"]) + Vector3(0, 1.0, 0)
-		_build_character(c["name"], pos, Color(str(c["color"])), str(c.get("text", "")))
+		var can_interact := bool(c.get("interactable", true))
+		_build_character(c["name"], pos, Color(str(c["color"])), str(c.get("text", "")), can_interact)
+		if not can_interact:
+			continue
 		var item: Dictionary = interactables.back()
 		for key in ["dialogue", "role", "talk"]:
 			if c.has(key):
 				item[key] = c[key]
 
-func _build_character(char_name: String, pos: Vector3, color: Color, line: String) -> void:
+func _build_character(char_name: String, pos: Vector3, color: Color, line: String, can_interact: bool = true) -> void:
 	# Placeholder picture made in code (no files needed)
 	var img := Image.create(200, 400, false, Image.FORMAT_RGBA8)
 	img.fill(color)
@@ -309,11 +322,12 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 	name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.add_child(name_label)
 
-	interactables.append({
-		"pos": Vector3(pos.x, 0, pos.z),
-		"name": char_name,
-		"text": line,
-	})
+	if can_interact:
+		interactables.append({
+			"pos": Vector3(pos.x, 0, pos.z),
+			"name": char_name,
+			"text": line,
+		})
 
 func _build_player() -> void:
 	player = CharacterBody3D.new()

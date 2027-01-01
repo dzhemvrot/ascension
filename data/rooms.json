@@ -16,10 +16,8 @@
 		  1.0
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."
-		  }
+		  {"speaker": "Asahi", "text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."},
+		  {"speaker": "Asahi", "text": "The mattress is surprisingly comfortable. The sheets feel clean, too."}
 		]
 	  },
 	  {
@@ -36,10 +34,8 @@
 		  0.3
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "8:42. No date. No indication of whether it's morning or evening."
-		  }
+		  {"speaker": "Asahi", "text": "A digital clock. The display reads 8:42."},
+		  {"speaker": "Asahi", "text": "No date. No indication of whether it's morning or evening. I can't even tell if it's displaying the correct time."}
 		]
 	  },
 	  {
@@ -58,7 +54,7 @@
 		"lines": [
 		  {
 			"speaker": "Asahi",
-			"text": "It's completely empty apart from a small lamp and a rectangular piece of paper."
+			"text": "The desk is completely empty apart from a small lamp and a rectangular piece of paper."
 		  }
 		]
 	  },
@@ -75,20 +71,10 @@
 		  0.22
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "A simple card, with my name and a number printed in the center. 15."
-		  },
-		  {
-			"speaker": "Asahi",
-			"text": "...Fifteen?"
-		  }
-		],
-		"evidence": {
-		  "id": "room_card",
-		  "title": "Room Card",
-		  "description": "A small card with my name and the number 15. It was lying on the desk in my room."
-		}
+		  {"speaker": "Asahi", "text": "A simple card, with my name and a number printed in the center. 15."},
+		  {"speaker": "Asahi", "text": "...Fifteen?"},
+		  {"speaker": "Asahi", "text": "I'm not sure what that's supposed to mean. Maybe a room number?"}
+		]
 	  },
 	  {
 		"name": "Wardrobe",
@@ -104,10 +90,9 @@
 		  3
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "They look like my usual clothes, although I can't remember packing any of them."
-		  }
+		  {"speaker": "Asahi", "text": "Opening it reveals a small collection of clothes, all neatly folded and arranged."},
+		  {"speaker": "Asahi", "text": "They look like my usual clothes, although I can't remember packing any of them."},
+		  {"speaker": "Asahi", "text": "...Had someone brought my belongings here?"}
 		]
 	  },
 	  {
@@ -124,10 +109,19 @@
 		  1.1
 		],
 		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "My hair is a mess. I look tired, too... not that I can blame myself."
-		  }
+		  {"speaker": "Asahi", "text": "My hair is a mess. I look tired, too... not that I can blame myself."},
+		  {"speaker": "Asahi", "text": "I look normal. Just an ordinary high-school student."},
+		  {"speaker": "Asahi", "text": "...Well, that isn't particularly reassuring."}
+		]
+	  },
+	  {
+		"name": "Bathroom",
+		"color": "#a9c7cf",
+		"pos": [0.0, 1.0, 0.0],
+		"size": [1.2, 1.0],
+		"lines": [
+		  {"speaker": "Asahi", "text": "There's a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror."},
+		  {"speaker": "Asahi", "text": "Everything is clean, almost as if nobody has ever used it."}
 		]
 	  },
 	  {

@@ -1,9 +1,10 @@
 {
 	"player_start": [
 		25.5,
-		6.0
+		6
 	],
 	"player_room": 15,
+	"start_room": "room_15",
 	"dorm_default_text": "I wonder whether everyone has their own room.",
 	"dorm_texts": {
 		"13": "Another identical door. There's a number beside it, just like the others.",
@@ -20,40 +21,101 @@
 			"color": "#d98033",
 			"dialogue": [
 				{
-					"speaker": "Asahi",
-					"text": "Um, Hiyori?"
-				},
-				{
 					"speaker": "Hiyori",
-					"text": "What?"
+					"text": "Who are you?"
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Do you have any idea how you got here?"
+					"text": "...Huh?"
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "No. I already told you that."
+					"text": "Your name. What's your name?"
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Right. Sorry."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "...I don't remember anything after yesterday evening. I was at home, and then..."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Never mind. It's not like thinking about it is going to help."
+					"text": "Oh. I'm Asahi. Asahi Arata."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Yeah..."
+					"text": "I straightened up a little. Um, what about you?"
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Let's just find someone who knows what's going on."
+					"text": "Hiyori. Ozawa Hiyori."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Right. Nice to meet you."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I gave her an awkward smile. She didn't return it."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Do you know where we are?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Not really."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Not really?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Well, I just woke up here. I don't remember how I got here, either."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...You too?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I nodded."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Hiyori looked back at the room she'd just left, then down the hallway. For a moment, she seemed to be thinking about something."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Have you checked outside?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Outside?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Yeah. The hallway. Is there anyone else?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Not that I've seen."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...I see. Well, standing around here isn't going to tell us anything. We should probably look around."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yeah. I suppose so."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Then let's go."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Well, I suppose we should start by figuring out where we are.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Come on. Let's see if anyone else is around."
 				}
 			]
 		}
