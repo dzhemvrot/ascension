@@ -129,7 +129,7 @@ func _enter_start_room(id: String) -> void:
 	# underneath that cover so the player never sees an intermediate hallway spawn.
 	rooms.open_from_hall(id)
 	if is_instance_valid(room):
-		room.build_in()
+		room.call("build_in")
 		call_deferred("_check_action_triggers")
 
 func _check_map() -> void:
