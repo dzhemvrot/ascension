@@ -152,7 +152,12 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I was ordinary. And when something strange happened, it was hard not to wonder why someone like me had been caught up in it.",
+			"text": "I was ordinary.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "And when something strange happened, it was hard not to wonder why someone like me had been caught up in it.",
 			"thought": true
 		},
 		{
