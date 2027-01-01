@@ -1,91 +1,91 @@
 {
-	"chapters": [
-		{
-			"title": "Prologue",
-			"phases": [
-				{
-					"title": "Awakening",
-					"type": "vn",
-					"dialogue": "res://data/intro.json"
-				},
-				{
-					"title": "Room and Hallway",
-					"type": "explore",
-					"world": "res://data/prologue_world.json",
-					"goal": [
-						"Room 14",
-						"Hiyori"
-					],
-					"objective": "Look around Room 15 before leaving, then check Room 14 and meet Hiyori."
-				},
-				{
-					"title": "Meeting Haruki",
-					"type": "explore",
-					"world": "res://data/prologue_haruki_world.json",
-					"goal": [
-						"Room 13",
-						"Room 12",
-						"Hiyori Hallway",
-						"Haruki",
-						"Dining Hall Door"
-					],
-					"objective": "Inspect the nearby dorm doors, then talk to Hiyori. Haruki will join you. Follow the corridor to the Dining Hall sign."
-				},
-				{
-					"title": "Meeting Ren",
-					"type": "explore",
-					"world": "res://data/prologue_ren_world.json",
-					"goal": [
-						"Dining Hall Conversation",
-						"Fridge",
-						"Returned from Kitchen",
-						"Ren"
-					],
-					"objective": "Talk to Hiyori in the Dining Hall, inspect the Kitchen and Fridge, then return to the Dining Hall."
-				},
-				{
-					"title": "Meeting Shiori",
-					"type": "explore",
-					"world": "res://data/prologue_shiori_world.json",
-					"goal": [
-						"Shiori"
-					],
-					"objective": "Meet Shiori in the Dining Hall."
-				},
-				{
-					"title": "The Gathering",
-					"type": "explore",
-					"world": "res://data/prologue_gathering_world.json",
-					"goal": [
-						"Kaito",
-						"Ceiling Camera"
-					]
-				}
-			]
-		},
-		{
-			"title": "Chapter 1",
-			"phases": [
-				{
-					"title": "Daily Life",
-					"type": "explore",
-					"world": "res://data/test_case1_daily.json",
-					"goal": [
-						"Hiyori"
-					],
-					"new_case": true
-				},
-				{
-					"title": "Deadly Life",
-					"type": "explore",
-					"world": "res://data/case1_world.json"
-				},
-				{
-					"title": "Class Trial",
-					"type": "trial",
-					"world": "res://data/case1_world.json"
-				}
-			]
-		}
-	]
+  "chapters": [
+    {
+      "title": "Prologue",
+      "phases": [
+        {
+          "title": "Awakening",
+          "type": "vn",
+          "dialogue": "res://data/intro.json"
+        },
+        {
+          "title": "Room and Hallway",
+          "type": "explore",
+          "world": "res://data/prologue_world.json",
+          "goal": [
+            "Room 14",
+            "Hiyori"
+          ],
+          "objective": "Look around Room 15 before leaving, then check Room 14 and meet Hiyori."
+        },
+        {
+          "title": "Meeting Haruki",
+          "type": "explore",
+          "world": "res://data/prologue_haruki_world.json",
+          "goal": [
+            "Room 13",
+            "Room 12",
+            "Hiyori Hallway",
+            "Haruki",
+            "Dining Hall Door"
+          ],
+          "objective": "Inspect the nearby dorm doors, talk to Hiyori, then enter the Dining Hall through its door."
+        },
+        {
+          "title": "Meeting Ren",
+          "type": "explore",
+          "world": "res://data/prologue_ren_world.json",
+          "goal": [
+            "Dining Hall Conversation",
+            "Fridge",
+            "Returned from Kitchen",
+            "Ren"
+          ],
+          "objective": "Talk to Hiyori in the Dining Hall, inspect the Kitchen and Fridge, then return to the Dining Hall."
+        },
+        {
+          "title": "Meeting Shiori",
+          "type": "explore",
+          "world": "res://data/prologue_shiori_world.json",
+          "goal": [
+            "Shiori"
+          ],
+          "objective": "Meet Shiori in the Dining Hall."
+        },
+        {
+          "title": "The Gathering",
+          "type": "explore",
+          "world": "res://data/prologue_gathering_world.json",
+          "goal": [
+            "Kaito",
+            "Ceiling Camera"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Chapter 1",
+      "phases": [
+        {
+          "title": "Daily Life",
+          "type": "explore",
+          "world": "res://data/test_case1_daily.json",
+          "goal": [
+            "Hiyori"
+          ],
+          "new_case": true
+        },
+        {
+          "title": "Deadly Life",
+          "type": "explore",
+          "world": "res://data/case1_world.json"
+        },
+        {
+          "title": "Class Trial",
+          "type": "trial",
+          "world": "res://data/case1_world.json"
+        }
+      ]
+    }
+  ]
 }
