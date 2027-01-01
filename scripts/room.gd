@@ -552,11 +552,6 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 		portrait.modulate.a = 0.0
 		var t := create_tween()
 		t.tween_property(portrait, "modulate:a", 1.0, 0.2)
-		_show_hidden_spot()
-		for s in spots:
-			if s["data"]["name"] == speaker:
-				hidden_spot = s["node"]
-				hidden_spot.visible = false
 
 func _placeholder(who: String) -> Texture2D:
 	var col := Cast.color_of(who)
