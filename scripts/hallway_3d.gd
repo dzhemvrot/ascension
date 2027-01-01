@@ -89,6 +89,7 @@ func _ready():
 	_build_characters()
 	_build_player()
 	_build_navigation_triggers()
+	_build_navigation_barriers()
 	_build_ui()
 	_build_dialogue_ui()
 	fx = preload("res://scripts/hallway_fx.gd").new()
@@ -414,6 +415,24 @@ func _on_navigation_trigger_entered(body: Node3D, message: String, area: Area3D)
 		objective_label.text = message
 	area.set_deferred("monitoring", false)
 
+# Invisible physical barriers keep the Prologue inside its currently authored area.
+func _build_navigation_barriers() -> void:
+	for barrier_data in _world("navigation_barriers", []):
+		var at := _cell_pos_from(barrier_data.get("pos", [0, 0]))
+		var dimensions: Array = barrier_data.get("size", [2.0, 0.35])
+		var height := float(barrier_data.get("height", WALL_H))
+		var body := StaticBody3D.new()
+		body.name = "InvisibleNavigationBarrier"
+		body.position = at + Vector3(0, height / 2.0, 0)
+		body.collision_layer = 1
+		body.collision_mask = 0
+		var shape := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(float(dimensions[0]), height, float(dimensions[1]))
+		shape.shape = box
+		body.add_child(shape)
+		add_child(body)
+
 func _trigger_requirements_met(item: Dictionary) -> bool:
 	var required: Array = item.get("trigger_after", [])
 	for action in required:
@@ -453,7 +472,7 @@ func _on_room_exited(id: String) -> void:
 
 func _on_returned_from_kitchen() -> void:
 	Story.note("Returned from Kitchen")
-	_check_action_triggers()
+	call_deferred("_check_action_triggers")
 
 func _build_ui() -> void:
 	var layer := CanvasLayer.new()
