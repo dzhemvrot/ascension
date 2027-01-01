@@ -153,7 +153,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Find everyone else, obviously."
+					"text": "Find everyone else, obviously.",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Haruki",
@@ -193,7 +194,8 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Let's look around. There might be signs."
+					"text": "Let's look around. There might be signs.",
+					"emotion": "idea"
 				},
 				{
 					"speaker": "Asahi",
