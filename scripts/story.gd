@@ -75,6 +75,7 @@ func _enter() -> void:
 	done.clear()
 	var now := phase()
 	if now.is_empty():        # nothing written past this point
+		Music.stop()
 		_change_scene_smooth(MENU)
 		return
 	if now.get("new_case", false):
@@ -85,6 +86,9 @@ func _enter() -> void:
 		GameState.load_world(now["world"])
 	if now.has("music"):
 		Music.play(now["music"])
+	else:
+		# In particular, stop the title-screen track when starting a new game.
+		Music.stop()
 	_change_scene_smooth(SCENES[now["type"]])
 
 func _change_scene_smooth(path: String) -> void:
