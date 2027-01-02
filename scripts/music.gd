@@ -27,6 +27,18 @@ func play(path: String, volume_db := -6.0) -> void:
 
 var fade_tween: Tween
 
+func stop(fade := FADE) -> void:
+	if fade_tween:
+		fade_tween.kill()
+	current = ""
+	if not player.playing:
+		return
+	fade_tween = create_tween()
+	fade_tween.tween_property(player, "volume_db", -60.0, fade)
+	fade_tween.tween_callback(func():
+		player.stop()
+		player.stream = null)
+
 func play_now(path: String, volume_db := -6.0) -> void:
 	if fade_tween:
 		fade_tween.kill()
@@ -34,7 +46,7 @@ func play_now(path: String, volume_db := -6.0) -> void:
 	player.stream = load(path)
 	player.volume_db = volume_db
 	player.play()
-	
+
 var think_tween: Tween
 
 func play_pair(a: String, b: String, volume_db := -6.0) -> void:
