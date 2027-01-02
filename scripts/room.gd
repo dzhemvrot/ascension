@@ -578,11 +578,14 @@ func _unfocus() -> void:
 # ---------- Talking sprites ----------
 
 func _on_line_shown(speaker: String, _text: String) -> void:
+	if get_parent().get("dialogue_world_view") == true:
+		return
 	_hide_all_character_spots()
 	var line: Dictionary = DialogueManager.current_line
 	var who := str(line.get("portrait", speaker))
 	var show_sprite := bool(line.get("sprite", speaker != "Asahi" or line.has("portrait"))) and who != ""
 	if not show_sprite or not Cast.is_character(who):
+		dialogue_portraits.clear()
 		return
 	var side := _dialogue_side_for(who)
 	if Cast.several_speakers(DialogueManager.lines) and who == speaker:
