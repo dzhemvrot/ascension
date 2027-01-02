@@ -1264,7 +1264,7 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "So it really was being monitored.",
+					"text": "So we really were being monitored.",
 					"thought": true
 				},
 				{
@@ -2370,7 +2370,7 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "We remained in the hallway, staring at the camera.",
+					"text": "We remained in the dining hall, staring at the camera.",
 					"thought": true
 				},
 				{
@@ -2516,16 +2516,6 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I glanced back at the camera.",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "For some reason, I couldn't shake the feeling that it was still watching us.",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
 					"text": "The atmosphere had changed completely.",
 					"thought": true
 				},
@@ -2574,21 +2564,6 @@
 				{
 					"speaker": "Asahi",
 					"text": "I wondered what she could possibly be writing.",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "A record of what had happened?",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "A list of the rules?",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "Or perhaps simply something to keep her hands from shaking.",
 					"thought": true
 				},
 				{
@@ -2835,7 +2810,7 @@
 				},
 				{
 					"speaker": "Mei",
-					"text": "That's horrible..."
+					"text": "T-That's…!"
 				},
 				{
 					"speaker": "Haruki",
@@ -3081,7 +3056,7 @@
 				{
 					"speaker": "Kaito",
 					"name": "???",
-					"text": "I'm afraid I can.",
+					"text": "No, I think I can.",
 					"sprite": false
 				},
 				{
@@ -3374,20 +3349,49 @@
 					"text": "I don't know! Anything!"
 				},
 				{
-					"speaker": "Shiori",
-					"text": "We should start by examining the facility more thoroughly. There may be an exit or some means of contacting the outside world that we haven't discovered."
+					"speaker": "Haruki",
+					"text": "Daichi!"
 				},
 				{
-					"speaker": "Nao",
-					"text": "I've already checked several of the doors. Some are locked, but I haven't examined every area."
+					"speaker": "Asahi",
+					"text": "The shout came from the entrance.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "When we turned to see what's happened, we saw…",
+					"thought": true
 				},
 				{
 					"speaker": "Toma",
-					"text": "Then we should continue searching."
+					"text": "Stop! You should still be resting!"
 				},
 				{
-					"speaker": "Sora",
-					"text": "Sounds reasonable."
+					"speaker": "Daichi",
+					"text": "I'm not going to spend the entire day lying in a bed!"
+				},
+				{
+					"speaker": "Yui",
+					"text": "Y-You were just electrocuted..."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I-I know what happened!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked away, clearly irritated by the attention.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I couldn't blame him.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Still, seeing him sitting there with his arm bandaged made the whole incident feel much more real.",
+					"thought": true
 				},
 				{
 					"speaker": "Itsuki",
@@ -3438,12 +3442,8 @@
 					"thought": true
 				},
 				{
-					"speaker": "Daichi",
-					"text": "...I'm not staying here."
-				},
-				{
 					"speaker": "Asahi",
-					"text": "He was sitting with his injured arm supported against his body.",
+					"text": "He was standing with his injured arm supported against his body.",
 					"thought": true
 				},
 				{
@@ -3615,7 +3615,7 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "He looked to be in his early twenties, dressed casually, with a relaxed expression and his hands tucked into his pockets.",
+					"text": "He looked to be in his early twenties.",
 					"thought": true
 				},
 				{

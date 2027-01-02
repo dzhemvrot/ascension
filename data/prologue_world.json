@@ -1,6 +1,12 @@
 {
 	"walk_triggers": [
-		{"note": "Passed Room 11", "after": ["Room 14"], "west_of": 9.0}
+		{
+			"note": "Passed Room 11",
+			"after": [
+				"Room 14"
+			],
+			"west_of": 9.0
+		}
 	],
 	"player_start": [
 		25.5,
@@ -24,30 +30,30 @@
 			"color": "#d98033",
 			"dialogue": [
 				{
-				"speaker": "Asahi",
-				"text": "I continued down the hallway, checking the numbers as I went.",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "Thirteen. Twelve. Eleven...",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "Everything was remarkably quiet. No footsteps, no conversations, no indication that anyone else was awake.",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "It was beginning to feel a little strange.",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "Then, just as I was passing another door, I heard a noise behind me.",
-				"thought": true
-			},
+					"speaker": "Asahi",
+					"text": "I continued down the hallway, checking the numbers as I went.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Thirteen. Twelve. Eleven...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everything was remarkably quiet. No footsteps, no conversations, no indication that anyone else was awake.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was beginning to feel a little strange.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then, just as I was passing another door, I heard a noise behind me.",
+					"thought": true
+				},
 				{
 					"speaker": "Asahi",
 					"text": "A click.",
@@ -174,6 +180,11 @@
 					"text": "Well, I just woke up here. I don't remember how I got here, either."
 				},
 				{
+					"speaker": "Asahi",
+					"text": "Her expression changed slightly.",
+					"thought": true
+				},
+				{
 					"speaker": "Hiyori",
 					"text": "...You too?",
 					"emotion": "surprised"
@@ -261,7 +272,8 @@
 				}
 			],
 			"trigger_after": [
-				"Room 14", "Passed Room 11"
+				"Room 14",
+				"Passed Room 11"
 			]
 		}
 	],
@@ -407,11 +419,6 @@
 		{
 			"speaker": "Asahi",
 			"text": "…So that was what the card was for.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "I slipped it into my pocket.",
 			"thought": true
 		},
 		{

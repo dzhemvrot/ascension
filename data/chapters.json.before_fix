@@ -1,0 +1,120 @@
+{
+	"chapters": [
+		{
+			"title": "Prologue",
+			"phases": [
+				{
+					"title": "Awakening",
+					"type": "vn",
+					"dialogue": "res://data/intro.json"
+				},
+				{
+					"title": "Room and Hallway",
+					"type": "explore",
+					"world": "res://data/prologue_world.json",
+					"music": "res://music/hopeful.mp3",
+					"goal": [
+						"Room 14",
+						"Hiyori"
+					],
+					"objective": "Look around Room 15 before leaving, then check Room 14 and meet Hiyori."
+				},
+				{
+					"title": "Meeting Haruki",
+					"type": "explore",
+					"world": "res://data/prologue_haruki_world.json",
+					"music": "res://music/hopeful.mp3",
+					"goal": [
+						"Room 13",
+						"Room 12",
+						"Hiyori Hallway",
+						"Haruki",
+						"Dining Hall Door"
+					],
+					"objective": "Inspect the nearby dorm doors, talk to Hiyori, then enter the Dining Hall through its door."
+				},
+				{
+					"title": "Meeting Ren",
+					"type": "explore",
+					"world": "res://data/prologue_ren_world.json",
+					"music": "res://music/hopeful.mp3",
+					"goal": [
+						"Dining Hall Conversation",
+						"Fridge",
+						"Returned from Kitchen",
+						"Ren"
+					],
+					"objective": "Talk to Hiyori in the Dining Hall, inspect the Kitchen and Fridge, return to the Dining Hall, then head back into the hallway."
+				},
+				{
+					"title": "Meeting Shiori",
+					"type": "explore",
+					"world": "res://data/prologue_shiori_world.json",
+					"music": "res://music/hopeful.mp3",
+					"goal": [
+						"Shiori"
+					],
+					"objective": "Meet Shiori in the Dining Hall."
+				},
+				{
+					"title": "Finding the Others",
+					"type": "explore",
+					"world": "res://data/prologue_search_world.json",
+					"music": "res://music/hopeful.mp3",
+					"goal": [
+						"Yuto",
+						"Laundry Room",
+						"Nao",
+						"Yui",
+						"Lounge",
+						"Toma",
+						"Riko",
+						"Akira",
+						"Mei",
+						"Daichi",
+						"Library Entrance",
+						"Sora",
+						"Itsuki"
+					],
+					"objective": "Continue exploring the facility. Find the remaining participants in the Laundry Room, Lounge and Library, and bring the group together."
+				},
+				{
+					"title": "The Gathering",
+					"type": "explore",
+					"world": "res://data/prologue_gathering_world.json",
+					"music": "res://music/distrust.mp3",
+					"goal": [
+						"Kaito"
+					]
+				}
+			]
+		},
+		{
+			"title": "Chapter 1",
+			"phases": [
+				{
+					"title": "Daily Life",
+					"type": "explore",
+					"world": "res://data/test_case1_daily.json",
+					"music": "res://music/hopeful.mp3",
+					"goal": [
+						"Hiyori"
+					],
+					"new_case": true
+				},
+				{
+					"title": "Deadly Life",
+					"type": "explore",
+					"world": "res://data/case1_world.json",
+					"music": "res://music/investigation.mp3"
+				},
+				{
+					"title": "Class Trial",
+					"type": "trial",
+					"world": "res://data/case1_world.json",
+					"music": "res://music/dramatic.mp3"
+				}
+			]
+		}
+	]
+}

@@ -130,7 +130,7 @@
 					},
 					{
 						"speaker": "Asahi",
-						"text": "I wasn't sure what that was supposed to mean. Maybe a room number? I put it back on the desk.",
+						"text": "I wasn't sure what that was supposed to mean. Maybe a room number? I slipped it into my pocket.",
 						"thought": true
 					}
 				]
@@ -311,7 +311,7 @@
 			"Wardrobe",
 			"bathroom_15/Mirror"
 		],
-		"exit_locked_text": "I need to take in my surroundings before I move anywhere.",
+		"exit_locked_text": "I think it's best if I look around first before going anywhere.",
 		"exit_lines": [
 			{
 				"speaker": "Asahi",
@@ -349,6 +349,15 @@
 		"wall": "#cfe0e4",
 		"floor": "#8fa3a8",
 		"enter_lines": [
+			{
+				"speaker": "Asahi",
+				"text": "Alright then… There's a door here… here goes…!",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "...Oh!"
+			},
 			{
 				"speaker": "Asahi",
 				"text": "There was also a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror. Everything was clean, almost as if nobody had ever used it.",
@@ -620,7 +629,9 @@
 					2.4
 				],
 				"use": "Kaito",
-				"absent_worlds": ["res://data/prologue_gathering_world.json"]
+				"absent_worlds": [
+					"res://data/prologue_gathering_world.json"
+				]
 			},
 			{
 				"name": "Yuto",

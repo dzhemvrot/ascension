@@ -261,58 +261,7 @@
 					"speaker": "Asahi",
 					"text": "At least we weren't alone.",
 					"thought": true
-				}
-			],
-			"trigger_after": [
-				"Shiori"
-			],
-			"repeat_dialogue": [
-				{
-					"speaker": "Yuto",
-					"text": "So, what's your name again?"
 				},
-				{
-					"speaker": "Asahi",
-					"text": "Asahi Arata."
-				},
-				{
-					"speaker": "Yuto",
-					"text": "Asahi! Got it! I'll remember that."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "You don't have to make such a big deal out of it."
-				},
-				{
-					"speaker": "Yuto",
-					"text": "Of course I do! Names are important!"
-				},
-				{
-					"speaker": "Ren",
-					"text": "Let's see how long that lasts."
-				},
-				{
-					"speaker": "Yuto",
-					"text": "Hey! I have a great memory!"
-				},
-				{
-					"speaker": "Ren",
-					"text": "Sure."
-				},
-				{
-					"speaker": "Yuto",
-					"text": "Stop saying things like that!"
-				}
-			]
-		},
-		{
-			"name": "Nao",
-			"pos": [
-				8,
-				27
-			],
-			"color": "#8d9ba5",
-			"dialogue": [
 				{
 					"speaker": "Asahi",
 					"text": "After a little more discussion, we decided to continue exploring.",
@@ -325,22 +274,12 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "We left the dining hall and continued down the hallway.",
+					"text": "And so we left the dining hall and continued down the hallway.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
 					"text": "The building was larger than I'd initially expected.",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "There were several corridors branching off from the main passage, each leading to different rooms and facilities.",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "We passed what appeared to be a storage room, a laundry room, and a small lounge.",
 					"thought": true
 				},
 				{
@@ -408,17 +347,58 @@
 					"speaker": "Asahi",
 					"text": "Neither did I.",
 					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Shiori"
+			],
+			"repeat_dialogue": [
+				{
+					"speaker": "Yuto",
+					"text": "So, what's your name again?"
 				},
 				{
 					"speaker": "Asahi",
-					"text": "We continued walking.",
-					"thought": true
+					"text": "Asahi Arata."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Asahi! Got it! I'll remember that."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Eventually, we came across another group of people.",
-					"thought": true
+					"text": "Y-You don't have to make such a big deal out of it..."
 				},
+				{
+					"speaker": "Yuto",
+					"text": "Of course I do! Names are important!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Let's see how long that lasts."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Hey! I have a great memory!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Sure."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Stop saying mean things like that!"
+				}
+			]
+		},
+		{
+			"name": "Nao",
+			"pos": [
+				35,
+				23
+			],
+			"color": "#8d9ba5",
+			"dialogue": [
 				{
 					"speaker": "Asahi",
 					"text": "A girl was standing near one of the doors, carefully examining something in her hands.",
@@ -581,7 +561,7 @@
 				},
 				{
 					"speaker": "Nao",
-					"text": "Some of them are locked. Others lead to different sections of the building."
+					"text": "Some of them are locked. Others lead to different rooms of the building."
 				},
 				{
 					"speaker": "Asahi",
@@ -589,14 +569,14 @@
 				}
 			],
 			"trigger_after": [
-				"Laundry Room", "Yuto"
+				"Yuto"
 			]
 		},
 		{
 			"name": "Yui",
 			"pos": [
-				10,
-				27
+				37,
+				23
 			],
 			"color": "#c5a6bf",
 			"dialogue": [
@@ -835,7 +815,7 @@
 			"dialogue": [
 				{
 					"speaker": "Asahi",
-					"text": "A girl was standing near the entrance to the lounge, speaking to someone.",
+					"text": "A girl was standing in the lounge, speaking to someone.",
 					"thought": true
 				},
 				{
@@ -861,7 +841,7 @@
 				{
 					"speaker": "Riko",
 					"name": "???",
-					"text": "If a door is locked, it's locked. We should look for another way."
+					"text": "If it's not an exit, that's that. We should look for another way."
 				},
 				{
 					"speaker": "Toma",
@@ -988,7 +968,8 @@
 				}
 			],
 			"trigger_after": [
-				"Lounge", "Yui"
+				"Lounge",
+				"Yuto"
 			]
 		},
 		{
@@ -1027,8 +1008,8 @@
 		{
 			"name": "Akira",
 			"pos": [
-				34,
-				28
+				13,
+				29.5
 			],
 			"color": "#a6424d",
 			"dialogue": [
@@ -1078,7 +1059,7 @@
 				},
 				{
 					"speaker": "Ren",
-					"text": "Finally, someone who understands."
+					"text": "Finally, someone I can agree with."
 				},
 				{
 					"speaker": "Akira",
@@ -1160,14 +1141,15 @@
 				}
 			],
 			"trigger_after": [
-				"Riko"
+				"Riko",
+				"Yui"
 			]
 		},
 		{
 			"name": "Mei",
 			"pos": [
-				36,
-				27
+				31.5,
+				29
 			],
 			"color": "#d7b6c8",
 			"dialogue": [
@@ -1313,8 +1295,8 @@
 		{
 			"name": "Daichi",
 			"pos": [
-				38,
-				27
+				24.5,
+				29.8
 			],
 			"color": "#647b9d",
 			"dialogue": [
@@ -1399,7 +1381,7 @@
 				},
 				{
 					"speaker": "Daichi",
-					"text": "Then do it properly."
+					"text": "Then do it properly!"
 				},
 				{
 					"speaker": "Yuto",
@@ -1407,7 +1389,7 @@
 				},
 				{
 					"speaker": "Daichi",
-					"text": "Right."
+					"text": "That's right! Carry your name with pride!"
 				},
 				{
 					"speaker": "Asahi",
@@ -1424,10 +1406,10 @@
 				},
 				{
 					"speaker": "Daichi",
-					"text": "Then we should stop wasting time."
+					"text": "Then we should stop wasting time!!!"
 				},
 				{
-					"speaker": "Akira",
+					"speaker": "Ren",
 					"text": "That's what I've been saying."
 				},
 				{
@@ -1501,14 +1483,15 @@
 				}
 			],
 			"trigger_after": [
-				"Mei"
+				"Mei",
+				"Laundry Room"
 			]
 		},
 		{
 			"name": "Sora",
 			"pos": [
-				37,
-				5
+				30.5,
+				13
 			],
 			"color": "#6b8da5",
 			"dialogue": [
@@ -1544,7 +1527,7 @@
 				{
 					"speaker": "Sora",
 					"name": "???",
-					"text": "Guilty."
+					"text": "Guilty as charged."
 				},
 				{
 					"speaker": "Asahi",
@@ -1640,8 +1623,8 @@
 		{
 			"name": "Itsuki",
 			"pos": [
-				39,
-				7
+				30.5,
+				9
 			],
 			"color": "#987fb4",
 			"dialogue": [
@@ -1656,7 +1639,8 @@
 					"thought": true
 				},
 				{
-					"speaker": "Itsuki", "name": "???",
+					"speaker": "Itsuki",
+					"name": "???",
 					"text": "..."
 				},
 				{
@@ -1814,19 +1798,28 @@
 	"props": [
 		{
 			"name": "Laundry Room",
-			"pos": [11.5, 29.4],
+			"pos": [
+				11.5,
+				29.4
+			],
 			"height": 1,
 			"text": "The laundry room is spotless. The machines look almost unused. Everything here seems prepared in advance."
 		},
 		{
 			"name": "Lounge",
-			"pos": [31.6, 29],
+			"pos": [
+				31.6,
+				29
+			],
 			"height": 1,
 			"text": "A small lounge. A few people seem to have gathered nearby."
 		},
 		{
 			"name": "Library Entrance",
-			"pos": [31.6, 13],
+			"pos": [
+				31.6,
+				13
+			],
 			"height": 1,
 			"text": "The library is quiet. Someone is standing near the entrance."
 		},

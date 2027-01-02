@@ -149,6 +149,11 @@ func _on_back() -> void:
 
 func _on_door(spot: Dictionary) -> void:
 	var to := str(spot.get("to", ""))
+	if Story.chapter == 0 and current == "room_15" and to == "bathroom_15":
+		for thing in ["Bed", "Clock", "Desk", "Card", "Wardrobe"]:
+			if not Story.chapter_done.has("seen:room_15/" + thing):
+				host._start_dialogue([{"speaker": "Asahi", "text": "I think it's best if I look around first before going anywhere.", "thought": true}])
+				return
 	if to != "" and not is_room_allowed(to):
 		host._start_dialogue([{"speaker": "Asahi", "text": LOCKED.get(to, "It won't open."), "thought": true}])
 		return

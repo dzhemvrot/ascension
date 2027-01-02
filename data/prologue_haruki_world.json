@@ -356,33 +356,6 @@
 					"speaker": "Asahi",
 					"text": "...That was probably wishful thinking.",
 					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "We followed the sign.",
-					"thought": true
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Well, there we go."
-				},
-				{
-					"speaker": "Haruki",
-					"text": "Should we check the dining hall first?"
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "Sure. Maybe someone else is already there."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "I nodded.",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "It seemed like a reasonable place to start.",
-					"thought": true
 				}
 			],
 			"trigger_after": [

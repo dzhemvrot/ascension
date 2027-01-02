@@ -21,6 +21,28 @@
 			"interactable": true,
 			"dialogue": [
 				{
+					"speaker": "Hiyori",
+					"text": "Well, there we go."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Should we check the dining hall first?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Sure. Maybe someone else is already there."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I nodded.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It seemed like a reasonable place to start.",
+					"thought": true
+				},
+				{
 					"speaker": "Asahi",
 					"text": "As we approached the dining hall, I noticed something.",
 					"thought": true
@@ -287,11 +309,17 @@
 		},
 		{
 			"name": "Haruki",
-			"pos": [22.5, 14.5],
+			"pos": [
+				22.5,
+				14.5
+			],
 			"color": "#d9a64a",
 			"room_only": true,
 			"story_note": "Kitchen Talk",
-			"trigger_after": ["Dining Hall Conversation", "Fridge"],
+			"trigger_after": [
+				"Dining Hall Conversation",
+				"Fridge"
+			],
 			"dialogue": [
 				{
 					"speaker": "Asahi",
@@ -369,17 +397,15 @@
 		},
 		{
 			"name": "Ren",
-			"pos": [29.5, 17],
+			"pos": [
+				24.5,
+				14.5
+			],
 			"color": "#59616d",
 			"dialogue": [
 				{
 					"speaker": "Asahi",
-					"text": "We returned to the hallway.",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "And almost immediately, we heard a voice.",
+					"text": "We returned to the dining hall, and almost immediately, we heard a voice.",
 					"thought": true
 				},
 				{
@@ -394,7 +420,7 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "A boy was standing near the junction, leaning against the wall with his arms crossed.",
+					"text": "A boy was standing near the entrance, leaning against the wall with his arms crossed.",
 					"thought": true
 				},
 				{
@@ -523,7 +549,7 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "Food."
+					"text": "...Food…?"
 				},
 				{
 					"speaker": "Ren",
@@ -531,7 +557,7 @@
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "We don't know that we're trapped.",
+					"text": "We… don't know that we're trapped.",
 					"emotion": "annoyed"
 				},
 				{
@@ -589,7 +615,11 @@
 					"thought": true
 				}
 			],
-			"trigger_after": ["Kitchen Talk", "Left Dining Hall"]
+			"trigger_after": [
+				"Kitchen Talk",
+				"Returned from Kitchen"
+			],
+			"room_only": true
 		}
 	],
 	"props": [

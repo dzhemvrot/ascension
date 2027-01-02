@@ -1,0 +1,1844 @@
+{
+	"player_start": [
+		27,
+		17
+	],
+	"player_room": 15,
+	"characters": [
+		{
+			"name": "Shiori",
+			"pos": [
+				29,
+				16
+			],
+			"color": "#a99abf",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Ren",
+			"pos": [
+				24,
+				17
+			],
+			"color": "#59616d",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Haruki",
+			"pos": [
+				26,
+				16
+			],
+			"color": "#d9a64a",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Hiyori",
+			"pos": [
+				25,
+				16
+			],
+			"color": "#d98033",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Yuto",
+			"pos": [
+				27,
+				15
+			],
+			"color": "#e5b34d",
+			"dialogue": [
+				{
+					"speaker": "Yuto",
+					"name": "???",
+					"text": "HELLOOOOO?!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A sudden voice echoed through the hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Yuto",
+					"name": "???",
+					"text": "Is anybody alive in here?!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Unfortunately."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A boy came practically bounding into the dining hall.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He had an energetic expression, and his movements were almost exaggerated. He looked around the room, apparently searching for someone.",
+					"thought": true
+				},
+				{
+					"speaker": "Yuto",
+					"name": "???",
+					"text": "There you are! I knew there had to be people somewhere!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Unfortunately."
+				},
+				{
+					"speaker": "Yuto",
+					"name": "???",
+					"text": "Hey! That's not a very welcoming greeting!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Wasn't meant to be."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The boy laughed, seemingly unfazed by Ren's response.",
+					"thought": true
+				},
+				{
+					"speaker": "Yuto",
+					"name": "???",
+					"text": "Well, whatever! At least there are people here!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He approached our group.",
+					"thought": true
+				},
+				{
+					"speaker": "Yuto",
+					"name": "???",
+					"text": "I'm Yuto Kanzaki! Nice to meet you all!"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh! I'm Haruki Amamiya!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Amamiya, huh? Nice! You look like a friendly guy!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You two seem to get along."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "What's wrong with that? Making friends is important!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wasn't entirely sure what to make of him.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He seemed almost excessively energetic. Then again, considering the circumstances, perhaps that wasn't such a bad thing.",
+					"thought": true
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Anyway, what's everyone doing here? Having a meeting?"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We were discussing what to do next."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Oh! Then I haven't missed anything important!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Not unless you consider standing around important."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Wow. You're a cheerful one, aren't you?"
+				},
+				{
+					"speaker": "Ren",
+					"text": "I've been told."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Can we focus?"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Right, right. Sorry!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I glanced around the room.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were now six of us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "If the number of dormitory rooms really did correspond to the number of people here, then we were still missing nine.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wondered where everyone else was.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Actually, we were thinking about finding the others."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Oh! That's a great idea!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We should probably check the rest of the building, too."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Agreed. We haven't established the full layout of the facility."
+				},
+				{
+					"speaker": "Ren",
+					"text": "And we still haven't found an exit."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well, we can do all of that together!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Exactly! A little exploration, a little sightseeing, and maybe we can find something interesting!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "We're not on vacation."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "You never know. Maybe there's a swimming pool."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Why would there be a swimming pool?"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Why wouldn't there be?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I sighed quietly.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It seemed like the group was getting larger, but that didn't necessarily mean we were getting any closer to figuring things out.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Still, there was something reassuring about having more people around.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "At least we weren't alone.",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Shiori"
+			],
+			"repeat_dialogue": [
+				{
+					"speaker": "Yuto",
+					"text": "So, what's your name again?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Asahi Arata."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Asahi! Got it! I'll remember that."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "You don't have to make such a big deal out of it."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Of course I do! Names are important!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Let's see how long that lasts."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Hey! I have a great memory!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Sure."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Stop saying things like that!"
+				}
+			]
+		},
+		{
+			"name": "Nao",
+			"pos": [
+				8,
+				27
+			],
+			"color": "#8d9ba5",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "After a little more discussion, we decided to continue exploring.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was still a considerable amount of the facility we hadn't seen, and wandering around aimlessly wasn't going to get us anywhere.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We left the dining hall and continued down the hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The building was larger than I'd initially expected.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were several corridors branching off from the main passage, each leading to different rooms and facilities.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We passed what appeared to be a storage room, a laundry room, and a small lounge.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everything was clean and orderly.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Almost too orderly.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There wasn't a single misplaced object or anything that suggested the building had been used recently.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was as though someone had prepared everything in advance and then simply left.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Hey."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "What?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Doesn't this place seem a little strange?"
+				},
+				{
+					"speaker": "Ren",
+					"text": "A little?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I mean, everything looks so... new."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "I've noticed that as well. There are very few signs of regular use."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Maybe it's newly built?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Then why bring us here?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He didn't have an answer.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Neither did I.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We continued walking.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Eventually, we came across another group of people.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A girl was standing near one of the doors, carefully examining something in her hands.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She seemed to be holding a small notebook.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Beside her stood another girl, who appeared considerably less comfortable with the situation. She kept glancing around, occasionally looking toward the corridor behind her.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Hey! Are you two alright?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The girl holding the notebook looked up.",
+					"thought": true
+				},
+				{
+					"speaker": "Nao",
+					"name": "???",
+					"text": "Oh. Hello."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She closed the notebook.",
+					"thought": true
+				},
+				{
+					"speaker": "Nao",
+					"name": "???",
+					"text": "I was just trying to figure out where we are."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Any luck?"
+				},
+				{
+					"speaker": "Nao",
+					"name": "???",
+					"text": "Not particularly."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The other girl looked at us hesitantly.",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"name": "???",
+					"text": "U-Um... Are there more people here?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Yeah! There are quite a few of us!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her shoulders relaxed slightly.",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"name": "???",
+					"text": "R-Really?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Of course! Come on, we'll show you!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The girl with the notebook looked between us.",
+					"thought": true
+				},
+				{
+					"speaker": "Nao",
+					"name": "???",
+					"text": "I suppose that would be helpful."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I'm Asahi Arata, by the way."
+				},
+				{
+					"speaker": "Nao",
+					"name": "???",
+					"text": "Nao Fujimori."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She gestured toward the other girl.",
+					"thought": true
+				},
+				{
+					"speaker": "Nao",
+					"text": "And this is..."
+				},
+				{
+					"speaker": "Yui",
+					"name": "???",
+					"text": "Y-Yui. Minase Yui."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Nice to meet you both!"
+				},
+				{
+					"speaker": "Yui",
+					"text": "...Nice to meet you."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She spoke quietly, almost as though she were afraid of interrupting someone.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nao, on the other hand, seemed perfectly comfortable with the silence.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Have you found anything?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "A few things. Mostly rooms and corridors."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Have you found an exit?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "No."
+				},
+				{
+					"speaker": "Ren",
+					"text": "That's becoming a recurring problem."
+				},
+				{
+					"speaker": "Nao",
+					"text": "There are several doors, but none of them seem to lead outside."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You've checked?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nao nodded.",
+					"thought": true
+				},
+				{
+					"speaker": "Nao",
+					"text": "Some of them are locked. Others lead to different sections of the building."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I see..."
+				}
+			],
+			"trigger_after": [
+				"Laundry Room", "Yuto"
+			]
+		},
+		{
+			"name": "Yui",
+			"pos": [
+				10,
+				27
+			],
+			"color": "#c5a6bf",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "I looked toward Yui.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She was still standing slightly behind Nao.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Are you okay?"
+				},
+				{
+					"speaker": "Yui",
+					"text": "H-Huh?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "You seem a little nervous."
+				},
+				{
+					"speaker": "Yui",
+					"text": "Oh... I'm fine. It's just..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked down.",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"text": "I don't really understand what's happening."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Don't worry! We're all in the same situation!"
+				},
+				{
+					"speaker": "Yui",
+					"text": "...Right."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "We'll figure something out together!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yui gave him a small, uncertain smile.",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"text": "I hope so."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nao?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "Yes?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "You mentioned checking the doors. Did you find anything unusual?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "Not really. Most of them are ordinary doors."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That's good, I guess."
+				},
+				{
+					"speaker": "Nao",
+					"text": "Although I did notice something."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "What?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "There are cameras."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Cameras?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "Yes. Small ones. Mounted near the ceiling."
+				},
+				{
+					"speaker": "Nao",
+					"text": "There are several throughout the building."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked up.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Sure enough, there was a small black lens mounted near the ceiling.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was pointed directly toward us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Do you think someone's watching us?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "I don't know. But they're positioned in a way that would allow someone to monitor most of the rooms."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Wonderful. So we're lost and being watched."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "They're probably just security cameras."
+				},
+				{
+					"speaker": "Ren",
+					"text": "And that makes it better somehow?"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "It's not particularly unusual for a large facility to have surveillance equipment."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Sure. But most facilities don't have a bunch of teenagers waking up inside them without knowing why."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "That's a separate issue."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Is it?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Neither of them said anything for a moment.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I glanced toward the nearest camera.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was positioned high enough to overlook almost the entire room.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Come to think of it, the others I'd seen were positioned similarly.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Were they really just meant to monitor the facility?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Or had someone deliberately placed them so that there wouldn't be anywhere we could go without being watched?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I hesitated.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It probably wasn't anything particularly insightful.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Still...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Does anyone else think these cameras are positioned a little strangely?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was difficult to tell whether it was actually recording.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was no visible indicator, no blinking light, nothing that suggested it was active.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Still...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I couldn't shake the feeling that it was pointed directly at us.",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Nao"
+			]
+		},
+		{
+			"name": "Toma",
+			"pos": [
+				35,
+				29
+			],
+			"color": "#7d7e87",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "A girl was standing near the entrance to the lounge, speaking to someone.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She seemed composed, although her posture suggested that she was somewhat frustrated.",
+					"thought": true
+				},
+				{
+					"speaker": "Riko",
+					"name": "???",
+					"text": "I'm telling you, there's no point repeatedly trying the same thing."
+				},
+				{
+					"speaker": "Toma",
+					"name": "???",
+					"text": "And I'm telling you that we shouldn't just give up."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The second voice belonged to a boy.",
+					"thought": true
+				},
+				{
+					"speaker": "Riko",
+					"name": "???",
+					"text": "If a door is locked, it's locked. We should look for another way."
+				},
+				{
+					"speaker": "Toma",
+					"name": "???",
+					"text": "That's not the point."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Hey!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Both of them turned toward us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The girl looked at our group.",
+					"thought": true
+				},
+				{
+					"speaker": "Riko",
+					"name": "???",
+					"text": "Oh. More people."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The boy gave us a small smile.",
+					"thought": true
+				},
+				{
+					"speaker": "Toma",
+					"name": "???",
+					"text": "Looks like we've found the rest of the group."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Something like that."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I'm Asahi Arata."
+				},
+				{
+					"speaker": "Toma",
+					"name": "???",
+					"text": "Toma Ishikawa."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He gestured toward the girl.",
+					"thought": true
+				},
+				{
+					"speaker": "Toma",
+					"text": "This is Riko Shibata."
+				},
+				{
+					"speaker": "Riko",
+					"text": "Nice to meet you."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She gave a polite nod.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her appearance was remarkably neat, especially considering that she'd presumably just woken up in an unfamiliar place.",
+					"thought": true
+				},
+				{
+					"speaker": "Riko",
+					"text": "I assume you've been searching for an exit as well?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Yeah. Haven't found one."
+				},
+				{
+					"speaker": "Riko",
+					"text": "I see."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked slightly dissatisfied.",
+					"thought": true
+				},
+				{
+					"speaker": "Riko",
+					"text": "Then we should probably organize our search properly. There's no point having everyone wander around independently."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "That's actually a good idea."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Oh! We could split into teams!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "And get lost separately?"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "You really need to work on your attitude."
+				},
+				{
+					"speaker": "Riko",
+					"text": "Splitting up might not be the best idea until we understand the building."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "I agree."
+				},
+				{
+					"speaker": "Riko",
+					"text": "We should establish what areas we've already inspected and which ones remain unexplored."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Then let's start with that."
+				}
+			],
+			"trigger_after": [
+				"Lounge", "Yui"
+			]
+		},
+		{
+			"name": "Riko",
+			"pos": [
+				37,
+				29
+			],
+			"color": "#bd7d9a",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "It was strange how quickly everyone had started taking on different roles.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Some people were trying to organize things, others were looking for explanations, and a few seemed content to wait until someone else figured everything out.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wasn't sure which approach was best.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But at least we were making some progress.",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Toma"
+			]
+		},
+		{
+			"name": "Akira",
+			"pos": [
+				34,
+				28
+			],
+			"color": "#a6424d",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "As we continued talking, I noticed another person approaching.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A girl.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She walked with a confident stride, her expression suggesting that she wasn't particularly impressed with anything she'd seen so far.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She glanced at our group.",
+					"thought": true
+				},
+				{
+					"speaker": "Akira",
+					"name": "???",
+					"text": "What's going on here?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We're trying to figure out where we are."
+				},
+				{
+					"speaker": "Akira",
+					"name": "???",
+					"text": "Yeah. I figured that much."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She crossed her arms.",
+					"thought": true
+				},
+				{
+					"speaker": "Akira",
+					"name": "???",
+					"text": "I've been looking around. This place is ridiculous."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Finally, someone who understands."
+				},
+				{
+					"speaker": "Akira",
+					"name": "???",
+					"text": "The doors are locked, there aren't any windows, and nobody seems to know anything."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You haven't found an exit either?"
+				},
+				{
+					"speaker": "Akira",
+					"name": "???",
+					"text": "No. But I'm not planning on sitting around waiting for someone to explain things to me."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked directly at me.",
+					"thought": true
+				},
+				{
+					"speaker": "Akira",
+					"name": "???",
+					"text": "Akira Kisaragi."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Asahi Arata."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Right."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her gaze shifted toward the others.",
+					"thought": true
+				},
+				{
+					"speaker": "Akira",
+					"text": "So, what's the plan?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We're still figuring that out."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Then figure it out faster."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Excuse me?"
+				},
+				{
+					"speaker": "Akira",
+					"text": "What? I'm not wrong."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You don't have to be so rude about it."
+				},
+				{
+					"speaker": "Akira",
+					"text": "And you don't have to take everything personally."
+				},
+				{
+					"speaker": "Ren",
+					"text": "This is going well."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Haha... Well, at least everyone's getting to know each other!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I couldn't help wondering whether that was really something we should be celebrating.",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Riko"
+			]
+		},
+		{
+			"name": "Mei",
+			"pos": [
+				36,
+				27
+			],
+			"color": "#d7b6c8",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "By the time we'd finished exploring the nearby rooms, our group had grown considerably.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were now eleven of us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Asahi, Hiyori, Haruki, Ren, Shiori, Yuto, Nao, Yui, Riko, Toma, and Akira.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Still, four people were missing.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I was beginning to wonder whether we'd actually manage to find everyone.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then...",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"name": "???",
+					"text": "Excuse me?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We turned.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A girl stood near the entrance to the lounge.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She had a gentle expression and seemed somewhat hesitant to approach such a large group.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"name": "???",
+					"text": "Um... Is this where everyone is gathering?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh! Yeah! Come on over!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She smiled.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"name": "???",
+					"text": "Thank you."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She approached us.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"name": "???",
+					"text": "I'm Mei Hanazawa. It's nice to meet you."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "I'm Haruki! Nice to meet you too!"
+				},
+				{
+					"speaker": "Mei",
+					"text": "Likewise."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her gaze moved across the group.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"text": "Is everyone alright? I was worried I might be the only one who hadn't found anybody."
+				},
+				{
+					"speaker": "Yui",
+					"text": "I-I thought that too..."
+				},
+				{
+					"speaker": "Mei",
+					"text": "Oh. Then I suppose we're not alone."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She gave Yui a reassuring smile.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yui returned it, although somewhat shyly.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I noticed that Mei seemed to have a calming effect on people.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was difficult to explain, but she somehow made the atmosphere feel a little less tense.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Perhaps that was exactly what we needed.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Akira"
+			]
+		},
+		{
+			"name": "Daichi",
+			"pos": [
+				38,
+				27
+			],
+			"color": "#647b9d",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "We were interrupted by another voice.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"name": "???",
+					"text": "Hey! What's everyone doing?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A tall boy approached us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked physically capable, and there was something particularly confident about the way he carried himself.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"name": "???",
+					"text": "Did I miss something?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We're trying to figure out where we are."
+				},
+				{
+					"speaker": "Daichi",
+					"name": "???",
+					"text": "Well, that's obvious."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You're a real genius."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The boy frowned.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"name": "???",
+					"text": "What's that supposed to mean?"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Nothing."
+				},
+				{
+					"speaker": "Daichi",
+					"name": "???",
+					"text": "Tch."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked around.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"name": "???",
+					"text": "My name is Daichi Moriyama! Remember it!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Whoa! Straight to the point!"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "What's that supposed to mean?"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Nothing! Just introducing myself!"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Then do it properly."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "I'm Yuto Kanzaki!"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Right."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He folded his arms.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "So, has anyone actually found anything useful?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Not really."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Then we should stop wasting time."
+				},
+				{
+					"speaker": "Akira",
+					"text": "That's what I've been saying."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Good. At least someone here understands."
+				},
+				{
+					"speaker": "Toma",
+					"text": "Daichi. That's enough."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "What?"
+				},
+				{
+					"speaker": "Toma",
+					"text": "You're not accomplishing anything by shouting."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "And what would you know?"
+				},
+				{
+					"speaker": "Toma",
+					"text": "Probably less than you think."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He didn't sound particularly offended.",
+					"thought": true
+				},
+				{
+					"speaker": "Toma",
+					"text": "But I know picking a fight with everyone here isn't going to get us out."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "..."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well! Now that we're all here..."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We're not all here."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh, right."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I glanced around.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were thirteen of us now.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Two people were still missing.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Mei"
+			]
+		},
+		{
+			"name": "Sora",
+			"pos": [
+				37,
+				5
+			],
+			"color": "#6b8da5",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "We continued searching.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Eventually, we came across another boy standing near the entrance to the library.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He seemed considerably more relaxed than the others, leaning casually against the wall.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "When he noticed us, he smiled.",
+					"thought": true
+				},
+				{
+					"speaker": "Sora",
+					"name": "???",
+					"text": "Well, well. Quite the gathering."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Are you another person who woke up here?"
+				},
+				{
+					"speaker": "Sora",
+					"name": "???",
+					"text": "Guilty."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He approached us.",
+					"thought": true
+				},
+				{
+					"speaker": "Sora",
+					"name": "???",
+					"text": "Sora Kurosawa. Pleasure to meet you."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He gave us an easy smile.",
+					"thought": true
+				},
+				{
+					"speaker": "Sora",
+					"text": "So, what's everyone doing?"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Trying to find out where we are!"
+				},
+				{
+					"speaker": "Sora",
+					"text": "Ah. That old problem."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You're not particularly helpful, are you?"
+				},
+				{
+					"speaker": "Sora",
+					"text": "I haven't even said anything yet."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Exactly."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Sora laughed.",
+					"thought": true
+				},
+				{
+					"speaker": "Sora",
+					"text": "Well, I suppose introductions are a good start."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked around at everyone.",
+					"thought": true
+				},
+				{
+					"speaker": "Sora",
+					"text": "It's nice to see so many people getting along."
+				},
+				{
+					"speaker": "Akira",
+					"text": "We're not getting along."
+				},
+				{
+					"speaker": "Sora",
+					"text": "Give it time."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He seemed remarkably comfortable speaking to strangers.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wondered whether that was simply his personality.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Or whether he was deliberately trying to make everyone feel at ease.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Daichi",
+				"Library Entrance"
+			]
+		},
+		{
+			"name": "Itsuki",
+			"pos": [
+				39,
+				7
+			],
+			"color": "#987fb4",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "There was only one person left.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "At least, according to the number of rooms.",
+					"thought": true
+				},
+				{
+					"speaker": "Itsuki", "name": "???",
+					"text": "..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A strange voice interrupted my thoughts.",
+					"thought": true
+				},
+				{
+					"speaker": "Itsuki",
+					"name": "???",
+					"text": "You're counting."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I turned.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A boy stood a short distance away, looking at me.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Huh?"
+				},
+				{
+					"speaker": "Itsuki",
+					"name": "???",
+					"text": "The people. You're counting them."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I blinked.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Oh. Yeah. I suppose I was."
+				},
+				{
+					"speaker": "Itsuki",
+					"name": "???",
+					"text": "Interesting."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He tilted his head slightly.",
+					"thought": true
+				},
+				{
+					"speaker": "Itsuki",
+					"name": "???",
+					"text": "There should be fifteen."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That's what we thought."
+				},
+				{
+					"speaker": "Itsuki",
+					"name": "???",
+					"text": "And there are fifteen rooms."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked toward the corridor.",
+					"thought": true
+				},
+				{
+					"speaker": "Itsuki",
+					"name": "???",
+					"text": "How convenient."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was something unusual about the way he spoke.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I'm Asahi Arata."
+				},
+				{
+					"speaker": "Itsuki",
+					"name": "???",
+					"text": "Itsuki Tsukishima."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nice to meet you."
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "Is it?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...I think so?"
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "Good."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He walked past me.",
+					"thought": true
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "Then I suppose we're acquainted."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I watched him join the others.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Finally, all fifteen of us had gathered.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For the first time since waking up, I felt as though we might actually be able to accomplish something.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We had fifteen people.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A building with plenty of facilities.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Food, water, and somewhere to sleep.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were still plenty of unanswered questions, but perhaps we could figure them out together.",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Sora"
+			]
+		}
+	],
+	"props": [
+		{
+			"name": "Laundry Room",
+			"pos": [11.5, 29.4],
+			"height": 1,
+			"text": "The laundry room is spotless. The machines look almost unused. Everything here seems prepared in advance."
+		},
+		{
+			"name": "Lounge",
+			"pos": [31.6, 29],
+			"height": 1,
+			"text": "A small lounge. A few people seem to have gathered nearby."
+		},
+		{
+			"name": "Library Entrance",
+			"pos": [31.6, 13],
+			"height": 1,
+			"text": "The library is quiet. Someone is standing near the entrance."
+		},
+		{
+			"name": "Dining Hall Return",
+			"pos": [
+				27,
+				17
+			],
+			"height": 1,
+			"text": "We should bring everyone back to the Dining Hall. There are still too many unanswered questions."
+		}
+	],
+	"navigation_barriers": []
+}

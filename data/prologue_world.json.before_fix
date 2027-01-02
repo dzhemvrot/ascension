@@ -1,0 +1,517 @@
+{
+	"walk_triggers": [
+		{"note": "Passed Room 11", "after": ["Room 14"], "west_of": 9.0}
+	],
+	"player_start": [
+		25.5,
+		6
+	],
+	"player_room": 15,
+	"start_room": "room_15",
+	"dorm_default_text": "I wonder whether everyone has their own room.",
+	"dorm_texts": {
+		"13": "Another identical door. There's a number beside it, just like the others. Whoever designed this place certainly likes keeping things organized.",
+		"14": "Someone should be staying here. I wonder if they're awake yet.",
+		"15": "That's my room. Or, at least, the room I woke up in."
+	},
+	"characters": [
+		{
+			"name": "Hiyori",
+			"pos": [
+				22.5,
+				5.5
+			],
+			"color": "#d98033",
+			"dialogue": [
+				{
+				"speaker": "Asahi",
+				"text": "I continued down the hallway, checking the numbers as I went.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "Thirteen. Twelve. Eleven...",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "Everything was remarkably quiet. No footsteps, no conversations, no indication that anyone else was awake.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "It was beginning to feel a little strange.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "Then, just as I was passing another door, I heard a noise behind me.",
+				"thought": true
+			},
+				{
+					"speaker": "Asahi",
+					"text": "A click.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I stopped and turned around.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "One of the doors had opened.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A girl stepped out, looking somewhat disoriented. She glanced down the hallway, then noticed me.",
+					"thought": true,
+					"portrait": "Hiyori"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Our eyes met.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...Oh.",
+					"emotion": "surprised",
+					"name": "???"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She seemed just as surprised to see me as I was to see her.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a few seconds, neither of us said anything.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then she frowned slightly.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Who are you?",
+					"emotion": "surprised",
+					"name": "???"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Huh?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Your name. What's your name?",
+					"emotion": "annoyedatyou",
+					"name": "???"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Oh. I'm Asahi. Asahi Arata."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I straightened up a little.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Um, what about you?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked at me for another moment before answering.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Hiyori. Ozawa Hiyori.",
+					"name": "???",
+					"emotion": "idle"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Right. Nice to meet you."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I gave her an awkward smile.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She didn't return it.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Instead, she glanced around the hallway, her expression becoming increasingly suspicious.",
+					"thought": true,
+					"portrait": "Hiyori",
+					"emotion": "annoyed"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Do you know where we are?",
+					"emotion": "think"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Not really."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Not really?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Well, I just woke up here. I don't remember how I got here, either."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...You too?",
+					"emotion": "surprised"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I nodded.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Hiyori looked back at the room she'd just left, then down the hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, she seemed to be thinking about something.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Have you checked outside?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Outside?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Yeah. The hallway. Is there anyone else?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Not that I've seen."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...I see."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She folded her arms.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Well, standing around here isn't going to tell us anything. We should probably look around."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wasn't sure whether she was talking to me or simply thinking aloud.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Either way, I couldn't really disagree.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yeah. I suppose so."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She gave me a brief nod.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Then let's go."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Well, I suppose we should start by figuring out where we are.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There are fifteen rooms here, and at least two of them are occupied. I wonder who the others are.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Come on. Let's see if anyone else is around."
+				}
+			],
+			"trigger_after": [
+				"Room 14", "Passed Room 11"
+			]
+		}
+	],
+	"props": [
+		{
+			"name": "Camera",
+			"pos": [
+				8,
+				5.15
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Camera",
+			"pos": [
+				20,
+				5.15
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Camera",
+			"pos": [
+				31.8,
+				17
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Camera",
+			"pos": [
+				18,
+				30.8
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Camera",
+			"pos": [
+				1.2,
+				25
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Garden Window",
+			"pos": [
+				16.5,
+				29.0
+			],
+			"text": "That's the same garden. So this window doesn't lead outside either.",
+			"height": 1.5
+		},
+		{
+			"name": "Garden Window",
+			"pos": [
+				24.5,
+				29.0
+			],
+			"text": "That's the same garden. So this window doesn't lead outside either.",
+			"height": 1.5
+		},
+		{
+			"name": "Dining Hall Sign",
+			"pos": [
+				31.8,
+				10
+			],
+			"text": "Well, that was convenient.",
+			"height": 1.8,
+			"sign": "DINING HALL →"
+		},
+		{
+			"name": "Stairs",
+			"pos": [
+				9.85,
+				23.5
+			],
+			"text": "Stairs going up, blocked by a shutter."
+		},
+		{
+			"name": "Elevator",
+			"pos": [
+				11.5,
+				22.5
+			],
+			"text": "I pressed the button. Nothing."
+		}
+	],
+	"navigation_barriers": [
+		{
+			"pos": [
+				30.5,
+				7.5
+			],
+			"size": [
+				7,
+				0.35
+			]
+		},
+		{
+			"pos": [
+				13,
+				16.5
+			],
+			"size": [
+				0.35,
+				2.4
+			]
+		},
+		{
+			"pos": [
+				27.5,
+				20
+			],
+			"size": [
+				2.4,
+				0.35
+			]
+		}
+	],
+	"room_exit_lines": [
+		{
+			"speaker": "Asahi",
+			"text": "A hallway stretched in both directions. The walls were similarly plain, and the floor was covered in clean, polished tiles. Several identical doors lined the corridor. Other rooms, I presume.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I stepped outside. The hallway was quiet. Far too quiet, considering how many rooms there were. I looked down the corridor, then back at my own door. A small number was displayed beside its frame. 15.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "…So that was what the card was for.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I slipped it into my pocket.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "For a moment, I simply stood there, looking down the hallway.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Fifteen rooms. Fifteen people?",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "...That seemed like a rather specific number.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I glanced at the other doors. They all looked identical to mine, each with a small number displayed beside the frame. I couldn't see anyone else, though.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Maybe I wasn't the only one who had been brought here.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "That thought made my stomach tighten.",
+			"thought": true
+		}
+	],
+	"dorm_scenes": {
+		"14": [
+			{
+				"speaker": "Asahi",
+				"text": "I approached the nearest door. Fourteen. I raised my hand, hesitated, then knocked.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "No response.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "I waited a few seconds and knocked again, a little louder this time.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "Still nothing.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "...Hello?"
+			},
+			{
+				"speaker": "Asahi",
+				"text": "I pressed my ear against the door. I thought I could hear something faintly from inside, but I couldn't make out what it was.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "Maybe whoever was in there was still asleep.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "I stepped away. There wasn't much point bothering someone who might not even know what was going on themselves.",
+				"thought": true
+			}
+		],
+		"15": [
+			{
+				"speaker": "Asahi",
+				"text": "That's my room. Or, at least, the room I woke up in.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "I wonder who decided to put me here.",
+				"thought": true
+			}
+		]
+	},
+	"start_lines": [
+		{
+			"speaker": "",
+			"text": "Look around: move the cursor to the screen edges, or use WASD / the arrow keys."
+		},
+		{
+			"speaker": "",
+			"text": "Inspect: point at something, then left click or press E."
+		},
+		{
+			"speaker": "",
+			"text": "Leave a room: right click or press Q."
+		}
+	]
+}

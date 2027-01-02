@@ -936,7 +936,7 @@ func _exit_is_blocked() -> bool:
 func _request_exit() -> void:
 	var missing := _missing_required_inspections()
 	if not missing.is_empty():
-		var locked_text := "I still need to inspect %s." % _format_missing_inspections(missing)
+		var locked_text := str(info.get("exit_locked_text", "I still need to inspect %s." % _format_missing_inspections(missing)))
 		get_parent()._start_dialogue([{"speaker": "Asahi", "text": locked_text, "thought": true}])
 		return
 	var key := "seen:" + room_id + "/exit"

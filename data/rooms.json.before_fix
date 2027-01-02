@@ -1,0 +1,1739 @@
+{
+	"room_15": {
+		"name": "Room 15",
+		"hotspots": [
+			{
+				"name": "Bed",
+				"color": "#8d9bb5",
+				"art": "res://objects/dorm/bed.png",
+				"pos": [
+					-2.6,
+					0.6,
+					-2.4
+				],
+				"size": [
+					2.4,
+					1
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A fairly ordinary single bed, with a white frame and neatly arranged sheets."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "The mattress is surprisingly comfortable. The sheets feel clean, too."
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I started with the bed. It was a fairly ordinary single bed, with a white frame and neatly arranged sheets. Nothing particularly remarkable about it. There was a small bedside table next to it, though, with a digital clock sitting on top.",
+						"thought": true
+					}
+				]
+			},
+			{
+				"name": "Clock",
+				"color": "#333840",
+				"art": "res://objects/dorm/clock.png",
+				"pos": [
+					-0.9,
+					0.85,
+					-2.8
+				],
+				"size": [
+					0.45,
+					0.3
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A digital clock. The display reads 8:42."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "No date. No indication of whether it's morning or evening. I can't even tell if it's displaying the correct time."
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I glanced at the display. 8:42. No date. No indication of whether it was morning or evening. I couldn't even tell if the clock was displaying the correct time. I moved on.",
+						"thought": true
+					}
+				]
+			},
+			{
+				"name": "Desk",
+				"color": "#7a5a3a",
+				"art": "res://objects/dorm/desk.png",
+				"pos": [
+					0.9,
+					0.5,
+					-3
+				],
+				"size": [
+					3,
+					3
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "The desk is completely empty apart from a small lamp and a rectangular piece of paper."
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "The desk was positioned against the opposite wall. It was completely empty apart from a small lamp and a rectangular piece of paper.",
+						"thought": true
+					}
+				]
+			},
+			{
+				"name": "Card",
+				"color": "#e8e2cf",
+				"pos": [
+					1.2,
+					1.12,
+					-2.95
+				],
+				"size": [
+					0.9,
+					0.55
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A simple card, with my name and a number printed in the center. 15."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "...Fifteen?"
+					},
+					{
+						"speaker": "Asahi",
+						"text": "I'm not sure what that's supposed to mean. Maybe a room number?"
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I picked up the paper. It was a simple card, with my name and a number printed in the center. 15.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "...Fifteen?",
+						"thought": false
+					},
+					{
+						"speaker": "Asahi",
+						"text": "I wasn't sure what that was supposed to mean. Maybe a room number? I put it back on the desk.",
+						"thought": true
+					}
+				]
+			},
+			{
+				"name": "Wardrobe",
+				"color": "#5e4630",
+				"art": "res://objects/dorm/wardrobe.png",
+				"pos": [
+					2.9,
+					1.2,
+					-3
+				],
+				"size": [
+					1.5,
+					3
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Opening it reveals a small collection of clothes, all neatly folded and arranged."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "They look like my usual clothes, although I can't remember packing any of them."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "...Had someone brought my belongings here?"
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Next was the wardrobe. Opening it revealed a small collection of clothes, all neatly folded and arranged. They looked like my usual clothes, although I couldn't remember packing any of them. That was strange.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "…Had someone brought my belongings here? I shut the wardrobe.",
+						"thought": true
+					}
+				]
+			},
+			{
+				"name": "Bathroom",
+				"color": "#a9c7cf",
+				"pos": [
+					0,
+					1,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"to": "bathroom_15"
+			},
+			{
+				"name": "Door",
+				"color": "#8b5a33",
+				"pos": [
+					3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"exit": true,
+				"turn": -90
+			},
+			{
+				"name": "Camera",
+				"color": "#222222",
+				"pos": [
+					0,
+					2.7,
+					0
+				],
+				"size": [
+					0.5,
+					0.5
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Something small and dark in the corner. A smoke detector?"
+					}
+				],
+				"stage": [
+					-0.9,
+					2.7,
+					0.95
+				],
+				"art": "res://objects/common/camera.png"
+			},
+			{
+				"name": "Lamp",
+				"color": "#d9c06a",
+				"pos": [
+					0,
+					1.65,
+					0
+				],
+				"size": [
+					0.3,
+					0.45
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A small desk lamp. At least something here makes sense."
+					}
+				],
+				"stage": [
+					0.25,
+					1.65,
+					0.92
+				]
+			},
+			{
+				"name": "Chair",
+				"color": "#7a5a3a",
+				"pos": [
+					0,
+					0.5,
+					0
+				],
+				"size": [
+					0.6,
+					0.9
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A plain chair. I've been lying down long enough."
+					}
+				],
+				"stage": [
+					0.35,
+					0.5,
+					0.65
+				],
+				"art": "res://objects/dhall/chair.png"
+			},
+			{
+				"name": "Toiletries",
+				"color": "#b9d0d6",
+				"pos": [
+					0,
+					1.55,
+					0
+				],
+				"size": [
+					0.4,
+					0.25
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Basic necessities. Someone expected me to stay."
+					}
+				],
+				"stage": [
+					0.45,
+					1.55,
+					0.92
+				]
+			}
+		],
+		"required_inspections": [
+			"Bed",
+			"Clock",
+			"Desk",
+			"Card",
+			"Wardrobe",
+			"bathroom_15/Mirror"
+		],
+		"exit_locked_text": "I need to take in my surroundings before I move anywhere.",
+		"exit_lines": [
+			{
+				"speaker": "Asahi",
+				"text": "There was one thing I hadn't checked yet. The door.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "I approached it and examined the handle. Nothing unusual. I hesitated for a moment before reaching out. Then I turned the handle. It opened.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "...Oh.",
+				"thought": false
+			},
+			{
+				"speaker": "Asahi",
+				"text": "For some reason, I hadn't expected that.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "I leaned forward and looked outside.",
+				"thought": true
+			}
+		]
+	},
+	"bathroom_15": {
+		"name": "Bathroom",
+		"cell": [
+			26.5,
+			9.5
+		],
+		"wall": "#cfe0e4",
+		"floor": "#8fa3a8",
+		"enter_lines": [
+			{
+				"speaker": "Asahi",
+				"text": "There was also a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror. Everything was clean, almost as if nobody had ever used it.",
+				"thought": true
+			}
+		],
+		"hotspots": [
+			{
+				"name": "Mirror",
+				"color": "#a9c7cf",
+				"art": "res://objects/dorm/mirror.png",
+				"pos": [
+					0,
+					1.9,
+					-3.45
+				],
+				"size": [
+					0.8,
+					1.1
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "My hair is a mess. I look tired, too... not that I can blame myself."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "I look normal. Just an ordinary high-school student."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "...Well, that isn't particularly reassuring."
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I stood in front of the mirror for a moment.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "My hair was a mess. I looked tired, too… …not that I could blame myself. I turned on the faucet, splashed some water on my face, and stared at my reflection again.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "I looked normal. Just an ordinary high-school student.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "...Well, that wasn't particularly reassuring.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "I dried my face and returned to the main room.",
+						"thought": true
+					}
+				]
+			},
+			{
+				"name": "Room 15",
+				"color": "#8b5a33",
+				"pos": [
+					-3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"exit": true
+			},
+			{
+				"name": "Sink",
+				"color": "#dfe8ea",
+				"pos": [
+					0,
+					0.85,
+					0
+				],
+				"size": [
+					0.9,
+					0.5
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I splashed some water on my face. I still looked tired."
+					}
+				],
+				"stage": [
+					0.0,
+					0.85,
+					0.97
+				]
+			},
+			{
+				"name": "Toilet",
+				"color": "#eef1f2",
+				"pos": [
+					0,
+					0.45,
+					0
+				],
+				"size": [
+					0.7,
+					0.8
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A toilet. There's no time for looking at useless stuff."
+					}
+				],
+				"stage": [
+					-0.6,
+					0.45,
+					0.8
+				]
+			},
+			{
+				"name": "Shower",
+				"color": "#9fc3cc",
+				"pos": [
+					0,
+					1.15,
+					0
+				],
+				"size": [
+					1.0,
+					2.2
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Everything is clean, as if nobody has ever used it."
+					}
+				],
+				"stage": [
+					0.65,
+					1.15,
+					0.9
+				]
+			}
+		]
+	},
+	"dining_hall": {
+		"name": "Dining Hall",
+		"cell": [
+			23.5,
+			16.5
+		],
+		"wall": "#b3a35a",
+		"floor": "#6b5a32",
+		"decor": [
+			{
+				"art": "res://objects/dhall/table.png",
+				"pos": [
+					24.4,
+					0.55,
+					13.4
+				],
+				"size": [
+					1.6,
+					1
+				]
+			},
+			{
+				"art": "res://objects/dhall/table.png",
+				"pos": [
+					22.5,
+					0.55,
+					12.9
+				],
+				"size": [
+					1.6,
+					1
+				]
+			},
+			{
+				"art": "res://objects/dhall/table.png",
+				"pos": [
+					18.5,
+					0.55,
+					12.8
+				],
+				"size": [
+					1.6,
+					1
+				]
+			},
+			{
+				"art": "res://objects/dhall/chair.png",
+				"pos": [
+					22.5,
+					0.5,
+					13.35
+				],
+				"size": [
+					0.6,
+					0.9
+				]
+			},
+			{
+				"art": "res://objects/dhall/chair.png",
+				"pos": [
+					18.5,
+					0.5,
+					13.25
+				],
+				"size": [
+					0.6,
+					0.9
+				]
+			}
+		],
+		"hotspots": [
+			{
+				"name": "Notebook",
+				"color": "#e8e2cf",
+				"pos": [
+					-2.7,
+					0.9,
+					-3
+				],
+				"size": [
+					0.7,
+					0.5
+				],
+				"use": "Notebook"
+			},
+			{
+				"name": "Hiyori",
+				"color": "#d98033",
+				"art": "res://sprites/hiyori/idle.png",
+				"pos": [
+					-1.3,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Hiyori",
+				"always": true,
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "She's busy thinking. I'd better not interrupt."
+					}
+				]
+			},
+			{
+				"name": "Kaito",
+				"color": "#3373bf",
+				"art": "res://sprites/kaito/idle.png",
+				"pos": [
+					0.6,
+					1.2,
+					-2.6
+				],
+				"size": [
+					1.8,
+					2.4
+				],
+				"use": "Kaito",
+				"absent_worlds": ["res://data/prologue_gathering_world.json"]
+			},
+			{
+				"name": "Yuto",
+				"color": "#ffffff",
+				"art": "res://sprites/yuto/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Yuto",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Nao",
+				"color": "#ffffff",
+				"art": "res://sprites/nao/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Nao",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Riko",
+				"color": "#ffffff",
+				"art": "res://sprites/riko/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Riko",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Akira",
+				"color": "#ffffff",
+				"art": "res://sprites/akira/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Akira",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Mei",
+				"color": "#ffffff",
+				"art": "res://sprites/mei/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Mei",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Daichi",
+				"color": "#ffffff",
+				"art": "res://sprites/daichi/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Daichi",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Yui",
+				"color": "#ffffff",
+				"art": "res://sprites/yui/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Yui",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Sora",
+				"color": "#ffffff",
+				"art": "res://sprites/sora/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Sora",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Toma",
+				"color": "#ffffff",
+				"art": "res://sprites/toma/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Toma",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Itsuki",
+				"color": "#ffffff",
+				"art": "res://sprites/itsuki/idle.png",
+				"pos": [
+					0,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Itsuki",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Ceiling Camera",
+				"color": "#222222",
+				"art": "res://objects/common/camera.png",
+				"pos": [
+					-0.4,
+					2.85,
+					-3.4
+				],
+				"size": [
+					1.5,
+					1.5
+				],
+				"use": "Ceiling Camera",
+				"always": true,
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A camera. Is someone on the other end?"
+					}
+				]
+			},
+			{
+				"name": "Garden",
+				"color": "#41707a",
+				"pos": [
+					2.8,
+					1.2,
+					-3.45
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"to": "garden"
+			},
+			{
+				"name": "Kitchen",
+				"color": "#41707a",
+				"pos": [
+					-3.95,
+					1.2,
+					-1.5
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": 90,
+				"to": "kitchen"
+			},
+			{
+				"name": "Warehouse",
+				"color": "#41707a",
+				"pos": [
+					-3.95,
+					1.2,
+					1
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": 90,
+				"to": "warehouse"
+			},
+			{
+				"name": "Corridor",
+				"color": "#41707a",
+				"pos": [
+					3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": -90,
+				"back": [
+					29.5,
+					15,
+					-90
+				]
+			},
+			{
+				"name": "Haruki",
+				"color": "#d9a64a",
+				"art": "res://sprites/haruki/idle.png",
+				"pos": [
+					-0.2,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"always": true,
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Haruki's still looking around like it's a school trip."
+					}
+				]
+			},
+			{
+				"name": "Ren",
+				"color": "#59616d",
+				"art": "res://sprites/ren/idle.png",
+				"pos": [
+					1.3,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Ren",
+				"phase_world": "res://data/prologue_gathering_world.json",
+				"always": false
+			},
+			{
+				"name": "Shiori",
+				"color": "#a99abf",
+				"art": "res://sprites/shiori/idle.png",
+				"pos": [
+					2.8,
+					0.8,
+					-0.6
+				],
+				"size": [
+					1.6,
+					2.5
+				],
+				"use": "Shiori",
+				"phase_world": "res://data/prologue_gathering_world.json"
+			},
+			{
+				"name": "Speaker",
+				"color": "#333333",
+				"pos": [
+					0,
+					2.6,
+					0
+				],
+				"size": [
+					0.45,
+					0.45
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A speaker. Someone can talk to us through it."
+					}
+				],
+				"stage": [
+					0.8,
+					2.6,
+					0.96
+				]
+			},
+			{
+				"name": "Counter",
+				"color": "#8a6a44",
+				"pos": [
+					0,
+					0.5,
+					0
+				],
+				"size": [
+					2.0,
+					0.9
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "There's a kitchen behind here."
+					}
+				],
+				"stage": [
+					-0.55,
+					0.5,
+					0.9
+				]
+			},
+			{
+				"name": "Garden Window",
+				"color": "#9fd0e0",
+				"pos": [
+					0,
+					1.7,
+					0
+				],
+				"size": [
+					1.6,
+					1.2
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A garden... indoors. It doesn't help me figure out where we are."
+					}
+				],
+				"stage": [
+					0.35,
+					1.7,
+					0.96
+				]
+			},
+			{
+				"name": "Tables",
+				"color": "#8a8f99",
+				"pos": [
+					0,
+					0.55,
+					0
+				],
+				"size": [
+					1.6,
+					1.0
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "There's enough room for everyone."
+					}
+				],
+				"art": "res://objects/dhall/table.png"
+			},
+			{
+				"name": "Chairs",
+				"color": "#8a8f99",
+				"pos": [
+					0,
+					0.5,
+					0
+				],
+				"size": [
+					0.6,
+					0.9
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "So many chairs. Who else is going to sit here?"
+					}
+				],
+				"art": "res://objects/dhall/chair.png"
+			}
+		]
+	},
+	"kitchen": {
+		"name": "Kitchen",
+		"cell": [
+			9,
+			13.5
+		],
+		"wall": "#d9d2ad",
+		"floor": "#8a826a",
+		"decor": [],
+		"hotspots": [
+			{
+				"name": "Knife Block",
+				"color": "#4a3526",
+				"art": "res://objects/kitchen/kniveblock.png",
+				"pos": [
+					0,
+					1.2,
+					-3
+				],
+				"size": [
+					0.7,
+					0.6
+				],
+				"use": "Knife Block",
+				"always": true,
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Kitchen knives. ...Just ordinary kitchen knives."
+					}
+				]
+			},
+			{
+				"name": "Fridge",
+				"color": "#c9d1d6",
+				"art": "res://objects/kitchen/fridge.png",
+				"pos": [
+					-2.6,
+					1.1,
+					-3
+				],
+				"size": [
+					1.3,
+					2.2
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A large fridge. Someone made sure it was fully stocked."
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Hiyori opened it.",
+						"thought": true
+					},
+					{
+						"speaker": "Hiyori",
+						"text": "...Oh."
+					},
+					{
+						"speaker": "Haruki",
+						"text": "What is it?"
+					},
+					{
+						"speaker": "Hiyori",
+						"text": "It's stocked."
+					},
+					{
+						"speaker": "Haruki",
+						"text": "Really?"
+					},
+					{
+						"speaker": "Asahi",
+						"text": "He hurried over.",
+						"thought": true
+					},
+					{
+						"speaker": "Haruki",
+						"text": "That's great! There's food!"
+					},
+					{
+						"speaker": "Hiyori",
+						"text": "Yeah. But..."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "She frowned.",
+						"thought": true
+					},
+					{
+						"speaker": "Hiyori",
+						"text": "I don't know how fresh any of this is."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "Is there a date on it?"
+					},
+					{
+						"speaker": "Hiyori",
+						"text": "Some of it. I don't see anything obvious."
+					},
+					{
+						"speaker": "Asahi",
+						"text": "She shut the refrigerator.",
+						"thought": true
+					},
+					{
+						"speaker": "Hiyori",
+						"text": "Well, at least we won't starve immediately."
+					},
+					{
+						"speaker": "Haruki",
+						"text": "That's a pretty low standard."
+					}
+				]
+			},
+			{
+				"name": "Stove",
+				"color": "#55585e",
+				"art": "res://objects/kitchen/stove.png",
+				"pos": [
+					2.2,
+					0.6,
+					-3
+				],
+				"size": [
+					1.6,
+					1.2
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "An ordinary stove. Everything here looks unused."
+					}
+				]
+			},
+			{
+				"name": "Dining Hall",
+				"color": "#41707a",
+				"pos": [
+					3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": -90,
+				"to": "dining_hall"
+			},
+			{
+				"name": "Camera",
+				"color": "#222222",
+				"pos": [
+					0,
+					2.7,
+					0
+				],
+				"size": [
+					0.6,
+					0.6
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Even the kitchen has one."
+					}
+				],
+				"stage": [
+					-0.85,
+					2.7,
+					0.93
+				],
+				"art": "res://objects/common/camera.png"
+			},
+			{
+				"name": "Sink",
+				"color": "#8a8f99",
+				"pos": [
+					0,
+					0.6,
+					0
+				],
+				"size": [
+					1.2,
+					1.2
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Spotless. Not even a water stain."
+					}
+				],
+				"art": "res://objects/kitchen/sink.png"
+			},
+			{
+				"name": "Cabinets",
+				"color": "#a89a78",
+				"pos": [
+					0,
+					2.2,
+					0
+				],
+				"size": [
+					1.4,
+					0.8
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Whoever prepared this place had thought of everything."
+					}
+				],
+				"stage": [
+					-0.35,
+					2.2,
+					0.95
+				]
+			},
+			{
+				"name": "Dishes",
+				"color": "#e6e2d8",
+				"pos": [
+					0,
+					1.8,
+					0
+				],
+				"size": [
+					0.9,
+					0.5
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Plates, cups, chopsticks... more than enough for fifteen."
+					}
+				],
+				"stage": [
+					0.35,
+					1.8,
+					0.95
+				]
+			}
+		]
+	},
+	"warehouse": {
+		"name": "Warehouse",
+		"cell": [
+			6.5,
+			17.5
+		],
+		"wall": "#6e6e74",
+		"floor": "#45454a",
+		"hotspots": [
+			{
+				"name": "Shelves",
+				"color": "#7a6a52",
+				"art": "res://objects/storehouse/shelf.png",
+				"pos": [
+					-1.6,
+					1.3,
+					-3.2
+				],
+				"size": [
+					2.6,
+					2.4
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Rows of shelves, filled with spare supplies."
+					}
+				]
+			},
+			{
+				"name": "Crates",
+				"color": "#8a6a3f",
+				"art": "res://objects/storehouse/crate.png",
+				"pos": [
+					1.9,
+					0.6,
+					-2.6
+				],
+				"size": [
+					1.6,
+					1.2
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Sealed crates. None of them are labeled."
+					}
+				]
+			},
+			{
+				"name": "Corridor",
+				"color": "#41707a",
+				"pos": [
+					-3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": 90,
+				"back": [
+					1.5,
+					20.5,
+					180
+				]
+			},
+			{
+				"name": "Dining Hall",
+				"color": "#41707a",
+				"pos": [
+					3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": -90,
+				"to": "dining_hall"
+			},
+			{
+				"name": "Camera",
+				"color": "#222222",
+				"pos": [
+					0,
+					2.7,
+					0
+				],
+				"size": [
+					0.6,
+					0.6
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A camera here, too."
+					}
+				],
+				"stage": [
+					-0.85,
+					2.7,
+					0.93
+				],
+				"art": "res://objects/common/camera.png"
+			}
+		]
+	},
+	"garden": {
+		"name": "Garden",
+		"cell": [
+			20.5,
+			24.5
+		],
+		"wall": "#5f8a5a",
+		"floor": "#3d6b35",
+		"hotspots": [
+			{
+				"name": "Tree",
+				"color": "#2f5c2a",
+				"art": "res://objects/garden/tree.png",
+				"pos": [
+					0.6,
+					1.5,
+					-3
+				],
+				"size": [
+					1.8,
+					2.8
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A real tree. I wonder how long it's been growing in here."
+					}
+				]
+			},
+			{
+				"name": "Bench",
+				"color": "#8a6a44",
+				"art": "res://objects/garden/bench.png",
+				"pos": [
+					2.6,
+					0.5,
+					-2.8
+				],
+				"size": [
+					1.6,
+					0.9
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A wooden bench. It almost feels like a normal park."
+					}
+				]
+			},
+			{
+				"name": "Dining Hall",
+				"color": "#41707a",
+				"pos": [
+					-2.4,
+					1.2,
+					-3.45
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"to": "dining_hall"
+			},
+			{
+				"name": "Corridor",
+				"color": "#41707a",
+				"pos": [
+					3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": -90,
+				"back": [
+					29.5,
+					22.5,
+					-90
+				]
+			},
+			{
+				"name": "Camera",
+				"color": "#222222",
+				"pos": [
+					0,
+					2.7,
+					0
+				],
+				"size": [
+					0.6,
+					0.6
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A camera here, too."
+					}
+				],
+				"stage": [
+					-0.85,
+					2.7,
+					0.93
+				],
+				"art": "res://objects/common/camera.png"
+			}
+		],
+		"ceiling": "#9fc4e0"
+	},
+	"mysterious_room": {
+		"name": "Mysterious Room",
+		"cell": [
+			8,
+			21.5
+		],
+		"wall": "#6f7890",
+		"floor": "#3f4658",
+		"decor": [
+			{
+				"art": "res://objects/dhall/chair.png",
+				"pos": [
+					10,
+					0.6,
+					20.1
+				],
+				"size": [
+					0,
+					1.1
+				]
+			},
+			{
+				"art": "res://objects/dhall/chair.png",
+				"pos": [
+					10,
+					0.6,
+					20.9
+				],
+				"size": [
+					0,
+					1.1
+				]
+			}
+		],
+		"hotspots": [
+			{
+				"name": "Chairs",
+				"color": "#2e2a3a",
+				"art": "res://objects/dhall/chair.png",
+				"pos": [
+					-1.8,
+					0.6,
+					-2.8
+				],
+				"size": [
+					2.4,
+					1.1
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A row of chairs, as if people are meant to wait here."
+					}
+				]
+			},
+			{
+				"name": "Elevator Doors",
+				"color": "#4a2230",
+				"pos": [
+					1.6,
+					1.4,
+					-3.45
+				],
+				"size": [
+					2.2,
+					2.8
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "They won't budge. What's on the other side?"
+					}
+				]
+			},
+			{
+				"name": "Corridor",
+				"color": "#41707a",
+				"pos": [
+					-3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": 90,
+				"back": [
+					3.5,
+					20.5,
+					90
+				]
+			},
+			{
+				"name": "Camera",
+				"color": "#222222",
+				"pos": [
+					0,
+					2.7,
+					0
+				],
+				"size": [
+					0.6,
+					0.6
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A camera here, too."
+					}
+				],
+				"stage": [
+					-0.85,
+					2.7,
+					0.93
+				],
+				"art": "res://objects/common/camera.png"
+			}
+		]
+	},
+	"laundry": {
+		"name": "Laundry Room",
+		"cell": [
+			8.5,
+			26.5
+		],
+		"wall": "#8ea3ad",
+		"floor": "#56666e",
+		"decor": [
+			{
+				"art": "res://objects/laundry/basket.png",
+				"pos": [
+					9.2,
+					0.3,
+					26.27
+				],
+				"size": [
+					0,
+					0.6
+				]
+			}
+		],
+		"hotspots": [
+			{
+				"name": "Washing Machine",
+				"color": "#e4e8ea",
+				"art": "res://objects/laundry/washer.png",
+				"pos": [
+					-2.4,
+					0.7,
+					-3
+				],
+				"size": [
+					1.3,
+					1.4
+				],
+				"use": "Washing Machine"
+			},
+			{
+				"name": "Heavy Iron",
+				"color": "#3b3f46",
+				"art": "res://objects/laundry/iron.png",
+				"pos": [
+					2.3,
+					0.7,
+					-2.9
+				],
+				"size": [
+					0.9,
+					0.45
+				],
+				"use": "Heavy Iron"
+			},
+			{
+				"name": "Body",
+				"color": "#991414",
+				"pos": [
+					0,
+					0.3,
+					-1.8
+				],
+				"size": [
+					1.7,
+					0.55
+				],
+				"use": "Body"
+			},
+			{
+				"name": "Corridor",
+				"color": "#41707a",
+				"pos": [
+					3.95,
+					1.2,
+					0
+				],
+				"size": [
+					1.2,
+					2.4
+				],
+				"turn": -90,
+				"back": [
+					11.5,
+					29.5,
+					180
+				]
+			},
+			{
+				"name": "Camera",
+				"color": "#222222",
+				"pos": [
+					0,
+					2.7,
+					0
+				],
+				"size": [
+					0.6,
+					0.6
+				],
+				"lines": [
+					{
+						"speaker": "Asahi",
+						"text": "A camera here, too."
+					}
+				],
+				"stage": [
+					-0.85,
+					2.7,
+					0.93
+				],
+				"art": "res://objects/common/camera.png"
+			}
+		]
+	}
+}

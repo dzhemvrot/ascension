@@ -44,7 +44,7 @@
 						"Returned from Kitchen",
 						"Ren"
 					],
-					"objective": "Talk to Hiyori in the Dining Hall, inspect the Kitchen and Fridge, return to the Dining Hall, then head back into the hallway."
+					"objective": "Talk to Hiyori in the Dining Hall, check the Kitchen and Fridge, then go back to the Dining Hall."
 				},
 				{
 					"title": "Meeting Shiori",
@@ -76,7 +76,7 @@
 						"Sora",
 						"Itsuki"
 					],
-					"objective": "Continue exploring the facility. Find the remaining participants in the Laundry Room, Lounge and Library, and bring the group together."
+					"objective": "Search the Lounge and Infirmary, then keep exploring to find the others."
 				},
 				{
 					"title": "The Gathering",
