@@ -34,3 +34,12 @@ static func color_of(who: String) -> Color:
 	if COLORS.has(who):
 		return COLORS[who]
 	return Color.from_hsv(float(absi(who.hash()) % 360) / 360.0, 0.5, 0.8)
+
+# True if two or more characters besides Asahi speak in this conversation
+static func several_speakers(lines: Array) -> bool:
+	var found := {}
+	for line in lines:
+		var who := str(line.get("speaker", ""))
+		if who != "Asahi" and is_character(who):
+			found[who] = true
+	return found.size() >= 2

@@ -23,6 +23,7 @@ const ALPHA_CUTOFF := 0.1
 const HOVER_BRIGHTEN := 0.3
 const DEFAULT_ACCENT := "#f2d600"
 const ZOOM_SECONDS := 0.45
+const FADE_SECONDS := 0.35
 
 # Same base colors the hallway uses
 const FLOOR_COLORS := {
@@ -542,7 +543,8 @@ func _examine(entry: Dictionary) -> void:
 		lock_on.progress = v, 0.0, 1.0, 0.3)
 	lines.tween_interval(0.08)
 	lines.tween_callback(func():
-		var move := _camera_tween(Vector3(target_yaw, target_pitch, fov))
+		var person := Cast.is_character(str(entry["data"].get("name", "")))
+		var move := _camera_tween(home if person else Vector3(target_yaw, target_pitch, fov))
 		move.parallel().tween_property(lock_on, "modulate:a", 0.0, ZOOM_SECONDS * 0.6)
 		move.finished.connect(func():
 			lock_on.visible = false
@@ -551,6 +553,7 @@ func _examine(entry: Dictionary) -> void:
 			var inspected_name := str(entry["data"].get("name", ""))
 			if not inspected_names.has(inspected_name):
 				inspected_names.append(inspected_name)
+			Story.note("seen:%s/%s" % [room_id, inspected_name])
 			inspected.emit(entry["data"])))
 
 func _unfocus() -> void:
@@ -566,7 +569,8 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 	if speaker == "" or speaker == "Asahi" or not Cast.is_character(speaker):
 		return
 	var side := _dialogue_side_for(speaker)
-	_pan_dialogue_to_speaker(speaker)
+	if Cast.several_speakers(DialogueManager.lines):
+		_pan_dialogue_to_speaker(speaker)
 	var emotion := str(DialogueManager.current_line.get("emotion", "idle"))
 	call_deferred("_present_dialogue_portrait", speaker, emotion, side)
 
@@ -685,17 +689,44 @@ func _hide_all_character_spots() -> void:
 		return
 	for s in spots:
 		if Cast.is_character(str(s["data"].get("name", ""))):
-			var node: Node3D = s["node"]
-			dialogue_hidden_states.append({"node": node, "visible": node.visible})
-			node.visible = false
+			dialogue_hidden_states.append({"entry": s, "visible": s["node"].visible})
+			_fade_spot(s, false)
 
 func _show_hidden_spot() -> void:
 	for state in dialogue_hidden_states:
-		var node: Node3D = state["node"]
-		if is_instance_valid(node):
-			node.visible = bool(state["visible"])
+		if state["visible"]:
+			_fade_spot(state["entry"], true)
+		else:
+			state["entry"]["node"].visible = false
 	dialogue_hidden_states.clear()
 	hidden_spot = null
+
+func _fade_spot(entry: Dictionary, show_it: bool) -> void:
+	var node: MeshInstance3D = entry["node"]
+	var old: Tween = entry.get("fade_tween")
+	if old and old.is_valid():
+		old.kill()
+	if show_it and not node.visible:
+		_set_fade(0.0, entry)
+		node.visible = true
+	if not node.visible:
+		return
+	var t := node.create_tween()
+	entry["fade_tween"] = t
+	t.tween_method(_set_fade.bind(entry), float(entry.get("alpha", 1.0)),
+		1.0 if show_it else 0.0, FADE_SECONDS)
+	if not show_it:
+		t.tween_callback(node.hide)
+
+func _set_fade(value: float, entry: Dictionary) -> void:
+	entry["alpha"] = value
+	var mat: StandardMaterial3D = entry["mat"]
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_DEPTH_PRE_PASS
+	mat.albedo_color.a = entry["base"].a * value
+	for child in entry["node"].get_children():
+		if child is Label3D:
+			child.modulate.a = value
+			child.outline_modulate.a = value
 
 func _hide_portrait() -> void:
 	dialogue_portraits.clear()
@@ -772,9 +803,6 @@ func _process(delta: float) -> void:
 	var talking := _talking()
 	if talking:
 		_hide_all_character_spots()
-		for state in dialogue_hidden_states:
-			if is_instance_valid(state["node"]):
-				state["node"].visible = false
 	if focused and not busy and not talking:
 		_unfocus()
 	elif not talking and not busy:
@@ -817,12 +845,13 @@ func _process(delta: float) -> void:
 		var mat: StandardMaterial3D = s["mat"]
 		var base: Color = s["base"]
 		var on: bool = has_hit and s["node"] == hit["node"]
+		var color: Color = base
 		if _is_door(s["data"]):
-			mat.albedo_color = Color(base, 0.25 if on else 0.0)
+			color = Color(base, 0.25 if on else 0.0)
 		elif on:
-			mat.albedo_color = base.lightened(HOVER_BRIGHTEN) if base != Color.WHITE else Color(1.35, 1.35, 1.35)
-		else:
-			mat.albedo_color = base
+			color = base.lightened(HOVER_BRIGHTEN) if base != Color.WHITE else Color(1.35, 1.35, 1.35)
+		color.a *= float(s.get("alpha", 1.0))
+		mat.albedo_color = color
 
 func _validate_required_inspections() -> void:
 	var hotspot_names: Array = []
@@ -830,6 +859,8 @@ func _validate_required_inspections() -> void:
 		hotspot_names.append(str(data.get("name", "")))
 	for required_name in info.get("required_inspections", []):
 		var name := str(required_name)
+		if "/" in name:
+			continue    # lives in another room
 		if not hotspot_names.has(name):
 			push_error("Required inspection '%s' has no hotspot in room '%s'." % [name, room_id])
 			continue
@@ -847,8 +878,10 @@ func _validate_required_inspections() -> void:
 func _missing_required_inspections() -> Array:
 	var missing: Array = []
 	for required_name in info.get("required_inspections", []):
-		if not inspected_names.has(str(required_name)):
-			missing.append(str(required_name))
+		var entry := str(required_name)
+		var key := "seen:" + (entry if "/" in entry else room_id + "/" + entry)
+		if not inspected_names.has(entry) and not Story.chapter_done.has(key):
+			missing.append(entry.get_file())
 	return missing
 
 func _format_missing_inspections(missing: Array) -> String:

@@ -746,9 +746,7 @@ func _on_line_shown(speaker, text) -> void:
 	var speaker_name := str(speaker)
 	if character_nodes.has(speaker_name):
 		character_nodes[speaker_name].visible = false
-	if room and is_instance_valid(room) and Cast.is_character(speaker_name):
-		room.set_spot_visible(speaker_name, false)
-	if not room and character_nodes.has(speaker_name):
+	if not room and character_nodes.has(speaker_name) and Cast.several_speakers(DialogueManager.lines):
 		_pan_dialogue_to_speaker(speaker_name)
 	dlg_speaker.text = speaker
 	var line: Dictionary = DialogueManager.current_line

@@ -89,7 +89,10 @@ func press(item: Dictionary) -> void:
 	var pitch := atan2(to.y, Vector2(to.x, to.z).length())
 	var height := get_viewport().get_visible_rect().size.y
 	var box := height / (2.0 * to.length() * tan(deg_to_rad(cam.fov) / 2.0)) * 0.8
-
+	var person := Cast.is_character(str(item["name"]))
+	if person:
+		yaw = host.player.rotation.y
+		pitch = cam.rotation.x
 	lock_on.visible = true
 	lock_on.modulate.a = 1.0
 	var t := create_tween()
@@ -100,7 +103,7 @@ func press(item: Dictionary) -> void:
 	t.tween_property(host.player, "rotation:y", yaw, 0.35).set_trans(Tween.TRANS_CUBIC)
 	t.parallel().tween_property(cam, "rotation:x", pitch, 0.35).set_trans(Tween.TRANS_CUBIC)
 	t.parallel().tween_property(lock_on, "modulate:a", 0.0, 0.25)
-	if not enters_room:
+	if not enters_room and not person:
 		t.parallel().tween_property(cam, "fov", FOCUS_FOV, 0.35)
 	t.tween_callback(func():
 		lock_on.visible = false

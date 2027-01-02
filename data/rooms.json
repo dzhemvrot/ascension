@@ -125,57 +125,7 @@
 		  }
 		]
 	  },
-	  {
-		"name": "Mirror",
-		"color": "#a9c7cf",
-		"art": "res://objects/dorm/mirror.png",
-		"pos": [
-		  0,
-		  1.9,
-		  -3.45
-		],
-		"size": [
-		  0.8,
-		  1.1
-		],
-		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "My hair is a mess. I look tired, too... not that I can blame myself."
-		  },
-		  {
-			"speaker": "Asahi",
-			"text": "I look normal. Just an ordinary high-school student."
-		  },
-		  {
-			"speaker": "Asahi",
-			"text": "...Well, that isn't particularly reassuring."
-		  }
-		]
-	  },
-	  {
-		"name": "Bathroom",
-		"color": "#a9c7cf",
-		"pos": [
-		  0,
-		  1,
-		  0
-		],
-		"size": [
-		  1.2,
-		  1
-		],
-		"lines": [
-		  {
-			"speaker": "Asahi",
-			"text": "There's a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror."
-		  },
-		  {
-			"speaker": "Asahi",
-			"text": "Everything is clean, almost as if nobody has ever used it."
-		  }
-		]
-	  },
+	  { "name": "Bathroom", "color": "#a9c7cf", "pos": [0, 1, 0], "size": [1.2, 2.4], "to": "bathroom_15" },
 	  {
 		"name": "Door",
 		"color": "#8b5a33",
@@ -198,11 +148,32 @@
 	  "Desk",
 	  "Card",
 	  "Wardrobe",
-	  "Mirror",
-      "Bathroom"
+	  "bathroom_15/Mirror"
 	],
 	"exit_locked_text": "I need to take in my surroundings before I move anywhere."
   },
+  "bathroom_15": {
+  "name": "Bathroom",
+  "cell": [26.5, 9.5],
+  "wall": "#cfe0e4",
+  "floor": "#8fa3a8",
+  "enter_lines": [
+	{"speaker": "Asahi", "text": "There's a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror.", "thought": true},
+	{"speaker": "Asahi", "text": "Everything is clean, almost as if nobody has ever used it.", "thought": true}
+  ],
+  "hotspots": [
+	{
+	  "name": "Mirror", "color": "#a9c7cf", "art": "res://objects/dorm/mirror.png",
+	  "pos": [0, 1.9, -3.45], "size": [0.8, 1.1],
+	  "lines": [
+		{"speaker": "Asahi", "text": "My hair is a mess. I look tired, too... not that I can blame myself."},
+		{"speaker": "Asahi", "text": "I look normal. Just an ordinary high-school student."},
+		{"speaker": "Asahi", "text": "...Well, that isn't particularly reassuring."}
+	  ]
+	},
+	{ "name": "Room 15", "color": "#8b5a33", "pos": [-3.95, 1.2, 0], "size": [1.2, 2.4], "exit": true }
+  ]
+},
   "dining_hall": {
 	"name": "Dining Hall",
 	"cell": [

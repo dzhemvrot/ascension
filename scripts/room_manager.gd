@@ -38,7 +38,7 @@ func register_hall_door(at: Vector3, first_axis: Vector3, first_tile: String, se
 func is_room_allowed(id: String) -> bool:
 	if Story.chapter != 0:
 		return true
-	if id == "room_15":
+	if id in ["room_15", "bathroom_15"]:
 		return true
 	if id in ["garden", "warehouse", "laundry", "mysterious_room"]:
 		return false
@@ -163,3 +163,8 @@ func after_transition() -> void:
 		host._on_returned_from_kitchen()
 	if Story.chapter == 0 and Story.step == 2 and Story.goal_met():
 		Story.advance()
+	if host.room and host.room.info.has("enter_lines"):
+		var key := "seen:" + current + "/enter"
+		if not Story.chapter_done.has(key):
+			Story.note(key)
+			host._start_dialogue(host.room.info["enter_lines"])
