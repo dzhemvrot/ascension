@@ -10,6 +10,7 @@ Repository: ascension
 │   ├── prologue_gathering_world.json
 │   ├── prologue_haruki_world.json
 │   ├── prologue_ren_world.json
+│   ├── prologue_search_world.json
 │   ├── prologue_shiori_world.json
 │   ├── prologue_world.json
 │   ├── room_views.json
