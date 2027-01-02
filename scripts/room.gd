@@ -414,15 +414,6 @@ func _add_cutout(data: Dictionary) -> void:
 	entry["mat"] = mat
 	entry["base"] = base
 
-	if tex == null:
-		var label := Label3D.new()
-		label.text = spot_name
-		label.font_size = 32
-		label.pixel_size = 0.004
-		label.position.z = 0.02
-		if door:
-			label.position.y = 0.2
-		node.add_child(label)
 	if data.has("use"):
 		for item in get_parent().interactables:
 			if str(item.get("name", "")) == str(data["use"]) and item.has("trigger_after") \
@@ -854,7 +845,12 @@ func _process(delta: float) -> void:
 		reticle.icon = icon
 		reticle.queue_redraw()
 
-	hud.hover_name = str(hit["data"].get("label", hit["data"]["name"])) if has_hit else ""
+	if has_hit:
+		var hovered: Dictionary = hit["data"]
+		var hovered_name := str(hovered.get("name", ""))
+		hud.hover_name = Cast.shown_name(hovered_name) if Cast.is_character(hovered_name) else str(hovered.get("label", hovered_name))
+	else:
+		hud.hover_name = ""
 	hud.chapter_text = "INVESTIGATION" if GameState.body_found else "DAILY LIFE"
 	hud.evidence_count = GameState.evidence.size()
 	hud.talking = locked
