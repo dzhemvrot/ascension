@@ -622,6 +622,8 @@ As well as text auto-advance option, adjustable text speed, and the ability to s
 * **Hide UI mode:** Let players appreciate the artwork without dialogue boxes.  
 * **Scene-specific music:** Change music based on the mood and conversation.
 
+# Project Ascension: Null Prologue Script
+
 The first thing I noticed was the ceiling. It was white.  
 Not that there was anything particularly interesting about that. It was just a ceiling. Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't quite identify.  
 I stared at it for a while.
@@ -646,9 +648,43 @@ I closed my eyes and concentrated, searching through my memories for something t
 
 …Nothing.
 
-No, that wasn't entirely true. I could remember my ordinary life. School, familiar faces, mundane routines. Things that should have been easy to recall.
+No, that wasn't entirely true. 
 
-But the moment I tried to remember how I'd ended up here, my thoughts seemed to hit a wall.
+I could remember my ordinary life. School, familiar faces, mundane routines. Things that should have been easy to recall.
+
+Ordinary.
+
+That was probably the best way to describe it.
+
+I'd never been particularly good at anything. Not bad, exactly, but never good enough to stand out. My grades were average. My hobbies were unremarkable. I didn't have any special accomplishments worth mentioning.
+
+I was just... there.
+
+In a different time, perhaps that wouldn't have bothered me so much.
+
+But it was difficult not to notice the way people talked about Absolutes.
+
+They were everywhere. On television, in newspapers, in school discussions. People with exceptional abilities who had been recognized by the government. People who had accomplished things most of us couldn't even imagine.
+
+They were held up as examples of what people should aspire to become.
+
+And what about everyone else?
+
+There were constant reminders that we could do better. That we should strive for something greater. That ordinary achievements were nice, but ultimately unremarkable.
+
+I knew talent wasn't everything. I'd heard that plenty of times.
+
+Still, it was difficult not to feel like I'd somehow fallen behind everyone else.
+
+Maybe if I'd been more talented, more interesting, or simply better at something, my life would have turned out differently…
+
+I shook my head.
+
+What was the point of thinking about that now?
+
+I didn't even know where I was.
+
+And yet, somehow, those were the thoughts that had come to mind first.
 
 I swallowed. Okay. Calm down. There had to be an explanation.
 
@@ -855,7 +891,13 @@ Hiyori: "Come on. Let's see if anyone else is around."
   * She suddenly stopped talking.  
   * Hiyori: "Never mind. It's not like thinking about it is going to help."  
   * Asahi: "Yeah..."  
-  * Hiyori: "Let's just find someone who knows what's going on."
+  * Hiyori: "Let's just find someone who knows what's going on."  
+  * Hiyori seemed to have a much better grasp of the situation than I did.  
+  * She was asking questions, looking around, and already trying to figure out what we should do next.  
+  * I couldn't help feeling a little relieved.  
+  * At least someone knew how to handle this.  
+  * ...Although, that probably wasn't something I should be particularly proud of.  
+  * I was just as lost as she was. The only difference was that she seemed capable of doing something about it.
 
 *\[After player looked at the doors and talked with Hiyori, Haruki exits his room. He notices Asahi and Hiyori.\]*
 
@@ -1264,869 +1306,2407 @@ Ren: "Unfortunately."
 
 A boy came practically bounding into the dining hall.
 
-# Danganronpa: THH Prologue
+He had an energetic expression, and his movements were almost exaggerated. He looked around the room, apparently searching for someone.
 
-The massive high school towers over all the other buildings in this bustling urban area. It's like the school stands at the center of the entire world.
+???: "There you are\! I knew there had to be people somewhere\!"
 
-It brings in top students from every field imaginable. A government-funded school of privilege. They say that if you come here and manage to graduate, you'll be set for life. With hundreds of years of tradition, it sends the cream of the crop into the work force every year. It was built to raise hope in the nation's future. Which makes Hope's Peak a pretty fitting name.
+Ren: "Unfortunately."
 
-There are two things you need to attend this school... One, you have to already be attending high school. Two, you have to be the very best at what you do. No ordinary student could enroll here. The only way in is if you're scouted by the school itself.
+???: "Hey\! That's not a very welcoming greeting\!"
 
-And standing there at the gate of the ultimate school filled with the ultimate students...
+Ren: "Wasn't meant to be."
 
-...was me.
+The boy laughed, seemingly unfazed by Ren's response.
 
-: Before we go any farther, I guess I should introduce myself. My name's Makoto Naegi.  
-: Voice Actor: Bryce Papenbrook
+???: "Well, whatever\! At least there are people here\!"
 
-As you can see, I'm nothing but a hopelessly average high school student. Average on the outside, average on the inside.
+He approached our group.
 
-I really don't have much going for me when it comes to grades, special abilities, even personality. I mean yeah, I have hobbies and stuff I like to do, but it's not like I'm a psychic or mutant or whatever. Like, if you asked me what my favorite song was, or my favorite movie or TV show... They'd all just be whatever's most popular at that particular moment. Even among the average, I'm completely average. So I can't even say I'm your "everyday hero" type. That's just who I am.
+???: "I'm Yuto Kanzaki\! Nice to meet you all\!"
 
-Anyway, I figure it's always good to introduce yourself right off the bat. But if I have any kind of "strong point," so to speak... I'd say I'm a little more gung-ho than other people.
+Haruki: "Oh\! I'm Haruki Amamiya\!"
 
-I mean look at me. I'm completely ordinary, but still... Here I am, standing in front of the anything but ordinary Hope's Peak Academy.
+Yuto: "Amamiya, huh? Nice\! You look like a friendly guy\!"
 
-: I still can't believe I'm standing here. I wonder if someone like me can survive in a place like this...
+Hiyori: "You two seem to get along."
 
-It's got this overwhelming presence...like it's trying to swallow me whole. But it's no wonder I would feel that way. What you have to understand is... Well, let me just tell you about the "preparation" I did last night to get ready for today.
+Yuto: "What's wrong with that? Making friends is important\!"
 
-Hope's Peak only invites those students who are the truly elite in their field. It's such a popular topic, there are threads online dedicated to talking about the school's attendees. So to prepare, I looked up some of the those threads. And all I saw was talk about "ultimate" students, who were way beyond your average high schooler.
+I wasn't entirely sure what to make of him.
 
-For example, one incoming student is the "Ultimate Pop Sensation." I guess she's a high school girl who's also the lead singer for a pop group famous all over the country.
+He seemed almost excessively energetic. Then again, considering the circumstances, perhaps that wasn't such a bad thing.
 
-There's also the "Ultimate Baseball Star." He was the cleanup hitter for the national high school champs. Pro teams already have their eyes on him.
+Yuto: "Anyway, what's everyone doing here? Having a meeting?"
 
-Then there's the "Ultimate Fashionista." She's been on the cover of tons of fashion magazines. She's what every high school girl wants to be.
+Shiori: "We were discussing what to do next."
 
-Oh, and they mentioned the "Ultimate Biker Gang Leader." The scary thing is, he's the de facto leader of every biker gang in Japan. Gangs everywhere love the guy.
+Yuto: "Oh\! Then I haven't missed anything important\!"
 
-On top of that, there's the Ultimate Martial Artist, the Ultimate Fanfic Creator, the Ultimate Gambler, The Ultimate Swimming pro, the Ultimate Programmer, the Ultimate Clairvoyant, and then some. Reading that made me realize how totally powerless I was. It was the country's finest, top to bottom. I felt like a tame little house cat who'd wandered into a pride of lions.
+Ren: "Not unless you consider standing around important."
 
-But still, there was something I couldn't stop thinking about. You see, there were a few students who I couldn't find any info on, no matter how much I looked. With all those "ultimate" students, I'm the only one without any kind of worthwhile talent. But then, what about those other new students who didn't seem to pop up anywhere.
+Yuto: "Wow. You're a cheerful one, aren't you?"
 
-: Could they be just average students like me, without any talent or anything?
+Ren: "I've been told."
 
-That thought was kind of encouraging. I mean, I know I don't have much in the way of personality. But beyond that, there's an even bigger issue... How did such an unbelievably average student like me get picked to come to this "ultimate" high school? I mean, I guess there \*is\* a reason... You just have to take one glance at the acceptance letter they sent me to see why.
+Hiyori: "Can we focus?"
 
-"We recently held a lottery to select one ordinary student to attend our school. As a result, you have been selected, and we invite you to join us as the Ultimate Lucky Student."
+Yuto: "Right, right. Sorry\!"
 
-They spelled it out plain as day--I got invited by pure luck. Honestly, I probably would have been better off just declining their offer. But after hearing how graduating was a "guarantee for success" later in life, I just couldn't say no.
+I glanced around the room.
 
-But then, actually standing there in front of the school... I started to feel lost, like I didn't belong there. I could feel myself losing my nerve.
+There were now six of us.
 
-: But still...I can't just stand here in front of the gate forever...
+If the number of dormitory rooms really did correspond to the number of people here, then we were still missing nine.
 
-Frozen in place, murmuring to myself, I looked down at the acceptance letter clutched in my hand. It said there'd be a meeting for all incoming students in the main hall at 8 a.m. The meeting still isn't for a little while, but...
+I wondered where everyone else was.
 
-: I should probably just head in. Yeah... Yeah, let's do this\!
+Asahi: "Actually, we were thinking about finding the others."
 
-I gathered up all my determination and tried to act like I'd done this a million times before. And I took my first step towards the main hall...
+Yuto: "Oh\! That's a great idea\!"
 
-: This is where we're supposed to meet, right? I guess I'm the first one here.
+Hiyori: "We should probably check the rest of the building, too."
 
-There's a really elegant clock over in the corner. It says it's 7:10 a.m. The meeting doesn't start until 8 o'clock. So there's still a full 50 minutes left. It makes sense nobody else would be here yet...
+Shiori: "Agreed. We haven't established the full layout of the facility."
 
-: I was so wound up, I got here way too early.
+Ren: "And we still haven't found an exit."
 
-I have plenty of time before the meeting. Just standing around waiting isn't exactly... I should take a look around the school. Maybe that'll help me calm down a little.
+Haruki: "Well, we can do all of that together\!"
 
-: I \*am\* a student here now, so there shouldn't be any problem with me having a look around, right?
+Yuto: "Exactly\! A little exploration, a little sightseeing, and maybe we can find something interesting\!"
 
-It'll help me kill some time, if nothing else. Trying to play it cool, I took my first step into Hope's Peak Academy. It was also my first step toward starting a new life at a new school. At least, that's what I was hoping for.
+Ren: "We're not on vacation."
 
-♪ Music cuts out. ♪
+Yuto: "You never know. Maybe there's a swimming pool."
 
-: What the--\!?
+Hiyori: "Why would there be a swimming pool?"
 
-But the instant I took that first step forward... My view became warped, twisted. It was like some kind of delusion, melting away and mixing together into something else. Spinning, mixing, melting away, then spinning again... And the next moment...
+Yuto: "Why wouldn't there be?"
 
-Everything went black.
+I sighed quietly.
 
-That was how it all began... And how life as I knew it came to an end. At that point I should have realized...
+It seemed like the group was getting larger, but that didn't necessarily mean we were getting any closer to figuring things out.
 
-The reason I was brought to Hope's Peak Academy wasn't because I had ultimate good luck.
+Still, there was something reassuring about having more people around.
 
-It was so I could experience ultimate despair.
+At least we weren't alone.
 
-: ............Nng?
+* **\[Optional interaction: Yuto\]**  
+  * Yuto: "So, what's your name again?"  
+  * Asahi: "Asahi Arata."  
+  * Yuto: "Asahi\! Got it\! I'll remember that."  
+  * Asahi: "You don't have to make such a big deal out of it."  
+  * Yuto: "Of course I do\! Names are important\!"  
+  * Ren: "Let's see how long that lasts."  
+  * Yuto: "Hey\! I have a great memory\!"  
+  * Ren: "Sure."  
+  * Yuto: "Stop saying things like that\!"
 
-: Wh-What...? Where am I?
+After a little more discussion, we decided to continue exploring.
 
-I woke up with my head resting on top of a hard wooden desk. My body feels...heavy. It's pretty normal for me to zonk off in the middle of some boring class or whatever, but... What was I doing asleep here just now? This isn't a classroom I've ever been in before.
+There was still a considerable amount of the facility we hadn't seen, and wandering around aimlessly wasn't going to get us anywhere.
 
-: What the heck is going on...?
+We left the dining hall and continued down the hallway.
 
-: Welcome to Hope's Peak Academy\! Firstly, we'd like to explain the basic controls. You can use the left stick to adjust your aim. You can also tap the touch screen to place the reticle. If you aim at an object you can interact with, you can press the X button... And presto\! You'll investigate that object. Use the directional buttons or the L and R buttons to adjust your viewpoint. Why don't you try looking around the classroom?
+The building was larger than I'd initially expected.
 
-: When you move the cursor over something that you can examine, you'll see this line with a magnifying glass trail out from the object. Then just push X to see what it is.
+There were several corridors branching off from the main passage, each leading to different rooms and facilities.
 
-It's a dangerous world we live in. I guess they have these to keep weirdos from just wandering in.
+We passed what appeared to be a storage room, a laundry room, and a small lounge.
 
-In any normal classroom, that's where a window should be. But it looks like some kind of metal plate has been bolted over it. And if I were to knock on it... \*Bang bang\*
+Everything was clean and orderly.
 
-: Yup. Definitely metal. Thick, too. Very solid.
+Almost too orderly.
 
-Wait, that's not what matters here. More importantly, why are there metal plates over the windows?
+There wasn't a single misplaced object or anything that suggested the building had been used recently.
 
-It was just after 7 when I first got here. Has it really been almost and hour since then?
+It was as though someone had prepared everything in advance and then simply left.
 
-The school \*is\* funded by the national government, so I guess it's not that weird to have TVs in here... Something feels...off. I wonder what it is...
+Asahi: "...Hey."
 
-That's the desk I fell asleep on. I can still see a line of drool I must have left there.
+Hiyori: "What?"
 
-: I'll have to clean that up later...
+Asahi: "Doesn't this place seem a little strange?"
 
-: An orientation guide...? It's some kind of cheap-looking pamphlet. And there's something handwritten on it.
+Ren: "A little?"
 
-"The next semester is about to start. Starting today, this school will be your entire world."
+Asahi: "I mean, everything looks so... new."
 
-: What the hell? Is this someone's idea of a joke?
+Shiori: "I've noticed that as well. There are very few signs of regular use."
 
-: Okay, let's see. So what might have happened is...
+Haruki: "Maybe it's newly built?"
 
-I got myself so wound up, I passed out in the main hall. And then someone carried me here...? If that's true it must mean... This is a classroom inside Hope's Peak.
+Hiyori: "Then why bring us here?"
 
-: But then if \*that's\* true...
+Haruki: "Well..."
 
-That just raises more questions. This is all really strange. I mean, those metal plates covering the windows... It's like it's a prison or something. None of this makes any sense...
+He didn't have an answer.
 
-: I should probably head back to the main hall. It's already past the meeting time. There might be other students there now.  
-: You can leave the classroom by pressing the Circle button.
+Neither did I.
 
-: Jeez... This hallway is kind of weird, too.
+We continued walking.
 
-This is getting stranger by the second. I honestly have no idea what's going on...
+Eventually, we came across another group of people.
 
-: Well, for now I'll just head to the main hall...  
-: Use the left stick to move through the hallway. Hold down the Circle button while moving to run.
+A girl was standing near one of the doors, carefully examining something in her hands.
 
-: Also, you can press the Triangle button to bring up a map. Press the Triangle button again to close the map. How convenient\!
+She seemed to be holding a small notebook.
 
-By the time I got back to the main hall...everyone else was already there.
+Beside her stood another girl, who appeared considerably less comfortable with the situation. She kept glancing around, occasionally looking toward the corridor behind her.
 
-???: Whoa, hey\! Another new kid?
+Hiyori: "Hey\! Are you two alright?"
 
-: Huh? Then you guys are all...?
+The girl holding the notebook looked up.
 
-???: Yeah... We're all new here. Today's supposed to be out first day of class.
+???: "Oh. Hello."
 
-???: So counting him, that makes fifteen. Seems like a good cut-off point, but I wonder if this is everyone.  
-Standing before me were the "Ultimate Students" that had been hand-picked by the school. I looked around at everyone who'd gathered there, taking in their faces one at a time. Maybe I was just imagining it, but I swear I could feel a kind of aura coming from each of them...
+She closed the notebook.
 
-: Um...how's it going? My name's Makoto Naegi. Sorry I'm late. A bunch of stuff happened, and then all of a sudden I was just...asleep.
+???: "I was just trying to figure out where we are."
 
-: Whoa, you too?
+Hiyori: "Any luck?"
 
-: Things just keep getting curiouser and curiouser...
+???: "Not particularly."
 
-: So strange... I declare beyond a shadow of a doubt that this is a strange situation indeed\!  
-: Um...what are you talking about? I honestly have no idea what's going on right now.
+The other girl looked at us hesitantly.
 
-: Just a moment\! There's something else we must address\!
+???: "U-Um... Are there more people here?"
 
-: Makoto\! Your tardiness is unacceptable\! Surely you were aware the meeting was to start at 8 a.m. sharp\! To be late on your first day is unspeakable\! I must report you, and you must accept your due punishment\!
+Haruki: "Yeah\! There are quite a few of us\!"
 
-: What's your problem? It's not like he \*wanted\* to be late. He didn't have any control over it.
+Her shoulders relaxed slightly.
 
-: Everyone just calm down\! Listen, why don't we all go around and introduce ourselves?
+???: "R-Really?"
 
-: The hell\!? Now's no time for friggin' introductions\!
+Haruki: "Of course\! Come on, we'll show you\!"
 
-: Maybe, but it may be good to at least find out who we all are before digging into the bigger problems here. I mean, how are we even supposed to talk to each other if we do not know each other's names?
+The girl with the notebook looked between us.
 
-: That's a good point...
+???: "I suppose that would be helpful."
 
-: Okay, so let's get introductions out of the way, then we can move on to whatever else. Sound good?
+Asahi: "I'm Asahi Arata, by the way."
 
-I'm still totally lost, but I think it's best to just focus on getting to know each other for now. So I guess this is as good a chance as I'm gonna get. I already looked everyone up on that Hope's Peak Academy thread online, but... I still don't really know what kind of people they actually are. Time to find out...
+???: "Nao Fujimori."
 
-I'll start by talking to those five over there.
+She gestured toward the other girl.
 
-: Aim at a student and press the X button to talk to them. Each conversation is important to the overall story, so keep track of how they go.
+Nao: "And this is..."
 
-: I'm Kiyotaka Ishimaru. I believe in bold simplicity\! Let's work together on our educational crusade\!
+???: "Y-Yui. Minase Yui."
 
-: Voice Actor: Sean Chiplock
+Haruki: "Nice to meet you both\!"
 
-So that's Kiyotaka. According to what I saw about him on that thread... He went to a famous private school and won top honors every year. He's basically a flawless honor student... He's also known for the work he's done with his community's Public Morals Committee. They say he respects rules above all else, earning him the title of Ultimate Moral Compass.
+Yui: "...Nice to meet you."
 
-: Anyway, you can call me Taka. You said your name was Makoto Naegi, right?
+She spoke quietly, almost as though she were afraid of interrupting someone.
 
-: That's a good name, a strong name\! You should thank your parents for giving you such an excellent name.
+Nao, on the other hand, seemed perfectly comfortable with the silence.
 
-: And to keep that name from losing its value, you must devote yourself every single day\!
+Hiyori: "Have you found anything?"
 
-: Life is worth putting every ounce of effort into it\! Right? Right\!
+Nao: "A few things. Mostly rooms and corridors."
 
-This guy is...kind of annoying.
+Shiori: "Have you found an exit?"
 
-: N-not that you'll remember my n-name anyway, but...
+Nao: "No."
 
-: I'm T-Toko... Toko Fukawa.
+Ren: "That's becoming a recurring problem."
 
-: Voice Actress: Amanda Celine Miller
+Nao: "There are several doors, but none of them seem to lead outside."
 
-Yeah, she wrote a novel when she was ten that got everyone talking and launched her literary career. Then two years ago she released "So Lingers the Ocean," a love story said to be her masterpiece. The book was such a hit with women that fishermen quickly shot to the top of every "Hottest Men" poll.
+Hiyori: "You've checked?"
 
-Despite her age, she's won countless literary prizes and all her books are instant best-sellers. Which is why she's come to be known as the Ultimate Writing Prodigy. What else would you call such a young and talented author? But I figured she'd be a lovey-dovey type, what with her masterpiece being a romance and all...
+Nao nodded.
 
-: ...
+Nao: "Some of them are locked. Others lead to different sections of the building."
 
-: Wh-What? I-It's not polite to stare, you know.
+Asahi: "I see..."
 
-: Stop staring at me like I'm some filthy creature\!  
-: F-Filthy creature? No, I just thought--  
-: I-I know what you "just" thought...\! You just thought you've n-never seen such an ugly woman. You just th-thought it was sooo funny...\!  
-: N-No, that's not what I was thinking at all...
+I looked toward Yui.
 
-: Don't bother trying to l-lie to me\! I know it's true. Otherwise, you... I know you can't stand looking at me\!
+She was still standing slightly behind Nao.
 
-: Wh-Whatever, I don't really care. I'm used to it.
+Asahi: "Are you okay?"
 
-Wow, talk about an inferiority complex. I was waaay off about what a successful author would be like.
+Yui: "H-Huh?"
 
-: Hi, I'm Sayaka Maizono. I look forward to getting to know you\!
+Asahi: "You seem a little nervous."
 
-: Voice Actress: Dorothy Elias-Fahn
+Yui: "Oh... I'm fine. It's just..."
 
-The way she moves is positively mesmerizing. And the pleasant scent I can't quite place... Sayaka Maizono... When I saw her name in that thread online, frankly I was pretty surprised.
+She looked down.
 
-She's in a pop group famous across the country. In fact, she's their lead singer... As the Ultimate Pop Sensation, she's in high demand to appear on TV and in magazines everywhere. But actually, that's not the only reason I was so surprised to find out she'd be going to this school. I'm sure she doesn't remember, but... Well, never mind. No matter how you slice it, she's really beautiful. Almost like a doll or something...
+Yui: "I don't really understand what's happening."
 
-: I'm not a doll, you know. I'm alive\!  
-: Huh? Did you hear me\!?
+Haruki: "Don't worry\! We're all in the same situation\!"
 
-: I'm psychic.  
-: ...Huh?
+Yui: "...Right."
 
-: Kidding\! I just have really good intuition.
+Haruki: "We'll figure something out together\!"
 
-She's a sharp one...
+Yui gave him a small, uncertain smile.
 
-: Huh? Hey, by any chance...  
-: Now what?
+Yui: "I hope so."
 
-: ...Yeah, it must be. I'm sure of it. Hey, Makoto. Did--
+* **\[Required interaction: Nao\]**  
+  * Asahi: "Nao?"  
+  * Nao: "Yes?"  
+  * Asahi: "You mentioned checking the doors. Did you find anything unusual?"  
+  * Nao: "Not really. Most of them are ordinary doors."  
+  * Asahi: "That's good, I guess."  
+  * Nao: "Although I did notice something."  
+  * Asahi: "What?"  
+  * Nao: "There are cameras."  
+  * I looked up.  
+  * Asahi: "...Cameras?"  
+  * Nao: "Yes. Small ones. Mounted near the ceiling."  
+  * Nao: "There are several throughout the building."  
+  * Hiyori: "Probably security cameras."  
+  * Ren: "Well, that's reassuring."  
+  * Shiori: "It's not particularly unusual for a large facility to have surveillance equipment."  
+  * Ren: "Sure. But most facilities don't have a bunch of teenagers waking up inside them without knowing why."  
+  * Shiori: "That's a separate issue."  
+  * Ren: "Is it?"  
+  * Neither of them said anything for a moment.  
+  * I glanced toward the nearest camera.  
+  * It was positioned high enough to overlook almost the entire room.  
+  * Come to think of it, the others I'd seen were positioned similarly.  
+  * ...Were they really just meant to monitor the facility?  
+  * Or had someone deliberately placed them so that there wouldn't be anywhere we could go without being watched?  
+  * I hesitated.  
+  * It probably wasn't anything particularly insightful.  
+  * Still...  
+  * Asahi: "...Does anyone else think these cameras are positioned a little strangely?"  
+  * It was difficult to tell whether it was actually recording.  
+  * There was no visible indicator, no blinking light, nothing that suggested it was active.  
+  * Still...  
+  * I couldn't shake the feeling that it was pointed directly at us.
 
-: Jeez, you guys\! How long do you plan to waste our valuable time with this ridiculous back-and-forth\!?
+A girl was standing near the entrance to the lounge, speaking to someone.
 
-: S-Sorry. Just got carried away, I guess...  
-: Self-introductions are for introducing yourself, not bumbling through a bunch of idle chit-chat\!  
-: Y-You're right.
+She seemed composed, although her posture suggested that she was somewhat frustrated.
 
-: Sorry, Makoto... We can talk about this later.
+???: "I'm telling you, there's no point repeatedly trying the same thing."
 
-It sounded like Sayaka really had something she wanted to say. But it's not like we'll never see each other again. Like she said, we can talk later.
+???: "And I'm telling you that we shouldn't just give up."
 
-: Yo\! The name's Leon Kuwata. What's up?
+The second voice belonged to a boy.
 
-: Voice Actor: Grant George
+???: "If a door is locked, it's locked. We should look for another way."
 
-I recognize that name...
+???: "That's not the point."
 
-He played for the national high school champs as their cleanup hitter. The Ultimate Baseball Star... And that superb athletic specimen is...
+Hiyori: "Hey\!"
 
-: You? Seriously\!?
+Both of them turned toward us.
 
-: Huh? What's wrong?  
-: N-Nothing, I'm just...surprised. I figured with you being the Ultimate Baseball Star and all...  
-: What, were you expecting some kid with a shaved head?  
-: Shaved head...? No, I was just expecting more of a, you know, sporty-looking traditional baseball player type. I mean, when I found that article and picture of you online, that's how you looked then.
+The girl looked at our group.
 
-: What\!? Aw man, you found that picture of me playing baseball? Seriously\!? I hate that picture\!
+???: "Oh. More people."
 
-: This is not cool. This is SO not cool... Seriously, I'm like, mega embarrassed right now. I didn't have a choice, okay? Shaving you head like that is part of national championship regulations\!
+The boy gave us a small smile.
 
-: But now I refuse to cut my hair. And I'm not gonna dye it back to normal either\!
+???: "Looks like we've found the rest of the group."
 
-: Actually, can I be totally honest with you?
+Hiyori: "Something like that."
 
-: I don't like baseball. Like, at all. I've never gone to a single practice.
+Asahi: "I'm Asahi Arata."
 
-He's never practiced, and he was still his team's star player? He's some kind of prodigy...
+???: "Toma Ishikawa."
 
-: And as soon as I got accepted here, I quit baseball for good\! I have my own dream for the future\!  
-: A dream...for the future?
+He gestured toward the girl.
 
-: My only path in life is getting into music\! You can feel that star-quality aura I have, right?
+Toma: "This is Riko Shibata."
 
-: I'm gonna be a singer, so all I need is a songwriter and someone on guitar, and we're set\!
+Riko: "Nice to meet you."
 
-: This new version of me that's chasing after my dream is, like...super cool to the max\!
+She gave a polite nod.
 
-I can't believe what I'm hearing. I never imagined I'd hear something like that from a baseball all-star...
+Her appearance was remarkably neat, especially considering that she'd presumably just woken up in an unfamiliar place.
 
-: I...am Hifumi Yamada. But if you want to call me by my nickname, "The Alpha and the Omega\!" I don't mind.
+Riko: "I assume you've been searching for an exit as well?"
 
-: Voice Actor: Lucien Dodge  
-: By the way, how much do you know about the world of 2D art?  
-: World of...2D?
+Hiyori: "Yeah. Haven't found one."
 
-: Well, in that world, I am well known and supremely well regarded as the Ultimate Fanfic Creator.
+Riko: "I see."
 
-: I once sold 10,000 copies of one of my fan comics at a school festival. The event has passed into legend...
+She looked slightly dissatisfied.
 
-: Some of them didn't get it, of course, saying I'd "tainted" the event. How stupid can you be\!?
+Riko: "Then we should probably organize our search properly. There's no point having everyone wander around independently."
 
-That's too bad about them. But selling 10,000 copies like that is definitely pretty remarkable.
+Hiyori: "That's actually a good idea."
 
-: The words of such idiots mean nothing to me. I am like Van Gogh--utterly underappreciated in my time. I am a soldier, serving night and day to destroy all mindless preconceptions about fan fiction. I'm sure if you were to observe my work, Mr. Naegi, you would comprehend its greatness immediately.
+Yuto: "Oh\! We could split into teams\!"
 
-: For my work is filled with deepest meaning...  
-: What...what kind of meaning?
+Ren: "And get lost separately?"
 
-: It's about embracing our basest urges...
+Yuto: "You really need to work on your attitude."
 
-I don't think I want to comprehend it…
+Riko: "Splitting up might not be the best idea until we understand the building."
 
-Okay, now to talk to those five people over there.
+Shiori: "I agree."
 
-: Name's Mondo Owada. Nice to fuckin' meetcha.
+Riko: "We should establish what areas we've already inspected and which ones remain unexplored."
 
-: Voice Actor: Keith Silverstein
+Hiyori: "Then let's start with that."
 
-Mondo Owada, huh? Which means...
+It was strange how quickly everyone had started taking on different roles.
 
-He's the current leader of the largest biker gang in Japan. He's earned respect, ever awe, from every gang in the country. He's the Ultimate Biker Gang Leader...
+Some people were trying to organize things, others were looking for explanations, and a few seemed content to wait until someone else figured everything out.
 
-: ...Umm...Nice to meet you, too.
+I wasn't sure which approach was best.
 
-: Hell yeah.
+But at least we were making some progress.
 
-I'd better be careful around him. One wrong word and I could wake up at the bottom of the sea...
+As we continued talking, I noticed another person approaching.
 
-: Hiii\! I'm Junko Enoshima. Charmed, I'm sure\!
+A girl.
 
-: Voice Actress: Amanda Celine Miller
+She walked with a confident stride, her expression suggesting that she wasn't particularly impressed with anything she'd seen so far.
 
-Anybody would recognize this one...
+She glanced at our group.
 
-She's got more charm and presence than any high school girl in the country. She's the Ultimate Fashionista. I've seen her on tons of magazine covers, but...
+???: "What's going on here?"
 
-: I feel like that doesn't quite match up to reality.
+Hiyori: "We're trying to figure out where we are."
 
-: Huh...?
+???: "Yeah. I figured that much."
 
-: Oh, are you talking about my cover photos and junk?
+She crossed her arms.
 
-: Ahaha, well of course\! Those are totally photoshopped.  
-: Photoshopped...?  
-: Yeah, you know--edited to hell and back. With like, computers and junk?  
-: Oh, so they aren't real...
+???: "I've been looking around. This place is ridiculous."
 
-: Come on, don't act so surprised\! You're gonna make me all depressed.
+Ren: "Finally, someone who understands."
 
-: It's totally normal these days to photoshop the crap out of cover photos. If you're surprised by that, you'd be totally blown away by a certain dangerous little diva of ours...
+???: "The doors are locked, there aren't any windows, and nobody seems to know anything."
 
-: They make the eyes and junk super big, and tweak the skin so it looks all ceramic and porcelain.  
-: Oh...
+Hiyori: "You haven't found an exit either?"
 
-So many dreams are getting crushed today...
+???: "No. But I'm not planning on sitting around waiting for someone to explain things to me."
 
-: ...  
-: ...  
-: ...  
-: Um... Can I ask you your name?
+She looked directly at me.
 
-: ...My name is...Kyoko Kirigiri.
+???: "Akira Kisaragi."
 
-: Voice Actress: Erica Harlacher
+Asahi: "Asahi Arata."
 
-She's pretty tight-lipped, huh? Oh but you know... Her name didn't show up anywhere in that Hope's Peak Academy thread.
+Akira: "Right."
 
-And I did see that there were students like me... Ones who didn't have any real identity or presence. Could this girl be one of them...?
+Her gaze shifted toward the others.
 
-: Um, so...what are you doing at this school?
+Akira: "So, what's the plan?"
 
-: What's that supposed to mean?  
-: No, I just meant... Getting invited here means you're some kind of "ultimate" something, right? So what ultimate something are you?
+Hiyori: "We're still figuring that out."
 
-: ...Why should I tell you?  
-: Huh...? Well...I guess you don't have to tell me.
+Akira: "Then figure it out faster."
 
-: No, I \*don't\* have to tell you. So I'm not going to.
+Hiyori: "Excuse me?"
 
-Nothing about her turned up online, so I was thinking maybe she got picked by chance like me, but...
+Akira: "What? I'm not wrong."
 
-Her face is like an iron mask. If she doesn't want to tell me anything, no point in asking.
+Hiyori: "You don't have to be so rude about it."
 
-: Hello, nice to meet you. I'm Chihiro Fujisaki...
+Akira: "And you don't have to take everything personally."
 
-: Voice Actress: Dorothy Elias-Fahn  
-: Sorry, I get kinda embarrassed whenever I introduce myself like this...
+Ren: "This is going well."
 
-: Anyway, I hope we can get along...  
-: Same here. Nice to meet you.
+Haruki: "Haha... Well, at least everyone's getting to know each other\!"
 
-: ...Huh? Maybe it's just my imagination, but...have we met before?  
-: Um, I don't think so. We just met for the first time. Which is why I said "nice to meet you."
+I couldn't help wondering whether that was really something we should be celebrating.
 
-: Oh, yeah. Good point. Sorry...  
-: Y-You don't have to apologize for that.
+**\[A little later\]**
 
-: Oh, yeah...
+By the time we'd finished exploring the nearby rooms, our group had grown considerably.
 
-Chihiro Fujisaki is known for all the cutting-edge programs she's created. She's the Ultimate Programmer. She's also got that timid little bunny type thing going, which has endeared her to her legion of fans.
+There were now eleven of us.
 
-: Hey, so listen...
+Asahi, Hiyori, Haruki, Ren, Shiori, Yuto, Nao, Yui, Riko, Toma, and Akira.
 
-: I-I'm really sorry.  
-: Huh? What are you apologizing for now?  
-: Well, just cuz...you seem upset. You must be mad at me, right?  
-: No, not at all\! I was just lost in thought about something.
+Still, four people were missing.
 
-: Huh? Lost in thought...?  
-: Yeah\! It had nothing to do with me being upset or anything.
+I was beginning to wonder whether we'd actually manage to find everyone.
 
-: Oh, that's good. I was afraid maybe you didn't like me.
+Then...
 
-: Hehe... I'm glad\!
+???: "Excuse me?"
 
-...I'm starting to understand why her fans are so into her...
+We turned.
 
-: Heya\! I'm Aoi Asahina\! But my friends just call me Hina. 'Sup?
+A girl stood near the entrance to the lounge.
 
-: Voice Actress: Cassandra Morris
+She had a gentle expression and seemed somewhat hesitant to approach such a large group.
 
-Aoi Asahina... She's been breaking records in every competition she's been in since elementary school. She's even been chosen as an upcoming Olympic cadet. She is, without a doubt, the Ultimate Swimming Pro. The combination of her ability, appearance, and, um... proportions has been widely discussed online...
+???: "Um... Is this where everyone is gathering?"
 
-: So uh...what was your name again? Sorry, totally forgot\!  
-: Makoto Naegi.
+Haruki: "Oh\! Yeah\! Come on over\!"
 
-: Oh yeah, I knew it was something like that\!  
-: No, not "something" like that. It \*is\* that...  
-: Sure, sure, got it\! Here, I'll hammer it into my brain right now\!
+She smiled.
 
-: Makoto...Naegi... Makoto...Naegi...
+???: "Thank you."
 
-She just kept repeating my name and moving her finger across her palm like she was writing something...
+She approached us.
 
-: What are you doing?
+???: "I'm Mei Hanazawa. It's nice to meet you."
 
-: You don't know? If you wanna remember someone's name, you gotta write it on your hand three times\!  
-: I've never heard of that before in my life...
+Haruki: "I'm Haruki\! Nice to meet you too\!"
 
-: Hey, by the way...how do you spell your last name?  
-: You spell it exactly like it sounds.  
-: Umm......
+Mei: "Likewise."
 
-: Well, I have no idea. Hahaha\! I'll just figure it out later and write it down.
+Her gaze moved across the group.
 
-: Anyway, glad to meet ya\!  
-: S-Sure, same here...
+Mei: "Is everyone alright? I was worried I might be the only one who hadn't found anybody."
 
-Well, one thing I learned is she's totally easygoing and bursting with energy.
+Yui: "I-I thought that too..."
 
-Those four over there are the only ones left.
+Mei: "Oh. Then I suppose we're not alone."
 
-: I am Sakura Ogami.
+She gave Yui a reassuring smile.
 
-: Voice Actress: Jessica Gee-George
+Yui returned it, although somewhat shyly.
 
-Oh jeez, I almost asked her if she was a guy... The day I say something like that out loud is the day I get turned into a human meatball... But now I remember. She competed in a martial arts tournament in America and won, despite being a girl. She's the Ultimate Martial Artist. She's fought in over 400 matches, and never lost a single one.
+I noticed that Mei seemed to have a calming effect on people.
 
-That thread also said a bit more about her... Some call her Ogre; some even think she's the closest known relative to the primates--the famed missing link. "Any incoming Hope's Peak students who are reading this, let me warn you right now... If you value your life, avoid her at all costs."
+It was difficult to explain, but she somehow made the atmosphere feel a little less tense.
 
-Standing in front of her now, I don't think they were exaggerating about that...
+Perhaps that was exactly what we needed.
 
-: Hey, you.  
-: Huh? Y-Yes\!?
+...
 
-I snapped to attention without even realizing it. Then she started to poke and prod at my body...
+We were interrupted by another voice.
 
-: Um...what are you...?
+???: "Hey\! What's everyone doing?"
 
-: Muscular quality and quantity is right around that of an extremely ordinary high school student...
+A tall boy approached us.
 
-: Hmph. What a shame. You're not at all fit to act as my training partner.
+He looked physically capable, and there was something particularly confident about the way he carried himself.
 
-I'm not sure that's such a shame for me...
+???: "Did I miss something?"
 
-: Name's Byakuya Togami.
+Hiyori: "We're trying to figure out where we are."
 
-: Voice Actor: Jason Wishnov  
-: Hi, uh...nice to meet you.  
-: ...
+???: "Well, that's obvious."
 
-That's the most half-assed introduction I've ever heard... But there isn't really anything I can do about it. Even among the ultimate students, this one is special. Byakuya Togami... He's the heir apparent of his family's massive financial conglomerate. He's already started managing business operations, and his own personal assets are, well, vast. His title of Ultimate Affluent Progeny is completely accurate. He's the definition of "exceptional." That's everything I learned about him from that Hope's Peak Academy thread online.
+Ren: "You're a real genius."
 
-: We're done with introductions, right? How much longer are you going to stand there? Go away. I'm sick of looking at you.
+The boy frowned.
 
-His aura says to me, "You and I will never stand on the same level." Like a king in training...
+???: "What's that supposed to mean?"
 
-: I'm Yasuhiro Hagakure--Hiro for short\! Take it easy, yeah? I know I will\!
+Ren: "Nothing."
 
-: Voice Actor: Kaiji Tang
+???: "Tch."
 
-Yasuhiro Hagakure, known as "Supernova" in the psychic community. The trend-setting Ultimate Clairvoyant... Honestly, I don't really get all that fortune-telling stuff. It's pretty much beyond me. Still, I can't help wondering if there's any truth to it.
+He looked around.
 
-: Ahh... Okay, I give up.  
-: Huh? What happened?  
-: I saw it. I looked right at it... Seriously, I totally saw it\!  
-: ...Saw what?  
-: A guardian angel with a crazy perm chasing after Bigfoot running off with a skyfish in its mouth. And that guardian angel...is YOUR guardian angel\!
+???: "My name is Daichi Moriyama\! Remember it\!"
 
-: Nah, I'm just kiddin'. But hey, we should grab some brewskis sometime and get real deep into Lemuria and its civilization.  
-: What? We're not allowed to drink\! We're in high school\!
+Yuto: "Whoa\! Straight to the point\!"
 
-: Oh, I'm actually 21\. I've been held back a few times, see, and...well, it's a long story.
+Daichi: "What's that supposed to mean?"
 
-A few times...? Yeah, I bet that \*is\* a long story.
+Yuto: "Nothing\! Just introducing myself\!"
 
-: I do not think we have been introduced. I am Celestia Ludenburg.
+Daichi: "Then do it properly."
 
-: Voice Actress: Marieve Herington  
-: Celestia...Luden...huh?
+Yuto: "I'm Yuto Kanzaki\!"
 
-: Ludenburg. It is my name. But if you don't mind, I would prefer for you to call me Celeste.  
-: Um...you \*are\* Japanese, right?
+Daichi: "Right."
 
-: Of course. Why do you ask?  
-: If you don't mind...could you tell me your real name?
+He folded his arms.
 
-: Heh-heh. I don't know what you are talking about. Celestia Ludenburg \*is\* my real name. But as I mentioned, I would much rather you call me Celeste.
+Daichi: "So, has anyone actually found anything useful?"
 
-She's polite, but pretty forceful at the same time. I don't think she wants to say any more about it... I guess the rumors in that thread were right about her...
+Hiyori: "Not really."
 
-The self-styled "Celestia Ludenburg," she's the Ultimate Gambler who's never lost a bet. Other than her obvious love of gothic lolita clothes, everything about her is wrapped in a veil of lies. They say she entered an won an underground gambling tournament, earning the title "Queen of Liars." She totally cleaned out the other players, taking their life savings and laughing as she did it.
+Daichi: "Then we should stop wasting time."
 
-: I look forward to getting to know you better.  
-: Heh-heh-heh...
+Akira: "That's what I've been saying."
 
-That smile is beyond deceptive. I'd better watch myself around her...
+Daichi: "Good. At least someone here understands."
 
-And with that, all the introductions are done. Hmm... Even though they're all "ultimate," they each have their own individual sort of...um...something.
+Toma: "Daichi. That's enough."
 
-: Okay, time to get down to business. This is no time to stand around making friends like a bunch of dull-eyed baboons.  
-: Oh, that's true. I think someone said something about a bigger problem or something? What was that about?
+Daichi: "What?"
 
-: Well, you see...
+Toma: "You're not accomplishing anything by shouting."
 
-: Makoto, you said a bunch of stuff happened and then you were "just asleep," right? Well, the same is true for all of us.  
-: What? Seriously\!?
+Daichi: "And what would you know?"
 
-: Just after each of us got to the main hall, we lost consciousness. And when we came to, we were somewhere here in the school\! That's what happened to you right?  
-: B-But that's just...weird\! That every one of us would get knocked out like that...
+Toma: "Probably less than you think."
 
-: Exactly\! That's why we're all freakin' out\!
+He didn't sound particularly offended.
 
-: And that's not the only thing. You saw where all the windows in the classes and hallways were, right?
+Toma: "But I know picking a fight with everyone here isn't going to get us out."
 
-: But instead of normal glass windows, it was a bunch of big metal plates\! What's that about\!?
+Daichi: "..."
 
-: Plus, all my stuff's missing\! Even my cellphone...
+Haruki: "Well\! Now that we're all here..."
 
-: Yeah, you're right. I haven't seen my PDA anywhere, either...
+Hiyori: "We're not all here."
 
-: And then there's the main hall here. The front exit is completely blocked by some giant metal hatch.
+Haruki: "Oh, right."
 
-: But there wasn't anything like that when I first got here...\!
+I glanced around.
 
-: What the heck\!? What's it doing there\!?
+There were thirteen of us now.
 
-: Maybe we got caught up in some kinda, like, you know...crime or something?
+Two people were still missing.
 
-: What, like...a kidnapping? You think maybe someone grabbed us and hauled us off and we're not actually at school?
+...
 
-: Come on, don't think like that. Cheer up\! I bet this is all just part of the school's orientation procedure.
+We continued searching.
 
-: Yeah, I'm sure that's it\! So I'm just gonna take it easy for a little bit.
+Eventually, we came across another boy standing near the entrance to the library.
 
-: Oh... So you think they wanted to do something to surprise us?
+He seemed considerably more relaxed than the others, leaning casually against the wall.
 
-: Huh. Well if that's all it is, it's nap time for me.
+When he noticed us, he smiled.
 
-: I was up way too late last night, so I could use a little shuteye.
+???: "Well, well. Quite the gathering."
 
-I could feel everyone's tension evaporating...
+Hiyori: "Are you another person who woke up here?"
 
-But then...it began.
+???: "Guilty."
 
-\*Ding dong, bing bong\*
+He approached us.
 
-♪ Music cuts out. ♪
+???: "Sora Kurosawa. Pleasure to meet you."
 
-: Ahem\! Ahem\! Testing, testing\! Mike check, one two\! This is a test of the school broadcast system\! Am I on? Can everyone hear me? Okay, well then...\!
+He gave us an easy smile.
 
-The voice seemed totally out of place. It was so playful, so completely unconcerned... I couldn't help but feel a deep, unnerving dread at the sound of it. It was like hearing someone laugh at the scene of an accident.
+Sora: "So, what's everyone doing?"
 
-: Ahh, to all incoming students\! I would like to begin the entrance ceremony at...right now\! Please make your way to the gymnasium at your earliest convenience. ...That's all. I'll be waiting\!
+Yuto: "Trying to find out where we are\!"
 
-: ...What. The. Hell was that just now?  
-: Well then, if you'll excuse me... \*leaves\*
+Sora: "Ah. That old problem."
 
-: H-Hey\! What, you're gonna take off just like that\!?
+Ren: "You're not particularly helpful, are you?"
 
-: Ohh yeah, now I get it\! This whole thing was just to get us all pumped for the entrance ceremony\!  
-: Man, thank god it was all a joke. I'd be totally freaked if this was real\!  
-: Alright, guess I'll head out too. Wonder what they got planned for us next... \*leaves\*  
-: Damn, I was totally looking forward to that nap too. Why'd they have to go and kill the mood? \*leaves\*  
-: W-Wait for me\! I wanna go with you\! \*leaves\*  
-: That is that, then. I will see you all there. \*leaves\*  
-: N-Not that anyone cares, but I-I'm gonna go too... \*leaves\*
+Sora: "I haven't even said anything yet."
 
-Everyone took off for the gym, but I was frozen where I stood. That uneasy feeling I'd had before... I couldn't get it out of my mind. And it looked like I wasn't the only one...
+Ren: "Exactly."
 
-: This...this doesn't seem right.
+Sora laughed.
 
-: Yeah, that announcement was totally weird.
+Sora: "Well, I suppose introductions are a good start."
 
-: Maybe, but just staying put doesn't mean we'll be safe. Besides, aren't you guys just a little bit curious to find out what's going on around here?
+He looked around at everyone.
 
-: If we do not move forward, we learn nothing. The only choice is to push ahead.
+Sora: "It's nice to see so many people getting along."
 
-I...I guess she's right. But still... I'm kinda--no, really nervous. We don't have a choice. We have to go.
+Akira: "We're not getting along."
 
-: They said to go to the gym, right?  
-: God, I had no idea this Hope's Peak Academy place was gonna be such a pain in my balls. It really ain't that much different from the time I spent in juvie. Hell, this place is even worse\!
+Sora: "Give it time."
 
-: And why isn't there anyone here? Walking through the halls, I didn't see a single person...
+He seemed remarkably comfortable speaking to strangers.
 
-: Isn't that like, seriously not good?
+I wondered whether that was simply his personality.
 
-: Th-They're just trying to spook us\! They'll take those metal plates down later, I'm sure of it...
+Or whether he was deliberately trying to make everyone feel at ease.
 
-: All we can do now is hope for the best and prepare for the worst. Nothing ventured, nothing gained.
+...
 
-: Well hell, it ain't like I'm scared or nothin'. Let's just get this over with\!  
-: Hey\! Where's whoever called us here\!? \*leaves\*  
-: Mondo, stop\! No running\! \*leaves\*  
-: I too shall go. \*leaves\*  
-: H-Hey, wait\! Don't leave me here all alone\! \*leaves\*  
-: Okay, time for some more tutorial action\! You can press the Triangle button to observe the room you're in. Observing will display what people and objects you can interact with. Sorry for the late notice\!
+There was only one person left.
 
-Still filled with uneasy dread, I did what the announcement said and went to the gym. And I saw what was waiting for us there...
+At least, according to the number of rooms.
 
-: Oh. It really does look like an entrance ceremony...
+Itsuki: "..."
 
-: See? Told ya\! It's totally normal entrance ceremony stuff.
+A strange voice interrupted my thoughts.
 
-Hiro was right. But in a way, that just emphasized how completely \*not\* normal all of us were.
+???: "You're counting."
 
-♪ Music cuts out. ♪
+I turned.
 
-???: Hey there, howdy, hello\! Is everyone here? Good\! Then let's get things rolling\!
+A boy stood a short distance away, looking at me.
 
-: Huh? A teddy bear?  
-: I'm not a teddy bear\! I...am...Monokuma\! And I am this school's headmaster\!
+Asahi: "Huh?"
 
-It was the strangest thing I'd ever seen. Right before my eyes, it was... What I was seeing was... It was...utterly incomprehensible.
+???: "The people. You're counting them."
 
-: Voice Actor: Brian Beacock  
-: Nice to meet you all\!
+I blinked.
 
-Such a bright voice and carefree attitude was completely out of place. And all that anxiety I'd been carrying with me suddenly transformed into outright fear.
+Asahi: "Oh. Yeah. I suppose I was."
 
-: Wh--? Waaaaaah\! That teddy bear can talk\!
+???: "Interesting."
 
-: Calm down\! I'm sure there's just a speaker inside it.
+He tilted his head slightly.
 
-: I told you already, I'm not a teddy bear...
+???: "There should be fifteen."
 
-: I'm Monokuma\! And I'm your headmaster\!  
-: Waaaaah\! It moved\!
+Asahi: "That's what we thought."
 
-: Seriously man, calm down\! It's prolly just a remote control toy or somethin'.
+???: "And there are fifteen rooms."
 
-: How dare you compare me to a child's plaything\! You've cut me deep. Deeper than the Mariana Trench...
+He looked toward the corridor.
 
-: My remote control system is so complex, even the folks at NASA can't recreate or even comprehend it\!  
-: Ah, but don't make me say stuff that might destroy NASA's dreams. I just couldn't BEAR that\!
+???: "How convenient."
 
-: "Bear" that? Really? You are...unfortunate.  
-: Now then, moving on\! We really must hurry and get started...
+There was something unusual about the way he spoke.
 
-: Giving up already? No other stupid bear puns?  
-: Quiet down now, quiet down. Ah, okay, so...\!
+Asahi: "I'm Asahi Arata."
 
-: He has abandoned the gag...  
-: Everyone stand at attention and bow\! And...good morning\!
+???: "Itsuki Tsukishima."
 
-: Good morning\!\!\!
+Asahi: "Nice to meet you."
 
-: Y-You don't have to s-say it back...
+Itsuki: "Is it?"
 
-: Now then, let us commence with a most noteworthy and memorable entrance ceremony\! First, let's talk a bit about what your school life here will be like. Now, ah, make no mistake--you few students, so full of potential, represent the hope of the world. And to protect such splendid hope...
+Asahi: "...I think so?"
 
-: ...you will all live a communal life together solely within the confines of this school. Everyone will live in harmony together, and adhere to the rules and regulations of the school.
+Itsuki: "Good."
 
-Huh...?
+He walked past me.
 
-: Ah, now then...regarding the end date for this communal life...  
-: There isn't one\! In other words, you'll all be here until the day you die\! Such is the school life you've been assigned.
+Itsuki: "Then I suppose we're acquainted."
 
-: Wh-What did he just say? Until the day we d-die...?
+I watched him join the others.
 
-: Oh, but fear not\! We have quite an abundant budget, so you won't lack for all the common conveniences.
+Finally, all fifteen of us had gathered.
 
-: That's the least of our worries right now\!
+For the first time since waking up, I felt as though we might actually be able to accomplish something.
 
-: Yeah, what the hell? You're saying I have to live here forever? You're screwing with us, right?
+We had fifteen people.
 
-: I am not screwing with you\! I am no liar, of that you can be 100% sure.  
-: Ah, and just for your information...you're completely cut off from the outside world. So you don't have to worry about that dirty dirty land beyond these walls ever again\!  
-: Cut off...? So all those metal plates all over the school...
+A building with plenty of facilities.
 
-: They're there to keep us trapped in here?
+Food, water, and somewhere to sleep.
 
-: That's exactly what they're there for. No matter how much you may yell and scream for help...help will not come. So with all of that in mind, feel free to live out your life here with reckless abandon\!
+There were still plenty of unanswered questions, but perhaps we could figure them out together.
 
-: Come on, what the hell is this? I don't care if the school or whoever else is behind it all, this is just a really bad joke.
+Haruki: "Well\! Looks like everyone's here\!"
 
-: Yeah\! Cut this shit out\! It isn't funny anymore\!
+Yuto: "Finally\! I was starting to think we'd have to go searching forever\!"
 
-: You keep saying this is a lie, or a joke. A bunch of skeptics, all of you.
+Riko: "Now that we're all together, we should discuss what to do next."
 
-: But I guess you can't help it, huh? You all grew up in an age where you're taught to doubt your neighbor... Well you'll have plenty of time to find out whether or not what I say is true. And when that time comes, you'll see with your own eyeballs that I speak the undeniable truth.
+Shiori: "Agreed. We should establish what we know and what remains uncertain."
 
-: Having to live here forever would be...quite the problem.
+Daichi: "First, we find an exit."
 
-: Come, now. What's the matter with all of you? You decided of your own free will to attend Hope's Peak Academy, didn't you? And now, before the entrance ceremony is even finished, you've already decided you want to leave?  
-: Oh but you know... I guess I did forget to mention one thing. There \*is\* one way for you to leave the school...  
-: R-Really...?
+Akira: "Obviously."
 
-: As headmaster, I've crafted a special clause for those of you who would like to leave\! I call it...the Graduation Clause\!  
-: Now, let me tell you about this fun little rule. As I mentioned, in order to maintain an environment of harmony here, we rely on a communal lifestyle. And if someone were to disrupt that harmony, they and they alone would be allowed to leave the school. That, my students, is the Graduation Clause\!
+Sora: "Perhaps we should start by finding out whether anyone has actually seen an entrance."
 
-: What do you mean by "disrupt the harmony"?
+Toma: "That's a reasonable suggestion."
 
-: Puhuhu... Well, you know... If one person were to murder another.  
-: M-Murder\!?  
-: Stabbing, strangling, bludgeoning, crushing, hacking, drowning, igniting, how you do it doesn't matter. You must kill someone if you want to leave. It's as simple as that.
+Mei: "Maybe we should sit down somewhere first. Everyone seems tired."
 
-: The rest is up to you. Give it your all to achieve the best outcome in the worst way possible.
+Hiyori: "The dining hall would work."
 
-A chill shot down my spine... "You must kill someone if you want to leave." As soon as I heard those words, my blood went cold.
+Haruki: "Oh\! We could have something to eat\!"
 
-: Puhuhu. I bet \*that\* got your brain juices flowing\! Beats the heck out of a human catching a salmon, huh? Like I said before, you guys are the hope of the world. But you know... Taking that hope and seeing it get murdered creates a darkened shadow of despair.
+Ren: "You really are thinking about food a lot."
 
-: And I just find that so...darn...exciting\!
+Haruki: "Well, we haven't eaten yet\!"
 
-: What the hell are you talking about\!? To kill each other is...It's\!
+Yuto: "He's got a point."
 
-: To kill each other is to kill each other. I'm sure there's a dictionary here somewhere if you need it.
+Riko: "We should probably check whether the food is safe first."
 
-: We know what it means, that's not the problem\! Why do we have to kill each other\!?
+Yui: "U-Um..."
 
-: Yeah\! Stop blabbering on with all this nonsense\! Just let us go home already\!  
-: ...Blabbering?
+She seemed to hesitate, glancing around at everyone.
 
-: Blabbering, blabbering, what do you mean blabbering\!? Stop blabbering on about blabbering on\! You guys just don't get it do you? "Let us go, let us go\!" You keep on saying the same thing over and over and over and over...\! Listen. From this moment on, this school is your home, your life, your world. Got it?
+Mei: "It's alright. Take your time."
 
-: And you can kill as much as you wanna kill\! So go ahead, go on a kill-kill-killing spree\!
+Yui: "I was just wondering if..."
 
-: Alright, come on... How long are you gonna keep this up?  
-: Eh?  
-: You got us, okay? You scared the hell out of us. So you can go ahead and reveal the trick now.  
-: Reveal the trick...?  
-: Yeah, cuz I mean... Y'know, this is all some kinda trick and all, right? So uh, like...
+She stopped again.
 
-: Dude, shut the hell up and get outta my way.
+Mei: "Go ahead. We're listening."
 
-Shoving Hiro aside, Mondo placed himself in front of Monokuma, his voice rumbling like thunder.
+Yui: "...Shouldn't we try to contact someone?"
 
-: Listen up, asshole\! This shit's gone way too far\! What the hell kinda joke IS this\!?
+There was a brief silence.
 
-: Joke? What, you mean like your hair?
+Asahi: "Contact someone?"
 
-: FFFUUUUUUUUUUUU--\!
+Yui: "The police, maybe? Or our families?"
 
-Mondo roared out, and then there was a sudden BOOM\! It was the sound of the floorboards as he kicked off and launched himself into the air. He flew at Monokuma, fast and straight as a bullet. He'd locked on to his target...
+Mei nodded.
 
-\*Crash\*
+Mei: "That's a good point."
 
- (Conversation)
+Ren: "Assuming we can find a phone."
 
-: Gotcha, you little piece of shit\! I dunno if you're a toy or a stuffed animal or whatever the hell\! Either way, I'm gonna rip you to fuckin' shreds\!
+Nao: "I haven't seen any."
 
-: Waah\! Violence against the headmaster is in violation of school regulations\!
+Shiori: "Neither have I."
 
-: Shut the fuck up\! Let me outta here, or I swear to Christ...
+Yui: "Oh..."
 
-♪ Music cuts out, a beeping is heard instead. ♪
+Mei: "We'll keep looking."
 
-: ...
+Yui nodded.
 
-: What, no smartass comeback this time\!?  
-: ...
+I looked around at everyone.
 
-♪ Beeping is getting faster. ♪
+Fifteen people.
 
-: Stop that goddamn beeping and SAY SOMETHING\!
+All of us had woken up in the same unfamiliar building, with no memory of how we'd arrived.
 
-: Watch out\! Get rid of it\!
+And none of us knew why.
 
-♪ Beeping gets even faster. ♪
+I was beginning to think that this wasn't some ordinary misunderstanding.
 
-: Huh...?  
-: Hurry up and throw it\!
+Everyone began taking seats around the tables. Some sat together, while others chose to sit a little farther away.
 
-I dunno if her ferocity stunned him into silence or what, but without a word he did what he was told. He...threw Monokuma. And as soon as he did...\!
+Haruki immediately headed toward the kitchen.
 
-\*KABOOM\!\*
+Hiyori: "Where are you going?"
 
-: The hell\!? Th-That sure as shit wasn't a joke. It blew the hell up...
+Haruki: "To see if there's anything we can eat\!"
 
-There was a painful ringing in my ears, and I could smell gunpowder. Explosions might happen all the time in movies or whatever, but when it's in real life... I'd never seen anything like it.
+Ren: "Of course."
 
-: But you know... This means that the teddy bear's been destroyed, right?
+Haruki: "What? We should keep our strength up\!"
 
-: I told you, I'm not a teddy bear\! I'm Monokuma\!
+Mei: "He's not wrong. We haven't eaten anything yet."
 
-: Uwah\! There's another one...?
+Yuto: "Now that you mention it, I'm starving\!"
 
-: You son of a bitch\! You seriously tried to kill me just now\!
+Akira: "Can you two think about anything other than food?"
 
-: Well, yes. I was serious about trying to kill you. You did violate one of the school regulations, after all. I'll let you off with a warning this time, but you'd better be careful from now on. Any naughty boy or girl who violates my rules won't get off with just a little swat on the butt.
+Yuto: "Sure\! I can think about lots of things while eating\!"
 
-: H-Hey... So does this mean there's like, a bunch more of you around here somewhere?  
-: Monokumas have been placed all throughout the school, yes. Plus, don't forget the surveillance cameras installed everywhere. And if you're caught breaking any rules, well... you all just saw what happened, right?  
-: Puhuhu... And I won't be so forgiving with my punishment next time. So don't let it happen again\!
+Ren: "Remarkable."
 
-: Th-That's not even punishment. That's just...wrong...  
-: Now then, lastly... To commemorate your joyous entry into our school, I have a little something for you...
+A small laugh escaped me.
 
-: This is our official student handbook\! Pretty cool, huh? As you can see, it's fully digital. So naturally, we call it... The e-Handbook\!
+Despite everything, it was strangely comforting to hear people talking about such ordinary things.
 
-: Ahem. Yes, well, moving on... This handbook is absolutely vital to a healthy school life, so don't lose it\! When you start it up, it will display your name. Always make sure you have the right one\!  
-: Now, this is not your everyday notebook. It has so many more uses than that\!  
-: Also, it's completely waterproof. Splash it, wash it, drown it, it'll keep on ticking\! And thanks to its space-age design, it can withstand an impact force of up to ten tons. Very resistant\! It contains all of our school regulations, so make sure you review them thoroughly\!
+Maybe we could get through this.
 
-: You'll hear me say this a lot, but any violation of school regulations will not be tolerated.  
-: Rules restrict, yes, but they also protect. Society, for example, would be utter chaos without laws.
+At least, that's what I wanted to believe.
 
-: The same thing applies here\! Which is why it's crucial we have strict punishments in place for violators. Okay, well...that brings our entrance ceremony to a close\! Please enjoy your abundantly dreary school life\! And...see ya\!
+Shiori: "Before we eat, I believe we should establish what information we currently have."
 
-And with that, he was gone, leaving us all in a state of shock.
+Riko: "Agreed. We should avoid making assumptions."
 
-: So, guys... How would you define what we just experienced?  
-: How...? Why...? I don't understand any of this...  
-: We have to l-live here forever...? Or...k-kill?
+Nao: "I've been keeping notes."
 
-: Wh-What...? What just happened\!?
+She opened her small notebook.
 
-: Everyone, we need to just calm down. First, let's just take a second to summarize everything we just heard. Based on what Monokuma said, we essentially have two choice. Choice number one is that we each stay here, living a "communal life" together until the day we die. And the other choice is...
+Nao: "I wrote down the rooms and facilities we've discovered so far. We can add to it as we explore."
 
-: If we want to get out of here alive, we have to kill someone. Right?
+Shiori: "That's useful. Thank you."
 
-: But...killing someone... That's...
+Nao: "It's nothing."
 
-: We were abducted out of nowhere and stuffed into this place meant to look like a school. And now we're supposed to start killing each other? This is...  
-: This is...this is just...\! What IS this\!?
+Toma: "Then perhaps we should start with the most important question. Has anyone found an entrance or exit?"
 
-: A lie, is what it is. All these ridiculous things we've heard... This all has to be fake\!
+Nobody answered.
 
-: Right now it doesn't really matter if it's real or fake. What matters is...
+Toma: "I see."
 
-: Is there anyone here who's seriously considering all this...?
+Sora: "Not particularly encouraging."
 
-♪ Music fades out. ♪
+Daichi: "Then we keep searching until we find one."
 
-To that, nobody had a response... Keeping quiet myself, I looked around at the others.
+Hiyori: "And if there isn't one?"
 
-They all stared at one another, trying to gauge each other's thoughts. I could almost taste the hostility. And that's when it hit me. I realized the true terror hidden within the rules Monokuma had laid out. "You must kill someone if you want to leave." Those words had planted vicious thoughts deep within each of us. Each of us became suspicious of everyone else. We were forced to wonder, "Is somebody going to betray us?"
+Daichi: "There has to be."
 
-And that was how my new school life began... This school, which had come out of nowhere to raise my hopes so high... It's \*not\* a school of hope.
+Ren: "That's a pretty convincing argument."
 
-It's...a school of despair.
+Daichi: "You got something to say?"
+
+Ren: "Not really."
+
+Shiori: "Regardless, we shouldn't assume that the building is completely sealed simply because we haven't found an exit yet."
+
+Akira: "Then what do you suggest?"
+
+Shiori: "A more thorough investigation. We should examine every accessible area and document anything unusual."
+
+Riko: "We could divide the building into sections and search systematically."
+
+Yuto: "Oh\! Like an exploration team\!"
+
+Hiyori: "Something like that."
+
+Haruki: "That sounds good\!"
+
+I listened to their discussion.
+
+It seemed like everyone was finally starting to settle into a plan.
+
+It wasn't much, but it was better than wandering around aimlessly.
+
+Then, just as Shiori was about to continue, something happened.
+
+A faint crackling sound came from somewhere above us.
+
+...?
+
+I looked up.
+
+At first, I thought it might have been an electrical fault.
+
+But then...
+
+*Click.*
+
+A small speaker mounted in the corner of the dining hall came to life.
+
+Everyone fell silent.
+
+???: "Attention, everyone."
+
+The voice was unfamiliar.
+
+It sounded calm, clear, and strangely cheerful.
+
+We all looked toward the speaker.
+
+???: "Can everyone hear me?"
+
+Nobody responded.
+
+???: "Wonderful. It seems the audio system is working properly."
+
+Hiyori: "...Who is that?"
+
+The voice continued.
+
+???: "First of all, I'd like to welcome all fifteen of you."
+
+My stomach tightened.
+
+Fifteen.
+
+It knew exactly how many of us there were.
+
+???: "I hope you've had a pleasant morning. I'm sure waking up in an unfamiliar environment must have been rather confusing."
+
+Ren: "You think?"
+
+???: "However, there's no need to worry. Everything has been prepared for your convenience."
+
+Shiori: "Who are you?"
+
+???: "Ah. I suppose introductions are in order."
+
+There was a brief pause.
+
+???: "I'm the person responsible for this facility."
+
+Everyone exchanged glances.
+
+Asahi: "The person responsible...?"
+
+???: "That's right. And I'd like to ask everyone to remain calm while I explain a few things."
+
+Daichi: "Then come out and explain them to us\!"
+
+???: "I'm afraid that won't be possible at the moment."
+
+Daichi: "What do you mean, it won't be possible?"
+
+???: "Please be patient. You'll have an opportunity to ask questions soon enough."
+
+Akira: "You expect us to just sit here and listen?"
+
+???: "I'd appreciate it."
+
+The voice remained perfectly pleasant.
+
+Almost unnaturally so.
+
+???: "Now, I'm sure you're all wondering why you've been brought here."
+
+I swallowed.
+
+That was certainly one way of putting it.
+
+???: "Unfortunately, I can't provide a complete explanation just yet."
+
+Hiyori: "What?\!"
+
+???: "But I can assure you that everything will become clear in due time."
+
+Ren: "That's convenient."
+
+???: "In the meantime, I'd like everyone to remain inside the facility and familiarize yourselves with your surroundings."
+
+Toma: "And what happens if we want to leave?"
+
+For the first time, the voice didn't respond immediately.
+
+A few seconds passed.
+
+Then...
+
+???: "I'm afraid that won't be possible."
+
+Silence.
+
+Nobody moved.
+
+Nobody spoke.
+
+I could hear the faint hum of the ventilation system above us.
+
+Asahi: "...What?"
+
+???: "Please don't misunderstand. This is simply a temporary arrangement."
+
+Hiyori: "You can't just keep us here\!"
+
+???: "I understand your frustration."
+
+Hiyori: "Then let us go\!"
+
+???: "I'm sorry, I'm afraid I can't do that."
+
+The voice sounded almost apologetic.
+
+But somehow, that only made it worse.
+
+For a moment, nobody said anything.
+
+Then Akira stood up abruptly.
+
+Akira: "No. Absolutely not."
+
+???: "I'm sorry?"
+
+Akira: "You heard me. You're not keeping us here."
+
+She looked toward the speaker.
+
+Akira: "I don't know who you are, but you can't just kidnap fifteen people and expect us to cooperate\!"
+
+???: "I understand your concerns."
+
+Akira: "Then do something about them\!"
+
+???: "I'm afraid that's not how this works."
+
+Daichi: "What the hell is that supposed to mean?"
+
+The voice paused briefly.
+
+???: "Perhaps it would be best if I explained the situation more clearly."
+
+Hiyori: "You'd better."
+
+???: "As I mentioned, all fifteen of you will be staying within this facility. Your rooms, the dining hall, and the other available amenities have been prepared for your use."
+
+Riko: "And what exactly is the purpose of this arrangement?"
+
+???: "That's something you'll learn in due time."
+
+Ren: "Oh, wonderful. Another vague answer."
+
+???: "I apologize if my explanations aren't particularly satisfying."
+
+Shiori: "You're deliberately avoiding our questions."
+
+???: "Perhaps. But I assure you that there are things you don't need to concern yourselves with just yet."
+
+Toma: "Then tell us what we *do* need to concern ourselves with."
+
+There was another pause.
+
+This time, the voice sounded slightly different.
+
+Not quite as cheerful.
+
+???: "Your continued participation."
+
+Asahi: "...Participation?"
+
+???: "That's right."
+
+I exchanged glances with Hiyori.
+
+What did that even mean?
+
+We hadn't agreed to participate in anything.
+
+We hadn't agreed to be here in the first place.
+
+Shiori: "What is this facility? Is this some kind of experiment?"
+
+???: "An interesting question. I can explain the arrangement under which you'll be living from now on."
+
+The words made my stomach tighten.
+
+…Living?
+
+From now on?
+
+???: "You'll be provided with everything necessary for a comfortable life. Food, water, accommodation, and access to various facilities. You won't need to worry about your basic necessities."
+
+Haruki: "Then... we're just supposed to live here?"
+
+???: "Essentially."
+
+Haruki: "For how long?"
+
+???: "Until further notice."
+
+Yui: "...Until further notice?"
+
+Her voice was barely audible.
+
+Mei glanced toward her.
+
+Mei: "Don't worry. I'm sure there's some kind of misunderstanding."
+
+???: "I'm afraid there isn't."
+
+The answer came so quickly that Mei fell silent.
+
+???: "I would also like to remind everyone that leaving the facility without authorization is prohibited."
+
+Daichi: "And what happens if we try?"
+
+???: "I wouldn't recommend it."
+
+Daichi: "That's not an answer\!"
+
+???: "It's the only one I can give you at the moment."
+
+Akira: "You're unbelievable..."
+
+I looked around the dining hall.
+
+Everyone seemed to be reacting differently.
+
+Some were angry. Others looked confused, frightened, or simply unable to process what they were hearing.
+
+Yui had lowered her head.
+
+Haruki was no longer smiling.
+
+Even Sora, who had seemed remarkably comfortable around everyone, looked considerably more serious.
+
+And Ren...
+
+Ren was staring at the speaker.
+
+Ren: "There's something you're not telling us."
+
+???: "I'm sure there is."
+
+Ren: "...What?"
+
+???: "I believe I've made myself quite clear. There are certain matters that will be explained when the time is appropriate."
+
+Ren: "Convenient."
+
+???: "Indeed."
+
+That response seemed to catch him off guard.
+
+For a few seconds, the only sound in the dining hall was the faint hum of the ventilation system.
+
+Then Shiori spoke again.
+
+Shiori: "You mentioned that we're expected to remain here. Does that mean there are rules governing our behavior?"
+
+???: "Naturally."
+
+Shiori: "Then we would like to hear them."
+
+???: "Very well."
+
+A faint clicking sound came from the speaker.
+
+???: "There are several rules that everyone is expected to follow. I'll begin with the most important."
+
+I swallowed.
+
+???: "First, all participants must remain within the designated facility. Entering restricted areas or attempting to leave without authorization is prohibited."
+
+Toma: "Participants?"
+
+???: "Yes. That's what you'll be called from now on."
+
+Participants.
+
+I didn't particularly like the sound of that.
+
+???: "Second, you're expected to respect the facility and its equipment. Deliberately damaging or interfering with its infrastructure, security systems, or surveillance equipment is prohibited."
+
+Nao: "...Surveillance equipment?"
+
+???: "That's correct."
+
+I glanced up at the small camera mounted in the corner.
+
+So it really was being monitored.
+
+???: "Third, you're not permitted to interfere with the administration of this facility or directly contact those responsible for its operation."
+
+Akira: "How are we supposed to contact you, then?"
+
+???: "You may address me through the designated communication system."
+
+Akira: "That's not what I meant."
+
+???: "I'm aware."
+
+She clenched her fists.
+
+???: "There are a few additional regulations, but I believe those are sufficient for now."
+
+Shiori: "You haven't explained what happens if someone breaks them."
+
+???: "That depends on the nature of the violation."
+
+Ren: "So you're making up the punishments as you go?"
+
+???: "Not at all. Everything has been established beforehand."
+
+Hiyori: "Then tell us\!"
+
+The voice remained silent for a moment.
+
+???: "I think there's something else you should know before we continue."
+
+...?
+
+???: "Although you're free to interact with one another, explore the facility, and make use of its amenities, there is one particular thing that I'd like to emphasize."
+
+Asahi: "What?"
+
+???: "There is, in fact, one circumstance under which a participant may be permitted to leave."
+
+Hiyori: "What circumstance?"
+
+???: "If a participant successfully murders another participant and satisfies the conditions of the facility's regulations, they'll be granted permission to leave."
+
+For a moment, I couldn't process the sentence.
+
+Murder someone...
+
+And leave?
+
+Yui: "W-What...?"
+
+Mei: "That's..."
+
+Her voice trailed off.
+
+Haruki: "Wait a minute. You're saying someone can just... kill another person?"
+
+???: "That's correct."
+
+Haruki: "That's not funny\!"
+
+???: "I'm not joking."
+
+Toma: "You're suggesting that we kill each other to escape?"
+
+???: "I'm presenting you with an available option."
+
+Daichi: "You bastard..."
+
+His chair scraped against the floor as he stood.
+
+Daichi: "You think we're going to play along with this?"
+
+???: "Whether you choose to participate is ultimately up to you."
+
+Akira: "Then we're not participating\!"
+
+???: "I see."
+
+Akira: "We're leaving. All of us. And if you try to stop us, you'll regret it."
+
+???: "I'm afraid that won't be possible."
+
+Daichi: "We'll see about that\!"
+
+???: "Please, don't make any unnecessary attempts. I'd rather avoid having to deal with an incident so early on."
+
+Ren: "An incident?"
+
+???: "Yes."
+
+Ren: "You're talking about us like we're some kind of lab rats."
+
+There was a brief silence.
+
+???: "Well..."
+
+The voice chuckled softly.
+
+???: "That's certainly one way to describe it."
+
+My stomach dropped.
+
+...Lab rats?
+
+Was that really what we were?
+
+I looked toward the others.
+
+Nobody seemed to know what to say.
+
+For a moment, the dining hall was completely silent.
+
+Then—
+
+Daichi: "...That's it?"
+
+I turned toward him.
+
+He was still standing, his fists clenched tightly at his sides.
+
+Daichi: "You drag fifteen people into some damn building, tell us we're prisoners, and then expect us to kill each other?"
+
+???: "I wouldn't say I expect you to."
+
+Daichi: "Then what the hell do you want?\!"
+
+???: "Simply to make you aware of your options."
+
+Daichi: "You can shove your options up your ass\!"
+
+Hiyori: "Daichi, calm down\!"
+
+Daichi: "Don't tell me to calm down\!"
+
+He turned toward the speaker.
+
+Daichi: "Listen here\! I don't know who you are, but I'm not playing along with this\!"
+
+???: "That's perfectly fine."
+
+Daichi: "What?"
+
+???: "You don't have to make any decisions right now. There's no need to rush."
+
+The voice sounded almost amused.
+
+???: "After all, you have plenty of time to get acquainted with your new home."
+
+Ren: "You really enjoy hearing yourself talk, don't you?"
+
+???: "I do try to be an engaging speaker."
+
+Akira: "Enough\! Just tell us how to get out\!"
+
+???: "I'm afraid I've already answered that question."
+
+Akira: "You-\!"
+
+Suddenly, Daichi started walking.
+
+Daichi: "I'm done listening to this."
+
+Hiyori: "Hey\! Where are you going?"
+
+Hiyori: "Daichi\! What are you doing?"
+
+Daichi: "What does it look like?"
+
+He pointed toward the camera.
+
+Daichi: "These damn things are everywhere. If that bastard's watching us, then maybe we should start by getting rid of his eyes."
+
+Nao: "Wait... You're not suggesting-"
+
+Daichi: "I'm going to break it."
+
+Shiori: "Don't be ridiculous. We were explicitly told not to interfere with the surveillance equipment."
+
+Daichi: "And?"
+
+Shiori: "And there may be consequences."
+
+Daichi: "Good. Let him come down here and face me."
+
+Toma: "Daichi, think about what you're doing."
+
+Daichi: "I've thought about it enough."
+
+He looked up at the camera.
+
+Daichi: "Let's see how much you like watching us when you can't see anything\!"
+
+Before anyone could stop him, he stepped forward and swung his fist toward the camera.
+
+CRACK\!
+
+Or, at least, that's what I expected to hear.
+
+Instead, there was a sharp metallic clang.
+
+Daichi: "...Huh?"
+
+The camera hadn't even moved.
+
+He stared at it.
+
+Then he tried again, this time striking it with considerably more force.
+
+CLANG\!
+
+Daichi: "What the hell?\!"
+
+I looked up.
+
+The camera was completely intact.
+
+In fact, I could now see something I hadn't noticed before.
+
+A thick metal casing surrounded the device, with its mounting securely fastened to the wall.
+
+It wasn't some ordinary security camera.
+
+It had been designed to withstand exactly this sort of thing.
+
+Ren: "...Well. That was embarrassing."
+
+Daichi: "Shut up\!"
+
+He reached up and grabbed the casing, trying to wrench it away from the wall.
+
+It didn't budge.
+
+Hiyori: "Daichi\! Stop\!"
+
+Daichi: "Just...\!"
+
+He pulled harder.
+
+For a moment, nothing happened.
+
+Then—
+
+CLICK.
+
+A small red light appeared on the camera.
+
+I froze.
+
+Asahi: "...What's that?"
+
+A faint mechanical hum came from somewhere inside the wall.
+
+Daichi noticed it, too.
+
+He immediately let go.
+
+Daichi: "What the-?"
+
+A sharp electronic tone rang through the hallway.
+
+And then—
+
+???: "Oh dear."
+
+The voice came from the speakers.
+
+???: "It seems someone has decided to test the regulations rather early."
+
+Nobody moved.
+
+Daichi looked up.
+
+Daichi: "You\!"
+
+???: "I'm afraid I did warn you."
+
+Daichi: "Come down here and say that to my face\!"
+
+???: "I'm afraid I have no intention of doing that."
+
+A short pause followed.
+
+???: "However, I do believe that a demonstration is in order."
+
+Asahi: "...A demonstration?"
+
+???: "After all, rules are rather meaningless if there are no consequences for breaking them."
+
+Hiyori: "Wait\! What are you going to do?\!"
+
+???: "Nothing particularly complicated."
+
+There was a faint clicking sound.
+
+Then—
+
+A metallic mechanism shifted somewhere above us.
+
+I looked around.
+
+Asahi: "Everyone, move\!"
+
+I didn't know what I was warning them about.
+
+But something about that sound made my entire body tense.
+
+A sudden electrical crackle erupted from the wall.
+
+Daichi: "AGH\!"
+
+He jerked backward, his body stiffening as he lost his balance.
+
+The sound was horrible.
+
+A harsh, sustained buzzing that seemed to fill the entire hallway.
+
+Then, just as suddenly as it had started, it stopped.
+
+Daichi collapsed onto the floor.
+
+For a moment, nobody moved.
+
+The buzzing had stopped, but the sound seemed to linger in my ears.
+
+Hiyori: "DAICHI\!"
+
+She rushed toward him.
+
+Toma: "Wait\! Don't touch him\!"
+
+Hiyori stopped.
+
+Daichi was lying on his side, his breathing ragged.
+
+His right arm was twisted awkwardly beneath him, and he seemed unable to move his fingers properly.
+
+Daichi: "...Ghh..."
+
+Mei: "Oh my god..."
+
+Yui: "W-What happened?\!"
+
+Nobody answered.
+
+I stared at Daichi.
+
+A moment ago, he'd been shouting at the camera.
+
+Now he couldn't even stand.
+
+...Was he going to be alright?
+
+I wanted to ask, but the words wouldn't come out.
+
+But something was clearly wrong.
+
+Daichi tried to push himself up with his left arm.
+
+His right arm barely responded.
+
+Daichi: "My... arm..."
+
+Hiyori: "Don't move\! Just stay there\!"
+
+She knelt beside him, carefully checking his condition.
+
+Mei: "We need to get him somewhere safe\!"
+
+Shiori: "Nobody touch the camera. We don't know whether the mechanism is still active."
+
+Ren: "...You think?"
+
+I looked up at the device.
+
+The red light had disappeared.
+
+It was just a camera again.
+
+A small, harmless-looking object mounted near the ceiling.
+
+Except it wasn't harmless at all.
+
+???: "There we are."
+
+The voice returned.
+
+Cheerful.
+
+As though nothing had happened.
+
+???: "I do apologize for the unpleasant interruption. Unfortunately, certain regulations must be enforced."
+
+Akira: "You...\!"
+
+Her voice trembled.
+
+Akira: "You actually did that to him?\!"
+
+???: "He was given a warning."
+
+Hiyori: "A WARNING?\! LOOK AT HIM\!"
+
+???: "And I would advise everyone to learn from his mistake."
+
+Daichi: "You... bastard..."
+
+He tried to raise his head.
+
+Daichi: "I'll... kill you..."
+
+???: "Now, now. There's no need to make threats you aren't currently in a position to carry out."
+
+Daichi clenched his teeth.
+
+???: "As for your arm, the medical facilities are available for your use. I suggest having someone help you there."
+
+Mei: "We need to get him to the infirmary."
+
+Toma: "I'll help."
+
+Haruki: "Me too\!"
+
+The two of them carefully lifted Daichi, supporting him on either side.
+
+Toma: "Can you stand?"
+
+Daichi: "...I can."
+
+Toma: "Then try to put some weight on your left side."
+
+Daichi: "I said I can."
+
+He attempted to stand, but immediately stumbled.
+
+Haruki: "Hey, careful\!"
+
+Toma caught him before he could fall.
+
+Daichi: "...Tch."
+
+He looked away.
+
+For once, he didn't argue.
+
+Mei: "Please don't push yourself. We need to make sure you're alright first."
+
+Daichi: "...Whatever."
+
+He groaned as they moved him.
+
+I couldn't bring myself to look away.
+
+A few minutes ago, he'd been standing in front of us, shouting and demanding that someone come out.
+
+Now he could barely stand.
+
+And the person responsible hadn't even bothered to show himself.
+
+Once Daichi had been taken away, nobody seemed particularly interested in continuing the discussion.
+
+We remained in the hallway, staring at the camera.
+
+It was difficult to believe that something so small could have done that.
+
+I looked around.
+
+Yuto wasn't smiling anymore.
+
+Yui had moved closer to Mei, while Riko seemed to be examining the camera from a distance.
+
+Even Ren had nothing to say.
+
+...Nobody had expected that.
+
+Not really.
+
+We'd been warned. We'd been told there would be consequences.
+
+But hearing someone threaten us and actually watching someone get hurt were two very different things.
+
+I looked toward the camera again.
+
+The red light was gone.
+
+It looked completely ordinary.
+
+That almost made it worse.
+
+Hiyori: "...We can't stay here."
+
+Ren: "And where exactly do you suggest we go?"
+
+Hiyori: "I don't know\!"
+
+Ren: "Right."
+
+Nobody seemed to have an answer.
+
+I glanced toward the direction Daichi had been taken.
+
+I hoped he'd be alright.
+
+But there was another thought I couldn't quite get rid of.
+
+If they could do that to him just for touching a camera...
+
+What else were they capable of?
+
+Shiori: "We should continue our talk. There are still several things we need to discuss."
+
+Akira: "Discuss?\!"
+
+She turned toward Shiori.
+
+Akira: "Did you not just see what happened?\!"
+
+Shiori: "I did. That's precisely why we need to remain calm."
+
+Akira: "How are you supposed to stay calm after something like that?\!"
+
+Shiori didn't answer.
+
+I glanced back at the camera.
+
+For some reason, I couldn't shake the feeling that it was still watching us.
+
+The atmosphere had changed completely.
+
+Nobody was talking about food anymore.
+
+Nobody was making jokes.
+
+Even Yuto, who had spent most of the morning trying to keep everyone's spirits up, was unusually quiet.
+
+I sat down beside Hiyori.
+
+Asahi: "...Do you think he'll be alright?"
+
+Hiyori: "I don't know."
+
+She looked down at the table.
+
+Hiyori: "I hope so."
+
+Across the room, Nao was writing something in her notebook.
+
+I wondered what she could possibly be writing.
+
+A record of what had happened?
+
+A list of the rules?
+
+Or perhaps simply something to keep her hands from shaking.
+
+Then—
+
+Click.
+
+The speakers came to life again.
+
+Everyone looked up.
+
+???: "Attention, everyone."
+
+My stomach tightened.
+
+???: "I hope you've all had a chance to reflect on the recent incident."
+
+Ren: "You mean the part where you electrocuted someone?"
+
+???: "A rather unpleasant way of putting it, but yes."
+
+Akira: "You can't just do that\!"
+
+???: "On the contrary. I believe I've already demonstrated that I can."
+
+Nobody responded.
+
+???: "Now, I'd like to take this opportunity to clarify something."
+
+The voice sounded almost cheerful again.
+
+???: "The regulations I've presented to you are not suggestions. They're mandatory rules, and every participant is expected to follow them."
+
+Shiori: "We understand that."
+
+???: "Wonderful. Then perhaps we can move on to the most important matter."
+
+A brief pause.
+
+???: "As I explained earlier, there is only one officially recognized method of leaving this facility."
+
+I swallowed.
+
+I already knew what he was going to say.
+
+But somehow, hearing it again made it feel even worse.
+
+???: "A participant must successfully murder another participant."
+
+Yui: "...Please stop..."
+
+???: "Once a murder has occurred, the remaining participants will be informed, and an investigation will take place. Following the investigation, a trial will be held to determine the identity of the culprit."
+
+Shiori: "A trial?"
+
+???: "That's right."
+
+Toma: "What kind of trial?"
+
+???: "A mock trial, essentially. Everyone who remains alive will be required to participate. If the correct culprit is identified, they alone will receive the appropriate punishment, while everyone else will be allowed to continue living."
+
+A chill ran down my spine.
+
+Continue living.
+
+As though that was supposed to be reassuring.
+
+???: "However, if the wrong person is identified..."
+
+He paused.
+
+???: "Then the culprit will be granted their freedom, and the remaining participants will be punished instead."
+
+Asahi: "...P-Punished? What does that…?"
+
+???: "I'm referring to the execution of everyone other than the culprit."
+
+Silence.
+
+...Execution?
+
+I stared at the speaker.
+
+For a moment, I genuinely wondered whether I'd heard that correctly.
+
+Asahi: "...Everyone?"
+
+???: "That's right. If the participants fail to identify the culprit, everyone except the culprit will be executed. The individual responsible for the murder will be permitted to leave the facility."
+
+Yui: "E-Executed...?"
+
+Her voice trembled.
+
+Yui: "You mean... killed?"
+
+???: "Essentially."
+
+Mei: "That's horrible..."
+
+Haruki: "W-Wait a minute\! You're saying that if we make a mistake, everyone dies?\!"
+
+???: "I'm afraid that's correct. There are a few additional details concerning the trials, but I believe those can be explained when the time comes. For now, I'd recommend familiarizing yourselves with the basic rules."
+
+Haruki: "But that's ridiculous\! You can't expect us to do something like that\!"
+
+???: "I don't expect anything in particular. I'm simply explaining the rules."
+
+Ren: "...You really do make it sound like we're discussing a board game."
+
+???: "Well, I suppose there are some similarities."
+
+Ren: "You're sick."
+
+The voice didn't respond.
+
+Asahi: "...You're actually going to execute someone?"
+
+For a second, I thought the voice might make another joke.
+
+???: "Yes."
+
+There was no hesitation.
+
+Asahi: "Even if they don't deserve it?"
+
+???: "That's not how the rules work."
+
+Asahi: "But..\!"
+
+???: "Listen."
+
+His voice wasn't particularly loud, but it was enough to stop me.
+
+???: "I know you probably want to believe there's some kind of misunderstanding here. That someone will come along and explain everything."
+
+He paused.
+
+???: "There isn't."
+
+I couldn't think of anything to say.
+
+???: "So take the rules seriously."
+
+There was a faint clicking sound.
+
+Shiori: "Wait. You expect us to simply accept this arrangement?"
+
+???: "I wouldn't say that. You're free to have whatever opinions you'd like."
+
+Shiori: "That's not what I meant."
+
+???: "I know."
+
+There was something deeply unsettling about the way the voice answered.
+
+It never sounded angry. It never sounded particularly concerned, either.
+
+It was almost as though the person speaking to us was discussing something completely ordinary.
+
+Toma: "What happens if nobody commits a murder?"
+
+???: "Then nobody will need to participate in a trial."
+
+Toma: "And we'll be allowed to leave?"
+
+A brief pause.
+
+???: "I didn't say that."
+
+Toma: "..."
+
+???: "As I explained earlier, you'll be staying here until further notice."
+
+Akira: "So we're just supposed to spend the rest of our lives in this place?\!"
+
+???: "I wouldn't recommend thinking that far ahead."
+
+Akira: "You're unbelievable\!"
+
+Sora: "Well, I think we've established that our host isn't particularly interested in answering questions."
+
+???: "I'm glad we're making progress."
+
+Sora: "That wasn't a compliment."
+
+???: "I gathered."
+
+Another pause followed.
+
+Then the voice continued.
+
+???: "Anyway, I believe that's enough information for today. I'm sure you all have a lot to think about."
+
+Hiyori: "Wait\! You can't just leave us with that\!"
+
+???: "I'm afraid I can."
+
+Hiyori: "Hey\!"
+
+???: "If you have any further questions, you're welcome to use the communication system. I'll do my best to answer when I'm available."
+
+Ren: "How generous."
+
+???: "I do try."
+
+A small chime sounded.
+
+???: "Enjoy your stay, everyone."
+
+Click.
+
+The speakers went silent.
+
+...
+
+Nobody moved.
+
+For several seconds, the only sound in the dining hall was the faint hum of the ventilation system.
+
+I looked around.
+
+Fifteen people.
+
+Fifteen people who, until a few minutes ago, had been complete strangers.
+
+And now...
+
+We were apparently expected to kill one another.
+
+I swallowed.
+
+That couldn't be right.
+
+There had to be something we were misunderstanding.
+
+There had to be some kind of explanation.
+
+But the more I thought about it, the less convincing those possibilities became.
+
+Hiyori: "...What the hell was that?"
+
+Nobody answered.
+
+Hiyori: "No, seriously. What the hell was that?\!"
+
+She looked around at everyone.
+
+Hiyori: "Did everyone hear the same thing I did?\!"
+
+Yuto: "Y-Yeah..."
+
+His usual enthusiasm was nowhere to be seen.
+
+Yuto: "I mean... there's no way they're actually serious, right?"
+
+Ren: "They seemed pretty serious when they electrocuted Daichi."
+
+Yuto: "..."
+
+Ren: "Just saying."
+
+Mei: "Please don't..."
+
+Her voice was quiet.
+
+Mei: "We don't know what they're planning. There's no point frightening everyone even more."
+
+Ren: "I think we're already past that point."
+
+Mei: "I know, but..."
+
+She looked down.
+
+Mei: "I just don't want anyone to panic."
+
+I glanced toward Yui.
+
+She hadn't moved from her seat.
+
+Her hands were gripping the edge of the table, and she seemed to be staring at the same spot on the floor.
+
+Asahi: "Yui...?"
+
+Yui: "...Huh?"
+
+Asahi: "Are you alright?"
+
+Yui: "I..."
+
+She hesitated.
+
+Yui: "I don't want to die."
+
+Nobody said anything.
+
+Yui: "I don't want to kill anyone, either..."
+
+Her voice grew quieter.
+
+Yui: "I just want to go home."
+
+Mei: "Yui..."
+
+Mei reached over and gently placed a hand on her shoulder.
+
+Mei: "We'll find a way out. We have to."
+
+I wanted to believe her.
+
+I really did.
+
+But something about the situation made those words feel strangely empty.
+
+Akira: "We can't just sit here."
+
+Hiyori: "I know."
+
+Akira: "Then let's do something\!"
+
+Riko: "What exactly do you suggest?"
+
+Akira: "I don't know\! Anything\!"
+
+Shiori: "We should start by examining the facility more thoroughly. There may be an exit or some means of contacting the outside world that we haven't discovered."
+
+Nao: "I've already checked several of the doors. Some are locked, but I haven't examined every area."
+
+Toma: "Then we should continue searching."
+
+Sora: "Sounds reasonable."
+
+Itsuki: "..."
+
+Itsuki was sitting quietly, looking at the table.
+
+Itsuki: "I wonder..."
+
+Asahi: "Hm?"
+
+Itsuki: "If nobody kills anyone, what happens to the person who arranged all this?"
+
+There was a brief silence.
+
+Itsuki: "Do they simply wait?"
+
+Ren: "Apparently."
+
+Itsuki: "How patient."
+
+Nobody seemed particularly interested in responding.
+
+Then Daichi spoke.
+
+Daichi: "...I'm not staying here."
+
+He was sitting with his injured arm supported against his body.
+
+His expression was considerably darker than before.
+
+Daichi: "I don't care what that bastard says. I'm getting out."
+
+Toma: "You should rest first."
+
+Daichi: "I can rest when I'm out of here."
+
+Hiyori: "You're not going anywhere with that arm."
+
+Daichi: "Don't tell me what I can and can't do."
+
+Hiyori: "I'm telling you not to make your injury worse\!"
+
+Daichi: "Tch."
+
+He looked away.
+
+For a moment, nobody spoke.
+
+Then Haruki finally broke the silence.
+
+Haruki: "...So, what happens now?"
+
+It was a simple question.
+
+But nobody seemed to know how to answer it.
+
+We had fifteen people.
+
+Fifteen rooms.
+
+A dining hall, a kitchen, and enough supplies to keep us alive.
+
+And apparently, a set of rules that meant we might have to kill each other to escape.
+
+I looked around at everyone.
+
+Some were angry.
+
+Some were frightened.
+
+Some seemed to be thinking very carefully about what had just been said.
+
+And others...
+
+I wasn't sure what they were thinking at all.
+
+That was probably the worst part.
+
+I barely knew any of these people.
+
+I didn't know what they were capable of, what they were hiding, or whether I could trust them.
+
+Until a few minutes ago, those things hadn't mattered.
+
+Now, somehow, they mattered more than anything else.
+
+A sudden sound interrupted my thoughts.
+
+Click.
+
+I looked toward the entrance.
+
+The door to the dining hall had opened.
+
+Everyone turned.
+
+A young man stepped inside.
+
+He looked to be in his early twenties, dressed casually, with a relaxed expression and his hands tucked into his pockets.
+
+He glanced around the room.
+
+Then he smiled.
+
+???: "Oh. There you are."
+
+Nobody responded.
+
+The newcomer looked around at the fifteen of us.
+
+???: "Looks like everyone's gathered. Good."
+
+Akira: "Who are you?"
+
+???: "Hm?"
+
+Akira: "I asked who you are\!"
+
+The man tilted his head slightly.
+
+???: "Right. Sorry. Where are my manners?"
+
+He took a step forward.
+
+???: "Kaito Shiranui. I'll be looking after you from now on."
+
+Kaito?
+
+Was he the person we'd been speaking to through the speakers?
+
+Asahi: "...You're the one who made that announcement?"
+
+Kaito: "Yep."
+
+He answered without hesitation.
+
+Kaito: "Sorry about the rather unusual introduction. I figured it would be easier to get everyone together before showing my face."
+
+Ren: "You figured."
+
+Kaito: "Well, you were all having a pretty productive morning."
+
+Ren: "You call this productive?"
+
+Kaito: "You found each other, explored the facility, and learned the rules. That's a decent start."
+
+Hiyori: "Are you seriously talking about this like it's some kind of orientation?"
+
+Kaito: "More or less."
+
+Hiyori: "..."
+
+Kaito: "Anyway, I'm the overseer of this facility. I'll be responsible for managing things from here on out."
+
+Shiori: "Then you're the person responsible for keeping us here."
+
+Kaito: "That's part of my job, yeah."
+
+Akira: "You can't just keep us here\! We have families\! People are going to notice we're missing\!"
+
+Kaito: "I'm sure they will."
+
+He answered so casually that I almost wondered whether he'd understood her.
+
+Akira: "Then let us go\!"
+
+Kaito: "Can't do that."
+
+Akira: "Why not?\!"
+
+Kaito sighed.
+
+For the first time since he'd entered the room, his smile disappeared.
+
+Kaito: "Because this isn't a misunderstanding. You're not going to wake up tomorrow and find out someone made a mistake."
+
+Nobody spoke.
+
+Kaito: "You're here because someone arranged for you to be here. And until it's decided otherwise, you're staying."
+
+He looked around the room.
+
+Kaito: "I wouldn't waste your energy arguing with me about it."
+
+Then, just as quickly, his expression relaxed again.
+
+Kaito: "Anyway. Where were we?"
+
+Asahi: "Are you... the one who electrocuted Daichi?"
+
+Kaito: "Ah. That."
+
+His expression barely changed.
+
+Kaito: "Yeah. That was unfortunate."
+
+Daichi: "Unfortunate?\!"
+
+Kaito: "Well, you were warned not to mess with the cameras."
+
+Daichi: "You think I give a damn?\!"
+
+Kaito: "Apparently not."
+
+Daichi: "You bastard\!"
+
+Toma: "Daichi. Stop."
+
+Daichi: "Get out of my way\!"
+
+Kaito: "I'd recommend listening to your friend. You're already injured."
+
+Daichi clenched his teeth.
+
+Kaito: "Anyway, the infirmary has everything you need. If there's anything missing, let me know."
+
+Mei: "You can't seriously expect us to accept your help after what you did."
+
+Kaito: "I don't expect anything. But the medical facilities are there for a reason."
+
+Mei: "..."
+
+Kaito: "You should probably make use of them."
+
+His tone was so matter-of-fact that it almost sounded like genuine advice.
+
+Almost.
+
+Riko: "How are we supposed to know whether anything you tell us is true?"
+
+Kaito: "You don't."
+
+Riko: "..."
+
+Kaito: "That's something you'll have to figure out."
+
+He glanced around the room.
+
+Kaito: "Anyway, I should probably let you all settle in. There's no need to rush into anything."
+
+Ren: "You keep saying that."
+
+Kaito: "Because it's true."
+
+Ren: "And we're supposed to believe you?"
+
+Kaito: "..."
+
+For a moment, nobody spoke.
+
+Then Kaito looked toward the hallway.
+
+Kaito: "I'll be around if you need anything. Just don't try anything stupid again."
+
+His gaze briefly shifted toward Daichi.
+
+Kaito: "I'd rather not have to deal with another incident."
+
+Daichi: "..."
+
+Kaito: "Right. That's about it."
+
+He turned around and walked back toward the entrance.
+
+Just before leaving, he stopped.
+
+Kaito: "Oh, one more thing. You don't need to spend the entire day worrying about the rules. There's plenty to do around here. Get some rest, explore a little, get to know each other."
+
+Kaito: "...Try to enjoy yourselves."
+
+And with that, he left.
+
+Nobody said anything.
+
+I stared at the doorway long after he'd disappeared.
+
+That was it?
+
+After everything he'd told us, he simply walked away?
+
+As though he'd finished explaining the rules to a group of new employees?
+
+Hiyori: "...I hate him."
+
+Ren: "Get in line."
+
+Yuto: "I don't understand..."
+
+He looked around at everyone.
+
+Yuto: "Why would someone do this?"
+
+Nobody answered.
+
+Yuto: "What do they even gain from it?"
+
+Shiori: "We don't have enough information to determine their motives."
+
+Akira: "Then we'll get it."
+
+She stood up.
+
+Akira: "I'm not sitting around waiting for someone to decide what happens to me."
+
+Riko: "I agree that we should continue investigating, but we need to be careful."
+
+I glanced around the table.
+
+Everyone seemed to have something to say.
+
+But nobody seemed to agree on anything.
+
+And then, something else occurred to me.
+
+Asahi: "...Hey."
+
+Hiyori: "What?"
+
+Asahi: "What if...?"
+
+I hesitated.
+
+Asahi: "What if someone actually tries to kill someone?"
+
+The room fell quiet.
+
+I hadn't meant to say it aloud.
+
+But now that I had, I couldn't take it back.
+
+Haruki: "Don't say that..."
+
+Asahi: "I just mean..."
+
+Haruki: "Nobody's going to do that."
+
+Ren: "You sure?"
+
+Haruki: "Of course\!"
+
+Ren: "You know everyone here personally?"
+
+Haruki: "Well, no, but..."
+
+Ren: "Then you can't know that."
+
+Haruki: "..."
+
+Mei: "Ren, that's enough."
+
+Ren: "I'm just being realistic."
+
+Shiori: "Regardless, we should consider the possibility that the rules are intended to encourage distrust among us."
+
+Nao: "By making everyone question one another?"
+
+Shiori: "Precisely."
+
+Sora: "Well, if that's the intention, I'd say it's working."
+
+Nobody laughed.
+
+I looked down at the table.
+
+She was right.
+
+The announcement had changed something.
+
+Even though nobody had done anything wrong, even though we had all woken up in the same situation, it was becoming increasingly difficult to look at the others without wondering what they might be thinking.
+
+Would someone actually consider killing another person?
+
+Would someone be willing to risk everyone else's lives just to escape?
+
+I looked around the room.
+
+Everyone seemed frightened. Some were angry, others confused, and a few were desperately trying to remain optimistic.
+
+But what about me?
+
+If something actually happened, would I be able to do anything?
+
+Would I even know what to do?
+
+I wasn't particularly strong. I wasn't especially intelligent. And I certainly wasn't someone people would naturally look to for guidance.
+
+...I didn't want to find out what I'd do in a situation like that.
+
+And so, our life, full of lies, deception, pain and anguish…
+
+…has begun.
+
+**\[END OF PROLOGUE\]**
