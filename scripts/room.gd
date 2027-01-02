@@ -926,6 +926,11 @@ func _request_exit() -> void:
 		var locked_text := "I still need to inspect %s." % _format_missing_inspections(missing)
 		get_parent()._start_dialogue([{"speaker": "Asahi", "text": locked_text, "thought": true}])
 		return
+	var key := "seen:" + room_id + "/exit"
+	if Story.chapter == 0 and info.has("exit_lines") and not Story.chapter_done.has(key):
+		Story.note(key)
+		get_parent()._start_dialogue(info["exit_lines"].duplicate(true), "exit_room")
+		return
 	exit_requested.emit()
 
 func set_spot_visible(spot_name: String, is_visible: bool) -> void:

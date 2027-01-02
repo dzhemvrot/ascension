@@ -24,6 +24,13 @@
 						"speaker": "Asahi",
 						"text": "The mattress is surprisingly comfortable. The sheets feel clean, too."
 					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I started with the bed. It was a fairly ordinary single bed, with a white frame and neatly arranged sheets. Nothing particularly remarkable about it. There was a small bedside table next to it, though, with a digital clock sitting on top.",
+						"thought": true
+					}
 				]
 			},
 			{
@@ -48,6 +55,13 @@
 						"speaker": "Asahi",
 						"text": "No date. No indication of whether it's morning or evening. I can't even tell if it's displaying the correct time."
 					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I glanced at the display. 8:42. No date. No indication of whether it was morning or evening. I couldn't even tell if the clock was displaying the correct time. I moved on.",
+						"thought": true
+					}
 				]
 			},
 			{
@@ -67,6 +81,13 @@
 					{
 						"speaker": "Asahi",
 						"text": "The desk is completely empty apart from a small lamp and a rectangular piece of paper."
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "The desk was positioned against the opposite wall. It was completely empty apart from a small lamp and a rectangular piece of paper.",
+						"thought": true
 					}
 				]
 			},
@@ -95,6 +116,23 @@
 						"speaker": "Asahi",
 						"text": "I'm not sure what that's supposed to mean. Maybe a room number?"
 					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I picked up the paper. It was a simple card, with my name and a number printed in the center. 15.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "...Fifteen?",
+						"thought": false
+					},
+					{
+						"speaker": "Asahi",
+						"text": "I wasn't sure what that was supposed to mean. Maybe a room number? I put it back on the desk.",
+						"thought": true
+					}
 				]
 			},
 			{
@@ -122,6 +160,18 @@
 					{
 						"speaker": "Asahi",
 						"text": "...Had someone brought my belongings here?"
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "Next was the wardrobe. Opening it revealed a small collection of clothes, all neatly folded and arranged. They looked like my usual clothes, although I couldn't remember packing any of them. That was strange.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "…Had someone brought my belongings here? I shut the wardrobe.",
+						"thought": true
 					}
 				]
 			},
@@ -261,7 +311,34 @@
 			"Wardrobe",
 			"bathroom_15/Mirror"
 		],
-		"exit_locked_text": "I need to take in my surroundings before I move anywhere."
+		"exit_locked_text": "I need to take in my surroundings before I move anywhere.",
+		"exit_lines": [
+			{
+				"speaker": "Asahi",
+				"text": "There was one thing I hadn't checked yet. The door.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "I approached it and examined the handle. Nothing unusual. I hesitated for a moment before reaching out. Then I turned the handle. It opened.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "...Oh.",
+				"thought": false
+			},
+			{
+				"speaker": "Asahi",
+				"text": "For some reason, I hadn't expected that.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "I leaned forward and looked outside.",
+				"thought": true
+			}
+		]
 	},
 	"bathroom_15": {
 		"name": "Bathroom",
@@ -274,12 +351,7 @@
 		"enter_lines": [
 			{
 				"speaker": "Asahi",
-				"text": "There's a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror.",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "Everything is clean, almost as if nobody has ever used it.",
+				"text": "There was also a small bathroom connected to the room. A sink, a toilet, a shower, and a mirror. Everything was clean, almost as if nobody had ever used it.",
 				"thought": true
 			}
 		],
@@ -309,6 +381,33 @@
 					{
 						"speaker": "Asahi",
 						"text": "...Well, that isn't particularly reassuring."
+					}
+				],
+				"prologue_lines": [
+					{
+						"speaker": "Asahi",
+						"text": "I stood in front of the mirror for a moment.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "My hair was a mess. I looked tired, too… …not that I could blame myself. I turned on the faucet, splashed some water on my face, and stared at my reflection again.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "I looked normal. Just an ordinary high-school student.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "...Well, that wasn't particularly reassuring.",
+						"thought": true
+					},
+					{
+						"speaker": "Asahi",
+						"text": "I dried my face and returned to the main room.",
+						"thought": true
 					}
 				]
 			},

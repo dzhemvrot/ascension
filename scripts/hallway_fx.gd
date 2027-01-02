@@ -86,6 +86,9 @@ func press(item: Dictionary) -> void:
 	if item.has("room_sides"):
 		room_id = host.rooms.room_for_door(item)
 	var enters_room := not room_id.is_empty()
+	# A door with an unread comment says it first; press again to go in
+	if enters_room and item.has("dialogue") and not Story.chapter_done.has(host._talk_key(str(item["name"]))):
+		enters_room = false
 	if item.has("room_sides") and not enters_room:
 		var sides: Array = item["room_sides"]
 		var first: bool = (host.player.global_position - item["pos"]).dot(item["door_axis"]) > 0.0

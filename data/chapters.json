@@ -84,8 +84,7 @@
 					"world": "res://data/prologue_gathering_world.json",
 					"music": "res://music/distrust.mp3",
 					"goal": [
-						"Kaito",
-						"Ceiling Camera"
+						"Kaito"
 					]
 				}
 			]

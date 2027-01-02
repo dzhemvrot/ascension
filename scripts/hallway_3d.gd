@@ -141,9 +141,19 @@ func _enter_start_room(id: String) -> void:
 	rooms.open_from_hall(id)
 	if is_instance_valid(room):
 		room.call("build_in")
+		_play_start_lines()
 		call_deferred("_check_action_triggers")
 		if str(Story.phase().get("world", "")) == "res://data/prologue_gathering_world.json":
 			call_deferred("begin_gathering_sequence")
+
+func _play_start_lines() -> void:
+	var lines: Array = _world("start_lines", [])
+	if lines.is_empty() or Story.chapter_done.has("seen:start_lines"):
+		return
+	while is_instance_valid(room) and room.get("building") == true:
+		await get_tree().process_frame
+	Story.note("seen:start_lines")
+	_start_dialogue(lines)
 
 func _check_map() -> void:
 	var first: String = MAP[0]
@@ -254,6 +264,10 @@ func _add_dorm_plate(number: int, door_col: int, door_row: int, faces_south: boo
 	}
 	if number == int(_world("player_room", -1)):
 		item["room"] = "room_" + str(number)
+	var scenes: Dictionary = _world("dorm_scenes", {})
+	if scenes.has(str(number)):
+		item["dialogue"] = scenes[str(number)]
+		item["repeat_dialogue"] = [{"speaker": "Asahi", "text": item["text"], "thought": true}]
 	interactables.append(item)
 
 # Things you can look at that are not clues (stairs, elevator, ...)
@@ -517,6 +531,10 @@ func _on_room_entered(id: String) -> void:
 func _on_room_exited(id: String) -> void:
 	if id == "room_15":
 		Story.note("Left Room 15")
+		var lines: Array = _world("room_exit_lines", [])
+		if not lines.is_empty() and not Story.chapter_done.has("seen:stepped_out"):
+			Story.note("seen:stepped_out")
+			_start_dialogue(lines)
 
 func _on_returned_from_kitchen() -> void:
 	Story.note("Returned from Kitchen")
@@ -891,11 +909,8 @@ func begin_gathering_sequence() -> void:
 		return
 	room.set("busy", false)
 	room.hide_all_character_spots()
-	_start_dialogue([{
-		"speaker": "Asahi",
-		"text": "Everyone gathered in the hall.",
-		"thought": true
-	}], AFTER_GATHERING_INTRO)
+	pending_after = AFTER_GATHERING_INTRO
+	_on_dialogue_finished()
 
 func _gathering_kaito_dialogue() -> Array:
 	for character in _world("characters", []):
@@ -920,6 +935,7 @@ func _on_dialogue_finished() -> void:
 	var investigation_complete := pending_after == AFTER_INVESTIGATION_COMPLETE
 	var gathering_finished := pending_after == AFTER_TRIAL_GATHERING
 	var elevator_finished := pending_after == AFTER_ELEVATOR_DESCENT
+	var leaving_room := pending_after == "exit_room"
 	if pending_after == AFTER_BODY_FOUND:
 		_on_body_found()
 	if investigation_complete:
@@ -934,6 +950,10 @@ func _on_dialogue_finished() -> void:
 	dialogue_box.slide_out()
 	near_index = -1
 	location_label.visible = true
+
+	if leaving_room and room:
+		room.emit_signal("exit_requested")
+		return
 
 	# Investigation completion only unlocks the Mysterious Room. The player must
 	# physically travel there; it must never advance directly into the trial.
@@ -992,7 +1012,7 @@ func _on_room_inspected(spot: Dictionary) -> void:
 		Story.note(key)
 		lines = spot["prologue_lines"].duplicate(true)
 	for line in lines:
-		if line.get("speaker") == "Asahi":
+		if line.get("speaker") == "Asahi" and not line.has("thought"):
 			line["thought"] = true
 	if spot.has("evidence"):
 		var ev: Dictionary = spot["evidence"]

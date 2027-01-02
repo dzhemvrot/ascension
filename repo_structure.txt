@@ -156,6 +156,7 @@ Repository: ascension
 │   ├── story.gd.uid
 │   ├── text_box.gd
 │   ├── text_box.gd.uid
+│   ├── title_card.gd
 │   ├── trial.gd
 │   ├── trial.gd.uid
 │   ├── trial_upd.gd

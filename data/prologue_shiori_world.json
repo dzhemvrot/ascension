@@ -6,7 +6,7 @@
 	"player_room": 15,
 	"dorm_default_text": "I wonder whether everyone has their own room.",
 	"dorm_texts": {
-		"13": "Another identical door. Whoever designed this place certainly likes keeping things organized.",
+		"13": "Another identical door. There's a number beside it, just like the others. Whoever designed this place certainly likes keeping things organized.",
 		"14": "Someone should be staying here. I wonder if they're awake yet.",
 		"15": "That's my room. Or, at least, the room I woke up in."
 	},

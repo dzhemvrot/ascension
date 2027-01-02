@@ -4317,7 +4317,8 @@
 				},
 				{
 					"speaker": "",
-					"text": "END OF PROLOGUE"
+					"text": "END OF PROLOGUE",
+					"title_card": true
 				}
 			],
 			"room_only": true,

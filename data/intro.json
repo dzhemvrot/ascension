@@ -87,7 +87,8 @@
 		},
 		{
 			"speaker": "",
-			"text": "PROLOGUE"
+			"text": "PROLOGUE",
+			"title_card": true
 		},
 		{
 			"speaker": "Asahi",

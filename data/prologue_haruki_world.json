@@ -6,7 +6,7 @@
 	"player_room": 15,
 	"dorm_default_text": "I wonder whether everyone has their own room.",
 	"dorm_texts": {
-		"13": "Another identical door. Whoever designed this place certainly likes keeping things organized.",
+		"13": "Another identical door. There's a number beside it, just like the others. Whoever designed this place certainly likes keeping things organized.",
 		"14": "Someone should be staying here. I wonder if they're awake yet.",
 		"15": "That's my room. Or, at least, the room I woke up in."
 	},
@@ -62,13 +62,39 @@
 					"speaker": "Hiyori",
 					"text": "Let's just find someone who knows what's going on.",
 					"emotion": "think"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Hiyori seemed to have a much better grasp of the situation than I did.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She was asking questions, looking around, and already trying to figure out what we should do next.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I couldn't help feeling a little relieved.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "At least someone knew how to handle this.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Although, that probably wasn't something I should be particularly proud of.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I was just as lost as she was. The only difference was that she seemed capable of doing something about it.",
+					"thought": true
 				}
 			],
-			"story_note": "Hiyori Hallway",
-			"trigger_after": [
-				"Room 13",
-				"Room 12"
-			]
+			"story_note": "Hiyori Hallway"
 		},
 		{
 			"name": "Haruki",
@@ -274,6 +300,10 @@
 					"thought": true
 				},
 				{
+					"speaker": "",
+					"text": "**DINING HALL →**"
+				},
+				{
 					"speaker": "Asahi",
 					"text": "...Oh."
 				},
@@ -351,6 +381,8 @@
 				}
 			],
 			"trigger_after": [
+				"Room 13",
+				"Room 12",
 				"Hiyori Hallway"
 			],
 			"repeat_dialogue": [
