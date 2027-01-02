@@ -100,7 +100,10 @@ Repository: ascension
 │   ├── game_state.gd
 │   ├── game_state.gd.uid
 │   ├── hallway_3d.gd
+│   ├── hallway_3d.gd.backup
 │   ├── hallway_3d.gd.uid
+│   ├── hallway_fade.gd
+│   ├── hallway_fade.gd.uid
 │   ├── hallway_fx.gd
 │   ├── hallway_fx.gd.uid
 │   ├── influence_hud.gd
@@ -122,11 +125,15 @@ Repository: ascension
 │   ├── pause_menu_vn.gd
 │   ├── pause_menu_vn.gd.uid
 │   ├── room.gd
+│   ├── room.gd.backup
 │   ├── room.gd.uid
 │   ├── room_build.gd
+│   ├── room_build.gd.backup
 │   ├── room_build.gd.uid
 │   ├── room_manager.gd
 │   ├── room_manager.gd.uid
+│   ├── room_stage.gd
+│   ├── room_stage.gd.uid
 │   ├── save_manager.gd
 │   ├── save_manager.gd.uid
 │   ├── save_menu.gd
@@ -145,8 +152,12 @@ Repository: ascension
 │   └── trial_upd.gd.uid
 ├── sprites
 │   ├── akira
+│   │   ├── angry.png
+│   │   ├── angry.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── readytofight.png
+│   │   └── readytofight.png.import
 │   ├── asahi
 │   │   ├── idle.png
 │   │   ├── idle.png.import
