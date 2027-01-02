@@ -2,9 +2,6 @@ class_name Cast
 extends RefCounted
 
 # ONE place that says who is in the game.
-# Other scripts ask this file instead of keeping their own copies of the list.
-#
-# Adding a character later? Add the name here. That's it.
 # Use SHORT names, the same as the folder names in res://sprites/.
 
 # The 15 people locked in the facility.
@@ -17,7 +14,6 @@ const PARTICIPANTS := [
 const OVERSEER := "Kaito"
 
 # Colors for placeholder boxes and name tags.
-# Anyone not listed here gets a color made from their name (always the same one).
 const COLORS := {
 	"Asahi": Color(0.25, 0.55, 0.9),
 	"Hiyori": Color(0.85, 0.5, 0.2),
@@ -26,7 +22,6 @@ const COLORS := {
 	"???": Color(0.4, 0.4, 0.4),
 }
 
-# True for the 15 participants and the overseer.
 static func is_character(who: String) -> bool:
 	return who == OVERSEER or PARTICIPANTS.has(who)
 
@@ -43,3 +38,21 @@ static func several_speakers(lines: Array) -> bool:
 		if who != "Asahi" and is_character(who):
 			found[who] = true
 	return found.size() >= 2
+
+# ---------- Who have we met? (saved with the story) ----------
+
+# Everyone is acquainted once the Prologue is over
+static func knows(who: String) -> bool:
+	return who == "Asahi" or not is_character(who) or Story.chapter > 0 \
+		or Story.chapter_done.has("met:" + who)
+
+static func shown_name(who: String) -> String:
+	return who if knows(who) else "???"
+
+# A line under their real name introduces them. "meet": "Ren" also does.
+static func meet(line: Dictionary) -> void:
+	var who := str(line.get("speaker", ""))
+	if is_character(who) and str(line.get("name", who)) == who:
+		Story.note("met:" + who)
+	if line.has("meet"):
+		Story.note("met:" + str(line["meet"]))
