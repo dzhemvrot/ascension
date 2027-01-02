@@ -16,16 +16,18 @@ Repository: ascension
 │   ├── rooms.json
 │   └── test_case1_daily.json
 ├── music
-│   ├── contradiction_stinger.ogg
-│   ├── contradiction_stinger.ogg.import
-│   ├── Daily Life – Ordinary Days.mp3
-│   ├── Daily Life – Ordinary Days.mp3.import
-│   ├── objection_to_silence.ogg
-│   ├── objection_to_silence.ogg.import
-│   ├── wait_think.ogg
-│   ├── wait_think.ogg.import
-│   ├── wait_think_bare.ogg
-│   └── wait_think_bare.ogg.import
+│   ├── despair.mp3
+│   ├── despair.mp3.import
+│   ├── distrust.mp3
+│   ├── distrust.mp3.import
+│   ├── dramatic.mp3
+│   ├── dramatic.mp3.import
+│   ├── hopeful.mp3
+│   ├── hopeful.mp3.import
+│   ├── investigation.mp3
+│   ├── investigation.mp3.import
+│   ├── mainmenu.mp3
+│   └── mainmenu.mp3.import
 ├── objects
 │   ├── common
 │   │   ├── camera.png
