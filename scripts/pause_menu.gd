@@ -317,10 +317,17 @@ func _portrait(person: Dictionary, frame_size := Vector2(220, 300)) -> Control:
 	frame.custom_minimum_size = frame_size
 	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	frame.add_theme_stylebox_override("panel", _style(Color(0.1, 0.25, 0.28), PAPER))
-	var art: String = person.get("portrait", "")
-	if art != "" and ResourceLoader.exists(art):
+	var art: Texture2D = null
+	var portrait_path := str(person.get("portrait", ""))
+	if portrait_path != "" and ResourceLoader.exists(portrait_path):
+		art = load(portrait_path)
+	else:
+		var parts := str(person["name"]).split(" ")
+		if not parts.is_empty():
+			art = Assets.sprite(str(parts.back()))
+	if art != null:
 		var picture := TextureRect.new()
-		picture.texture = load(art)
+		picture.texture = art
 		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		frame.add_child(picture)
@@ -360,8 +367,12 @@ func _build_roster() -> void:
 	scroll.add_child(list)
 
 	for i in range(people.size()):
-		var b := _button(list, "%03d    %s" % [i + 1, people[i]["name"]], _open_profile.bind(i))
+		var person: Dictionary = people[i]
+		var known := _person_is_known(person)
+		var shown := str(person["name"]) if known else "???"
+		var b := _button(list, "%03d    %s" % [i + 1, shown], _open_profile.bind(i))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.disabled = not known
 		b.add_theme_stylebox_override("focus", _style(Color(ACCENT, 0.35), ACCENT))
 		b.focus_entered.connect(func():
 			selected = i
@@ -370,8 +381,14 @@ func _build_roster() -> void:
 			holder.add_child(_portrait(people[i])))
 		b.mouse_entered.connect(b.grab_focus)
 
+func _person_is_known(person: Dictionary) -> bool:
+	var parts := str(person.get("name", "")).split(" ")
+	return not parts.is_empty() and Cast.knows(str(parts.back()))
+
 func _open_profile(index: int) -> void:
 	selected = posmod(index, people.size())
+	if not _person_is_known(people[selected]):
+		return
 	profile_open = true
 	_clear_preview()
 	var person: Dictionary = people[selected].duplicate()
