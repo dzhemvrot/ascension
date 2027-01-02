@@ -291,7 +291,7 @@
 			"color": "#d9a64a",
 			"room_only": true,
 			"story_note": "Kitchen Talk",
-			"trigger_after": ["Dining Hall Conversation", "Fridge", "Returned from Kitchen"],
+			"trigger_after": ["Dining Hall Conversation", "Fridge"],
 			"dialogue": [
 				{
 					"speaker": "Asahi",
