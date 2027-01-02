@@ -6,7 +6,7 @@ func _sprite_talk() -> bool:
 	for line in DialogueManager.lines:
 		var speaker := str(line.get("speaker", ""))
 		var who := str(line.get("portrait", speaker))
-		var enabled := bool(line.get("sprite", speaker != "Asahi"))
+		var enabled := bool(line.get("sprite", speaker != "Asahi" or line.has("portrait")))
 		if enabled and Cast.is_character(who) and Assets.sprite(who) != null:
 			return true
 	return false
