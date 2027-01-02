@@ -1,21 +1,5 @@
 Repository: ascension
 
-├── _backup_interactables
-│   ├── data
-│   │   ├── prologue_gathering_world.json
-│   │   ├── prologue_haruki_world.json
-│   │   ├── prologue_ren_world.json
-│   │   ├── prologue_shiori_world.json
-│   │   ├── prologue_world.json
-│   │   ├── room_views.json
-│   │   └── rooms.json
-│   ├── scripts
-│   │   ├── hallway_3d.gd
-│   │   ├── hallway_fx.gd
-│   │   ├── room.gd
-│   │   ├── room_manager.gd
-│   │   └── room_stage.gd
-│   └── .gdignore
 ├── cgs
 ├── data
 │   ├── case1_trial.json
@@ -116,6 +100,8 @@ Repository: ascension
 │   ├── facility_decor.gd.uid
 │   ├── facility_map.gd
 │   ├── facility_map.gd.uid
+│   ├── game_hud.gd
+│   ├── game_hud.gd.uid
 │   ├── game_state.gd
 │   ├── game_state.gd.uid
 │   ├── hallway_3d.gd
