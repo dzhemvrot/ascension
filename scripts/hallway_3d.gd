@@ -836,6 +836,11 @@ func _set_dialogue_world_view(show_world: bool) -> void:
 			room.restore_character_spots()
 		location_label.visible = not room
 	else:
+		if not room and is_instance_valid(player) and is_instance_valid(camera):
+			dialogue_base_player_yaw = player.rotation.y
+			dialogue_base_camera_yaw = camera.rotation.y
+			dialogue_base_pitch = camera.rotation.x
+			dialogue_base_right = player.global_transform.basis.x
 		dialogue_box.visible = true
 		dialogue_box.slide_in()
 		dialogue_portraits.visible = true
