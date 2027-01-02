@@ -2,9 +2,10 @@ class_name TextBox
 extends Control
 
 # The dialogue box. Two layouts:
-#   normal: yellow bar up the whole left side, text box, chapter tag top right
+#   normal: chapter tag top left, BGM meter top right, white nameplate and
+#           orange strip above a dark text box
 #   trial:  red. Case tag, tall portrait, name bar, full-width text box
-# The name parts hide themselves when there is no speaker.
+# The nameplate hides itself when there is no speaker.
 #
 # In story text:  **words** = orange (important)   [[words]] = green (out of character)
 # In JSON:        "thought": true = blue (Asahi's thoughts)
@@ -12,22 +13,33 @@ extends Control
 const THOUGHT := Color(0.45, 0.7, 1.0)
 const ORANGE := "#f0a020"
 const GREEN := "#6dff5a"
-const YELLOW := Color(1.0, 0.84, 0.04)
-const AMBER := Color(0.96, 0.55, 0.05)
 const RED := Color(0.86, 0.12, 0.18)
 const CORAL := Color(0.93, 0.3, 0.24)
 const CREAM := Color(0.93, 0.9, 0.76)
 const DARK := Color(0.04, 0.04, 0.05, 0.85)
 const INK := Color(0.08, 0.06, 0.04)
-const BOX_H := 150.0
-const SIDE_W := 56.0
+const BOX_H := 150.0          # trial box
 const FACE_W := 230.0
+
+# ---------- Normal layout (change these to adjust it) ----------
+const NORMAL_H := 190.0       # height of the dark box
+const BOTTOM_GAP := 20.0
+const RIGHT_GAP := 70.0
+const NAME_W := 370.0
+const ACCENT := Color(0.94, 0.53, 0.14)
+const BOX_COLOR := Color(0.02, 0.02, 0.03, 0.78)
+const METER_ON := Color(0.35, 0.85, 0.75)
+const METER_OFF := Color(0.12, 0.2, 0.2)
+const METER_BANDS := [40.0, 150.0, 400.0, 1200.0, 4000.0, 11000.0]   # Hz edges, 5 columns
 
 var trial := false
 var name_label: Label
 var body: RichTextLabel
 var face: TextureRect
 var _shown_name := "-"
+var _pixel: SystemFont
+var _spectrum: AudioEffectSpectrumAnalyzerInstance
+var _levels := [0.0, 0.0, 0.0, 0.0, 0.0]
 
 static func markup(text: String, speaker: String, thought := false) -> String:
 	var out := text
@@ -82,17 +94,17 @@ func _init(is_trial := false) -> void:
 	body.bbcode_enabled = true
 	body.scroll_active = false
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	body.add_theme_font_size_override("normal_font_size", 26)
 	add_child(body)
-	_place(body, 0, 1, 1, 1, 40, -BOX_H + 22, -30, -10)
 
 	name_label = Label.new()
-	name_label.add_theme_font_size_override("font_size", 26)
-	name_label.add_theme_color_override("font_color", Color.WHITE if trial else INK)
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(name_label)
 
 	if trial:
+		body.add_theme_font_size_override("normal_font_size", 26)
+		_place(body, 0, 1, 1, 1, 40, -BOX_H + 22, -30, -10)
+		name_label.add_theme_font_size_override("font_size", 26)
+		name_label.add_theme_color_override("font_color", Color.WHITE)
 		_place(name_label, 0, 1, 1, 1, 30, -BOX_H - 40, 0, -BOX_H - 6)
 		face = TextureRect.new()
 		face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -101,8 +113,33 @@ func _init(is_trial := false) -> void:
 		add_child(face)
 		_place(face, 0, 0, 0, 1, 0, 44, FACE_W, -BOX_H - 40)
 	else:
+		var box_top := -NORMAL_H - BOTTOM_GAP
+		body.add_theme_font_size_override("normal_font_size", 30)
+		body.add_theme_constant_override("line_separation", 10)
+		_place(body, 0, 1, 1, 1, 70, box_top + 34, -RIGHT_GAP - 30, -BOTTOM_GAP - 8)
+		name_label.add_theme_font_size_override("font_size", 28)
+		name_label.add_theme_color_override("font_color", INK)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_label.rotation = -PI / 2.0
+		name_label.clip_text = true
+		_place(name_label, 0, 1, 0, 1, 20, box_top - 36, NAME_W - 40, box_top + 4)
+		_pixel = SystemFont.new()
+		_pixel.font_names = PackedStringArray(["Fixedsys", "Consolas", "Courier New", "monospace"])
+		_pixel.font_weight = 900
+		_pixel.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+
+func _ready() -> void:
+	if trial:
+		return
+	# Listens to the Master bus so the BGM meter moves with the sound
+	var bus := AudioServer.get_bus_index("Master")
+	var slot := -1
+	for i in AudioServer.get_bus_effect_count(bus):
+		if AudioServer.get_bus_effect(bus, i) is AudioEffectSpectrumAnalyzer:
+			slot = i
+	if slot == -1:
+		AudioServer.add_bus_effect(bus, AudioEffectSpectrumAnalyzer.new())
+		slot = AudioServer.get_bus_effect_count(bus) - 1
+	_spectrum = AudioServer.get_bus_effect_instance(bus, slot) as AudioEffectSpectrumAnalyzerInstance
 
 func _place(node: Control, al: float, at: float, ar: float, ab: float,
 		left: float, top: float, right: float, bottom: float) -> void:
@@ -115,26 +152,38 @@ func _place(node: Control, al: float, at: float, ar: float, ab: float,
 	node.offset_right = right
 	node.offset_bottom = bottom
 
-func _process(_delta: float) -> void:
-	if not trial:    # keep the sideways name fitted to the bar
-		name_label.size = Vector2(maxf(0.0, size.y - 260.0), SIDE_W)
-		name_label.position = Vector2(0, size.y - 110.0)
+func _process(delta: float) -> void:
 	var who := name_label.text
-	if who == _shown_name:
-		return
+	var changed := who != _shown_name
 	_shown_name = who
+	if not trial:
+		if is_visible_in_tree():
+			_update_meter(delta)
+			queue_redraw()
+		return
+	if not changed:
+		return
 	queue_redraw()
-	if trial:
-		face.visible = who != ""
-		var art: Texture2D = Assets.sprite(who) if who != "" else null
-		face.texture = crop(art, 0.56, 0.25) if art else null
-	else:
-		body.offset_left = 100.0 if who != "" else 40.0
+	face.visible = who != ""
+	var art: Texture2D = Assets.sprite(who) if who != "" else null
+	face.texture = crop(art, 0.56, 0.25) if art else null
+
+func _update_meter(delta: float) -> void:
+	if _spectrum == null:
+		return
+	for i in range(_levels.size()):
+		var mag := _spectrum.get_magnitude_for_frequency_range(METER_BANDS[i], METER_BANDS[i + 1]).length()
+		var level := clampf((linear_to_db(mag) + 60.0) / 50.0, 0.0, 1.0)
+		_levels[i] = maxf(level, _levels[i] - delta * 2.0)   # rises fast, falls slowly
 
 # ---------- Drawing ----------
 
 func _string(pos: Vector2, text: String, font_size: int, color: Color) -> void:
 	draw_string(ThemeDB.fallback_font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
+
+func _pixel_string(pos: Vector2, text: String, font_size: int) -> void:
+	draw_string_outline(_pixel, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 10, INK)
+	draw_string(_pixel, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color.WHITE)
 
 func _checker(from: Vector2) -> void:
 	for x in range(8):
@@ -177,37 +226,46 @@ func _draw_trial() -> void:
 	draw_rect(frame, CREAM, false, 4.0)
 
 func _draw_normal() -> void:
-	var w := size.x
-	var h := size.y
+	var right := size.x - RIGHT_GAP
+	var top := size.y - BOTTOM_GAP - NORMAL_H
+	draw_rect(Rect2(0, top, right, NORMAL_H), BOX_COLOR)
 	var talking := name_label.text != ""
-	var left := 70.0 if talking else 0.0
-	draw_rect(Rect2(left, h - BOX_H, w - left, BOX_H), DARK)
-	_checker(Vector2(left, h - BOX_H + 6))
-	draw_rect(Rect2(left, h - BOX_H, w - left, 3), CREAM)
-	_draw_chapter(w)
-	if not talking:
-		return
-	# Bar from the very top to the very bottom
-	draw_rect(Rect2(0, 0, SIDE_W, h), YELLOW)
-	draw_rect(Rect2(SIDE_W, 0, 9, h), CREAM)
-	draw_rect(Rect2(SIDE_W + 9, 0, 5, h), AMBER)
-	# Corner with a little terminal icon
-	draw_colored_polygon(PackedVector2Array([Vector2.ZERO, Vector2(150, 0), Vector2(0, 150)]), YELLOW)
-	draw_line(Vector2(150, 0), Vector2(0, 150), CREAM, 6.0)
-	draw_rect(Rect2(16, 18, 52, 36), INK, false, 5.0)
-	draw_line(Vector2(28, 66), Vector2(56, 66), INK, 5.0)
-	# Speech badge
-	var c := Vector2(36, h - 60)
-	draw_circle(c, 32.0, INK)
-	draw_arc(c, 32.0, 0.0, TAU, 32, YELLOW, 4.0)
-	for i in range(3):
-		draw_circle(c + Vector2((i - 1) * 13.0, 0), 4.5, Color.WHITE)
+	# Orange strip along the top edge
+	var from := NAME_W - 30.0 if talking else 0.0
+	draw_rect(Rect2(from, top - 4, right - from, 14), ACCENT)
+	# White nameplate with a pointed end
+	if talking:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2(0, top - 34), Vector2(NAME_W - 30, top - 34),
+			Vector2(NAME_W, top + 4), Vector2(0, top + 4)]), Color.WHITE)
+	_draw_chapter()
+	_draw_bgm(size.x)
 
-# Chapter and time of day, top right
-func _draw_chapter(w: float) -> void:
+# Chapter and phase, top left
+func _draw_chapter() -> void:
 	var chapter := Story.chapter_label()
+	if Story.chapter > 0:
+		chapter = "CHAPTER %02d" % Story.chapter
 	var part := "INVESTIGATION" if GameState.body_found else Story.phase_label()
-	draw_colored_polygon(PackedVector2Array([Vector2(w - 290, 14), Vector2(w, 14), Vector2(w, 44), Vector2(w - 270, 44)]), CREAM)
-	draw_colored_polygon(PackedVector2Array([Vector2(w - 260, 44), Vector2(w, 44), Vector2(w, 74), Vector2(w - 240, 74)]), YELLOW)
-	_string(Vector2(w - 210, 37), chapter, 22, INK)
-	_string(Vector2(w - 210, 67), part, 22, INK)
+	_pixel_string(Vector2(24, 54), chapter, 48)
+	_pixel_string(Vector2(26, 92), part, 30)
+	if GameState.body_found:
+		return
+	# Little sun after the phase name
+	var sun := Vector2(48.0 + _pixel.get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x, 82)
+	draw_circle(sun, 9.0, ACCENT)
+	for i in range(8):
+		var d := Vector2.from_angle(TAU * i / 8.0)
+		draw_line(sun + d * 13.0, sun + d * 19.0, ACCENT, 4.0)
+
+# BGM meter, top right
+func _draw_bgm(w: float) -> void:
+	var panel := Rect2(w - 160, 44, 136, 84)
+	_pixel_string(Vector2(panel.position.x + 40, 38), "BGM", 32)
+	draw_rect(panel, ACCENT)
+	draw_rect(panel, INK, false, 4.0)
+	for x in range(_levels.size()):
+		var lit := int(round(float(_levels[x]) * 8.0))
+		for y in range(8):
+			var cell := Rect2(panel.position.x + 14 + x * 23, panel.end.y - 15 - y * 9, 18, 7)
+			draw_rect(cell, METER_ON if y < lit else METER_OFF)
