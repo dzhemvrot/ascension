@@ -796,7 +796,7 @@ func _on_line_shown(speaker, text) -> void:
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
 	if not room:
 		var portrait_who := str(line.get("portrait", speaker_name))
-		var show_sprite := bool(line.get("sprite", speaker_name != "Asahi")) and portrait_who != ""
+		var show_sprite := bool(line.get("sprite", speaker_name != "Asahi" or line.has("portrait"))) and portrait_who != ""
 		if show_sprite and Assets.sprite(portrait_who) != null:
 			var emotion := str(line.get("emotion", "idle"))
 			if character_nodes.has(portrait_who):
