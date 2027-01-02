@@ -9,7 +9,7 @@ const WALL_H := 3.0             # wall height, in meters
 # Every row must have exactly 43 characters.
 # #=wall  .=corridor/door gap  D=dorm  K=kitchen  W=warehouse
 # H=dining hall  G=garden  T=trial waiting room  E=elevator
-# L=laundry  S=stairs  Y=library  C=communal WC  I=infirmary  O=lounge
+# L=laundry  S=stairs  Y=library  M/F=communal bathrooms  I=infirmary  O=lounge
 const ROWS := [
 	"###########################################",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#YYYYYYYYY#",
@@ -26,11 +26,11 @@ const ROWS := [
 	"#WWW#KKKKKKKKHHHHHHHHHHHHHHH#...YYYYYYYYYY#",
 	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...YYYYYYYYYY#",
 	"#WWW#KKKKKKK#HHHHHHHHHHHHHHHH...###########",
-	"#WWW########=HHH=HHH=HHHHHHHH...#CCCC#CCCC#",
-	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#CCCC#CCCC#",
-	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...####C####C#",
+	"#WWW########=HHH=HHH=HHHHHHHH...#MMMM#FFFF#",
+	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#MMMM#FFFF#",
+	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...####M####F#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#.............#",
-	"#W#########################H#.............#",
+	"#W##########=###=###=######H#.............#",
 	"#...TTTTTTTT#GGGGGGGGGGGGGGG#...###########",
 	"#...#TTTTTTT#GGGGGGGGGGGGGGG#...#IIIIIIIII#",
 	"#...#########GGGGGGGGGGGGGGG#...#IIIIIIIII#",
@@ -39,7 +39,7 @@ const ROWS := [
 	"#...#########GGGGGGGGGGGGGGG#...#IIIIIIIII#",
 	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...###########",
 	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#OOOOOOOOO#",
-	"#...#######L#################...OOOOOOOOOO#",
+	"#...#######L=###=###=########...OOOOOOOOOO#",
 	"#...............................OOOOOOOOOO#",
 	"#...............................#OOOOOOOOO#",
 	"###########################################",
