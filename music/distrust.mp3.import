@@ -12,8 +12,8 @@ dest_files=["res://.godot/imported/distrust.mp3-cd4b1551080dedd5ff2707d325a47ebf
 
 [params]
 
-loop=false
-loop_offset=0
-bpm=0
+loop=true
+loop_offset=0.0
+bpm=0.0
 beat_count=0
 bar_beats=4
