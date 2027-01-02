@@ -534,12 +534,12 @@ func _build_ui() -> void:
 	add_child(layer)
 
 	location_label = Label.new()
-	location_label.position = Vector2(20, 50)
+	location_label.position = Vector2(20, 120)
 	location_label.add_theme_font_size_override("font_size", 24)
 	layer.add_child(location_label)
 
 	objective_label = Label.new()
-	objective_label.position = Vector2(20, 84)
+	objective_label.position = Vector2(20, 154)
 	objective_label.size = Vector2(760, 56)
 	objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	objective_label.add_theme_font_size_override("font_size", 20)

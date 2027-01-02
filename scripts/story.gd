@@ -20,6 +20,7 @@ var done: Array = []     # things interacted with during this phase
 var chapter_done: Array = [] # actions completed anywhere in the current chapter
 
 func _ready() -> void:
+	add_child(load("res://scripts/game_hud.gd").new())
 	var data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	if data is Dictionary and data.has("chapters"):
 		chapters = data["chapters"]

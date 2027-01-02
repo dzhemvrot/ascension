@@ -203,15 +203,6 @@ class Hud extends Control:
 		if talking:
 			return
 		var dark := Color(0.08, 0.08, 0.09, 0.8)
-		var sub := "%s    Evidence %d" % [chapter_text.capitalize(), evidence_count]
-		var tag_w := maxf(font.get_string_size(room_name, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x,
-			font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x) + 30.0
-		draw_rect(Rect2(16, 16, tag_w, 54), dark)
-		draw_rect(Rect2(16, 16, 5, 54), accent)
-		_text(Vector2(32, 41), room_name, 22)
-		_text(Vector2(32, 61), sub, 15, accent)
-		if talking:
-			return
 		_arrow(Vector2(w / 2.0, 16.0), Vector2.UP, can_up, push.y < -0.05)
 		_arrow(Vector2(w / 2.0, h - 16.0), Vector2.DOWN, can_down, push.y > 0.05)
 		_arrow(Vector2(16.0, h / 2.0), Vector2.LEFT, true, push.x < -0.05)
