@@ -5,6 +5,8 @@ var text_label: RichTextLabel
 var box: TextBox
 
 var portrait: ColorRect
+var background: ColorRect
+var background_tween: Tween
 var portrait_label: Label
 var portrait_pic: TextureRect
 
@@ -53,12 +55,25 @@ func _build_layout() -> void:
 	for old in get_children():
 		old.visible = false
 
-	# Placeholder background
-	var bg := ColorRect.new()
-	bg.color = Color(0.12, 0.14, 0.2)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
+	# The canonical opening begins on a white ceiling. A dedicated ceiling CG
+	# can replace this plain-color fallback when the artwork is added.
+	background = ColorRect.new()
+	var is_prologue_opening := Story.chapter == 0 and Story.step == 0
+	background.color = Color.WHITE if is_prologue_opening else Color(0.12, 0.14, 0.2)
+	background.set_anchors_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(background)
+
+	# Eye-opening reveal: begin in darkness and gradually reveal the ceiling.
+	if is_prologue_opening:
+		var opening_overlay := ColorRect.new()
+		opening_overlay.color = Color.BLACK
+		opening_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+		opening_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(opening_overlay)
+		var opening_tween := create_tween()
+		opening_tween.tween_property(opening_overlay, "modulate:a", 0.0, 1.1)
+		opening_tween.tween_callback(opening_overlay.queue_free)
 
 	# Placeholder portrait (colored rectangle with the name on it)
 	portrait = ColorRect.new()
@@ -96,12 +111,26 @@ func _build_layout() -> void:
 
 func _on_line_shown(speaker, text):
 	var line: Dictionary = DialogueManager.current_line
+	if line.has("background_color"):
+		_transition_background(Color.from_string(str(line["background_color"]), Color.BLACK),
+			float(line.get("background_fade", 0.0)))
 	speaker_label.text = line.get("name", speaker)
 	text_label.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
 	text_label.add_theme_color_override("default_color", TextBox.color_for(line))
 	_start_typing(text)
 	var cue := SpriteCue.resolve(DialogueManager.lines, DialogueManager.index - 1)
 	_show_portrait(cue["who"], cue["emotion"])
+
+func _transition_background(target: Color, duration: float) -> void:
+	if not is_instance_valid(background):
+		return
+	if background_tween and background_tween.is_valid():
+		background_tween.kill()
+	background_tween = create_tween()
+	if duration <= 0.0:
+		background.color = target
+	else:
+		background_tween.tween_property(background, "color", target, duration)
 
 func _show_portrait(who: String, emotion: String) -> void:
 	var art: Texture2D = Assets.sprite(who, emotion) if who != "" else null
