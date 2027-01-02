@@ -1,0 +1,612 @@
+{
+	"player_start": [
+		27,
+		17
+	],
+	"player_room": 15,
+	"characters": [
+		{
+			"name": "Shiori",
+			"pos": [
+				29,
+				16
+			],
+			"color": "#a99abf",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Ren",
+			"pos": [
+				24,
+				17
+			],
+			"color": "#59616d",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Haruki",
+			"pos": [
+				26,
+				16
+			],
+			"color": "#d9a64a",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Hiyori",
+			"pos": [
+				25,
+				16
+			],
+			"color": "#d98033",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Yuto",
+			"pos": [
+				27,
+				15
+			],
+			"color": "#e5b34d",
+			"dialogue": [
+				{
+					"speaker": "Yuto",
+					"text": "HELLOOOOO?! Is anybody alive in here?!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Unfortunately."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Hey! That's not a very welcoming greeting!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "I'm Yuto Kanzaki! Nice to meet you all!"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh! I'm Haruki Amamiya!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Amamiya, huh? Nice! You look like a friendly guy!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You two seem to get along."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "What's wrong with that? Making friends is important!"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We were discussing what to do next."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Oh! Then I haven't missed anything important!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Not unless you consider standing around important."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Wow. You're a cheerful one, aren't you?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were now six of us. If the number of dormitory rooms really did correspond to the number of people here, then we were still missing nine.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We should probably check the rest of the building, too."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Agreed. We haven't established the full layout of the facility."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well, we can do all of that together!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Exactly! A little exploration, a little sightseeing, and maybe we can find something interesting!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "We're not on vacation."
+				}
+			],
+			"trigger_after": [
+				"Shiori"
+			]
+		},
+		{
+			"name": "Nao",
+			"pos": [
+				8,
+				27
+			],
+			"color": "#8d9ba5",
+			"dialogue": [
+				{
+					"speaker": "Hiyori",
+					"text": "Hey! Are you two alright?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "Oh. Hello. I was just trying to figure out where we are."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Any luck?"
+				},
+				{
+					"speaker": "Nao",
+					"text": "Not particularly."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I'm Asahi Arata, by the way."
+				},
+				{
+					"speaker": "Nao",
+					"text": "Nao Fujimori."
+				},
+				{
+					"speaker": "Nao",
+					"text": "And this is..."
+				},
+				{
+					"speaker": "Yui",
+					"text": "Y-Yui. Minase Yui."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Nice to meet you both!"
+				},
+				{
+					"speaker": "Yui",
+					"text": "...Nice to meet you."
+				},
+				{
+					"speaker": "Nao",
+					"text": "There are several doors, but none of them seem to lead outside. Some are locked. Others lead to different sections of the building."
+				}
+			],
+			"trigger_after": [
+				"Laundry Room"
+			]
+		},
+		{
+			"name": "Yui",
+			"pos": [
+				10,
+				27
+			],
+			"color": "#c5a6bf",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "Are you okay?"
+				},
+				{
+					"speaker": "Yui",
+					"text": "H-Huh?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "You seem a little nervous."
+				},
+				{
+					"speaker": "Yui",
+					"text": "Oh... I'm fine. It's just... I don't really understand what's happening."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Don't worry! We're all in the same situation! We'll figure something out together!"
+				},
+				{
+					"speaker": "Yui",
+					"text": "I hope so."
+				}
+			],
+			"trigger_after": [
+				"Nao"
+			]
+		},
+		{
+			"name": "Toma",
+			"pos": [
+				35,
+				29
+			],
+			"color": "#7d7e87",
+			"dialogue": [
+				{
+					"speaker": "Riko",
+					"text": "I'm telling you, there's no point repeatedly trying the same thing."
+				},
+				{
+					"speaker": "Toma",
+					"text": "And I'm telling you that we shouldn't just give up."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Hey!"
+				},
+				{
+					"speaker": "Toma",
+					"text": "Looks like we've found the rest of the group. Toma Ishikawa."
+				},
+				{
+					"speaker": "Toma",
+					"text": "This is Riko Shibata."
+				},
+				{
+					"speaker": "Riko",
+					"text": "Nice to meet you."
+				},
+				{
+					"speaker": "Riko",
+					"text": "We should probably organize our search properly. There's no point having everyone wander around independently."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "I agree."
+				},
+				{
+					"speaker": "Riko",
+					"text": "We should establish what areas we've already inspected and which ones remain unexplored."
+				}
+			],
+			"trigger_after": [
+				"Lounge"
+			]
+		},
+		{
+			"name": "Riko",
+			"pos": [
+				37,
+				29
+			],
+			"color": "#bd7d9a",
+			"dialogue": [
+				{
+					"speaker": "Asahi",
+					"text": "It was strange how quickly everyone had started taking on different roles. Some people were trying to organize things, others were looking for explanations, and a few seemed content to wait until someone else figured everything out.",
+					"thought": true
+				},
+				{
+					"speaker": "Riko",
+					"text": "Until we understand the building, splitting up might not be the best idea."
+				}
+			],
+			"trigger_after": [
+				"Toma"
+			]
+		},
+		{
+			"name": "Akira",
+			"pos": [
+				34,
+				28
+			],
+			"color": "#a6424d",
+			"dialogue": [
+				{
+					"speaker": "Akira",
+					"text": "What's going on here?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We're trying to figure out where we are."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Yeah. I figured that much. This place is ridiculous. The doors are locked, there aren't any windows, and nobody seems to know anything."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Akira Kisaragi."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Asahi Arata."
+				},
+				{
+					"speaker": "Akira",
+					"text": "So, what's the plan?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We're still figuring that out."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Then figure it out faster."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Excuse me?"
+				},
+				{
+					"speaker": "Akira",
+					"text": "What? I'm not wrong."
+				},
+				{
+					"speaker": "Ren",
+					"text": "This is going well."
+				}
+			],
+			"trigger_after": [
+				"Riko"
+			]
+		},
+		{
+			"name": "Mei",
+			"pos": [
+				36,
+				27
+			],
+			"color": "#d7b6c8",
+			"dialogue": [
+				{
+					"speaker": "Mei",
+					"text": "Excuse me? Is this where everyone is gathering?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh! Yeah! Come on over!"
+				},
+				{
+					"speaker": "Mei",
+					"text": "I'm Mei Hanazawa. It's nice to meet you."
+				},
+				{
+					"speaker": "Mei",
+					"text": "Is everyone alright? I was worried I might be the only one who hadn't found anybody."
+				},
+				{
+					"speaker": "Yui",
+					"text": "I-I thought that too..."
+				},
+				{
+					"speaker": "Mei",
+					"text": "Oh. Then I suppose we're not alone."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I noticed that Mei seemed to have a calming effect on people. Somehow, she made the atmosphere feel a little less tense.",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Akira"
+			]
+		},
+		{
+			"name": "Daichi",
+			"pos": [
+				38,
+				27
+			],
+			"color": "#647b9d",
+			"dialogue": [
+				{
+					"speaker": "Daichi",
+					"text": "Hey! What's everyone doing? Did I miss something?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "We're trying to figure out where we are."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Well, that's obvious."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You're a real genius."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "My name is Daichi Moriyama! Remember it!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Whoa! Straight to the point!"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "So, has anyone actually found anything useful?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Not really."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Then we should stop wasting time."
+				},
+				{
+					"speaker": "Toma",
+					"text": "Daichi. That's enough. You're not accomplishing anything by shouting."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were thirteen of us now. Two people were still missing.",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Mei"
+			]
+		},
+		{
+			"name": "Sora",
+			"pos": [
+				37,
+				5
+			],
+			"color": "#6b8da5",
+			"dialogue": [
+				{
+					"speaker": "Sora",
+					"text": "Well, well. Quite the gathering."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Are you another person who woke up here?"
+				},
+				{
+					"speaker": "Sora",
+					"text": "Guilty. Sora Kurosawa. Pleasure to meet you."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Trying to find out where we are!"
+				},
+				{
+					"speaker": "Sora",
+					"text": "Ah. That old problem."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You're not particularly helpful, are you?"
+				},
+				{
+					"speaker": "Sora",
+					"text": "I haven't even said anything yet."
+				},
+				{
+					"speaker": "Sora",
+					"text": "It's nice to see so many people getting along."
+				},
+				{
+					"speaker": "Akira",
+					"text": "We're not getting along."
+				},
+				{
+					"speaker": "Sora",
+					"text": "Give it time."
+				}
+			],
+			"trigger_after": [
+				"Daichi",
+				"Library Entrance"
+			]
+		},
+		{
+			"name": "Itsuki",
+			"pos": [
+				39,
+				7
+			],
+			"color": "#987fb4",
+			"dialogue": [
+				{
+					"speaker": "Itsuki",
+					"text": "You're counting."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Huh?"
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "The people. You're counting them."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Oh. Yeah. I suppose I was."
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "There should be fifteen."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That's what we thought."
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "And there are fifteen rooms. How convenient."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I'm Asahi Arata."
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "Itsuki Tsukishima."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nice to meet you."
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "Is it? ...Good. Then I suppose we're acquainted."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Finally, all fifteen of us had gathered. For the first time since waking up, I felt as though we might actually be able to accomplish something.",
+					"thought": true
+				}
+			],
+			"trigger_after": [
+				"Sora"
+			]
+		}
+	],
+	"props": [
+		{
+			"name": "Laundry Room",
+			"pos": [
+				8,
+				26
+			],
+			"height": 1,
+			"text": "The laundry room is spotless. The machines look almost unused. Everything here seems prepared in advance."
+		},
+		{
+			"name": "Lounge",
+			"pos": [
+				35,
+				28
+			],
+			"height": 1,
+			"text": "A small lounge. A few people seem to have gathered nearby."
+		},
+		{
+			"name": "Library Entrance",
+			"pos": [
+				37,
+				6
+			],
+			"height": 1,
+			"text": "The library is quiet. Someone is standing near the entrance."
+		},
+		{
+			"name": "Dining Hall Return",
+			"pos": [
+				27,
+				17
+			],
+			"height": 1,
+			"text": "We should bring everyone back to the Dining Hall. There are still too many unanswered questions."
+		}
+	],
+	"navigation_barriers": []
+}

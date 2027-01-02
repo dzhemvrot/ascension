@@ -153,154 +153,874 @@
 			"color": "#3373bf",
 			"dialogue": [
 				{
-					"speaker": "Kaito",
-					"text": "Okay. Since we're all here, let's get the administrative part out of the way."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "I'm Kaito Shiranui. I'll be overseeing the game and handling the day-to-day arrangements."
-				},
-				{
 					"speaker": "Asahi",
-					"text": "The game?"
-				},
-				{
-					"speaker": "Kaito",
-					"text": "The Killing Game. That's what you've been brought here to participate in."
-				},
-				{
-					"speaker": "Hiyori",
-					"text": "You're saying we're trapped here?",
-					"emotion": "surprised"
-				},
-				{
-					"speaker": "Kaito",
-					"text": "That's the short version, yes."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "Rule one. There are fifteen participants in this game. You must reside within this facility."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "Leaving without authorization is prohibited."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "You're free to interact, form groups, organize activities, and use the facility's amenities."
-				},
-				{
-					"speaker": "Ren",
-					"text": "You make it sound like a summer camp."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "I was going for orientation. Easier on the ears."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "Rule two. Violence isn't universally prohibited. Murder, however, is governed by the rules."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "That includes intentionally causing someone's death directly or indirectly, including deliberately causing a fatal accident."
+					"text": "Everyone began taking seats around the tables. Some sat together, while others chose to sit a little farther away.",
+					"thought": true
 				},
 				{
 					"speaker": "Haruki",
-					"text": "Wait. Murder?"
+					"text": "To see if there's anything we can eat!"
 				},
 				{
-					"speaker": "Kaito",
-					"text": "Yes. Murder."
+					"speaker": "Hiyori",
+					"text": "Where are you going?"
 				},
 				{
-					"speaker": "Kaito",
-					"text": "Rule three."
+					"speaker": "Ren",
+					"text": "Of course."
 				},
 				{
-					"speaker": "Kaito",
-					"text": "Do not deliberately damage, disable, or tamper with facility infrastructure, security systems, surveillance equipment, or any other property belonging to the organizers."
+					"speaker": "Mei",
+					"text": "He's not wrong. We haven't eaten anything yet."
 				},
 				{
-					"speaker": "Shiori",
-					"text": "Surveillance equipment?"
-				},
-				{
-					"speaker": "Kaito",
-					"text": "Rule four. You cannot directly contact or interfere with the organizers."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "I'll administer the game and enforce its rules."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "Rule five. Follow my instructions when they concern the administration of the Killing Game."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "Rule six. You're free to investigate the facility and explore any area that isn't explicitly restricted."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "He said it all so casually.",
-					"thought": true
-				},
-				{
-					"speaker": "Asahi",
-					"text": "As though he were explaining the rules of a building rather than telling us that murder was part of the arrangement.",
-					"thought": true
-				},
-				{
-					"speaker": "Akira",
-					"text": "Hold on. You expect us to just accept this? You can't lock people up and tell them they have to play along!"
-				},
-				{
-					"speaker": "Kaito",
-					"text": "I don't expect you to like it. I do expect you to understand the rules."
-				},
-				{
-					"speaker": "Akira",
-					"text": "That's not an answer! Who gave you the right to decide what happens to us?"
-				},
-				{
-					"speaker": "Kaito",
-					"text": "I'm the overseer. The organizers put me in charge of administration. That's the answer I've got."
+					"speaker": "Yuto",
+					"text": "Now that you mention it, I'm starving!"
 				},
 				{
 					"speaker": "Shiori",
-					"text": "Who are these organizers?"
+					"text": "Before we eat, I believe we should establish what information we currently have."
 				},
 				{
-					"speaker": "Kaito",
-					"text": "Not people you'll be meeting. I handle the administration; that's the arrangement."
+					"speaker": "Nao",
+					"text": "I've been keeping notes. I wrote down the rooms and facilities we've discovered so far. We can add to it as we explore."
+				},
+				{
+					"speaker": "Toma",
+					"text": "Then perhaps we should start with the most important question. Has anyone found an entrance or exit?"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Then we keep searching until we find one."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We should examine every accessible area and document anything unusual."
+				},
+				{
+					"speaker": "Riko",
+					"text": "We could divide the building into sections and search systematically."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Nobody seemed to know what to say. Even Ren had gone quiet.",
+					"text": "It seemed like everyone was finally starting to settle into a plan. It wasn't much, but it was better than wandering around aimlessly.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then, just as Shiori was about to continue, a faint crackling sound came from somewhere above us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A small speaker mounted in the corner of the dining hall came to life.",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "Attention, everyone."
+				},
+				{
+					"speaker": "???",
+					"text": "Can everyone hear me?"
+				},
+				{
+					"speaker": "???",
+					"text": "Wonderful. It seems the audio system is working properly."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...Who is that?"
+				},
+				{
+					"speaker": "???",
+					"text": "First of all, I'd like to welcome all fifteen of you."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Fifteen. It knew exactly how many of us there were.",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "I hope you've had a pleasant morning. I'm sure waking up in an unfamiliar environment must have been rather confusing."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You think?"
+				},
+				{
+					"speaker": "???",
+					"text": "However, there's no need to worry. Everything has been prepared for your convenience."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Who are you?"
+				},
+				{
+					"speaker": "???",
+					"text": "I'm the person responsible for this facility."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The person responsible...?",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "That's right. And I'd like to ask everyone to remain calm while I explain a few things."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Then come out and explain them to us!"
+				},
+				{
+					"speaker": "???",
+					"text": "I'm afraid that won't be possible at the moment."
+				},
+				{
+					"speaker": "Akira",
+					"text": "You expect us to just sit here and listen?"
+				},
+				{
+					"speaker": "???",
+					"text": "I'd appreciate it."
+				},
+				{
+					"speaker": "???",
+					"text": "Now, I'm sure you're all wondering why you've been brought here. Unfortunately, I can't provide a complete explanation just yet."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "What?! "
+				},
+				{
+					"speaker": "???",
+					"text": "But I can assure you that everything will become clear in due time."
+				},
+				{
+					"speaker": "Toma",
+					"text": "And what happens if we want to leave?"
+				},
+				{
+					"speaker": "???",
+					"text": "I'm afraid that won't be possible."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody moved. Nobody spoke. I could hear the faint hum of the ventilation system above us.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You can't just keep us here!"
+				},
+				{
+					"speaker": "???",
+					"text": "I understand your frustration."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Then let us go!"
+				},
+				{
+					"speaker": "???",
+					"text": "I'm sorry, I'm afraid I can't do that."
+				},
+				{
+					"speaker": "Akira",
+					"text": "You can't just kidnap fifteen people and expect us to cooperate!"
+				},
+				{
+					"speaker": "???",
+					"text": "I understand your concerns."
+				},
+				{
+					"speaker": "Riko",
+					"text": "And what exactly is the purpose of this arrangement?"
+				},
+				{
+					"speaker": "???",
+					"text": "Your continued participation."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Participation? We hadn't agreed to participate in anything. We hadn't agreed to be here in the first place.",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "You'll be provided with everything necessary for a comfortable life. Food, water, accommodation, and access to various facilities."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Then... we're just supposed to live here?"
+				},
+				{
+					"speaker": "???",
+					"text": "Essentially. Until further notice."
+				},
+				{
+					"speaker": "Yui",
+					"text": "...Until further notice?"
+				},
+				{
+					"speaker": "Mei",
+					"text": "Don't worry. I'm sure there's some kind of misunderstanding."
+				},
+				{
+					"speaker": "???",
+					"text": "I'm afraid there isn't."
+				},
+				{
+					"speaker": "???",
+					"text": "Leaving the facility without authorization is prohibited."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "And what happens if we try?"
+				},
+				{
+					"speaker": "???",
+					"text": "I wouldn't recommend it."
+				},
+				{
+					"speaker": "Ren",
+					"text": "There's something you're not telling us."
+				},
+				{
+					"speaker": "???",
+					"text": "I'm sure there is."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "You mentioned that we're expected to remain here. Does that mean there are rules governing our behavior?"
+				},
+				{
+					"speaker": "???",
+					"text": "Naturally. First, all participants must remain within the designated facility. Entering restricted areas or attempting to leave without authorization is prohibited."
+				},
+				{
+					"speaker": "Toma",
+					"text": "Participants?"
+				},
+				{
+					"speaker": "???",
+					"text": "Yes. That's what you'll be called from now on."
+				},
+				{
+					"speaker": "???",
+					"text": "Second, you're expected to respect the facility and its equipment. Deliberately damaging or interfering with its infrastructure, security systems, or surveillance equipment is prohibited."
+				},
+				{
+					"speaker": "Nao",
+					"text": "...Surveillance equipment?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I glanced up at the small camera mounted in the corner. So it really was being monitored.",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "Third, you're not permitted to interfere with the administration of this facility or directly contact those responsible for its operation."
+				},
+				{
+					"speaker": "Akira",
+					"text": "How are we supposed to contact you, then?"
+				},
+				{
+					"speaker": "???",
+					"text": "You may address me through the designated communication system."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "You haven't explained what happens if someone breaks them."
+				},
+				{
+					"speaker": "???",
+					"text": "That depends on the nature of the violation. Everything has been established beforehand."
+				},
+				{
+					"speaker": "???",
+					"text": "There is, in fact, one circumstance under which a participant may be permitted to leave."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "What circumstance?"
+				},
+				{
+					"speaker": "???",
+					"text": "If a participant successfully murders another participant and satisfies the conditions of the facility's regulations, they'll be granted permission to leave."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, I couldn't process the sentence. Murder someone... and leave?",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"text": "W-What...?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Wait a minute. You're saying someone can just... kill another person?"
+				},
+				{
+					"speaker": "???",
+					"text": "That's correct."
+				},
+				{
+					"speaker": "Toma",
+					"text": "You're suggesting that we kill each other to escape?"
+				},
+				{
+					"speaker": "???",
+					"text": "I'm presenting you with an available option."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Then we're not participating!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "You're talking about us like we're some kind of lab rats."
+				},
+				{
+					"speaker": "???",
+					"text": "Well... that's certainly one way to describe it."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "My stomach dropped. ...Lab rats? Was that really what we were?",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "You drag fifteen people into some damn building, tell us we're prisoners, and then expect us to kill each other?"
+				},
+				{
+					"speaker": "???",
+					"text": "I wouldn't say I expect you to. Simply to make you aware of your options."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "You can shove your options up your ass!"
+				},
+				{
+					"speaker": "???",
+					"text": "You have plenty of time to get acquainted with your new home."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I'm done listening to this."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Daichi! What are you doing?"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "These damn things are everywhere. If that bastard's watching us, then maybe we should start by getting rid of his eyes."
+				},
+				{
+					"speaker": "Nao",
+					"text": "Wait... You're not suggesting-"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I'm going to break it."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Don't be ridiculous. We were explicitly told not to interfere with the surveillance equipment."
+				},
+				{
+					"speaker": "Toma",
+					"text": "Daichi, think about what you're doing."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I've thought about it enough."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Let's see how much you like watching us when you can't see anything!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Before anyone could stop him, he stepped forward and swung his fist toward the camera.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I expected to hear a crack. Instead, there was a sharp metallic clang.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "...Huh?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The camera hadn't even moved. A thick metal casing surrounded the device, its mounting securely fastened to the wall.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "What the hell?!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A small red light appeared on the camera. A faint mechanical hum came from somewhere inside the wall.",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "Oh dear. It seems someone has decided to test the regulations rather early."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "You!"
+				},
+				{
+					"speaker": "???",
+					"text": "I'm afraid I did warn you. Rules are rather meaningless if there are no consequences for breaking them."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Wait! What are you going to do?!"
+				},
+				{
+					"speaker": "???",
+					"text": "I believe a demonstration is in order."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A sudden electrical crackle erupted from the wall.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "AGH!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The sound stopped. Daichi collapsed onto the floor.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "DAICHI!"
+				},
+				{
+					"speaker": "Toma",
+					"text": "Wait! Don't touch him!"
+				},
+				{
+					"speaker": "Mei",
+					"text": "We need to get him somewhere safe!"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Nobody touch the camera. We don't know whether the mechanism is still active."
+				},
+				{
+					"speaker": "???",
+					"text": "I do apologize for the unpleasant interruption. Unfortunately, certain regulations must be enforced."
+				},
+				{
+					"speaker": "Akira",
+					"text": "You actually did that to him?!"
+				},
+				{
+					"speaker": "???",
+					"text": "He was given a warning."
+				},
+				{
+					"speaker": "Mei",
+					"text": "We need to get him to the infirmary."
+				},
+				{
+					"speaker": "Toma",
+					"text": "I'll help."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Me too!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A few minutes ago, Daichi had been shouting at the camera. Now he could barely stand. And the person responsible hadn't even bothered to show himself.",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "Attention, everyone. I hope you've all had a chance to reflect on the recent incident."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You mean the part where you electrocuted someone?"
+				},
+				{
+					"speaker": "???",
+					"text": "A rather unpleasant way of putting it, but yes."
+				},
+				{
+					"speaker": "???",
+					"text": "The regulations I've presented to you are not suggestions. They're mandatory rules, and every participant is expected to follow them."
+				},
+				{
+					"speaker": "???",
+					"text": "There is only one officially recognized method of leaving this facility. A participant must successfully murder another participant."
+				},
+				{
+					"speaker": "???",
+					"text": "Once a murder has occurred, the remaining participants will be informed, and an investigation will take place. Following the investigation, a trial will be held to determine the identity of the culprit."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "A trial?"
+				},
+				{
+					"speaker": "???",
+					"text": "Everyone who remains alive will be required to participate. If the correct culprit is identified, they alone will receive the appropriate punishment, while everyone else will be allowed to continue living."
+				},
+				{
+					"speaker": "???",
+					"text": "However, if the wrong person is identified, the culprit will be granted their freedom, and the remaining participants will be punished instead."
+				},
+				{
+					"speaker": "???",
+					"text": "I'm referring to the execution of everyone other than the culprit."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Execution? I stared at the speaker. For a moment, I genuinely wondered whether I'd heard that correctly.",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"text": "E-Executed...?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "You're saying that if we make a mistake, everyone dies?!"
+				},
+				{
+					"speaker": "???",
+					"text": "I'm afraid that's correct. There are a few additional details concerning the trials, but those can be explained when the time comes."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You really do make it sound like we're discussing a board game."
+				},
+				{
+					"speaker": "???",
+					"text": "Well, I suppose there are some similarities."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You're sick."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "You're actually going to execute someone?",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "Yes."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Even if they don't deserve it?",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "That's not how the rules work. I know you probably want to believe there's some kind of misunderstanding. There isn't. So take the rules seriously."
+				},
+				{
+					"speaker": "Toma",
+					"text": "What happens if nobody commits a murder?"
+				},
+				{
+					"speaker": "???",
+					"text": "Then nobody will need to participate in a trial."
+				},
+				{
+					"speaker": "Toma",
+					"text": "And we'll be allowed to leave?"
+				},
+				{
+					"speaker": "???",
+					"text": "I didn't say that."
+				},
+				{
+					"speaker": "Sora",
+					"text": "Well, I think we've established that our host isn't particularly interested in answering questions."
+				},
+				{
+					"speaker": "???",
+					"text": "I'm glad we're making progress."
+				},
+				{
+					"speaker": "???",
+					"text": "Anyway, I believe that's enough information for today. Enjoy your stay, everyone."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody moved. Fifteen people who, until a few minutes ago, had been complete strangers. And now... we were apparently expected to kill one another.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...What the hell was that?"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "I mean... there's no way they're actually serious, right?"
+				},
+				{
+					"speaker": "Ren",
+					"text": "They seemed pretty serious when they electrocuted Daichi."
+				},
+				{
+					"speaker": "Mei",
+					"text": "I just don't want anyone to panic."
+				},
+				{
+					"speaker": "Yui",
+					"text": "I don't want to die. I don't want to kill anyone, either... I just want to go home."
+				},
+				{
+					"speaker": "Mei",
+					"text": "We'll find a way out. We have to."
+				},
+				{
+					"speaker": "Akira",
+					"text": "We can't just sit here."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We should start by examining the facility more thoroughly. There may be an exit or some means of contacting the outside world that we haven't discovered."
+				},
+				{
+					"speaker": "Nao",
+					"text": "I've already checked several of the doors. Some are locked, but I haven't examined every area."
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "If nobody kills anyone, what happens to the person who arranged all this? Do they simply wait?"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I'm not staying here. I don't care what that bastard says. I'm getting out."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "...So, what happens now?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I barely knew any of these people. I didn't know what they were capable of, what they were hiding, or whether I could trust them.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A sudden sound interrupted my thoughts. The door to the dining hall had opened.",
+					"thought": true
+				},
+				{
+					"speaker": "???",
+					"text": "Oh. There you are. Looks like everyone's gathered. Good."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Who are you?"
+				},
+				{
+					"speaker": "???",
+					"text": "Kaito Shiranui. I'll be looking after you from now on."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Kaito? Was he the person we'd been speaking to through the speakers?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...You're the one who made that announcement?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Yep. Sorry about the rather unusual introduction. I figured it would be easier to get everyone together before showing my face."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You figured."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "You found each other, explored the facility, and learned the rules. That's a decent start."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Are you seriously talking about this like it's some kind of orientation?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "More or less."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Then you're the person responsible for keeping us here."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "That's part of my job, yeah."
+				},
+				{
+					"speaker": "Akira",
+					"text": "You can't just keep us here! We have families! People are going to notice we're missing!"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I'm sure they will."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Then let us go!"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Can't do that. Because this isn't a misunderstanding. You're not going to wake up tomorrow and find out someone made a mistake. You're here because someone arranged for you to be here. And until it's decided otherwise, you're staying."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Are you... the one who electrocuted Daichi?",
 					"thought": true
 				},
 				{
 					"speaker": "Kaito",
-					"text": "That's everything for now. If you have questions about the facility, ask me."
+					"text": "Ah. That. Yeah. That was unfortunate."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Unfortunate?!"
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Otherwise, take some time to settle in."
+					"text": "Well, you were warned not to mess with the cameras."
+				},
+				{
+					"speaker": "Toma",
+					"text": "Daichi. Stop."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "The infirmary has everything you need. If there's anything missing, let me know."
+				},
+				{
+					"speaker": "Mei",
+					"text": "You can't seriously expect us to accept your help after what you did."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I don't expect anything. But the medical facilities are there for a reason."
+				},
+				{
+					"speaker": "Riko",
+					"text": "How are we supposed to know whether anything you tell us is true?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "You don't. That's something you'll have to figure out."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I'll be around if you need anything. Just don't try anything stupid again. I'd rather not have to deal with another incident."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "There's plenty to do around here. Get some rest, explore a little, get to know each other. ...Try to enjoy yourselves."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "As the group began to disperse, I glanced toward the ceiling.",
+					"text": "Nobody said anything. I stared at the doorway long after he'd disappeared.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...I hate him."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Get in line."
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Why would someone do this? What do they even gain from it?"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We don't have enough information to determine their motives."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Then we'll get it. I'm not sitting around waiting for someone to decide what happens to me."
+				},
+				{
+					"speaker": "Riko",
+					"text": "I agree that we should continue investigating, but we need to be careful."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "What if someone actually tries to kill someone?",
+					"thought": true
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Nobody's going to do that."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You sure? You know everyone here personally?"
+				},
+				{
+					"speaker": "Mei",
+					"text": "Ren, that's enough."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We should consider the possibility that the rules are intended to encourage distrust among us."
+				},
+				{
+					"speaker": "Nao",
+					"text": "By making everyone question one another?"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Precisely."
+				},
+				{
+					"speaker": "Sora",
+					"text": "Well, if that's the intention, I'd say it's working."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The announcement had changed something. Even though nobody had done anything wrong, it was becoming increasingly difficult to look at the others without wondering what they might be thinking.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "A tiny red light seemed to blink from a dark lens tucked into the corner.",
+					"text": "Fifteen people. Fifteen strangers who had somehow ended up in the same place, for reasons none of us understood. And so, our life, full of lies, deception, pain and anguish… has begun.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I looked again. The light was gone. Maybe I'd imagined it.",
+					"text": "END OF PROLOGUE",
 					"thought": true
 				}
 			],
@@ -371,7 +1091,7 @@
 			"name": "Garden Window",
 			"pos": [
 				16.5,
-				29.0
+				29
 			],
 			"text": "That's the same garden. So this window doesn't lead outside either.",
 			"height": 1.5
@@ -380,7 +1100,7 @@
 			"name": "Garden Window",
 			"pos": [
 				24.5,
-				29.0
+				29
 			],
 			"text": "That's the same garden. So this window doesn't lead outside either.",
 			"height": 1.5
