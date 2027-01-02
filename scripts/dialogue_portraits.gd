@@ -51,8 +51,6 @@ func show_asahi(emotion: String) -> void:
 	if asahi_tween and asahi_tween.is_valid():
 		asahi_tween.kill()
 	asahi_picture.texture = art
-	if asahi_picture.visible:
-		return
 	asahi_picture.visible = true
 	asahi_picture.modulate.a = 0.0
 	asahi_tween = create_tween()
@@ -113,5 +111,8 @@ func clear() -> void:
 	if current:
 		current.visible = false
 		spare.visible = false
-		hide_asahi()
+		if asahi_tween and asahi_tween.is_valid():
+			asahi_tween.kill()
+		asahi_picture.visible = false
+		asahi_picture.modulate.a = 0.0
 	active_character = ""
