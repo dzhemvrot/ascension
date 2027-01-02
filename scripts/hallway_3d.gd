@@ -389,13 +389,6 @@ func _build_character(char_name: String, pos: Vector3, color: Color, line: Strin
 
 	character_nodes[char_name] = sprite
 
-	var name_label := Label3D.new()
-	name_label.text = char_name
-	name_label.font_size = 64
-	name_label.pixel_size = 0.005
-	name_label.position = Vector3(0, 0.3, 0.05)
-	name_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	sprite.add_child(name_label)
 
 	if can_interact:
 		interactables.append({
