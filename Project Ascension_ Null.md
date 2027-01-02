@@ -632,10 +632,42 @@ I stared at it for a while.
 
 ...Where was I?
 
+My name is Asahi Arata.
+
+There's nothing particularly interesting about that name. I'm not famous, I'm not especially talented, and I'm certainly not someone you'd look twice at in a crowd.
+
+I suppose that's just how I've always been.
+
+In a world where people are celebrated for being exceptional, being ordinary can feel a little... embarrassing.
+
+Everyone seems to have something that makes them stand out. Some people possess extraordinary abilities, while others have accomplished things most people could only dream of.
+
+They're called Absolutes.
+
+And me?
+
+Well, I'm just... normal.
+
+An ordinary high school student with nothing particularly remarkable to his name.
+
+...At least, that's what I've always thought.
+
+But I guess there's nothing wrong with being ordinary.
+
+Right?
+
+...I wish I could say I believed that.
+
 I tried to move, only to realize that I was lying on a bed. The mattress was surprisingly comfortable, and the sheets felt clean against my skin. There was a pillow beneath my head, a blanket covering my lower body, and-
 
-Wait. This wasn't my room. I sat up.  
-The movement was sudden enough to make my head ache. I pressed a hand against my forehead and waited for the dizziness to subside.  
+Wait.
+
+This wasn't my room.
+
+I sat up abruptly.
+
+The sudden movement made my head ache. I pressed a hand against my forehead and waited for the dizziness to subside.
+
 A small room, a bed, a desk… A chair, a wardrobe, a door…
 
 Everything was arranged neatly, almost obsessively so. There wasn't much decoration, either. The walls were plain, the furniture was simple, and the only noticeable personal belongings were a few basic necessities arranged on the desk.
@@ -906,7 +938,15 @@ Hiyori: "Come on. Let's see if anyone else is around."
 Haruki: "Oh\! Hey\! There are people here\!"  
 Asahi: "Huh?"  
 Haruki: "Thank goodness. I was starting to think I was the only one\!"  
-Hiyori: "You're not. We just woke up here, too."  
+Haruki: "I actually knocked on a couple of doors earlier, but nobody answered."  
+Hiyori: "You tried waking people up?"  
+Haruki: "Well, I didn't want to just leave them alone if they were in the same situation\!"  
+Hiyori: "And you didn't think about the possibility that they might not want to open the door?"  
+Haruki: "..."  
+Haruki: "I hadn't really thought about that."  
+I couldn't help but smile a little.  
+Even in a situation like this, he seemed more concerned about whether everyone else was alright than about himself.  
+Hiyori: "Well, we just woke up here, too."  
 Haruki: "Really? You don't remember how you got here either?"  
 Asahi:"No. Not at all."  
 Haruki: "That's strange..."  
@@ -1262,7 +1302,7 @@ Shiori: "We shouldn't draw conclusions without sufficient information, though."
 
 Ren: "Right. Because the complete absence of explanations is obviously a sign that everything is perfectly normal."
 
-Shiori: "I would appreciate it if you didn't put words in my mouth."
+Shiori: "That's not what I said. I simply don't think speculation is particularly productive."
 
 Hiyori: "Can we not start arguing already?"
 
@@ -1558,12 +1598,17 @@ Yui: "I hope so."
   * Nao: "Although I did notice something."  
   * Asahi: "What?"  
   * Nao: "There are cameras."  
-  * I looked up.  
   * Asahi: "...Cameras?"  
   * Nao: "Yes. Small ones. Mounted near the ceiling."  
   * Nao: "There are several throughout the building."  
-  * Hiyori: "Probably security cameras."  
-  * Ren: "Well, that's reassuring."  
+  * I looked up.  
+  * Sure enough, there was a small black lens mounted near the ceiling.  
+  * It was pointed directly toward us.  
+  * Asahi: "...Do you think someone's watching us?"  
+  * Nao: "I don't know. But they're positioned in a way that would allow someone to monitor most of the rooms."  
+  * Ren: "Wonderful. So we're lost *and* being watched."  
+  * Hiyori: "They're probably just security cameras."  
+  * Ren: "And that makes it better somehow?"  
   * Shiori: "It's not particularly unusual for a large facility to have surveillance equipment."  
   * Ren: "Sure. But most facilities don't have a bunch of teenagers waking up inside them without knowing why."  
   * Shiori: "That's a separate issue."  
@@ -3477,6 +3522,18 @@ Shiori: "Then you're the person responsible for keeping us here."
 
 Kaito: "That's part of my job, yeah."
 
+Kaito glanced around the room.
+
+Kaito: "I take it you've all had a chance to get acquainted?"
+
+Ren: "Hardly."
+
+Kaito: "Well, there's time for that."
+
+Hiyori: "You're seriously concerned about whether we've made friends?"
+
+Kaito: "Not particularly. Just making conversation."
+
 Akira: "You can't just keep us here\! We have families\! People are going to notice we're missing\!"
 
 Kaito: "I'm sure they will."
@@ -3706,6 +3763,16 @@ Would I even know what to do?
 I wasn't particularly strong. I wasn't especially intelligent. And I certainly wasn't someone people would naturally look to for guidance.
 
 ...I didn't want to find out what I'd do in a situation like that.
+
+I looked around the room one last time.
+
+Fifteen people.
+
+Fifteen strangers who had somehow ended up in the same place, for reasons none of us understood.
+
+Just a few hours ago, I hadn't even known any of them existed.
+
+Now, apparently, we were supposed to live together.
 
 And so, our life, full of lies, deception, pain and anguish…
 
