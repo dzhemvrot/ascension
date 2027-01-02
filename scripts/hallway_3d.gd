@@ -802,9 +802,9 @@ func _on_line_shown(speaker, text) -> void:
 	var requested_view := str(line.get("view", line.get("mode", "dialogue"))).to_lower()
 	_set_dialogue_world_view(requested_view in ["world", "2.5d", "3d"])
 	var speaker_name := str(speaker)
-	if character_nodes.has(speaker_name):
+	if not dialogue_world_view and character_nodes.has(speaker_name):
 		character_nodes[speaker_name].visible = false
-	if not room and character_nodes.has(speaker_name) and Cast.several_speakers(DialogueManager.lines):
+	if not dialogue_world_view and not room and character_nodes.has(speaker_name) and Cast.several_speakers(DialogueManager.lines):
 		_pan_dialogue_to_speaker(speaker_name)
 	dlg_speaker.text = speaker
 	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
@@ -966,6 +966,8 @@ func _gathering_kaito_dialogue() -> Array:
 
 func _on_dialogue_finished() -> void:
 	if pending_after == AFTER_GATHERING_INTRO:
+		if dialogue_world_view:
+			_set_dialogue_world_view(false)
 		pending_after = ""
 		in_dialogue = false
 		dialogue_world_view = false
