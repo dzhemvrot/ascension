@@ -1,4 +1,7 @@
 {
+	"walk_triggers": [
+		{"note": "Passed Room 11", "after": ["Room 14"], "west_of": 9.0}
+	],
 	"player_start": [
 		25.5,
 		6
@@ -20,6 +23,31 @@
 			],
 			"color": "#d98033",
 			"dialogue": [
+				{
+				"speaker": "Asahi",
+				"text": "I continued down the hallway, checking the numbers as I went.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "Thirteen. Twelve. Eleven...",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "Everything was remarkably quiet. No footsteps, no conversations, no indication that anyone else was awake.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "It was beginning to feel a little strange.",
+				"thought": true
+			},
+			{
+				"speaker": "Asahi",
+				"text": "Then, just as I was passing another door, I heard a noise behind me.",
+				"thought": true
+			},
 				{
 					"speaker": "Asahi",
 					"text": "A click.",
@@ -179,7 +207,7 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "No... Not that I've seen."
+					"text": "Not that I've seen."
 				},
 				{
 					"speaker": "Hiyori",
@@ -233,7 +261,7 @@
 				}
 			],
 			"trigger_after": [
-				"Room 14"
+				"Room 14", "Passed Room 11"
 			]
 		}
 	],
@@ -456,31 +484,6 @@
 			{
 				"speaker": "Asahi",
 				"text": "I stepped away. There wasn't much point bothering someone who might not even know what was going on themselves.",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "I continued down the hallway, checking the numbers as I went.",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "Thirteen. Twelve. Eleven...",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "Everything was remarkably quiet. No footsteps, no conversations, no indication that anyone else was awake.",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "It was beginning to feel a little strange.",
-				"thought": true
-			},
-			{
-				"speaker": "Asahi",
-				"text": "Then, just as I was passing another door, I heard a noise behind me.",
 				"thought": true
 			}
 		],

@@ -1298,6 +1298,9 @@
 					"text": "She clenched her fists.",
 					"thought": true
 				},
+				{"speaker": "Kaito", "text": "Fourth, participants must follow the overseer's instructions regarding the administration of the Killing Game.", "name": "???", "sprite": false},
+				{"speaker": "Kaito", "text": "Fifth, participants are free to investigate the facility and explore all areas that aren't explicitly restricted.", "name": "???", "sprite": false},
+				{"speaker": "Kaito", "text": "Sixth, violence is not universally prohibited, but murder is subject to the Killing Game's rules. Murder includes intentional acts that directly or indirectly cause another participant's death, including deliberately causing fatal accidents.", "name": "???", "sprite": false},
 				{
 					"speaker": "Kaito",
 					"name": "???",

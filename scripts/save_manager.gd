@@ -205,6 +205,8 @@ static func _apply_talk(host: Node, talk: Dictionary) -> void:
 	host.pending_after = talk["after"]
 	host.in_dialogue = true
 	host.dialogue_box.visible = true
+	host._hide_all_character_models()
+	host.objective_label.visible = false
 	DialogueManager.next_line()
 	if not talk["typing"]:
 		host._finish_typing()

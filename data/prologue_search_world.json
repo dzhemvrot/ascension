@@ -1656,7 +1656,7 @@
 					"thought": true
 				},
 				{
-					"speaker": "Itsuki",
+					"speaker": "Itsuki", "name": "???",
 					"text": "..."
 				},
 				{
@@ -1814,28 +1814,19 @@
 	"props": [
 		{
 			"name": "Laundry Room",
-			"pos": [
-				8,
-				26
-			],
+			"pos": [11.5, 29.4],
 			"height": 1,
 			"text": "The laundry room is spotless. The machines look almost unused. Everything here seems prepared in advance."
 		},
 		{
 			"name": "Lounge",
-			"pos": [
-				35,
-				28
-			],
+			"pos": [31.6, 29],
 			"height": 1,
 			"text": "A small lounge. A few people seem to have gathered nearby."
 		},
 		{
 			"name": "Library Entrance",
-			"pos": [
-				37,
-				6
-			],
+			"pos": [31.6, 13],
 			"height": 1,
 			"text": "The library is quiet. Someone is standing near the entrance."
 		},

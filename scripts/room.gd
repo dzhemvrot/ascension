@@ -346,6 +346,8 @@ func _in_world(item_name: String) -> bool:
 
 func _add_cutout(data: Dictionary) -> void:
 	var spot_name := str(data.get("name", ""))
+	if str(Story.phase().get("world", "")) in data.get("absent_worlds", []):
+		return
 	if GameState.is_dead(spot_name):
 		return
 	var gathering_world := str(data.get("phase_world", ""))

@@ -114,6 +114,8 @@ func _ready():
 		call_deferred("_maybe_start_investigation_complete")
 		if restoring_save or str(_world("start_room", "")).is_empty():
 			call_deferred("_check_action_triggers")
+	if restoring_save and not in_dialogue and Story.goal_met():
+		Story.advance.call_deferred()
 	var start_room := str(_world("start_room", ""))
 	if not restoring_save and not start_room.is_empty():
 		call_deferred("_enter_start_room", start_room)
@@ -530,6 +532,8 @@ func _on_room_entered(id: String) -> void:
 		call_deferred("_check_action_triggers")
 
 func _on_room_exited(id: String) -> void:
+	if id == "dining_hall" and Story.chapter_done.has("Kitchen Talk"):
+		Story.note("Left Dining Hall")
 	if id == "room_15":
 		Story.note("Left Room 15")
 		var lines: Array = _world("room_exit_lines", [])
@@ -538,6 +542,8 @@ func _on_room_exited(id: String) -> void:
 			_start_dialogue(lines)
 
 func _on_returned_from_kitchen() -> void:
+	if Story.chapter == 0 and Story.step == 3 and not Story.chapter_done.has("Fridge"):
+		return
 	Story.note("Returned from Kitchen")
 	call_deferred("_check_action_triggers")
 
@@ -594,8 +600,22 @@ func _physics_process(_delta):
 	player.move_and_slide()
 
 	_update_location()
+	_check_walk_triggers()
 	_check_interactables()
 	_check_action_triggers()
+
+# Story notes earned by walking somewhere ("walk_triggers" in the world file)
+func _check_walk_triggers() -> void:
+	for trigger in _world("walk_triggers", []):
+		var note := str(trigger["note"])
+		if Story.chapter_done.has(note) or player.position.x >= float(trigger["west_of"]) * CELL:
+			continue
+		var met := true
+		for action in trigger.get("after", []):
+			if not Story.chapter_done.has(str(action)):
+				met = false
+		if met:
+			Story.note(note)
 
 func _update_location() -> void:
 	var col := int(floor(player.global_position.x / CELL))

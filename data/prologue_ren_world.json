@@ -286,12 +286,12 @@
 			"interactable": false
 		},
 		{
-			"name": "Ren",
-			"pos": [
-				24.5,
-				14.5
-			],
-			"color": "#59616d",
+			"name": "Haruki",
+			"pos": [22.5, 14.5],
+			"color": "#d9a64a",
+			"room_only": true,
+			"story_note": "Kitchen Talk",
+			"trigger_after": ["Dining Hall Conversation", "Fridge", "Returned from Kitchen"],
 			"dialogue": [
 				{
 					"speaker": "Asahi",
@@ -364,7 +364,14 @@
 				{
 					"speaker": "Haruki",
 					"text": "Right! There might be someone who knows what's going on!"
-				},
+				}
+			]
+		},
+		{
+			"name": "Ren",
+			"pos": [29.5, 17],
+			"color": "#59616d",
+			"dialogue": [
 				{
 					"speaker": "Asahi",
 					"text": "We returned to the hallway.",
@@ -582,12 +589,7 @@
 					"thought": true
 				}
 			],
-			"trigger_after": [
-				"Dining Hall Conversation",
-				"Fridge",
-				"Returned from Kitchen"
-			],
-			"room_only": true
+			"trigger_after": ["Kitchen Talk", "Left Dining Hall"]
 		}
 	],
 	"props": [

@@ -63,6 +63,8 @@ func is_room_allowed(id: String) -> bool:
 		return true
 	if id in ["garden", "warehouse", "laundry", "mysterious_room"]:
 		return false
+	if id == "dining_hall" and Story.step == 2 and not Story.chapter_done.has("Haruki"):
+		return false
 	if id == "dining_hall" and Story.step < 2:
 		return false
 	if id == "kitchen" and Story.step < 3:
@@ -121,6 +123,8 @@ func _close() -> void:
 		host.room = null
 
 func _to_hall(pos: Vector3, yaw: float) -> void:
+	if current == "dining_hall":
+		pending_room_exit = current
 	_close()
 	history.clear()
 	host.player.position = pos
