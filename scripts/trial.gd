@@ -882,7 +882,7 @@ func _on_trial_line_shown(speaker, text) -> void:
 		return
 	var line: Dictionary = DialogueManager.current_line
 	line_index = DialogueManager.index
-	speaker_label.text = str(speaker)
+	speaker_label.text = str(line.get("name", speaker))
 	text_label.text = TextBox.markup(str(text), str(speaker))
 	text_label.add_theme_color_override("default_color", TextBox.color_for(line))
 	var is_thought: bool = bool(line.get("thought", false))

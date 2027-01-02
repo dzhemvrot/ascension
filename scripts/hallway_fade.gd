@@ -51,6 +51,8 @@ func _on_line_shown(speaker, text) -> void:
 	var node: Sprite3D = character_nodes.get(str(speaker))
 	var was_visible := node != null and node.visible
 	super(speaker, text)
+	# "name" changes only what the nameplate says, e.g. "???"
+	dlg_speaker.text = str(DialogueManager.current_line.get("name", speaker))
 	if was_visible:
 		node.visible = true
 		_fade(node, false)

@@ -87,7 +87,7 @@ func next_line() -> void:
 	current_line = line
 	index += 1
 
-	record(str(line.get("speaker", "")), str(line.get("text", "")), bool(line.get("thought", false)))
+	record(str(line.get("name", line.get("speaker", ""))), str(line.get("text", "")), bool(line.get("thought", false)))
 
 	line_shown.emit(line.get("speaker", ""), line.get("text", ""))
 
@@ -170,9 +170,12 @@ func notify_line_finished_typing() -> void:
 	if not auto_mode or skip_mode:
 		return
 	var serial := _auto_serial
-	get_tree().create_timer(AUTO_ADVANCE_DELAY, false).timeout.connect(func():
-		if serial == _auto_serial and auto_mode:
-			next_line())
+	var voice = get_node_or_null("/root/Voice")
+	if voice and voice.playing:
+		await voice.finished
+	await get_tree().create_timer(AUTO_ADVANCE_DELAY, false).timeout
+	if serial == _auto_serial and auto_mode:
+		next_line()
 
 func clear_history() -> void:
 	history.clear()

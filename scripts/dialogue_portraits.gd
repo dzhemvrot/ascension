@@ -1,27 +1,23 @@
 extends Control
 
-# Dialogue portraits enter from alternating sides but settle at screen center.
-# Separate left/right slots and side state are retained for future staging.
+# Big dialogue sprites. A new speaker enters from one side,
+# and the old one always leaves through the OTHER side.
 
 const PORTRAIT_WIDTH := 1.5
-const DIALOGUE_BOX_HEIGHT := 150.0
 const SLIDE_SECONDS := 0.24
 const FADE_SECONDS := 0.3
 
-var left_portrait: TextureRect
-var right_portrait: TextureRect
+var current: TextureRect
+var spare: TextureRect
 var active_character := ""
-var active_side := 0
-var active_tween: Tween
+var tween: Tween
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_contents = true
-	left_portrait = _make_portrait()
-	right_portrait = _make_portrait()
-	add_child(left_portrait)
-	add_child(right_portrait)
+	current = _make_portrait()
+	spare = _make_portrait()
 	resized.connect(_layout)
 	_layout()
 
@@ -31,108 +27,60 @@ func _make_portrait() -> TextureRect:
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	picture.visible = false
+	add_child(picture)
 	return picture
 
 func _layout() -> void:
-	if not is_instance_valid(left_portrait) or not is_instance_valid(right_portrait):
-		return
-	var w := size.x
-	# Full source art is enlarged beyond the viewport and may extend behind the dialogue box.
-	var h := size.y * 1.8
-	var portrait_width := w * PORTRAIT_WIDTH
-	left_portrait.size = Vector2(portrait_width, h)
-	right_portrait.size = Vector2(portrait_width, h)
-	var centered_x := (w - portrait_width) * 0.5
-	var lowered_y := size.y * 0.1
-	left_portrait.position = Vector2(centered_x, lowered_y)
-	right_portrait.position = Vector2(centered_x, lowered_y)
+	for picture in [current, spare]:
+		picture.size = Vector2(size.x * PORTRAIT_WIDTH, size.y * 1.8)
+		picture.position = Vector2((size.x - picture.size.x) * 0.5, size.y * 0.1)
 
-func _texture_for(who: String, emotion: String) -> Texture2D:
-	var art: Texture2D = Assets.sprite(who, emotion)
-	if art == null:
-		art = Assets.sprite(who)
-	if art == null:
-		return null
-	# Do not crop: show the complete character artwork.
-	return art
-
-func _offscreen_x(side: int, picture: TextureRect) -> float:
-	return -picture.size.x - 24.0 if side < 0 else size.x + 24.0
-
-func _onscreen_x(_side: int, picture: TextureRect) -> float:
-	return (size.x - picture.size.x) * 0.5
+func _offscreen_x(side: int) -> float:
+	return -current.size.x - 24.0 if side < 0 else size.x + 24.0
 
 func present(who: String, emotion: String, side: int) -> void:
-	_layout()
-	var texture := _texture_for(who, emotion)
-	if texture == null:
+	var art: Texture2D = Assets.sprite(who, emotion)
+	if art == null:
 		return
-	var normalized_side := -1 if side < 0 else 1
-	var incoming: TextureRect = left_portrait if normalized_side < 0 else right_portrait
 	if who == active_character:
-		incoming.modulate.a = 1.0
-		incoming.texture = texture
+		current.texture = art      # same person, new expression
 		return
-
-	if is_instance_valid(active_tween) and active_tween.is_running():
-		active_tween.kill()
-	if active_character != "":
-		var current_portrait: TextureRect = left_portrait if active_side < 0 else right_portrait
-		var inactive_portrait: TextureRect = right_portrait if active_side < 0 else left_portrait
-		current_portrait.position.x = _onscreen_x(active_side, current_portrait)
-		current_portrait.visible = true
-		inactive_portrait.visible = false
-
-	var outgoing: TextureRect = null
-	var outgoing_side := active_side
-	if active_character != "":
-		outgoing = left_portrait if outgoing_side < 0 else right_portrait
-
+	if tween and tween.is_valid():
+		tween.kill()
+	_layout()
+	spare.visible = false
+	var first := active_character == ""
 	active_character = who
-	active_side = normalized_side
-
-	if outgoing == incoming and outgoing != null:
-		var exit_tween := create_tween()
-		active_tween = exit_tween
-		exit_tween.tween_property(outgoing, "position:x",
-			_offscreen_x(normalized_side, outgoing), SLIDE_SECONDS)
-		exit_tween.tween_callback(func():
-			outgoing.visible = false
-			incoming.texture = texture
-			incoming.position.x = _offscreen_x(normalized_side, incoming)
-			incoming.visible = true
-			var enter_tween := create_tween()
-			active_tween = enter_tween
-			enter_tween.tween_property(incoming, "position:x",
-				_onscreen_x(normalized_side, incoming), SLIDE_SECONDS)
-		)
+	if first:
+		current.texture = art
+		current.visible = true
+		current.modulate.a = 0.0
+		tween = create_tween()
+		tween.tween_property(current, "modulate:a", 1.0, FADE_SECONDS)
 		return
 
-	incoming.texture = texture
-	incoming.position.x = _offscreen_x(normalized_side, incoming)
-	incoming.visible = true
-	var transition := create_tween()
-	active_tween = transition
-	if outgoing != null:
-		transition.tween_property(outgoing, "position:x",
-			_offscreen_x(outgoing_side, outgoing), SLIDE_SECONDS)
-		transition.parallel().tween_property(incoming, "position:x",
-			_onscreen_x(normalized_side, incoming), SLIDE_SECONDS)
-		transition.tween_callback(func(): outgoing.visible = false)
-	else:
-		incoming.position.x = _onscreen_x(normalized_side, incoming)
-		incoming.modulate.a = 0.0
-		transition.tween_property(incoming, "modulate:a", 1.0, FADE_SECONDS)
+	var old := current
+	current = spare
+	spare = old
+	old.modulate.a = 1.0
+	var from := -1 if side < 0 else 1
+	var center := current.position.x
+	current.texture = art
+	current.modulate.a = 1.0
+	current.position.x = _offscreen_x(from)
+	current.visible = true
+	tween = create_tween().set_parallel(true)
+	tween.tween_property(current, "position:x", center, SLIDE_SECONDS)
+	tween.tween_property(old, "position:x", _offscreen_x(-from), SLIDE_SECONDS)
+	tween.chain().tween_callback(old.hide)
 
 func has_active() -> bool:
 	return active_character != ""
 
 func clear() -> void:
-	if is_instance_valid(active_tween) and active_tween.is_running():
-		active_tween.kill()
-	if is_instance_valid(left_portrait):
-		left_portrait.visible = false
-	if is_instance_valid(right_portrait):
-		right_portrait.visible = false
+	if tween and tween.is_valid():
+		tween.kill()
+	if current:
+		current.visible = false
+		spare.visible = false
 	active_character = ""
-	active_side = 0

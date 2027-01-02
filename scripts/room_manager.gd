@@ -2,7 +2,7 @@ extends Node
 
 # Clickable hallway doors and room exits use the hallway transition effect.
 
-const Room := preload("res://scripts/room_stage.gd")
+const Room := preload("res://scripts/room_dialogue.gd")
 const ROOM_TILES := {
 	"H": "dining_hall", "K": "kitchen", "W": "warehouse",
 	"G": "garden", "T": "mysterious_room", "L": "laundry",

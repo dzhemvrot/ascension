@@ -93,7 +93,7 @@ func _build_layout() -> void:
 	text_label = box.body
 
 func _on_line_shown(speaker, text):
-	speaker_label.text = speaker
+	speaker_label.text = DialogueManager.current_line.get("name", speaker)
 	text_label.text = TextBox.markup(text, speaker, bool(DialogueManager.current_line.get("thought", false)))
 	text_label.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
 	_start_typing(text)

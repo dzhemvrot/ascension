@@ -137,6 +137,8 @@ Repository: ascension
 │   ├── room_build.gd
 │   ├── room_build.gd.backup
 │   ├── room_build.gd.uid
+│   ├── room_dialogue.gd
+│   ├── room_dialogue.gd.uid
 │   ├── room_manager.gd
 │   ├── room_manager.gd.uid
 │   ├── room_stage.gd
@@ -156,7 +158,9 @@ Repository: ascension
 │   ├── trial.gd
 │   ├── trial.gd.uid
 │   ├── trial_upd.gd
-│   └── trial_upd.gd.uid
+│   ├── trial_upd.gd.uid
+│   ├── voice.gd
+│   └── voice.gd.uid
 ├── sounds
 │   ├── chime.ogg
 │   └── chime.ogg.import
