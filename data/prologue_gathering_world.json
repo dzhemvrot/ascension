@@ -1244,6 +1244,12 @@
 				{
 					"speaker": "Kaito",
 					"name": "???",
+					"text": "Second, violence itself is not universally prohibited, but murder is governed by the rules of the Killing Game. Murder includes any intentional act that directly or indirectly causes another participant's death, including deliberately causing a fatal accident.",
+					"sprite": false
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
 					"text": "Third, you're expected to respect the facility and its equipment. Deliberately damaging or interfering with its infrastructure, security systems, or surveillance equipment is prohibited.",
 					"sprite": false
 				},
