@@ -1223,7 +1223,7 @@ As well as text auto-advance option, adjustable text speed, and the ability to s
 * He didn't have an answer.  
 * Neither did I.
 
-\[Player gains control. Spawn Nao and Yui near the laundry door.\]
+\[Player gains control.\]
 
 * **\[If tries going back to the dorms or dining hall.\]**  
   * We all came from that place… No reason for us to come back there.  
@@ -1276,7 +1276,7 @@ As well as text auto-advance option, adjustable text speed, and the ability to s
   * Riko: "We should establish what areas we've already inspected and which ones remain unexplored."  
   * Hiyori: "Then let's start with that."  
 * **\[Infirmary\]**  
-  * \[Spawn only Nao and Yui cutouts in Lounge. 2.5D\]  
+  * \[Spawn only Nao and Yui cutouts in Infirmary. 2.5D\]  
   * A girl was standing near one of the doors, carefully examining something in her hands.  
   * She seemed to be holding a small notebook.  
   * Beside her stood another girl, who appeared considerably less comfortable with the situation. She kept glancing around, occasionally looking toward the corridor behind her.  
