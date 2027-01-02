@@ -584,13 +584,9 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 	var line: Dictionary = DialogueManager.current_line
 	var who := str(line.get("portrait", speaker))
 	var show_sprite := bool(line.get("sprite", speaker != "Asahi" or line.has("portrait"))) and who != ""
-	if speaker == "Asahi" and not line.has("portrait") and not bool(line.get("sprite", false)):
-		dialogue_portraits.show_asahi(str(line.get("emotion", "idle")))
-		return
 	if not show_sprite or not Cast.is_character(who):
 		dialogue_portraits.clear()
 		return
-	dialogue_portraits.hide_asahi()
 	var side := _dialogue_side_for(who)
 	if Cast.several_speakers(DialogueManager.lines) and who == speaker:
 		_pan_dialogue_to_speaker(speaker)
