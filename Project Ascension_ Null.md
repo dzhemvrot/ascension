@@ -403,7 +403,9 @@ Textbox has a nameplate (toggleable on and off) and the textbox itself. All of t
 
 ### Modes
 
-The main map is in 3D, while the locations are 2.5D. The player is able to walk around the hallway and choose a door that they'd like to go in. If the location is accessible, they walk in and 2.5D regime kicks in. Moving between areas through the facility uses first-person 3D navigation, whereas room interiors shift into that more fixed, inspectable framing.
+The main map is in 3D, while the locations are 2.5D. The player is able to walk around the hallway and choose a door that they'd like to go in. If the location is accessible, they walk in and 2.5D regime kicks in. Moving between areas through the facility uses first-person 3D navigation, whereas room interiors shift into that more fixed, inspectable framing.  
+The protagonist comments on the object, sometimes with another character joining in. Many objects are just flavour: worldbuilding, jokes or personality. Dialogue changes: comments can differ between Daily Life, investigations and later chapters. During Deadly Life, key objects give evidence, which becomes Truth Bullets. The story generally doesn't move to the trial until you've found what's required.  
+There's also a highlighting button, which reveals what's interactable in the room, so players don't have to hunt pixel by pixel.
 
 #### 3D
 
