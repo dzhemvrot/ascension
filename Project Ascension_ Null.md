@@ -937,6 +937,7 @@ Hiyori: "Come on. Let's see if anyone else is around."
 
 *\[After player looked at the doors and talked with Hiyori, Haruki exits his room. He notices Asahi and Hiyori.\]*
 
+We noticed a guy in the far end of the hallway. Moments later, he noticed us too.  
 Haruki: "Oh\! Hey\! There are people here\!"  
 Asahi: "Huh?"  
 Haruki: "Thank goodness. I was starting to think I was the only one\!"  
