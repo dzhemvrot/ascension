@@ -53,6 +53,7 @@ var near_index := -1
 
 # Dialogue
 var in_dialogue := false
+var dialogue_world_view := false
 var is_typing := false
 var typing_tween: Tween
 var body_item: Dictionary = {}
@@ -570,7 +571,7 @@ func _build_ui() -> void:
 # ---------- Every frame ----------
 
 func _physics_process(_delta):
-	if in_dialogue or room or busy:
+	if (in_dialogue and not dialogue_world_view) or room or busy:
 		player.velocity = Vector3.ZERO
 		return
 
@@ -652,8 +653,8 @@ func _check_interactables() -> void:
 		prompt_label.text = "Press E: " + interactables[near_index]["name"]
 
 func _input(event):
-	# While talking: left click advances the text, nothing else works
-	if in_dialogue:
+	# Dialogue presentation consumes input; world presentation returns control to the scene.
+	if in_dialogue and not dialogue_world_view:
 		if event is InputEventMouseButton and event.pressed \
 				and event.button_index == MOUSE_BUTTON_LEFT:
 			if is_typing:
@@ -760,6 +761,7 @@ func _build_dialogue_ui() -> void:
 
 func _start_dialogue(lines: Array, after: String = "") -> void:
 	pending_after = after
+	dialogue_world_view = false
 	if not in_dialogue:
 		dialogue_base_player_yaw = player.rotation.y
 		dialogue_base_camera_yaw = camera.rotation.y
@@ -784,17 +786,18 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 	DialogueManager.next_line()
 
 func _on_line_shown(speaker, text) -> void:
-	location_label.visible = false
+	location_label.visible = not room
+	var line: Dictionary = DialogueManager.current_line
+	_set_dialogue_world_view(str(line.get("view", line.get("mode", "dialogue"))) == "world")
 	var speaker_name := str(speaker)
 	if character_nodes.has(speaker_name):
 		character_nodes[speaker_name].visible = false
 	if not room and character_nodes.has(speaker_name) and Cast.several_speakers(DialogueManager.lines):
 		_pan_dialogue_to_speaker(speaker_name)
 	dlg_speaker.text = speaker
-	var line: Dictionary = DialogueManager.current_line
 	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
-	if not room:
+	if not room and not dialogue_world_view:
 		var portrait_who := str(line.get("portrait", speaker_name))
 		var show_sprite := bool(line.get("sprite", speaker_name != "Asahi" or line.has("portrait"))) and portrait_who != ""
 		if show_sprite and Assets.sprite(portrait_who) != null:
@@ -803,8 +806,31 @@ func _on_line_shown(speaker, text) -> void:
 				_show_character_portrait(portrait_who, emotion)
 			else:
 				dialogue_portraits.present(portrait_who, emotion, dialogue_last_portrait_side if dialogue_last_portrait_side != 0 else 1)
+		else:
+			dialogue_portraits.clear()
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
+
+func _set_dialogue_world_view(show_world: bool) -> void:
+	if dialogue_world_view == show_world:
+		return
+	dialogue_world_view = show_world
+	if show_world:
+		dialogue_box.visible = false
+		dialogue_portraits.clear()
+		dialogue_portraits.visible = false
+		_restore_all_character_models()
+		if room and is_instance_valid(room):
+			room.restore_character_spots()
+		location_label.visible = not room
+	else:
+		dialogue_box.visible = true
+		dialogue_box.slide_in()
+		dialogue_portraits.visible = true
+		if room and is_instance_valid(room):
+			room.hide_all_character_spots()
+		else:
+			_hide_all_character_models()
 
 func _dialogue_group_center() -> Vector3:
 	var positions := {}
@@ -929,6 +955,7 @@ func _on_dialogue_finished() -> void:
 	if pending_after == AFTER_GATHERING_INTRO:
 		pending_after = ""
 		in_dialogue = false
+		dialogue_world_view = false
 		Story.note("Kaito")
 		Story.note(_talk_key("Kaito"))
 		var kaito_lines := _gathering_kaito_dialogue()
@@ -949,6 +976,9 @@ func _on_dialogue_finished() -> void:
 		GameState.mysterious_room_unlocked = true
 	pending_after = ""
 	in_dialogue = false
+	dialogue_world_view = false
+	dialogue_box.visible = true
+	dialogue_portraits.visible = true
 	_hide_character_portrait()
 	if room and is_instance_valid(room):
 		room.restore_character_spots()
