@@ -4,9 +4,10 @@ extends "res://scripts/room_stage.gd"
 
 func _sprite_talk() -> bool:
 	for line in DialogueManager.lines:
-		var who := str(line.get("speaker", ""))
-		if who != "Asahi" and Cast.is_character(who) and line.get("sprite", true) \
-				and Assets.sprite(who) != null:
+		var speaker := str(line.get("speaker", ""))
+		var who := str(line.get("portrait", speaker))
+		var enabled := bool(line.get("sprite", speaker != "Asahi"))
+		if enabled and Cast.is_character(who) and Assets.sprite(who) != null:
 			return true
 	return false
 
