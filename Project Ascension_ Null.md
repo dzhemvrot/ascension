@@ -658,6 +658,8 @@ Right?
 
 ...I wish I could say I believed that.
 
+**\[PROLOGUE TITLE CARD\]**
+
 I tried to move, only to realize that I was lying on a bed. The mattress was surprisingly comfortable, and the sheets felt clean against my skin. There was a pillow beneath my head, a blanket covering my lower body, and-
 
 Wait.
