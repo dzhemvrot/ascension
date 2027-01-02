@@ -794,8 +794,15 @@ func _on_line_shown(speaker, text) -> void:
 	var line: Dictionary = DialogueManager.current_line
 	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
-	if not room and character_nodes.has(speaker_name):
-		_show_character_portrait(speaker_name, str(line.get("emotion", "idle")))
+	if not room:
+		var portrait_who := str(line.get("portrait", speaker_name))
+		var show_sprite := bool(line.get("sprite", speaker_name != "Asahi")) and portrait_who != ""
+		if show_sprite and Assets.sprite(portrait_who) != null:
+			var emotion := str(line.get("emotion", "idle"))
+			if character_nodes.has(portrait_who):
+				_show_character_portrait(portrait_who, emotion)
+			else:
+				dialogue_portraits.present(portrait_who, emotion, dialogue_last_portrait_side if dialogue_last_portrait_side != 0 else 1)
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
 
