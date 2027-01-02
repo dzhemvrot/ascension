@@ -757,7 +757,8 @@ func _hide_portrait() -> void:
 # ---------- Picking ----------
 
 func _talking() -> bool:
-	return get_parent().get("in_dialogue") == true
+	var host = get_parent()
+	return host.get("in_dialogue") == true and host.get("dialogue_world_view") != true
 
 func _opaque_at(entry: Dictionary, p: Vector3) -> bool:
 	var img: Image = entry.get("image")
