@@ -7,7 +7,7 @@
 	"start_room": "room_15",
 	"dorm_default_text": "I wonder whether everyone has their own room.",
 	"dorm_texts": {
-		"13": "Another identical door. There's a number beside it, just like the others.",
+		"13": "Another identical door. Whoever designed this place certainly likes keeping things organized.",
 		"14": "Someone should be staying here. I wonder if they're awake yet.",
 		"15": "That's my room. Or, at least, the room I woke up in."
 	},
@@ -139,7 +139,102 @@
 			]
 		}
 	],
-	"props": [],
+	"props": [
+		{
+			"name": "Camera",
+			"pos": [
+				8,
+				5.15
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Camera",
+			"pos": [
+				20,
+				5.15
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Camera",
+			"pos": [
+				31.8,
+				17
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Camera",
+			"pos": [
+				18,
+				30.8
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Camera",
+			"pos": [
+				1.2,
+				25
+			],
+			"text": "Another one of those little black lenses.",
+			"height": 2.7,
+			"art": "res://objects/common/camera.png"
+		},
+		{
+			"name": "Garden Window",
+			"pos": [
+				16.5,
+				29.0
+			],
+			"text": "That's the same garden. So this window doesn't lead outside either.",
+			"height": 1.5
+		},
+		{
+			"name": "Garden Window",
+			"pos": [
+				24.5,
+				29.0
+			],
+			"text": "That's the same garden. So this window doesn't lead outside either.",
+			"height": 1.5
+		},
+		{
+			"name": "Dining Hall Sign",
+			"pos": [
+				31.8,
+				10
+			],
+			"text": "Well, that was convenient.",
+			"height": 1.8,
+			"sign": "DINING HALL →"
+		},
+		{
+			"name": "Stairs",
+			"pos": [
+				9.85,
+				23.5
+			],
+			"text": "Stairs going up, blocked by a shutter."
+		},
+		{
+			"name": "Elevator",
+			"pos": [
+				11.5,
+				22.5
+			],
+			"text": "I pressed the button. Nothing."
+		}
+	],
 	"navigation_barriers": [
 		{
 			"pos": [

@@ -81,6 +81,15 @@ func press(item: Dictionary) -> void:
 	if item.has("room_sides"):
 		room_id = host.rooms.room_for_door(item)
 	var enters_room := not room_id.is_empty()
+	if item.has("room_sides") and not enters_room:
+		var sides: Array = item["room_sides"]
+		var first: bool = (host.player.global_position - item["pos"]).dot(item["door_axis"]) > 0.0
+		var to := str(sides[1] if first else sides[0])
+		if to == "":
+			to = str(sides[0] if first else sides[1])
+		item = item.duplicate()
+		item["name"] = str(item["name"]) + " (locked)"
+		item["text"] = host.rooms.LOCKED.get(to, "It won't open.")
 	var cam: Camera3D = host.camera
 	var target: Vector3 = item["pos"] + Vector3(0, 1.1, 0)
 	var to := target - cam.global_position

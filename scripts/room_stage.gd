@@ -140,6 +140,11 @@ func _add_cutout(data: Dictionary) -> void:
 	if spots.size() == before:
 		return
 	var node: MeshInstance3D = spots.back()["node"]
+	if data.has("stage"):    # [x: -1..1, height, depth: 0 front .. 1 back]
+		var p: Array = data["stage"]
+		node.position = Vector3(p[0] * _half_at(p[2]) * 0.9, p[1], -p[2] * stage_depth + 0.05)
+		node.rotation = Vector3.ZERO
+		return
 	var at: Array = view["spots"][str(data["name"])]
 	var door := _is_door(data)
 	if not door and at.size() < 3:

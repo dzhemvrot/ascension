@@ -352,9 +352,6 @@ func _in_world(item_name: String) -> bool:
 
 func _add_cutout(data: Dictionary) -> void:
 	var spot_name := str(data.get("name", ""))
-	if data.has("to") and get_parent().rooms != null \
-			and not get_parent().rooms.is_room_allowed(str(data["to"])):
-		return
 	if GameState.is_dead(spot_name):
 		return
 	var gathering_world := str(data.get("phase_world", ""))

@@ -259,8 +259,25 @@ func _add_dorm_plate(number: int, door_col: int, door_row: int, faces_south: boo
 # Things you can look at that are not clues (stairs, elevator, ...)
 func _build_props() -> void:
 	for prop in _world("props", []):
+		var at := _cell_pos_from(prop["pos"])
+		var height := float(prop.get("height", 1.1))
+		if prop.has("art") and ResourceLoader.exists(prop["art"]):
+			var sprite := Sprite3D.new()
+			sprite.texture = load(prop["art"])
+			sprite.pixel_size = 0.5 / sprite.texture.get_height()
+			sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+			sprite.position = at + Vector3(0, height, 0)
+			add_child(sprite)
+		if prop.has("sign"):
+			var label := Label3D.new()
+			label.text = prop["sign"]
+			label.font_size = 64
+			label.pixel_size = 0.004
+			label.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
+			label.position = at + Vector3(0, height, 0)
+			add_child(label)
 		interactables.append({
-			"pos": _cell_pos_from(prop["pos"]),
+			"pos": at + Vector3(0, height - 1.1, 0),
 			"name": prop["name"],
 			"text": prop["text"],
 		})
@@ -446,6 +463,22 @@ func _build_navigation_barriers() -> void:
 		shape.shape = box
 		body.add_child(shape)
 		add_child(body)
+		_add_barrier_voice(body.position, box.size, str(barrier_data.get("text",
+			"I should check around here before going any further.")))
+
+# A slightly larger area around a barrier, so Asahi says why he turns back
+func _add_barrier_voice(at: Vector3, size: Vector3, text: String) -> void:
+	var area := Area3D.new()
+	area.position = at
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size + Vector3(0.9, 0, 0.9)
+	shape.shape = box
+	area.add_child(shape)
+	add_child(area)
+	area.body_entered.connect(func(who):
+		if who == player and not in_dialogue and not busy and not room:
+			_start_dialogue.call_deferred([{"speaker": "Asahi", "text": text, "thought": true}]))
 
 func _trigger_requirements_met(item: Dictionary) -> bool:
 	var required: Array = item.get("trigger_after", [])
@@ -582,8 +615,6 @@ func _check_interactables() -> void:
 		if item.get("room_only", false):
 			continue
 		if item.has("trigger_after") and not _trigger_requirements_met(item):
-			continue
-		if item.has("room_sides") and rooms.room_for_door(item).is_empty():
 			continue
 		var target_pos: Vector3 = item["pos"]
 		if item.has("door_axis"):
@@ -961,6 +992,10 @@ func _maybe_start_investigation_complete() -> bool:
 func _on_room_inspected(spot: Dictionary) -> void:
 	Story.note(str(spot.get("name", "")))
 	var lines: Array = spot.get("lines", []).duplicate()
+	var key := "scene:" + str(spot.get("name", ""))
+	if spot.has("prologue_lines") and Story.chapter == 0 and not Story.chapter_done.has(key):
+		Story.note(key)
+		lines = spot["prologue_lines"].duplicate(true)
 	for line in lines:
 		if line.get("speaker") == "Asahi":
 			line["thought"] = true

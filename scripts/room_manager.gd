@@ -8,6 +8,22 @@ const ROOM_TILES := {
 	"G": "garden", "T": "mysterious_room", "L": "laundry",
 }
 
+const LOOK_DOORS := {
+	"Y": ["Library", "A library. I need to find people, not books."],
+	"M": ["Men's Bathroom", "I have a bathroom in my room. No reason to go in."],
+	"F": ["Women's Bathroom", "I definitely shouldn't go in there."],
+	"I": ["Infirmary", "The infirmary. I hope nobody needs it."],
+	"O": ["Lounge", "A lounge. Maybe later, once I know where I am."],
+}
+const LOCKED := {
+	"dining_hall": "I should check around the dorms first.",
+	"kitchen": "The kitchen can wait. I should look around out here first.",
+	"warehouse": "A storage room. It won't open.",
+	"laundry": "Laundry can wait. I need answers.",
+	"garden": "It's shut. I should find the others first.",
+	"mysterious_room": "Locked. What do they need this room for?",
+}
+
 var host            # the hallway
 var current := ""
 var history: Array = []   # rooms walked through, so Q goes back one
@@ -25,6 +41,11 @@ func register_hall_door(at: Vector3, first_axis: Vector3, first_tile: String, se
 	var first_room := str(ROOM_TILES.get(first_tile, ""))
 	var second_room := str(ROOM_TILES.get(second_tile, ""))
 	if first_room.is_empty() and second_room.is_empty():
+		for tile in [first_tile, second_tile]:
+			if LOOK_DOORS.has(tile):
+				var look: Array = LOOK_DOORS[tile]
+				host.interactables.append({"pos": at, "name": look[0], "text": look[1], "door_axis": first_axis})
+				break
 		return
 	var room_name := second_room if first_room.is_empty() else first_room
 	host.interactables.append({
@@ -123,6 +144,10 @@ func _on_back() -> void:
 		host.fx.travel(host.room.camera, _open.bind(previous))
 
 func _on_door(spot: Dictionary) -> void:
+	var to := str(spot.get("to", ""))
+	if to != "" and not is_room_allowed(to):
+		host._start_dialogue([{"speaker": "Asahi", "text": LOCKED.get(to, "It won't open."), "thought": true}])
+		return
 	if current == "kitchen" and str(spot.get("to", "")) == "dining_hall":
 		pending_kitchen_return = true
 	if spot.has("to"):
@@ -146,11 +171,15 @@ func _on_inspected(spot: Dictionary) -> void:
 	for item in host.interactables:
 		if item["name"] == spot["use"]:
 			if item.has("trigger_after") and not host._trigger_requirements_met(item):
-				return
+				break
 			host.interact(item)
 			return
-	if not Cast.is_character(str(spot["use"])):
-		push_warning("No interactable named " + str(spot["use"]))
+	# No scene right now: say the fallback line without counting toward any goal
+	if spot.has("lines"):
+		var lines: Array = spot["lines"].duplicate(true)
+		for line in lines:
+			line["thought"] = true
+		host._start_dialogue(lines)
 
 
 func after_transition() -> void:
