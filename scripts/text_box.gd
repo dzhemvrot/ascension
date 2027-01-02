@@ -30,6 +30,8 @@ const RIGHT_GAP := 70.0
 const NAME_W := 470.0
 const STRIP_H := 16.0
 const BOX_COLOR := Color(0.02, 0.02, 0.03, 0.78)
+const SLIDE_SECONDS := 0.24
+var slide: Tween
 
 var trial := false
 var name_label: Label
@@ -202,3 +204,32 @@ func _draw_normal() -> void:
 		draw_colored_polygon(PackedVector2Array([
 			Vector2(0, top - 30), Vector2(NAME_W - 30, top - 30),
 			Vector2(NAME_W, top + STRIP_H), Vector2(0, top + STRIP_H)]), Color.WHITE)
+var leaving := false
+
+func slide_in(delay := 0.0) -> void:
+	if visible and not leaving:
+		return                      # already on screen
+	var from := position.x if visible else -get_viewport_rect().size.x
+	leaving = false
+	_new_slide()
+	position.x = from
+	visible = true
+	slide.tween_interval(delay)
+	slide.tween_property(self, "position:x", 0.0, SLIDE_SECONDS) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+func slide_out() -> void:
+	if not visible or leaving:
+		return
+	leaving = true
+	_new_slide()
+	slide.tween_property(self, "position:x", -get_viewport_rect().size.x, SLIDE_SECONDS) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	slide.tween_callback(func():
+		visible = false
+		leaving = false)
+
+func _new_slide() -> void:
+	if slide and slide.is_valid():
+		slide.kill()
+	slide = create_tween()

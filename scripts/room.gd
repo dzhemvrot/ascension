@@ -24,6 +24,9 @@ const HOVER_BRIGHTEN := 0.3
 const DEFAULT_ACCENT := "#f2d600"
 const ZOOM_SECONDS := 0.45
 const FADE_SECONDS := 0.35
+const WOBBLE_DEGREES := 7.0
+const WOBBLE_SWINGS := 2.0
+const WOBBLE_DELAY := 0.12   # seconds until the lock-on lines reach the target
 
 # Same base colors the hallway uses
 const FLOOR_COLORS := {
@@ -525,6 +528,8 @@ func _examine(entry: Dictionary) -> void:
 
 	lock_on.visible = true
 	lock_on.modulate.a = 1.0
+	if Cast.is_character(str(entry["data"].get("name", ""))):
+		_wobble(entry)
 	var lines := create_tween()
 	lines.tween_method(func(v: float):
 		lock_on.target = _screen_rect(entry)
@@ -532,7 +537,10 @@ func _examine(entry: Dictionary) -> void:
 	lines.tween_interval(0.08)
 	lines.tween_callback(func():
 		var person := Cast.is_character(str(entry["data"].get("name", "")))
-		var move := _camera_tween(home if person else Vector3(target_yaw, target_pitch, fov))
+		var goal := Vector3(target_yaw, target_pitch, fov)
+		if person:
+			goal = Vector3(_person_yaw(target_yaw), home.y, home.z)   # turn, don't zoom
+		var move := _camera_tween(goal)
 		move.parallel().tween_property(lock_on, "modulate:a", 0.0, ZOOM_SECONDS * 0.6)
 		move.finished.connect(func():
 			lock_on.visible = false
@@ -542,7 +550,33 @@ func _examine(entry: Dictionary) -> void:
 			if not inspected_names.has(inspected_name):
 				inspected_names.append(inspected_name)
 			Story.note("seen:%s/%s" % [room_id, inspected_name])
-			inspected.emit(entry["data"])))
+			inspected.emit(entry["data"])
+			if person:
+				_show_talk_partner(inspected_name)))
+				
+func _person_yaw(wanted: float) -> float:
+	return wanted
+
+# Rocks the cutout left and right, pivoting at its feet
+func _wobble(entry: Dictionary) -> void:
+	var node: MeshInstance3D = entry["node"]
+	var rest := node.transform
+	var feet: Vector3 = rest.origin - rest.basis.y.normalized() * (entry["size"].y / 2.0)
+	var t := node.create_tween()
+	t.tween_interval(WOBBLE_DELAY)
+	t.tween_method(func(v: float):
+		var angle := sin(v * TAU * WOBBLE_SWINGS) * (1.0 - v) * deg_to_rad(WOBBLE_DEGREES)
+		var rot := Basis(rest.basis.z.normalized(), angle)
+		node.transform = Transform3D(rot * rest.basis, feet + rot * (rest.origin - feet)),
+		0.0, 1.0, ZOOM_SECONDS)
+
+# Shows the chosen character at once, even if Asahi speaks first
+func _show_talk_partner(who: String) -> void:
+	if not _talking():
+		return
+	var first := str(DialogueManager.current_line.get("speaker", ""))
+	if first == "Asahi" or first == who:
+		dialogue_portraits.present(who, "idle", 1)
 
 func _unfocus() -> void:
 	focused = false

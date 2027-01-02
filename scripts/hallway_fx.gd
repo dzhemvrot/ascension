@@ -6,6 +6,10 @@ extends CanvasLayer
 const Room := preload("res://scripts/room.gd")
 const NORMAL_FOV := 75.0
 const FOCUS_FOV := 55.0
+const WOBBLE_DELAY := 0.12
+const WOBBLE_SECONDS := 0.45
+const WOBBLE_DEGREES := 7.0
+const WOBBLE_SWINGS := 2.0
 
 var host: Node
 var reticle: Control
@@ -100,6 +104,8 @@ func press(item: Dictionary) -> void:
 	var box := height / (2.0 * to.length() * tan(deg_to_rad(cam.fov) / 2.0)) * 0.8
 	var person := Cast.is_character(str(item["name"]))
 	if person:
+		_wobble(host.character_nodes.get(str(item["name"])))
+	if person:
 		yaw = host.player.rotation.y
 		pitch = cam.rotation.x
 	lock_on.visible = true
@@ -146,3 +152,26 @@ func travel(cam: Camera3D, open: Callable) -> void:
 		if is_instance_valid(host.rooms):
 			host.rooms.after_transition()
 		host.call_deferred("_check_action_triggers"))
+		
+# Rocks a hallway cutout left and right, pivoting at its feet
+func _wobble(node: Sprite3D) -> void:
+	if node == null or not node.visible:
+		return
+	var old_billboard := node.billboard
+	var old_transform := node.transform
+	var t := node.create_tween()
+	t.tween_interval(WOBBLE_DELAY)
+	t.tween_callback(func():
+		node.billboard = BaseMaterial3D.BILLBOARD_DISABLED
+		node.rotation = Vector3(0, host.camera.global_rotation.y, 0))
+	t.tween_method(func(v: float):
+		var facing := Basis(Vector3.UP, host.camera.global_rotation.y)
+		var half := node.texture.get_height() * node.pixel_size / 2.0
+		var feet := old_transform.origin - Vector3(0, half, 0)
+		var angle := sin(v * TAU * WOBBLE_SWINGS) * (1.0 - v) * deg_to_rad(WOBBLE_DEGREES)
+		var roll := Basis(facing.z, angle)
+		node.transform = Transform3D(roll * facing, feet + roll * Vector3(0, half, 0)),
+		0.0, 1.0, WOBBLE_SECONDS)
+	t.tween_callback(func():
+		node.transform = old_transform
+		node.billboard = old_billboard)

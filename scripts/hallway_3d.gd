@@ -768,7 +768,7 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 	prompt_label.text = ""
 	message_label.text = ""
 	objective_label.visible = false
-	dialogue_box.visible = true
+	dialogue_box.slide_in()
 	DialogueManager.load_lines(lines)
 	DialogueManager.next_line()
 
@@ -938,7 +938,7 @@ func _on_dialogue_finished() -> void:
 		room.restore_character_spots()
 	_restore_all_character_models()
 	objective_label.visible = true
-	dialogue_box.visible = false
+	dialogue_box.slide_out()
 	near_index = -1
 	location_label.visible = true
 
@@ -962,6 +962,8 @@ func _on_dialogue_finished() -> void:
 		return
 
 	if Story.goal_met():
+		busy = true
+		await dialogue_box.slide.finished
 		Story.advance()
 		return
 	_restore_dialogue_camera()

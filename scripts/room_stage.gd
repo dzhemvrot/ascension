@@ -210,6 +210,9 @@ func _pan(mouse: Vector2, delta: float) -> void:
 
 func _set_dialogue_yaw(value: float) -> void:
 	super(clampf(value, -YAW_LIMIT, YAW_LIMIT))
+	
+func _person_yaw(wanted: float) -> float:
+	return clampf(wanted, -YAW_LIMIT, YAW_LIMIT)
 
 # There are no map walls between the camera and the stage
 func _behind_wall(_point: Vector3) -> bool:

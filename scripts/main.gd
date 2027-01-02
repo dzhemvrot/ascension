@@ -2,6 +2,7 @@ extends Control
 
 var speaker_label: Label
 var text_label: RichTextLabel
+var box: TextBox
 
 var portrait: ColorRect
 var portrait_label: Label
@@ -84,8 +85,10 @@ func _build_layout() -> void:
 	portrait_pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	portrait.add_child(portrait_pic)
 
-	var box := TextBox.new()
+	box = TextBox.new()
+	box.visible = false
 	add_child(box)
+	box.slide_in(0.35)   # waits for the scene fade to clear
 	speaker_label = box.name_label
 	text_label = box.body
 
@@ -106,4 +109,6 @@ func _on_line_shown(speaker, text):
 
 func _on_finished():
 	scene_finished = true
+	box.slide_out()
+	await box.slide.finished
 	Story.advance()

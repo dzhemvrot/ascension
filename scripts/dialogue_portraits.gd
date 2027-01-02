@@ -6,6 +6,7 @@ extends Control
 const PORTRAIT_WIDTH := 1.5
 const DIALOGUE_BOX_HEIGHT := 150.0
 const SLIDE_SECONDS := 0.24
+const FADE_SECONDS := 0.3
 
 var left_portrait: TextureRect
 var right_portrait: TextureRect
@@ -69,6 +70,7 @@ func present(who: String, emotion: String, side: int) -> void:
 	var normalized_side := -1 if side < 0 else 1
 	var incoming: TextureRect = left_portrait if normalized_side < 0 else right_portrait
 	if who == active_character:
+		incoming.modulate.a = 1.0
 		incoming.texture = texture
 		return
 
@@ -118,8 +120,9 @@ func present(who: String, emotion: String, side: int) -> void:
 			_onscreen_x(normalized_side, incoming), SLIDE_SECONDS)
 		transition.tween_callback(func(): outgoing.visible = false)
 	else:
-		transition.tween_property(incoming, "position:x",
-			_onscreen_x(normalized_side, incoming), SLIDE_SECONDS)
+		incoming.position.x = _onscreen_x(normalized_side, incoming)
+		incoming.modulate.a = 0.0
+		transition.tween_property(incoming, "modulate:a", 1.0, FADE_SECONDS)
 
 func has_active() -> bool:
 	return active_character != ""
