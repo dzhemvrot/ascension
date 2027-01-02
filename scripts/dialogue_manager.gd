@@ -87,6 +87,8 @@ func next_line() -> void:
 	current_line = line
 	index += 1
 
+	# A character becomes known when their dialogue actually introduces them.
+	Cast.meet(line)
 	record(str(line.get("name", line.get("speaker", ""))), str(line.get("text", "")), bool(line.get("thought", false)))
 
 	line_shown.emit(line.get("speaker", ""), line.get("text", ""))
