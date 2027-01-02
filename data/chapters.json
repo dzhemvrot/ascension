@@ -12,6 +12,7 @@
 					"title": "Room and Hallway",
 					"type": "explore",
 					"world": "res://data/prologue_world.json",
+					"music": "res://music/hopeful.mp3",
 					"goal": [
 						"Room 14",
 						"Hiyori"
@@ -22,6 +23,7 @@
 					"title": "Meeting Haruki",
 					"type": "explore",
 					"world": "res://data/prologue_haruki_world.json",
+					"music": "res://music/hopeful.mp3",
 					"goal": [
 						"Room 13",
 						"Room 12",
@@ -35,6 +37,7 @@
 					"title": "Meeting Ren",
 					"type": "explore",
 					"world": "res://data/prologue_ren_world.json",
+					"music": "res://music/hopeful.mp3",
 					"goal": [
 						"Dining Hall Conversation",
 						"Fridge",
@@ -47,6 +50,7 @@
 					"title": "Meeting Shiori",
 					"type": "explore",
 					"world": "res://data/prologue_shiori_world.json",
+					"music": "res://music/hopeful.mp3",
 					"goal": [
 						"Shiori"
 					],
@@ -56,6 +60,7 @@
 					"title": "Finding the Others",
 					"type": "explore",
 					"world": "res://data/prologue_search_world.json",
+					"music": "res://music/hopeful.mp3",
 					"goal": [
 						"Yuto",
 						"Laundry Room",
@@ -77,6 +82,7 @@
 					"title": "The Gathering",
 					"type": "explore",
 					"world": "res://data/prologue_gathering_world.json",
+					"music": "res://music/distrust.mp3",
 					"goal": [
 						"Kaito",
 						"Ceiling Camera"
@@ -91,6 +97,7 @@
 					"title": "Daily Life",
 					"type": "explore",
 					"world": "res://data/test_case1_daily.json",
+					"music": "res://music/hopeful.mp3",
 					"goal": [
 						"Hiyori"
 					],
@@ -99,12 +106,14 @@
 				{
 					"title": "Deadly Life",
 					"type": "explore",
-					"world": "res://data/case1_world.json"
+					"world": "res://data/case1_world.json",
+					"music": "res://music/investigation.mp3"
 				},
 				{
 					"title": "Class Trial",
 					"type": "trial",
-					"world": "res://data/case1_world.json"
+					"world": "res://data/case1_world.json",
+					"music": "res://music/dramatic.mp3"
 				}
 			]
 		}
