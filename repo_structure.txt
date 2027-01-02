@@ -1,5 +1,21 @@
 Repository: ascension
 
+├── _backup_interactables
+│   ├── data
+│   │   ├── prologue_gathering_world.json
+│   │   ├── prologue_haruki_world.json
+│   │   ├── prologue_ren_world.json
+│   │   ├── prologue_shiori_world.json
+│   │   ├── prologue_world.json
+│   │   ├── room_views.json
+│   │   └── rooms.json
+│   ├── scripts
+│   │   ├── hallway_3d.gd
+│   │   ├── hallway_fx.gd
+│   │   ├── room.gd
+│   │   ├── room_manager.gd
+│   │   └── room_stage.gd
+│   └── .gdignore
 ├── cgs
 ├── data
 │   ├── case1_trial.json
@@ -177,13 +193,23 @@ Repository: ascension
 │   │   ├── idle.png
 │   │   └── idle.png.import
 │   ├── haruki
+│   │   ├── angry.png
+│   │   ├── angry.png.import
+│   │   ├── determined.png
+│   │   ├── determined.png.import
+│   │   ├── greet.png
+│   │   ├── greet.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── worried.png
+│   │   └── worried.png.import
 │   ├── hiyori
 │   │   ├── annoyed.png
 │   │   ├── annoyed.png.import
 │   │   ├── annoyedatyou.png
 │   │   ├── annoyedatyou.png.import
+│   │   ├── concerned.png
+│   │   ├── concerned.png.import
 │   │   ├── idea.png
 │   │   ├── idea.png.import
 │   │   ├── idle.png
@@ -214,13 +240,31 @@ Repository: ascension
 │   │   └── idle.png.import
 │   ├── ren
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── serious.png
+│   │   ├── serious.png.import
+│   │   ├── skeptical.png
+│   │   ├── skeptical.png.import
+│   │   ├── unimpressed.png
+│   │   └── unimpressed.png.import
 │   ├── riko
+│   │   ├── frustrated.png
+│   │   ├── frustrated.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── serious.png
+│   │   ├── serious.png.import
+│   │   ├── skeptical.png
+│   │   └── skeptical.png.import
 │   ├── shiori
+│   │   ├── concerned.png
+│   │   ├── concerned.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── serious.png
+│   │   ├── serious.png.import
+│   │   ├── think.png
+│   │   └── think.png.import
 │   ├── sora
 │   │   ├── idle.png
 │   │   └── idle.png.import
@@ -247,8 +291,14 @@ Repository: ascension
 │   │   ├── shriek.png
 │   │   └── shriek.png.import
 │   └── yuto
+│       ├── happy.png
+│       ├── happy.png.import
 │       ├── idle.png
-│       └── idle.png.import
+│       ├── idle.png.import
+│       ├── surprised.png
+│       ├── surprised.png.import
+│       ├── worried.png
+│       └── worried.png.import
 ├── textures
 │   ├── brushed_metal.jpeg
 │   ├── brushed_metal.jpeg.import
