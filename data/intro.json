@@ -1,6 +1,11 @@
 {
 	"lines": [
 		{
+			"speaker": "",
+			"text": "PROLOGUE",
+			"title_card": true
+		},
+		{
 			"speaker": "Asahi",
 			"text": "The first thing I noticed was the ceiling. It was white.",
 			"thought": true
@@ -19,82 +24,6 @@
 			"speaker": "Asahi",
 			"text": "...Where was I?",
 			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "My name is Asahi Arata.",
-			"thought": true,
-			"sprite": true,
-			"emotion": "idle"
-		},
-		{
-			"speaker": "Asahi",
-			"text": "There's nothing particularly interesting about that name. I'm not famous, I'm not especially talented, and I'm certainly not someone you'd look twice at in a crowd.",
-			"thought": true,
-			"sprite": true,
-			"emotion": "idle"
-		},
-		{
-			"speaker": "Asahi",
-			"text": "I suppose that's just how I've always been.",
-			"thought": true,
-			"sprite": true,
-			"emotion": "idle"
-		},
-		{
-			"speaker": "Asahi",
-			"text": "In a world where people are celebrated for being exceptional, being ordinary can feel a little... embarrassing.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "Everyone seems to have something that makes them stand out. Some people possess extraordinary abilities, while others have accomplished things most people could only dream of.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "They're called Absolutes.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "And me?",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "Well, I'm just... normal.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "An ordinary high school student with nothing particularly remarkable to his name.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "...At least, that's what I've always thought.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "But I guess there's nothing wrong with being ordinary.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "Right?",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "...I wish I could say I believed that.",
-			"thought": true
-		},
-		{
-			"speaker": "",
-			"text": "PROLOGUE",
-			"title_card": true
 		},
 		{
 			"speaker": "Asahi",
