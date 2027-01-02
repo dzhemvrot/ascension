@@ -100,7 +100,7 @@ func _on_line_shown(speaker, text):
 	# Asahi's portrait is opt-in; other characters retain their usual speaker portraits.
 	var line: Dictionary = DialogueManager.current_line
 	var who := str(line.get("portrait", speaker))
-	var show_sprite := bool(line.get("sprite", speaker != "Asahi")) and who != ""
+	var show_sprite := bool(line.get("sprite", speaker != "Asahi" or line.has("portrait"))) and who != ""
 	if not show_sprite:
 		portrait.visible = false
 		return
