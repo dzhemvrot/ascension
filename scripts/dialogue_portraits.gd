@@ -9,6 +9,8 @@ const FADE_SECONDS := 0.3
 
 var current: TextureRect
 var spare: TextureRect
+var asahi_picture: TextureRect
+var asahi_tween: Tween
 var active_character := ""
 var tween: Tween
 
@@ -18,6 +20,8 @@ func _ready() -> void:
 	clip_contents = true
 	current = _make_portrait()
 	spare = _make_portrait()
+	asahi_picture = _make_portrait()
+	asahi_picture.z_index = 2
 	resized.connect(_layout)
 	_layout()
 
@@ -34,11 +38,35 @@ func _layout() -> void:
 	for picture in [current, spare]:
 		picture.size = Vector2(size.x * PORTRAIT_WIDTH, size.y * 1.8)
 		picture.position = Vector2((size.x - picture.size.x) * 0.5, size.y * 0.1)
+	asahi_picture.size = Vector2(size.x * 0.9, size.y * 1.55)
+	asahi_picture.position = Vector2(size.x - asahi_picture.size.x - 12.0, size.y * 0.22)
 
 func _offscreen_x(side: int) -> float:
 	return -current.size.x - 24.0 if side < 0 else size.x + 24.0
 
+func show_asahi(emotion: String) -> void:
+	var art: Texture2D = Assets.sprite("Asahi", emotion)
+	if art == null:
+		return
+	if asahi_tween and asahi_tween.is_valid():
+		asahi_tween.kill()
+	asahi_picture.texture = art
+	asahi_picture.visible = true
+	asahi_picture.modulate.a = 0.0
+	asahi_tween = create_tween()
+	asahi_tween.tween_property(asahi_picture, "modulate:a", 1.0, FADE_SECONDS)
+
+func hide_asahi() -> void:
+	if not is_instance_valid(asahi_picture) or not asahi_picture.visible:
+		return
+	if asahi_tween and asahi_tween.is_valid():
+		asahi_tween.kill()
+	asahi_tween = create_tween()
+	asahi_tween.tween_property(asahi_picture, "modulate:a", 0.0, FADE_SECONDS)
+	asahi_tween.tween_callback(asahi_picture.hide)
+
 func present(who: String, emotion: String, side: int) -> void:
+	hide_asahi()
 	var art: Texture2D = Assets.sprite(who, emotion)
 	if art == null:
 		return
@@ -83,4 +111,8 @@ func clear() -> void:
 	if current:
 		current.visible = false
 		spare.visible = false
+		if asahi_tween and asahi_tween.is_valid():
+			asahi_tween.kill()
+		asahi_picture.visible = false
+		asahi_picture.modulate.a = 0.0
 	active_character = ""
