@@ -30,7 +30,7 @@ const ROWS := [
 	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#MMMM#FFFF#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...####M####F#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#.............#",
-	"#W##############=###=###=##H#.............#",
+	"#W#########################H#.............#",
 	"#...TTTTTTTT#GGGGGGGGGGGGGGG#...###########",
 	"#...#TTTTTTT#GGGGGGGGGGGGGGG#...#IIIIIIIII#",
 	"#...#########GGGGGGGGGGGGGGG#...#IIIIIIIII#",

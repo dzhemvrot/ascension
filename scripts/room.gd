@@ -562,12 +562,10 @@ func _wobble(entry: Dictionary) -> void:
 		0.0, 1.0, ZOOM_SECONDS)
 
 # Shows the chosen character at once, even if Asahi speaks first
+# Shows the chosen character at once, even if Asahi speaks first
 func _show_talk_partner(who: String) -> void:
-	if not _talking():
-		return
-	var first := str(DialogueManager.current_line.get("speaker", ""))
-	if first == "Asahi" or first == who:
-		dialogue_portraits.present(who, "idle", 1)
+	if _talking():
+		dialogue_portraits.starter = who
 
 func _unfocus() -> void:
 	focused = false
@@ -577,21 +575,25 @@ func _unfocus() -> void:
 
 # ---------- Talking sprites ----------
 
-func _on_line_shown(speaker: String, _text: String) -> void:
+func _on_line_shown(_speaker: String, _text: String) -> void:
 	if get_parent().get("dialogue_world_view") == true:
 		return
 	_hide_all_character_spots()
-	var line: Dictionary = DialogueManager.current_line
-	var who := str(line.get("portrait", speaker))
-	var show_sprite := bool(line.get("sprite", speaker != "Asahi" or line.has("portrait"))) and who != ""
-	if not show_sprite or not Cast.is_character(who):
+	call_deferred("_present_current_sprite")
+
+func _present_current_sprite() -> void:
+	if not _talking():
+		return
+	var speaker := str(DialogueManager.current_line.get("speaker", ""))
+	var cue: Dictionary = dialogue_portraits.cue()
+	var who: String = cue["who"]
+	if who == "":
 		dialogue_portraits.clear()
 		return
 	var side := _dialogue_side_for(who)
-	if Cast.several_speakers(DialogueManager.lines) and who == speaker:
+	if who == speaker and Cast.several_speakers(DialogueManager.lines):
 		_pan_dialogue_to_speaker(speaker)
-	var emotion := str(line.get("emotion", "idle"))
-	call_deferred("_present_dialogue_portrait", who, emotion, side)
+	_present_dialogue_portrait(who, cue["emotion"], side)
 
 func _present_dialogue_portrait(speaker: String, emotion: String, side: int) -> void:
 	if _talking() and is_instance_valid(dialogue_portraits):
@@ -826,6 +828,8 @@ func _process(delta: float) -> void:
 	if focused and not busy and not talking:
 		_unfocus()
 	elif not talking and not busy:
+		if get_parent().get("in_dialogue") != true:
+			dialogue_portraits.starter = ""
 		if dialogue_portraits.has_active():
 			_hide_portrait()
 		else:
@@ -946,7 +950,7 @@ func set_spot_visible(spot_name: String, is_visible: bool) -> void:
 			entry["node"].visible = is_visible
 
 func _unhandled_input(event: InputEvent) -> void:
-	if busy or focused:
+	if busy or focused or get_parent().get("in_dialogue") == true:
 		return
 	var click: bool = event is InputEventMouseButton and event.pressed
 	var key: bool = event is InputEventKey and event.pressed and not event.echo

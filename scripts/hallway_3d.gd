@@ -653,17 +653,23 @@ func _check_interactables() -> void:
 		prompt_label.text = "Press E: " + interactables[near_index]["name"]
 
 func _input(event):
-	# Space/Enter advances hidden dialogue while the player is looking around the world.
-	if in_dialogue and dialogue_world_view and event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+	# "view": "world" lines: look around freely, click / Space / Enter continues
+	if in_dialogue and dialogue_world_view:
+		var click: bool = event is InputEventMouseButton and event.pressed \
+			and event.button_index == MOUSE_BUTTON_LEFT
+		var key: bool = event is InputEventKey and event.pressed and not event.echo
+		if click or (key and event.physical_keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]):
 			if is_typing:
 				_finish_typing()
 			else:
 				DialogueManager.next_line()
 			get_viewport().set_input_as_handled()
 			return
+		if key and event.physical_keycode in [KEY_E, KEY_Q]:
+			get_viewport().set_input_as_handled()    # no interacting or leaving mid-talk
+			return
 
-	# Dialogue presentation consumes input; world presentation returns control to the scene.
+	# Dialogue presentation consumes input
 	if in_dialogue and not dialogue_world_view:
 		if event is InputEventMouseButton and event.pressed \
 				and event.button_index == MOUSE_BUTTON_LEFT:
@@ -674,9 +680,7 @@ func _input(event):
 		get_viewport().set_input_as_handled()
 		return
 
-	if room:
-		return
-	if busy:
+	if room or busy:
 		return
 
 	# Mouse looking
@@ -693,7 +697,6 @@ func _input(event):
 			get_viewport().set_input_as_handled()
 			fx.press(interactables[near_index])
 
-	# E interacts
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.physical_keycode == KEY_E and near_index != -1:
 			get_viewport().set_input_as_handled()
@@ -801,6 +804,8 @@ func _on_line_shown(speaker, text) -> void:
 	var line: Dictionary = DialogueManager.current_line
 	var requested_view := str(line.get("view", line.get("mode", "dialogue"))).to_lower()
 	_set_dialogue_world_view(requested_view in ["world", "2.5d", "3d"])
+	# In world view the box only shows if there is something to read
+	dialogue_box.visible = not dialogue_world_view or str(text) != ""
 	var speaker_name := str(speaker)
 	if not dialogue_world_view and character_nodes.has(speaker_name):
 		character_nodes[speaker_name].visible = false
@@ -810,16 +815,12 @@ func _on_line_shown(speaker, text) -> void:
 	dlg_text.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
 	dlg_text.add_theme_color_override("default_color", TextBox.color_for(line))
 	if not room and not dialogue_world_view:
-		var portrait_who := str(line.get("portrait", speaker_name))
-		var show_sprite := bool(line.get("sprite", speaker_name != "Asahi" or line.has("portrait"))) and portrait_who != ""
-		if show_sprite and Assets.sprite(portrait_who) != null:
-			var emotion := str(line.get("emotion", "idle"))
-			if character_nodes.has(portrait_who):
-				_show_character_portrait(portrait_who, emotion)
-			else:
-				dialogue_portraits.present(portrait_who, emotion, dialogue_last_portrait_side if dialogue_last_portrait_side != 0 else 1)
-		else:
+		var cue: Dictionary = dialogue_portraits.cue()
+		var who: String = cue["who"]
+		if who == "":
 			dialogue_portraits.clear()
+		else:
+			dialogue_portraits.present(who, cue["emotion"], _portrait_side(who))
 	is_typing = true
 	DialogueManager.start_typing(dlg_text, text)
 
@@ -830,10 +831,10 @@ func _set_dialogue_world_view(show_world: bool) -> void:
 	if show_world:
 		dialogue_box.visible = false
 		dialogue_portraits.clear()
-		dialogue_portraits.visible = false
 		_restore_all_character_models()
 		if room and is_instance_valid(room):
 			room.restore_character_spots()
+			room.set_reticle_suppressed(true)
 		location_label.visible = not room
 	else:
 		if not room and is_instance_valid(player) and is_instance_valid(camera):
@@ -863,22 +864,21 @@ func _dialogue_group_center() -> Vector3:
 		total += at
 	return total / float(positions.size())
 
-func _show_character_portrait(who: String, emotion: String) -> void:
-	if not character_nodes.has(who):
-		return
+# Which side a sprite slides in from, based on where that person stands
+func _portrait_side(who: String) -> int:
+	var fallback := dialogue_last_portrait_side if dialogue_last_portrait_side != 0 else 1
+	if not character_nodes.has(who) or dialogue_last_portrait_character == who:
+		return fallback
 	var node: Node3D = character_nodes[who]
-	var side := dialogue_last_portrait_side
-	if dialogue_last_portrait_character != who:
-		var reference := _dialogue_group_center() if dialogue_last_portrait_character == "" else dialogue_last_portrait_position
-		var horizontal := dialogue_base_right.dot(node.global_position - reference)
-		if absf(horizontal) < 0.05:
-			side = -dialogue_last_portrait_side if dialogue_last_portrait_side != 0 else 1
-		else:
-			side = -1 if horizontal < 0.0 else 1
-		dialogue_last_portrait_character = who
-		dialogue_last_portrait_position = node.global_position
-		dialogue_last_portrait_side = side
-	dialogue_portraits.present(who, emotion, side)
+	var reference := _dialogue_group_center() if dialogue_last_portrait_character == "" else dialogue_last_portrait_position
+	var horizontal := dialogue_base_right.dot(node.global_position - reference)
+	var side := -fallback
+	if absf(horizontal) >= 0.05:
+		side = -1 if horizontal < 0.0 else 1
+	dialogue_last_portrait_character = who
+	dialogue_last_portrait_position = node.global_position
+	dialogue_last_portrait_side = side
+	return side
 
 func _hide_all_character_models() -> void:
 	for node in character_nodes.values():

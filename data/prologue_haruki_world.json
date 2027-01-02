@@ -105,6 +105,11 @@
 			"color": "#d9a64a",
 			"dialogue": [
 				{
+					"speaker": "Asahi",
+					"text": "We noticed a guy in the far end of the hallway. Moments later, he noticed us too.",
+					"thought": true
+				},
+				{
 					"speaker": "Haruki",
 					"text": "Oh! Hey! There are people here!"
 				},

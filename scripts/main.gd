@@ -70,6 +70,8 @@ func _build_layout() -> void:
 	portrait.offset_right = 400
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(portrait)
+	portrait.visible = false
+	portrait.color = Color.TRANSPARENT
 
 	portrait_label = Label.new()
 	portrait_label.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -93,28 +95,46 @@ func _build_layout() -> void:
 	text_label = box.body
 
 func _on_line_shown(speaker, text):
-	speaker_label.text = DialogueManager.current_line.get("name", speaker)
-	text_label.text = TextBox.markup(text, speaker, bool(DialogueManager.current_line.get("thought", false)))
-	text_label.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
-	_start_typing(text)
-	# Asahi's portrait is opt-in; other characters retain their usual speaker portraits.
 	var line: Dictionary = DialogueManager.current_line
-	var who := str(line.get("portrait", speaker))
-	var show_sprite := bool(line.get("sprite", speaker != "Asahi" or line.has("portrait"))) and who != ""
-	if not show_sprite:
-		portrait.visible = false
-		return
-	var art: Texture2D = Assets.sprite(who, line.get("emotion", "idle"))
+	speaker_label.text = line.get("name", speaker)
+	text_label.text = TextBox.markup(text, speaker, bool(line.get("thought", false)))
+	text_label.add_theme_color_override("default_color", TextBox.color_for(line))
+	_start_typing(text)
+	var cue := SpriteCue.resolve(DialogueManager.lines, DialogueManager.index - 1)
+	_show_portrait(cue["who"], cue["emotion"])
+
+func _show_portrait(who: String, emotion: String) -> void:
+	var art: Texture2D = Assets.sprite(who, emotion) if who != "" else null
 	if art == null:
-		portrait.visible = false
+		who = ""
+	if who == shown_who:
+		if art:
+			portrait_pic.texture = TextBox.trimmed(art)
 		return
-	portrait_pic.texture = TextBox.trimmed(art)
-	portrait.color = Color.TRANSPARENT
-	portrait_label.text = ""
-	portrait.visible = true
+	shown_who = who
+	if portrait_tween and portrait_tween.is_valid():
+		portrait_tween.kill()
+	portrait_tween = create_tween()
+	if portrait.visible:
+		portrait_tween.tween_property(portrait, "modulate:a", 0.0, PORTRAIT_FADE)
+	if art:
+		portrait_tween.tween_callback(func():
+			portrait_pic.texture = TextBox.trimmed(art)
+			portrait_label.text = ""
+			portrait.modulate.a = 0.0
+			portrait.visible = true)
+		portrait_tween.tween_property(portrait, "modulate:a", 1.0, PORTRAIT_FADE)
+	else:
+		portrait_tween.tween_callback(portrait.hide)
 
 func _on_finished():
 	scene_finished = true
+	_show_portrait("", "idle")
 	box.slide_out()
 	await box.slide.finished
 	Story.advance()
+
+const SpriteCue := preload("res://scripts/sprite_cue.gd")
+const PORTRAIT_FADE := 0.25
+var shown_who := ""
+var portrait_tween: Tween

@@ -11,6 +11,9 @@ var current: TextureRect
 var spare: TextureRect
 var active_character := ""
 var tween: Tween
+var starter := ""    # who you walked up to
+
+const SpriteCue := preload("res://scripts/sprite_cue.gd")
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -38,9 +41,13 @@ func _layout() -> void:
 func _offscreen_x(side: int) -> float:
 	return -current.size.x - 24.0 if side < 0 else size.x + 24.0
 
+func cue() -> Dictionary:
+	return SpriteCue.resolve(DialogueManager.lines, DialogueManager.index - 1, starter)
+
 func present(who: String, emotion: String, side: int) -> void:
 	var art: Texture2D = Assets.sprite(who, emotion)
 	if art == null:
+		clear()
 		return
 	if who == active_character:
 		current.texture = art      # same person, new expression
@@ -49,38 +56,38 @@ func present(who: String, emotion: String, side: int) -> void:
 		tween.kill()
 	_layout()
 	spare.visible = false
-	var first := active_character == ""
+	# Asahi always fades, and so does anyone appearing on an empty screen
+	var fade := active_character == "" or who == "Asahi" or active_character == "Asahi"
 	active_character = who
-	if first:
-		current.texture = art
-		current.visible = true
-		current.modulate.a = 0.0
-		tween = create_tween()
-		tween.tween_property(current, "modulate:a", 1.0, FADE_SECONDS)
-		return
-
 	var old := current
 	current = spare
 	spare = old
-	old.modulate.a = 1.0
-	var from := -1 if side < 0 else 1
 	var center := current.position.x
 	current.texture = art
-	current.modulate.a = 1.0
-	current.position.x = _offscreen_x(from)
 	current.visible = true
+	current.modulate.a = 0.0 if fade else 1.0
 	tween = create_tween().set_parallel(true)
-	tween.tween_property(current, "position:x", center, SLIDE_SECONDS)
-	tween.tween_property(old, "position:x", _offscreen_x(-from), SLIDE_SECONDS)
+	if fade:
+		tween.tween_property(current, "modulate:a", 1.0, FADE_SECONDS)
+		if old.visible:
+			tween.tween_property(old, "modulate:a", 0.0, FADE_SECONDS)
+	else:
+		var from := -1 if side < 0 else 1
+		current.position.x = _offscreen_x(from)
+		tween.tween_property(current, "position:x", center, SLIDE_SECONDS)
+		tween.tween_property(old, "position:x", _offscreen_x(-from), SLIDE_SECONDS)
 	tween.chain().tween_callback(old.hide)
 
 func has_active() -> bool:
 	return active_character != ""
 
 func clear() -> void:
+	if active_character == "":
+		return
+	active_character = ""
 	if tween and tween.is_valid():
 		tween.kill()
-	if current:
-		current.visible = false
-		spare.visible = false
-	active_character = ""
+	spare.visible = false
+	tween = create_tween()
+	tween.tween_property(current, "modulate:a", 0.0, FADE_SECONDS)
+	tween.tween_callback(current.hide)
