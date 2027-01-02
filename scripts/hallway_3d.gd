@@ -812,11 +812,8 @@ func _on_line_shown(speaker, text) -> void:
 	if not room and not dialogue_world_view:
 		var portrait_who := str(line.get("portrait", speaker_name))
 		var show_sprite := bool(line.get("sprite", speaker_name != "Asahi" or line.has("portrait"))) and portrait_who != ""
-		var emotion := str(line.get("emotion", "idle"))
-		if speaker_name == "Asahi" and not line.has("portrait") and not bool(line.get("sprite", false)):
-			dialogue_portraits.show_asahi(emotion)
-		elif show_sprite and Assets.sprite(portrait_who) != null:
-			dialogue_portraits.hide_asahi()
+		if show_sprite and Assets.sprite(portrait_who) != null:
+			var emotion := str(line.get("emotion", "idle"))
 			if character_nodes.has(portrait_who):
 				_show_character_portrait(portrait_who, emotion)
 			else:
