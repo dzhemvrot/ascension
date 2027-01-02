@@ -323,8 +323,10 @@ func _portrait(person: Dictionary, frame_size := Vector2(220, 300)) -> Control:
 		art = load(portrait_path)
 	else:
 		var parts := str(person["name"]).split(" ")
-		if not parts.is_empty():
-			art = Assets.sprite(str(parts.back()))
+		for part in parts:
+			if Cast.PARTICIPANTS.has(str(part)):
+				art = Assets.sprite(str(part))
+				break
 	if art != null:
 		var picture := TextureRect.new()
 		picture.texture = art
