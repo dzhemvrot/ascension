@@ -190,6 +190,10 @@ Repository: ascension
 │   │   ├── think.png
 │   │   └── think.png.import
 │   ├── daichi
+│   │   ├── angry.png
+│   │   ├── angry.png.import
+│   │   ├── exhausted.png
+│   │   ├── exhausted.png.import
 │   │   ├── idle.png
 │   │   └── idle.png.import
 │   ├── haruki
@@ -230,8 +234,18 @@ Repository: ascension
 │   │   ├── idle.png
 │   │   └── idle.png.import
 │   ├── kaito
+│   │   ├── amused.png
+│   │   ├── amused.png.import
+│   │   ├── cocky.png
+│   │   ├── cocky.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── smile_talk.png
+│   │   ├── smile_talk.png.import
+│   │   ├── stern.png
+│   │   ├── stern.png.import
+│   │   ├── unbothered.png
+│   │   └── unbothered.png.import
 │   ├── mei
 │   │   ├── idle.png
 │   │   └── idle.png.import
@@ -266,8 +280,12 @@ Repository: ascension
 │   │   ├── think.png
 │   │   └── think.png.import
 │   ├── sora
+│   │   ├── amused.png
+│   │   ├── amused.png.import
 │   │   ├── idle.png
-│   │   └── idle.png.import
+│   │   ├── idle.png.import
+│   │   ├── serious.png
+│   │   └── serious.png.import
 │   ├── toma
 │   │   ├── calming.png
 │   │   ├── calming.png.import
