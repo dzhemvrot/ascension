@@ -153,6 +153,9 @@ Repository: ascension
 │   ├── trial.gd.uid
 │   ├── trial_upd.gd
 │   └── trial_upd.gd.uid
+├── sounds
+│   ├── chime.ogg
+│   └── chime.ogg.import
 ├── sprites
 │   ├── akira
 │   │   ├── angry.png
