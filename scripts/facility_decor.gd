@@ -6,6 +6,13 @@ const DOOR_H := 2.4
 const TRIM := Color(0.16, 0.2, 0.24)
 const TEX := "res://textures/"
 
+# Per-door overrides. Every generated door receives a stable coordinate ID
+# (for example h_19_14); add an entry here to customise only that door.
+# Supported keys: leaf_color, glass_color, handle_color, frame_texture, width_scale.
+const DOOR_OVERRIDES := {
+	# "h_19_14": {"leaf_color": "#6b3540", "glass_color": "#a8d8ee", "width_scale": 0.9},
+}
+
 # Floor texture for each floor type: [file name, meters covered by one tile]
 # Floor types not listed here (garden, stairs, ...) keep their old color.
 const FLOOR_TEXTURES := {
@@ -168,8 +175,13 @@ func _find_doorways(horizontal: bool) -> void:
 			run += 1
 
 func _add_door(horizontal: bool, line: int, start: int, length: int, pair: String) -> void:
+	var door_id := ("h_" if horizontal else "v_") + str(line) + "_" + str(start)
+	var config: Dictionary = DOOR_OVERRIDES.get(door_id, {})
 	var door := Node3D.new()
-	var width := length * cell
+	door.name = "Door_" + door_id
+	door.set_meta("door_id", door_id)
+	door.set_meta("door_config", config.duplicate(true))
+	var width := length * cell * float(config.get("width_scale", 1.0))
 	var middle := (start + length / 2.0) * cell
 	door.position = Vector3(middle, 0, line * cell) if horizontal else Vector3(line * cell, 0, middle)
 	if not horizontal:
@@ -177,7 +189,7 @@ func _add_door(horizontal: bool, line: int, start: int, length: int, pair: Strin
 	add_child(door)
 
 	# Frame (brushed metal)
-	var frame := _textured("brushed_metal.jpeg", 1.0)
+	var frame := _textured(str(config.get("frame_texture", "brushed_metal.jpeg")), 1.0)
 	for side in [-1.0, 1.0]:
 		_box(door, Vector3(side * (width / 2.0 - 0.08), DOOR_H / 2.0, 0), Vector3(0.16, DOOR_H, 0.3), frame)
 	_box(door, Vector3(0, (DOOR_H + wall_h) / 2.0, 0), Vector3(width, wall_h - DOOR_H, 0.3), frame)
@@ -187,12 +199,15 @@ func _add_door(horizontal: bool, line: int, start: int, length: int, pair: Strin
 	var second_kind := pair.substr(1, 1)
 	var leaf := Node3D.new()
 	door.add_child(leaf)
-	var color := Color(0.45, 0.27, 0.17) if dorm else Color(0.25, 0.42, 0.46)
+	var default_color := Color(0.45, 0.27, 0.17) if dorm else Color(0.25, 0.42, 0.46)
+	var color: Color = Color.from_string(str(config.get("leaf_color", default_color.to_html())), default_color)
 	_box(leaf, Vector3(0, DOOR_H / 2.0, 0), Vector3(width - 0.32, DOOR_H, 0.12), _material(color))
 	# Window strip and handle on both faces
 	for face in [-0.07, 0.07]:
-		_box(leaf, Vector3(0, 1.75, face), Vector3(0.5, 0.35, 0.02), _material(Color(0.6, 0.85, 0.9), 0.0, true))
-		_box(leaf, Vector3(width / 2.0 - 0.4, 1.1, face), Vector3(0.08, 0.25, 0.06), _material(Color(0.85, 0.75, 0.4)))
+		var glass_color := Color.from_string(str(config.get("glass_color", "#99d9e8")), Color(0.6, 0.85, 0.9))
+		var handle_color := Color.from_string(str(config.get("handle_color", "#d9bf66")), Color(0.85, 0.75, 0.4))
+		_box(leaf, Vector3(0, 1.75, face), Vector3(0.5, 0.35, 0.02), _material(glass_color, 0.0, true))
+		_box(leaf, Vector3(width / 2.0 - 0.4, 1.1, face), Vector3(0.08, 0.25, 0.06), _material(handle_color))
 
 	# Every door is solid. Rooms are entered with E.
 	var body := StaticBody3D.new()
