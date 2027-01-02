@@ -51,6 +51,9 @@ Repository: ascension
 │   │   ├── bench.png.import
 │   │   ├── tree.png
 │   │   └── tree.png.import
+│   ├── hallway
+│   │   ├── librarydoor_left.jpeg
+│   │   └── librarydoor_left.jpeg.import
 │   ├── kitchen
 │   │   ├── fridge.png
 │   │   ├── fridge.png.import
