@@ -1244,7 +1244,7 @@
 				{
 					"speaker": "Kaito",
 					"name": "???",
-					"text": "Second, you're expected to respect the facility and its equipment. Deliberately damaging or interfering with its infrastructure, security systems, or surveillance equipment is prohibited.",
+					"text": "Third, you're expected to respect the facility and its equipment. Deliberately damaging or interfering with its infrastructure, security systems, or surveillance equipment is prohibited.",
 					"sprite": false
 				},
 				{
@@ -1270,7 +1270,7 @@
 				{
 					"speaker": "Kaito",
 					"name": "???",
-					"text": "Third, you're not permitted to interfere with the administration of this facility or directly contact those responsible for its operation.",
+					"text": "Fourth, participants must not interfere with the administration of the Killing Game or directly contact the organizers. You may address me through the designated communication system.",
 					"sprite": false
 				},
 				{
@@ -1294,6 +1294,18 @@
 					"sprite": false
 				},
 				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Fifth, all participants are required to follow my instructions concerning the administration of the Killing Game. I am responsible for managing it, and those instructions are not optional.",
+					"sprite": false
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Sixth, you're free to interact with one another, form groups, organize activities, and explore any area of the facility that hasn't been explicitly restricted. The available amenities are yours to use.",
+					"sprite": false
+				},
+				{
 					"speaker": "Asahi",
 					"text": "She clenched her fists.",
 					"thought": true
@@ -1301,7 +1313,7 @@
 				{
 					"speaker": "Kaito",
 					"name": "???",
-					"text": "There are a few additional regulations, but I believe those are sufficient for now.",
+					"text": "Those are the six starting rules. Additional rules may be announced if necessary.",
 					"sprite": false
 				},
 				{
