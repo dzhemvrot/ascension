@@ -49,5 +49,5 @@ const ROWS := [
 const AREA_NAMES := {
 	".": "Corridor", "D": "Dormitory", "K": "Kitchen", "W": "Warehouse",
 	"H": "Dining Hall", "G": "Garden", "T": "Mysterious Room", "L": "Laundry Room", "S": "Stairs",
-	"Y": "Library", "C": "Communal WC", "I": "Infirmary", "O": "Lounge",
+	"Y": "Library", "M": "Men\u0027s Communal Bathroom", "F": "Women\u0027s Communal Bathroom", "I": "Infirmary", "O": "Lounge",
 }
