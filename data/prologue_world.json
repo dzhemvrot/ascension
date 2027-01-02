@@ -36,10 +36,10 @@
 					"thought": true
 				},
 				{
-					"speaker": "Hiyori",
+					"speaker": "Asahi",
 					"text": "A girl stepped out, looking somewhat disoriented. She glanced down the hallway, then noticed me.",
 					"thought": true,
-					"name": "Asahi"
+					"portait": "Hiyori"
 				},
 				{
 					"speaker": "Asahi",
@@ -80,7 +80,7 @@
 				{
 					"speaker": "Hiyori",
 					"text": "Your name. What's your name?",
-					"emotion": "annoyed",
+					"emotion": "annoyedatyou",
 					"name": "???"
 				},
 				{
@@ -104,7 +104,8 @@
 				{
 					"speaker": "Hiyori",
 					"text": "Hiyori. Ozawa Hiyori.",
-					"name": "???"
+					"name": "???",
+					"emotion": "idle"
 				},
 				{
 					"speaker": "Asahi",
@@ -123,7 +124,9 @@
 				{
 					"speaker": "Asahi",
 					"text": "Instead, she glanced around the hallway, her expression becoming increasingly suspicious.",
-					"thought": true
+					"thought": true,
+					"portrait": "Hiyori",
+					"emotion": "annoyed"
 				},
 				{
 					"speaker": "Hiyori",
@@ -141,11 +144,6 @@
 				{
 					"speaker": "Asahi",
 					"text": "Well, I just woke up here. I don't remember how I got here, either."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "Her expression changed slightly.",
-					"thought": true
 				},
 				{
 					"speaker": "Hiyori",
@@ -181,7 +179,7 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Not that I've seen."
+					"text": "No... Not that I've seen."
 				},
 				{
 					"speaker": "Hiyori",

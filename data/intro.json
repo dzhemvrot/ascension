@@ -23,17 +23,23 @@
 		{
 			"speaker": "Asahi",
 			"text": "My name is Asahi Arata.",
-			"thought": true
+			"thought": true,
+			"sprite": true,
+ 			"emotion": "idle"
 		},
 		{
 			"speaker": "Asahi",
 			"text": "There's nothing particularly interesting about that name. I'm not famous, I'm not especially talented, and I'm certainly not someone you'd look twice at in a crowd.",
-			"thought": true
+			"thought": true,
+			"sprite": true,
+ 			"emotion": "idle"
 		},
 		{
 			"speaker": "Asahi",
 			"text": "I suppose that's just how I've always been.",
-			"thought": true
+			"thought": true,
+			"sprite": true,
+ 			"emotion": "idle"
 		},
 		{
 			"speaker": "Asahi",
