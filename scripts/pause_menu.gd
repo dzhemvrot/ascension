@@ -385,7 +385,7 @@ func _build_roster() -> void:
 
 func _person_is_known(person: Dictionary) -> bool:
 	var parts := str(person.get("name", "")).split(" ")
-	return not parts.is_empty() and Cast.knows(str(parts.back()))
+	return not parts.is_empty() and Cast.knows(str(parts[parts.size() - 1]))
 
 func _open_profile(index: int) -> void:
 	selected = posmod(index, people.size())
