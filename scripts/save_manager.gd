@@ -104,7 +104,7 @@ static func _hall_data(host: Node) -> Dictionary:
 	if host.room:
 		var r = host.room
 		data["view"] = {"yaw": r.yaw, "pitch": r.pitch, "fov": r.camera.fov, "focused": r.focused,
-			"home": [r.home.x, r.home.y, r.home.z], "portrait": r.portrait_name,
+			"home": [r.home.x, r.home.y, r.home.z], "portrait": "",
 			"inspected": r.inspected_names}
 	if host.in_dialogue:
 		data["talk"] = {"lines": DialogueManager.lines, "index": DialogueManager.index - 1,
