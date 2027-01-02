@@ -28,6 +28,56 @@ var host: Node
 var rows: Array = FacilityMap.ROWS
 var cell := FacilityMap.CELL
 var wall_h := FacilityMap.WALL_H
+var only_cells: Dictionary = {}   # empty = build everything
+
+func _wanted(x: int, y: int) -> bool:
+	return only_cells.is_empty() or only_cells.has(Vector2i(x, y))
+
+static func build_window(parent: Node, center: Vector3, width: float, see_through := true) -> void:
+	var h := FacilityMap.WALL_H
+	var deep := FacilityMap.CELL
+	var glass := StandardMaterial3D.new()
+	glass.albedo_color = Color(0.55, 0.78, 0.88, 0.28 if see_through else 1.0)
+	if see_through:
+		glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.roughness = 0.12
+	var frame := StandardMaterial3D.new()
+	frame.albedo_color = Color(0.16, 0.2, 0.24)
+	var ground := StandardMaterial3D.new()
+	ground.albedo_color = Color(0.35, 0.35, 0.35)
+	var top := StandardMaterial3D.new()
+	top.albedo_color = Color(0.8, 0.8, 0.82)
+
+	# [position, size, material]
+	var parts := [
+		[Vector3(0, h / 2.0, 0), Vector3(width - 0.08, h - 0.08, 0.06), glass],
+		[Vector3(-width / 2.0 + 0.05, h / 2.0, 0), Vector3(0.08, h, 0.12), frame],
+		[Vector3(width / 2.0 - 0.05, h / 2.0, 0), Vector3(0.08, h, 0.12), frame],
+		[Vector3(0, 0.04, 0), Vector3(width, 0.08, 0.12), frame],
+		[Vector3(0, h - 0.04, 0), Vector3(width, 0.08, 0.12), frame],
+		[Vector3(0, -0.1, 0), Vector3(width, 0.2, deep), ground],
+		[Vector3(0, h + 0.1, 0), Vector3(width, 0.2, deep), top],
+	]
+	for part in parts:
+		var mesh := BoxMesh.new()
+		mesh.size = part[1]
+		var node := MeshInstance3D.new()
+		node.mesh = mesh
+		node.material_override = part[2]
+		node.position = center + part[0]
+		node.set_meta("window", true)
+		node.set_meta("room_build_role", "wall")
+		parent.add_child(node)
+
+	# Stops the player walking through the glass
+	var body := StaticBody3D.new()
+	body.position = center + Vector3(0, h / 2.0, 0)
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(width, h, 0.2)
+	shape.shape = box
+	body.add_child(shape)
+	parent.add_child(body)
 
 func _ready() -> void:
 	host = get_parent()
@@ -108,7 +158,7 @@ func _restyle() -> void:
 			child.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 		elif child is DirectionalLight3D:
 			child.light_energy = 0.6
-		elif child is MeshInstance3D and child.mesh is BoxMesh:
+		elif child is MeshInstance3D and child.mesh is BoxMesh and not child.has_meta("window"):
 			var size: Vector3 = child.mesh.size
 			var pos: Vector3 = child.position
 			if is_equal_approx(size.y, wall_h):
@@ -138,7 +188,7 @@ func _add_warehouse_panels() -> void:
 	var dirs := [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 	for y in range(rows.size()):
 		for x in range(rows[y].length()):
-			if rows[y][x] != "W":
+			if rows[y][x] != "W" or not _wanted(x, y):
 				continue
 			for d in dirs:
 				if _kind(x + d.x, y + d.y) != "#":
@@ -165,7 +215,7 @@ func _find_doorways(horizontal: bool) -> void:
 			var first := _kind(b, a) if horizontal else _kind(a, b)
 			var second := _kind(b, a + 1) if horizontal else _kind(a + 1, b)
 			var now := ""
-			if b < inner and first != second and first != "#" and second != "#":
+			if b < inner and first != second and first != "#" and second != "#" and first != "=" and second != "=":
 				now = first + second
 			if now != pair:
 				if pair != "" and run <= 2:
@@ -175,6 +225,14 @@ func _find_doorways(horizontal: bool) -> void:
 			run += 1
 
 func _add_door(horizontal: bool, line: int, start: int, length: int, pair: String) -> void:
+	var wanted := false
+	for b in range(start, start + length):
+		for a in [line - 1, line]:
+			var at := Vector2i(b, a) if horizontal else Vector2i(a, b)
+			if _wanted(at.x, at.y):
+				wanted = true
+	if not wanted:
+		return
 	var door_id := ("h_" if horizontal else "v_") + str(line) + "_" + str(start)
 	var config: Dictionary = DOOR_OVERRIDES.get(door_id, {})
 	var door := Node3D.new()
@@ -235,5 +293,5 @@ func _add_lamps() -> void:
 	var glow := _material(Color(1.0, 0.95, 0.82), 0.0, true)
 	for y in range(rows.size()):
 		for x in range(rows[y].length()):
-			if x % 3 == 2 and y % 3 == 0 and not _kind(x, y) in ["#", "G"]:
+			if x % 3 == 2 and y % 3 == 0 and _wanted(x, y) and not _kind(x, y) in ["#", "G"]:
 				_box(self, Vector3((x + 0.5) * cell, wall_h - 0.02, (y + 0.5) * cell), Vector3(1.2, 0.05, 0.5), glow)

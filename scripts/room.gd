@@ -296,24 +296,24 @@ func _build_facility() -> void:
 
 	var cell := FacilityMap.CELL
 	var wall_h := FacilityMap.WALL_H
+	var inside := _room_cells()
 	for row in range(FacilityMap.ROWS.size()):
 		var line: String = FacilityMap.ROWS[row]
-		var col := 0
-		while col < line.length():
+		for col in range(line.length()):
 			var ch: String = line[col]
-			var start := col
-			while col < line.length() and line[col] == ch:
-				col += 1
-			var width := (col - start) * cell
-			var cx := start * cell + width / 2.0
-			var cz := (row + 0.5) * cell
-			if ch == "#":
-				_add_box(shell, Vector3(cx, wall_h / 2.0, cz), Vector3(width, wall_h, cell), Color(0.75, 0.7, 0.6), "wall")
-			elif ch != " ":
-				_add_box(shell, Vector3(cx, -0.1, cz), Vector3(width, 0.2, cell), FLOOR_COLORS.get(ch, Color(0.4, 0.4, 0.4)), "floor")
+			var at := Vector2i(col, row)
+			var center := Vector3((col + 0.5) * cell, 0, (row + 0.5) * cell)
+			if inside.has(at):
+				_add_box(shell, center + Vector3(0, -0.1, 0), Vector3(cell, 0.2, cell), FLOOR_COLORS.get(ch, Color(0.4, 0.4, 0.4)), "floor")
 				if ch != "G":
-					_add_box(shell, Vector3(cx, wall_h + 0.1, cz), Vector3(width, 0.2, cell), Color(0.8, 0.8, 0.82), "ceiling")
-	shell.add_child(Decor.new())
+					_add_box(shell, center + Vector3(0, wall_h + 0.1, 0), Vector3(cell, 0.2, cell), Color(0.8, 0.8, 0.82), "ceiling")
+			elif ch == "#" and _touches(at, inside):
+				_add_box(shell, center + Vector3(0, wall_h / 2.0, 0), Vector3(cell, wall_h, cell), Color(0.75, 0.7, 0.6), "wall")
+			elif ch == "=" and _touches(at, inside):
+				Decor.build_window(shell, center, cell, false)
+	var decor := Decor.new()
+	decor.only_cells = inside
+	shell.add_child(decor)
 	scene_pivot = Node3D.new()
 	scene_pivot.position = eye
 	world.add_child(scene_pivot)
@@ -938,3 +938,26 @@ func _build_decor() -> void:
 			mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 			node.material_override = mat
 			world.add_child(node)
+
+# All the map squares that belong to the room you're standing in
+func _room_cells() -> Dictionary:
+	var start := Vector2i(int(eye.x / FacilityMap.CELL), int(eye.z / FacilityMap.CELL))
+	var kind: String = FacilityMap.ROWS[start.y][start.x]
+	var found := {start: true}
+	var todo: Array = [start]
+	while not todo.is_empty():
+		var c: Vector2i = todo.pop_back()
+		for step in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var n: Vector2i = c + step
+			if not found.has(n) and FacilityMap.ROWS[n.y][n.x] == kind:
+				found[n] = true
+				todo.append(n)
+	return found
+
+# True if this square is next to the room (corners count)
+func _touches(at: Vector2i, cells: Dictionary) -> bool:
+	for dy in [-1, 0, 1]:
+		for dx in [-1, 0, 1]:
+			if cells.has(at + Vector2i(dx, dy)):
+				return true
+	return false

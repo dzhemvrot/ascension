@@ -56,7 +56,7 @@ class MapView extends Control:
 		for y in range(rows.size()):
 			for x in range(rows[y].length()):
 				var kind: String = rows[y][x]
-				if kind == "#" or kind == "." or seen.has(Vector2i(x, y)):
+				if kind == "#" or kind == "." or kind == "=" or seen.has(Vector2i(x, y)):
 					continue
 				var cells: Array = [Vector2i(x, y)]
 				seen[cells[0]] = true

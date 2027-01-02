@@ -218,37 +218,7 @@ func _build_map() -> void:
 					_add_box(Vector3(cx, WALL_H + 0.1, cz), Vector3(width, 0.2, CELL), ceiling_color, false)
 
 func _add_window_segment(center: Vector3, width: float) -> void:
-	# A real opening in the wall: glass spans the full three-metre wall height.
-	var pane := MeshInstance3D.new()
-	var mesh := BoxMesh.new()
-	mesh.size = Vector3(width - 0.08, WALL_H - 0.08, 0.06)
-	pane.mesh = mesh
-	var glass := StandardMaterial3D.new()
-	glass.albedo_color = Color(0.55, 0.78, 0.88, 0.28)
-	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glass.roughness = 0.12
-	glass.metallic = 0.08
-	pane.material_override = glass
-	pane.position = center + Vector3(0, WALL_H / 2.0, 0)
-	add_child(pane)
-	var frame := StandardMaterial3D.new()
-	frame.albedo_color = Color(0.16, 0.2, 0.24)
-	for x in [-width / 2.0 + 0.05, width / 2.0 - 0.05]:
-		var post := MeshInstance3D.new()
-		var post_mesh := BoxMesh.new()
-		post_mesh.size = Vector3(0.08, WALL_H, 0.12)
-		post.mesh = post_mesh
-		post.material_override = frame
-		post.position = center + Vector3(x, WALL_H / 2.0, 0)
-		add_child(post)
-	for y in [0.04, WALL_H - 0.04]:
-		var rail := MeshInstance3D.new()
-		var rail_mesh := BoxMesh.new()
-		rail_mesh.size = Vector3(width, 0.08, 0.12)
-		rail.mesh = rail_mesh
-		rail.material_override = frame
-		rail.position = center + Vector3(0, y, 0)
-		add_child(rail)
+	preload("res://scripts/facility_decor.gd").build_window(self, center, width)
 
 func _build_dorm_doors() -> void:
 	var number := 1
