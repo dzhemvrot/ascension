@@ -581,7 +581,7 @@ func _on_line_shown(speaker: String, _text: String) -> void:
 	_hide_all_character_spots()
 	var line: Dictionary = DialogueManager.current_line
 	var who := str(line.get("portrait", speaker))
-	var show_sprite := bool(line.get("sprite", speaker != "Asahi")) and who != ""
+	var show_sprite := bool(line.get("sprite", speaker != "Asahi" or line.has("portrait"))) and who != ""
 	if not show_sprite or not Cast.is_character(who):
 		return
 	var side := _dialogue_side_for(who)
