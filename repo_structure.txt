@@ -335,6 +335,7 @@ Repository: ascension
 │   ├── autopsy.jpeg
 │   └── autopsy.jpeg.import
 ├── ui
+│   └── gamelogo.png
 ├── .editorconfig
 ├── .gitattributes
 ├── .gitignore
