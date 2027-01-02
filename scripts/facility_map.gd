@@ -7,7 +7,7 @@ const CELL := 2.0               # size of one map square, in meters
 const WALL_H := 3.0             # wall height, in meters
 
 # Every row must have exactly 43 characters.
-# #=wall  .=corridor/door gap  D=dorm  K=kitchen  W=warehouse
+# #=wall  .=corridor/door gap  = floor-to-ceiling window  D=dorm  K=kitchen  W=warehouse
 # H=dining hall  G=garden  T=trial waiting room  E=elevator
 # L=laundry  S=stairs  Y=library  M/F=communal bathrooms  I=infirmary  O=lounge
 const ROWS := [
@@ -17,7 +17,7 @@ const ROWS := [
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#YYYYYYYYY#",
 	"#D###D###D###D###D###D###D###D###YYYYYYYYY#",
 	"#...............................#YYYYYYYYY#",
-	"#...........=...=...=...........#YYYYYYYYY#",
+	"#...........#...#...#...........#YYYYYYYYY#",
 	"#D###D###D###D###D###D###D###...#YYYYYYYYY#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#YYYYYYYYY#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#YYYYYYYYY#",
@@ -26,7 +26,7 @@ const ROWS := [
 	"#WWW#KKKKKKKKHHHHHHHHHHHHHHH#...YYYYYYYYYY#",
 	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...YYYYYYYYYY#",
 	"#WWW#KKKKKKK#HHHHHHHHHHHHHHHH...###########",
-	"#WWW########=HHH=HHH=HHHHHHHH...#MMMM#FFFF#",
+	"#WWW#########HHH#HHH#HHHHHHHH...#MMMM#FFFF#",
 	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#MMMM#FFFF#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...####M####F#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#.............#",
