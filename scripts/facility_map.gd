@@ -7,9 +7,9 @@ const CELL := 2.0               # size of one map square, in meters
 const WALL_H := 3.0             # wall height, in meters
 
 # Every row must have exactly 43 characters.
-# #=wall  .=corridor/door gap  D=dorm  K=kitchen  W=warehouse
+# #=wall  .=corridor/door gap  = floor-to-ceiling window  D=dorm  K=kitchen  W=warehouse
 # H=dining hall  G=garden  T=trial waiting room  E=elevator
-# L=laundry  S=stairs  Y=library  C=communal WC  I=infirmary  O=lounge
+# L=laundry  S=stairs  Y=library  M/F=communal bathrooms  I=infirmary  O=lounge
 const ROWS := [
 	"###########################################",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#YYYYYYYYY#",
@@ -17,7 +17,7 @@ const ROWS := [
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#DDD#YYYYYYYYY#",
 	"#D###D###D###D###D###D###D###D###YYYYYYYYY#",
 	"#...............................#YYYYYYYYY#",
-	"#...............................#YYYYYYYYY#",
+	"#...........#...#...#...........#YYYYYYYYY#",
 	"#D###D###D###D###D###D###D###...#YYYYYYYYY#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#YYYYYYYYY#",
 	"#DDD#DDD#DDD#DDD#DDD#DDD#DDD#...#YYYYYYYYY#",
@@ -26,11 +26,11 @@ const ROWS := [
 	"#WWW#KKKKKKKKHHHHHHHHHHHHHHH#...YYYYYYYYYY#",
 	"#WWW#KKKKKKK#HHHHHHHHHHHHHHH#...YYYYYYYYYY#",
 	"#WWW#KKKKKKK#HHHHHHHHHHHHHHHH...###########",
-	"#WWW#########HHHHHHHHHHHHHHHH...#CCCC#CCCC#",
-	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#CCCC#CCCC#",
-	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...####C####C#",
+	"#WWW#########HHH#HHH#HHHHHHHH...#MMMM#FFFF#",
+	"#WWWWWWWWWWWWHHHHHHHHHHHHHHH#...#MMMM#FFFF#",
+	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#...####M####F#",
 	"#WWWWWWWWWWW#HHHHHHHHHHHHHHH#.............#",
-	"#W#########################H#.............#",
+	"#W##########=###=###=######H#.............#",
 	"#...TTTTTTTT#GGGGGGGGGGGGGGG#...###########",
 	"#...#TTTTTTT#GGGGGGGGGGGGGGG#...#IIIIIIIII#",
 	"#...#########GGGGGGGGGGGGGGG#...#IIIIIIIII#",
@@ -39,7 +39,7 @@ const ROWS := [
 	"#...#########GGGGGGGGGGGGGGG#...#IIIIIIIII#",
 	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...###########",
 	"#...#LLLLLLL#GGGGGGGGGGGGGGG#...#OOOOOOOOO#",
-	"#...#######L#################...OOOOOOOOOO#",
+	"#...#######L=###=###=########...OOOOOOOOOO#",
 	"#...............................OOOOOOOOOO#",
 	"#...............................#OOOOOOOOO#",
 	"###########################################",
@@ -49,5 +49,5 @@ const ROWS := [
 const AREA_NAMES := {
 	".": "Corridor", "D": "Dormitory", "K": "Kitchen", "W": "Warehouse",
 	"H": "Dining Hall", "G": "Garden", "T": "Mysterious Room", "L": "Laundry Room", "S": "Stairs",
-	"Y": "Library", "C": "Communal WC", "I": "Infirmary", "O": "Lounge",
+	"Y": "Library", "M": "Men\u0027s Communal Bathroom", "F": "Women\u0027s Communal Bathroom", "I": "Infirmary", "O": "Lounge",
 }
