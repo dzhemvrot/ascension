@@ -65,10 +65,11 @@ func _process(_delta: float) -> void:
 	var title := ""
 	if host.near_index != -1:
 		var item: Dictionary = host.interactables[host.near_index]
-		title = item["name"]
+		var item_name := str(item["name"])
+		title = Cast.shown_name(item_name) if Cast.is_character(item_name) else item_name
 		if item.has("room"):
 			icon = "door"
-		elif Cast.is_character(title):
+		elif Cast.is_character(item_name):
 			icon = "talk"
 		else:
 			icon = "inspect"
