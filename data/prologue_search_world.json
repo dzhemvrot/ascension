@@ -6,6 +6,46 @@
 	"player_room": 15,
 	"characters": [
 		{
+			"name": "Shiori",
+			"pos": [
+				29,
+				16
+			],
+			"color": "#a99abf",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Ren",
+			"pos": [
+				28,
+				16
+			],
+			"color": "#59616d",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Haruki",
+			"pos": [
+				26,
+				16
+			],
+			"color": "#d9a64a",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
+			"name": "Hiyori",
+			"pos": [
+				25,
+				16
+			],
+			"color": "#d98033",
+			"interactable": false,
+			"dialogue": []
+		},
+		{
 			"name": "Yuto",
 			"pos": [
 				27,
