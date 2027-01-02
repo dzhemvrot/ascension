@@ -97,14 +97,20 @@ func _on_line_shown(speaker, text):
 	text_label.text = TextBox.markup(text, speaker, bool(DialogueManager.current_line.get("thought", false)))
 	text_label.add_theme_color_override("default_color", TextBox.color_for(DialogueManager.current_line))
 	_start_typing(text)
-	# Asahi is the narrator, so he gets no portrait. Same when nobody is speaking.
-	if speaker == "Asahi" or speaker == "":
+	# Asahi's portrait is opt-in; other characters retain their usual speaker portraits.
+	var line: Dictionary = DialogueManager.current_line
+	var who := str(line.get("portrait", speaker))
+	var show_sprite := bool(line.get("sprite", speaker != "Asahi")) and who != ""
+	if not show_sprite:
 		portrait.visible = false
 		return
-	var art: Texture2D = Assets.sprite(speaker, DialogueManager.current_line.get("emotion", "idle"))
-	portrait_pic.texture = TextBox.trimmed(art) if art else null
-	portrait.color = Color.TRANSPARENT if art else Cast.color_of(speaker)
-	portrait_label.text = "" if art else speaker
+	var art: Texture2D = Assets.sprite(who, line.get("emotion", "idle"))
+	if art == null:
+		portrait.visible = false
+		return
+	portrait_pic.texture = TextBox.trimmed(art)
+	portrait.color = Color.TRANSPARENT
+	portrait_label.text = ""
 	portrait.visible = true
 
 func _on_finished():
