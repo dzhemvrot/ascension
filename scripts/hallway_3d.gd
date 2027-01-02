@@ -761,8 +761,10 @@ func _build_dialogue_ui() -> void:
 
 func _start_dialogue(lines: Array, after: String = "") -> void:
 	pending_after = after
-	dialogue_world_view = false
-	if not in_dialogue:
+	var was_world_view := dialogue_world_view
+	if was_world_view:
+		_set_dialogue_world_view(false)
+	if not in_dialogue or was_world_view:
 		dialogue_base_player_yaw = player.rotation.y
 		dialogue_base_camera_yaw = camera.rotation.y
 		dialogue_base_pitch = camera.rotation.x
@@ -786,7 +788,6 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 	DialogueManager.next_line()
 
 func _on_line_shown(speaker, text) -> void:
-	location_label.visible = not room
 	var line: Dictionary = DialogueManager.current_line
 	_set_dialogue_world_view(str(line.get("view", line.get("mode", "dialogue"))) == "world")
 	var speaker_name := str(speaker)
@@ -827,6 +828,7 @@ func _set_dialogue_world_view(show_world: bool) -> void:
 		dialogue_box.visible = true
 		dialogue_box.slide_in()
 		dialogue_portraits.visible = true
+		location_label.visible = false
 		if room and is_instance_valid(room):
 			room.hide_all_character_spots()
 		else:
