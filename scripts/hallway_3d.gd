@@ -653,6 +653,16 @@ func _check_interactables() -> void:
 		prompt_label.text = "Press E: " + interactables[near_index]["name"]
 
 func _input(event):
+	# Space/Enter advances hidden dialogue while the player is looking around the world.
+	if in_dialogue and dialogue_world_view and event is InputEventKey and event.pressed and not event.echo:
+		if event.physical_keycode in [KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+			if is_typing:
+				_finish_typing()
+			else:
+				DialogueManager.next_line()
+			get_viewport().set_input_as_handled()
+			return
+
 	# Dialogue presentation consumes input; world presentation returns control to the scene.
 	if in_dialogue and not dialogue_world_view:
 		if event is InputEventMouseButton and event.pressed \
@@ -789,7 +799,8 @@ func _start_dialogue(lines: Array, after: String = "") -> void:
 
 func _on_line_shown(speaker, text) -> void:
 	var line: Dictionary = DialogueManager.current_line
-	_set_dialogue_world_view(str(line.get("view", line.get("mode", "dialogue"))) == "world")
+	var requested_view := str(line.get("view", line.get("mode", "dialogue"))).to_lower()
+	_set_dialogue_world_view(requested_view in ["world", "2.5d", "3d"])
 	var speaker_name := str(speaker)
 	if character_nodes.has(speaker_name):
 		character_nodes[speaker_name].visible = false
