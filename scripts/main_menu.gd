@@ -3,7 +3,7 @@ extends Control
 var settings_panel: PanelContainer
 
 func _ready() -> void:
-	Music.play("res://music/Daily Life – Ordinary Days.mp3")
+	Music.play("res://music/mainmenu.mp3")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_build_menu()
 	_build_settings_panel()
