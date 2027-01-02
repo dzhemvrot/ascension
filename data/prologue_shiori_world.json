@@ -256,7 +256,43 @@
 			"color": "#a99abf",
 			"dialogue": [
 				{
+					"speaker": "Asahi",
+					"text": "The silence that followed Ren's remark was interrupted by a faint sound coming from the hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Footsteps.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We all turned toward the entrance.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A girl had appeared at the end of the corridor. She walked with an unusually composed posture, her clothes neat and her hair carefully arranged. Even from a distance, she seemed considerably more put-together than the rest of us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She stopped when she noticed our group.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, she simply looked at us, as though trying to determine whether we were worth approaching.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then she walked over.",
+					"thought": true
+				},
+				{
 					"speaker": "Shiori",
+					"name": "???",
 					"text": "I take it you're the other occupants of this facility?"
 				},
 				{
@@ -266,19 +302,36 @@
 				},
 				{
 					"speaker": "Asahi",
+					"text": "The girl glanced around the dining hall, briefly examining the tables, the counter, and the kitchen entrance.",
+					"thought": true
+				},
+				{
+					"speaker": "Shiori",
+					"name": "???",
+					"text": "I see. So this is where everyone has gathered."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh! You found us!"
+				},
+				{
+					"speaker": "Shiori",
+					"name": "???",
+					"text": "Evidently."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her response was polite, although something about her tone made it difficult to tell whether she was being friendly or simply acknowledging an obvious fact.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
 					"text": "Um... Did you just wake up here, too?"
 				},
 				{
 					"speaker": "Shiori",
-					"text": "Yes."
-				},
-				{
-					"speaker": "Shiori",
-					"text": "I woke up in one of the dormitory rooms."
-				},
-				{
-					"speaker": "Shiori",
-					"text": "I attempted to find an exit, but the hallways seem to lead through a rather limited number of areas."
+					"name": "???",
+					"text": "Yes. I woke up in one of the dormitory rooms. I attempted to find an exit, but the hallways seem to lead through a rather limited number of areas."
 				},
 				{
 					"speaker": "Asahi",
@@ -290,7 +343,13 @@
 				},
 				{
 					"speaker": "Shiori",
+					"name": "???",
 					"text": "Shiori Takamine. Likewise."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She gave a small nod.",
+					"thought": true
 				},
 				{
 					"speaker": "Shiori",
@@ -310,7 +369,16 @@
 				},
 				{
 					"speaker": "Shiori",
-					"text": "...Interesting. We shouldn't draw conclusions without sufficient information, though."
+					"text": "...Interesting."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She adjusted her sleeve.",
+					"thought": true
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We shouldn't draw conclusions without sufficient information, though."
 				},
 				{
 					"speaker": "Ren",
@@ -318,7 +386,7 @@
 				},
 				{
 					"speaker": "Shiori",
-					"text": "I would appreciate it if you didn't put words in my mouth."
+					"text": "That's not what I said. I simply don't think speculation is particularly productive."
 				},
 				{
 					"speaker": "Hiyori",
@@ -339,12 +407,67 @@
 				},
 				{
 					"speaker": "Asahi",
+					"text": "I couldn't help but smile a little.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
 					"text": "It was strange.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
 					"text": "We'd only known each other for a few minutes, and already it felt like everyone had a different idea of how we should handle the situation.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Shiori seemed determined to approach everything logically. Ren seemed determined to question everything. Hiyori wanted us to actually do something, while Haruki was apparently trying to make sure nobody got too upset.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And me?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Well, I was mostly trying not to look as confused as I felt.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I glanced toward the entrance.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "If there really were fifteen people here, then we were still missing ten.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wondered what they were doing.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Were they wandering around like we had been? Had they found each other already? Were some of them still asleep?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Or were they just as frightened as I was?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I didn't have an answer.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And I wasn't sure I wanted one.",
 					"thought": true
 				}
 			],

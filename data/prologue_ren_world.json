@@ -21,6 +21,154 @@
 			"interactable": true,
 			"dialogue": [
 				{
+					"speaker": "Asahi",
+					"text": "As we approached the dining hall, I noticed something.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were no windows.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Not in the hallway, not in the rooms we'd passed, and not here.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I hadn't really paid attention to it before, but now that I'd noticed, it was difficult to ignore.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Hey."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "What?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Have you noticed there aren't any windows?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked around.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Yeah. I noticed."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Maybe we're underground?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Could be."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He didn't sound particularly bothered by that possibility.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I, on the other hand, wasn't sure how I felt about it.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "An underground building would explain the lack of windows, but it also raised a few questions.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Like where it was.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And why we'd been brought here.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And why I couldn't remember anything about it.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...I decided not to think about that too much for the moment.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The door was open.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Inside was a fairly spacious room with several tables arranged in neat rows. There were chairs around each one, a counter along the far wall, and a set of double doors leading into what I assumed was the kitchen.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It looked like a cafeteria.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A very clean, very empty cafeteria.",
+					"thought": true
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Whoa! This is pretty nice!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "It's a dining hall."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "I know, but look at all the tables! There's enough room for everyone."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everyone?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well, all fifteen of us. If there are fifteen people, we can all sit together."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He said it as though he'd already decided that the other twelve people were going to be our friends.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I couldn't help smiling a little.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Haruki really was an optimistic guy.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Hiyori walked toward the counter and looked over it.",
+					"thought": true
+				},
+				{
 					"speaker": "Hiyori",
 					"text": "There's a kitchen behind here."
 				},
@@ -31,6 +179,21 @@
 				{
 					"speaker": "Hiyori",
 					"text": "Why not?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She pushed open the door.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The kitchen was just as clean as the dining hall. Stainless steel counters, cabinets, sinks, and a few large appliances. Everything looked perfectly normal.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was even a refrigerator.",
+					"thought": true
 				}
 			],
 			"story_note": "Dining Hall Conversation",
@@ -131,8 +294,116 @@
 			"color": "#59616d",
 			"dialogue": [
 				{
+					"speaker": "Asahi",
+					"text": "I looked around the kitchen.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There were utensils, dishes, ingredients, and even a few containers neatly arranged on the shelves.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It seemed like whoever had prepared this place had thought of everything.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Except, apparently, explaining why we were here.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Do you think someone lives here?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Someone must maintain it."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Maybe the staff are just hiding somewhere?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Then they could come out and tell us where we are."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Right..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His smile faded a little.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I felt bad for him.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He was trying to find something reassuring in the situation, and I wasn't helping.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Maybe we should at least try to find the other people before jumping to conclusions.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Let's keep looking."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Yeah."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Right! There might be someone who knows what's going on!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We returned to the hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And almost immediately, we heard a voice.",
+					"thought": true
+				},
+				{
 					"speaker": "Ren",
+					"name": "???",
 					"text": "Hey. You three."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We stopped.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A boy was standing near the junction, leaning against the wall with his arms crossed.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He had dark hair, a relaxed posture, and an expression that suggested he'd already decided the day wasn't going to be particularly enjoyable.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked at us for a moment.",
+					"thought": true
+				},
+				{
+					"speaker": "Ren",
+					"name": "???",
+					"text": "You look lost."
 				},
 				{
 					"speaker": "Hiyori",
@@ -140,6 +411,7 @@
 				},
 				{
 					"speaker": "Ren",
+					"name": "???",
 					"text": "Join the club."
 				},
 				{
@@ -148,6 +420,7 @@
 				},
 				{
 					"speaker": "Ren",
+					"name": "???",
 					"text": "Unless I sleepwalk into places with questionable interior design, yeah."
 				},
 				{
@@ -155,7 +428,13 @@
 					"text": "Oh! So you're another one of us!"
 				},
 				{
+					"speaker": "Asahi",
+					"text": "The boy sighed.",
+					"thought": true
+				},
+				{
 					"speaker": "Ren",
+					"name": "???",
 					"text": "Another one of what?"
 				},
 				{
@@ -164,6 +443,7 @@
 				},
 				{
 					"speaker": "Ren",
+					"name": "???",
 					"text": "That's pretty depressing."
 				},
 				{
@@ -173,11 +453,18 @@
 				},
 				{
 					"speaker": "Ren",
-					"text": "A few. There's a girl down the hall who's been trying to figure out if the doors are locked."
+					"name": "???",
+					"text": "A few."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He pushed himself away from the wall.",
+					"thought": true
 				},
 				{
 					"speaker": "Ren",
-					"text": "Another one looks like she's about to start crying any second."
+					"name": "???",
+					"text": "There's a girl down the hall who's been trying to figure out if the doors are locked. Another one looks like she's about to start crying any second."
 				},
 				{
 					"speaker": "Hiyori",
@@ -185,7 +472,13 @@
 					"emotion": "think"
 				},
 				{
+					"speaker": "Asahi",
+					"text": "He looked at her.",
+					"thought": true
+				},
+				{
 					"speaker": "Ren",
+					"name": "???",
 					"text": "Ren Kurose."
 				},
 				{
@@ -205,12 +498,25 @@
 					"text": "Right. Nice to meet you. Or whatever."
 				},
 				{
+					"speaker": "Asahi",
+					"text": "He glanced toward the dining hall.",
+					"thought": true
+				},
+				{
 					"speaker": "Ren",
 					"text": "You checked the kitchen?"
 				},
 				{
 					"speaker": "Hiyori",
 					"text": "Yeah."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Anything useful?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Food."
 				},
 				{
 					"speaker": "Ren",
@@ -223,11 +529,16 @@
 				},
 				{
 					"speaker": "Ren",
-					"text": "No view of the outside is a pretty convincing start."
+					"text": "The lack of windows is a pretty convincing start."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I didn't really have an answer to that.",
+					"text": "...I didn't really have an answer to that.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Ren seemed to notice.",
 					"thought": true
 				},
 				{
@@ -252,11 +563,23 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I had a feeling this guy was going to be difficult to talk to."
+					"text": "...I had a feeling this guy was going to be difficult to talk to.",
+					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Still, I couldn't say he was wrong about everything."
+					"text": "Still, I couldn't say he was wrong about everything.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The lack of windows was strange. The fact that none of us could remember getting here was even stranger.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And the longer I thought about it, the more I started wondering whether we should really be treating this like some kind of harmless misunderstanding.",
+					"thought": true
 				}
 			],
 			"trigger_after": [

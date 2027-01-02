@@ -91,8 +91,42 @@
 					"text": "Thank goodness. I was starting to think I was the only one!"
 				},
 				{
+					"speaker": "Haruki",
+					"text": "I actually knocked on a couple of doors earlier, but nobody answered."
+				},
+				{
 					"speaker": "Hiyori",
-					"text": "You're not. We just woke up here, too."
+					"text": "You tried waking people up?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well, I didn't want to just leave them alone if they were in the same situation!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "And you didn't think about the possibility that they might not want to open the door?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "..."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "I hadn't really thought about that."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I couldn't help but smile a little.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Even in a situation like this, he seemed more concerned about whether everyone else was alright than about himself.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Well, we just woke up here, too."
 				},
 				{
 					"speaker": "Haruki",
@@ -144,11 +178,8 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "He seemed remarkably cheerful considering the circumstances."
-				},
-				{
-					"speaker": "Asahi",
-					"text": "Maybe he was just relieved to find other people. Honestly, I couldn't blame him."
+					"text": "He seemed remarkably cheerful considering the circumstances. Maybe he was just relieved to find other people. Honestly, I couldn't blame him.",
+					"thought": true
 				},
 				{
 					"speaker": "Haruki",
@@ -184,6 +215,11 @@
 					"text": "That's what I was thinking."
 				},
 				{
+					"speaker": "Asahi",
+					"text": "She glanced down the hallway.",
+					"thought": true
+				},
+				{
 					"speaker": "Hiyori",
 					"text": "But knocking on every single door would take forever. There should be somewhere everyone can gather."
 				},
@@ -203,6 +239,114 @@
 				{
 					"speaker": "Asahi",
 					"text": "The three of us started walking down the hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "At first, there wasn't much to see.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The doors looked exactly the same as the ones near our rooms. White walls, polished floors, and small numbers beside each door. Whoever designed this place apparently had a very limited imagination.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Haruki walked a little ahead of us, looking around with considerably more enthusiasm than the situation probably deserved.",
+					"thought": true
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Hey, look! There's a sign!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Where?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Over there!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He pointed toward a small sign mounted on the wall.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Oh."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Well, that was convenient.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Good. At least we know there's somewhere to eat."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "And somewhere to sit down! Maybe we can have breakfast together."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Assuming they actually have food."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "They have a kitchen, right? It'd be pretty weird to build a dining hall without one."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I guess..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wasn't sure why we were discussing the quality of the kitchen in a place none of us recognized, but somehow it felt better than standing around wondering how we'd gotten there.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Maybe that was the point.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "If we kept talking about ordinary things, then the situation might start feeling ordinary, too.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...That was probably wishful thinking.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We followed the sign.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Well, there we go."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Should we check the dining hall first?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Sure. Maybe someone else is already there."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I nodded.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It seemed like a reasonable place to start.",
 					"thought": true
 				}
 			],

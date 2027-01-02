@@ -153,21 +153,192 @@
 			"color": "#3373bf",
 			"dialogue": [
 				{
+					"speaker": "Haruki",
+					"text": "Well! Looks like everyone's here!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Finally! I was starting to think we'd have to go searching forever!"
+				},
+				{
+					"speaker": "Riko",
+					"text": "Now that we're all together, we should discuss what to do next."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Agreed. We should establish what we know and what remains uncertain."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "First, we find an exit."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Obviously."
+				},
+				{
+					"speaker": "Sora",
+					"text": "Perhaps we should start by finding out whether anyone has actually seen an entrance."
+				},
+				{
+					"speaker": "Toma",
+					"text": "That's a reasonable suggestion."
+				},
+				{
+					"speaker": "Mei",
+					"text": "Maybe we should sit down somewhere first. Everyone seems tired."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "The dining hall would work."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Oh! We could have something to eat!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "You really are thinking about food a lot."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well, we haven't eaten yet!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "He's got a point."
+				},
+				{
+					"speaker": "Riko",
+					"text": "We should probably check whether the food is safe first."
+				},
+				{
+					"speaker": "Yui",
+					"text": "U-Um..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She seemed to hesitate, glancing around at everyone.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"text": "It's alright. Take your time."
+				},
+				{
+					"speaker": "Yui",
+					"text": "I was just wondering if..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She stopped again.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"text": "Go ahead. We're listening."
+				},
+				{
+					"speaker": "Yui",
+					"text": "...Shouldn't we try to contact someone?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was a brief silence.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Contact someone?"
+				},
+				{
+					"speaker": "Yui",
+					"text": "The police, maybe? Or our families?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Mei nodded.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"text": "That's a good point."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Assuming we can find a phone."
+				},
+				{
+					"speaker": "Nao",
+					"text": "I haven't seen any."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Neither have I."
+				},
+				{
+					"speaker": "Yui",
+					"text": "Oh..."
+				},
+				{
+					"speaker": "Mei",
+					"text": "We'll keep looking."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yui nodded.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked around at everyone.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Fifteen people.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "All of us had woken up in the same unfamiliar building, with no memory of how we'd arrived.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And none of us knew why.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I was beginning to think that this wasn't some ordinary misunderstanding.",
+					"thought": true
+				},
+				{
 					"speaker": "Asahi",
 					"text": "Everyone began taking seats around the tables. Some sat together, while others chose to sit a little farther away.",
 					"thought": true
 				},
 				{
-					"speaker": "Haruki",
-					"text": "To see if there's anything we can eat!"
+					"speaker": "Asahi",
+					"text": "Haruki immediately headed toward the kitchen.",
+					"thought": true
 				},
 				{
 					"speaker": "Hiyori",
 					"text": "Where are you going?"
 				},
 				{
+					"speaker": "Haruki",
+					"text": "To see if there's anything we can eat!"
+				},
+				{
 					"speaker": "Ren",
 					"text": "Of course."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "What? We should keep our strength up!"
 				},
 				{
 					"speaker": "Mei",
@@ -178,37 +349,183 @@
 					"text": "Now that you mention it, I'm starving!"
 				},
 				{
+					"speaker": "Akira",
+					"text": "Can you two think about anything other than food?"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Sure! I can think about lots of things while eating!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Remarkable."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A small laugh escaped me.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Despite everything, it was strangely comforting to hear people talking about such ordinary things.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Maybe we could get through this.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "At least, that's what I wanted to believe.",
+					"thought": true
+				},
+				{
 					"speaker": "Shiori",
 					"text": "Before we eat, I believe we should establish what information we currently have."
 				},
 				{
+					"speaker": "Riko",
+					"text": "Agreed. We should avoid making assumptions."
+				},
+				{
 					"speaker": "Nao",
-					"text": "I've been keeping notes. I wrote down the rooms and facilities we've discovered so far. We can add to it as we explore."
+					"text": "I've been keeping notes."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She opened her small notebook.",
+					"thought": true
+				},
+				{
+					"speaker": "Nao",
+					"text": "I wrote down the rooms and facilities we've discovered so far. We can add to it as we explore."
+				},
+				{
+					"speaker": "Shiori",
+					"text": "That's useful. Thank you."
+				},
+				{
+					"speaker": "Nao",
+					"text": "It's nothing."
 				},
 				{
 					"speaker": "Toma",
 					"text": "Then perhaps we should start with the most important question. Has anyone found an entrance or exit?"
 				},
 				{
+					"speaker": "Asahi",
+					"text": "Nobody answered.",
+					"thought": true
+				},
+				{
+					"speaker": "Toma",
+					"text": "I see."
+				},
+				{
+					"speaker": "Sora",
+					"text": "Not particularly encouraging."
+				},
+				{
 					"speaker": "Daichi",
 					"text": "Then we keep searching until we find one."
 				},
 				{
+					"speaker": "Hiyori",
+					"text": "And if there isn't one?"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "There has to be."
+				},
+				{
+					"speaker": "Ren",
+					"text": "That's a pretty convincing argument."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "You got something to say?"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Not really."
+				},
+				{
 					"speaker": "Shiori",
-					"text": "We should examine every accessible area and document anything unusual."
+					"text": "Regardless, we shouldn't assume that the building is completely sealed simply because we haven't found an exit yet."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Then what do you suggest?"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "A more thorough investigation. We should examine every accessible area and document anything unusual."
 				},
 				{
 					"speaker": "Riko",
 					"text": "We could divide the building into sections and search systematically."
 				},
 				{
+					"speaker": "Yuto",
+					"text": "Oh! Like an exploration team!"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Something like that."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "That sounds good!"
+				},
+				{
 					"speaker": "Asahi",
-					"text": "It seemed like everyone was finally starting to settle into a plan. It wasn't much, but it was better than wandering around aimlessly.",
+					"text": "I listened to their discussion.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Then, just as Shiori was about to continue, a faint crackling sound came from somewhere above us.",
+					"text": "It seemed like everyone was finally starting to settle into a plan.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It wasn't much, but it was better than wandering around aimlessly.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then, just as Shiori was about to continue, something happened.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A faint crackling sound came from somewhere above us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked up.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "At first, I thought it might have been an electrical fault.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But then...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Click.",
 					"thought": true
 				},
 				{
@@ -217,245 +534,855 @@
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "Attention, everyone."
+					"speaker": "Asahi",
+					"text": "Everyone fell silent.",
+					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "Can everyone hear me?"
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Attention, everyone.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "Wonderful. It seems the audio system is working properly."
+					"speaker": "Asahi",
+					"text": "The voice was unfamiliar.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It sounded calm, clear, and strangely cheerful.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We all looked toward the speaker.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Can everyone hear me?",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody responded.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Wonderful. It seems the audio system is working properly.",
+					"sprite": false
 				},
 				{
 					"speaker": "Hiyori",
 					"text": "...Who is that?"
 				},
 				{
-					"speaker": "???",
-					"text": "First of all, I'd like to welcome all fifteen of you."
-				},
-				{
 					"speaker": "Asahi",
-					"text": "Fifteen. It knew exactly how many of us there were.",
+					"text": "The voice continued.",
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "I hope you've had a pleasant morning. I'm sure waking up in an unfamiliar environment must have been rather confusing."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "First of all, I'd like to welcome all fifteen of you.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "My stomach tightened.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Fifteen.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It knew exactly how many of us there were.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I hope you've had a pleasant morning. I'm sure waking up in an unfamiliar environment must have been rather confusing.",
+					"sprite": false
 				},
 				{
 					"speaker": "Ren",
 					"text": "You think?"
 				},
 				{
-					"speaker": "???",
-					"text": "However, there's no need to worry. Everything has been prepared for your convenience."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "However, there's no need to worry. Everything has been prepared for your convenience.",
+					"sprite": false
 				},
 				{
 					"speaker": "Shiori",
 					"text": "Who are you?"
 				},
 				{
-					"speaker": "???",
-					"text": "I'm the person responsible for this facility."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Ah. I suppose introductions are in order.",
+					"sprite": false
 				},
 				{
 					"speaker": "Asahi",
-					"text": "The person responsible...?",
+					"text": "There was a brief pause.",
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "That's right. And I'd like to ask everyone to remain calm while I explain a few things."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm the person responsible for this facility.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everyone exchanged glances.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The person responsible...?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's right. And I'd like to ask everyone to remain calm while I explain a few things.",
+					"sprite": false
 				},
 				{
 					"speaker": "Daichi",
 					"text": "Then come out and explain them to us!"
 				},
 				{
-					"speaker": "???",
-					"text": "I'm afraid that won't be possible at the moment."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid that won't be possible at the moment.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "What do you mean, it won't be possible?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Please be patient. You'll have an opportunity to ask questions soon enough.",
+					"sprite": false
 				},
 				{
 					"speaker": "Akira",
 					"text": "You expect us to just sit here and listen?"
 				},
 				{
-					"speaker": "???",
-					"text": "I'd appreciate it."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'd appreciate it.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "Now, I'm sure you're all wondering why you've been brought here. Unfortunately, I can't provide a complete explanation just yet."
+					"speaker": "Asahi",
+					"text": "The voice remained perfectly pleasant.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Almost unnaturally so.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Now, I'm sure you're all wondering why you've been brought here.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I swallowed.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That was certainly one way of putting it.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Unfortunately, I can't provide a complete explanation just yet.",
+					"sprite": false
 				},
 				{
 					"speaker": "Hiyori",
-					"text": "What?! "
+					"text": "What?!"
 				},
 				{
-					"speaker": "???",
-					"text": "But I can assure you that everything will become clear in due time."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "But I can assure you that everything will become clear in due time.",
+					"sprite": false
+				},
+				{
+					"speaker": "Ren",
+					"text": "That's convenient."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "In the meantime, I'd like everyone to remain inside the facility and familiarize yourselves with your surroundings.",
+					"sprite": false
 				},
 				{
 					"speaker": "Toma",
 					"text": "And what happens if we want to leave?"
 				},
 				{
-					"speaker": "???",
-					"text": "I'm afraid that won't be possible."
+					"speaker": "Asahi",
+					"text": "For the first time, the voice didn't respond immediately.",
+					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Nobody moved. Nobody spoke. I could hear the faint hum of the ventilation system above us.",
+					"text": "A few seconds passed.",
 					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then...",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid that won't be possible.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Silence.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody moved.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody spoke.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I could hear the faint hum of the ventilation system above us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...What?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Please don't misunderstand. This is simply a temporary arrangement.",
+					"sprite": false
 				},
 				{
 					"speaker": "Hiyori",
 					"text": "You can't just keep us here!"
 				},
 				{
-					"speaker": "???",
-					"text": "I understand your frustration."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I understand your frustration.",
+					"sprite": false
 				},
 				{
 					"speaker": "Hiyori",
 					"text": "Then let us go!"
 				},
 				{
-					"speaker": "???",
-					"text": "I'm sorry, I'm afraid I can't do that."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm sorry, I'm afraid I can't do that.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The voice sounded almost apologetic.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But somehow, that only made it worse.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, nobody said anything.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then Akira stood up abruptly.",
+					"thought": true
 				},
 				{
 					"speaker": "Akira",
-					"text": "You can't just kidnap fifteen people and expect us to cooperate!"
+					"text": "No. Absolutely not."
 				},
 				{
-					"speaker": "???",
-					"text": "I understand your concerns."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm sorry?",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "You heard me. You're not keeping us here."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked toward the speaker.",
+					"thought": true
+				},
+				{
+					"speaker": "Akira",
+					"text": "I don't know who you are, but you can't just kidnap fifteen people and expect us to cooperate!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I understand your concerns.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "Then do something about them!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid that's not how this works.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "What the hell is that supposed to mean?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The voice paused briefly.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Perhaps it would be best if I explained the situation more clearly.",
+					"sprite": false
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You'd better."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "As I mentioned, all fifteen of you will be staying within this facility. Your rooms, the dining hall, and the other available amenities have been prepared for your use.",
+					"sprite": false
 				},
 				{
 					"speaker": "Riko",
 					"text": "And what exactly is the purpose of this arrangement?"
 				},
 				{
-					"speaker": "???",
-					"text": "Your continued participation."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's something you'll learn in due time.",
+					"sprite": false
+				},
+				{
+					"speaker": "Ren",
+					"text": "Oh, wonderful. Another vague answer."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I apologize if my explanations aren't particularly satisfying.",
+					"sprite": false
+				},
+				{
+					"speaker": "Shiori",
+					"text": "You're deliberately avoiding our questions."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Perhaps. But I assure you that there are things you don't need to concern yourselves with just yet.",
+					"sprite": false
+				},
+				{
+					"speaker": "Toma",
+					"text": "Then tell us what we do need to concern ourselves with."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Participation? We hadn't agreed to participate in anything. We hadn't agreed to be here in the first place.",
+					"text": "There was another pause.",
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "You'll be provided with everything necessary for a comfortable life. Food, water, accommodation, and access to various facilities."
+					"speaker": "Asahi",
+					"text": "This time, the voice sounded slightly different.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Not quite as cheerful.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Your continued participation.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Participation?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's right.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I exchanged glances with Hiyori.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "What did that even mean?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We hadn't agreed to participate in anything.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We hadn't agreed to be here in the first place.",
+					"thought": true
+				},
+				{
+					"speaker": "Shiori",
+					"text": "What is this facility? Is this some kind of experiment?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "An interesting question. I can explain the arrangement under which you'll be living from now on.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The words made my stomach tighten.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "…Living?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "From now on?",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "You'll be provided with everything necessary for a comfortable life. Food, water, accommodation, and access to various facilities. You won't need to worry about your basic necessities.",
+					"sprite": false
 				},
 				{
 					"speaker": "Haruki",
 					"text": "Then... we're just supposed to live here?"
 				},
 				{
-					"speaker": "???",
-					"text": "Essentially. Until further notice."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Essentially.",
+					"sprite": false
+				},
+				{
+					"speaker": "Haruki",
+					"text": "For how long?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Until further notice.",
+					"sprite": false
 				},
 				{
 					"speaker": "Yui",
 					"text": "...Until further notice?"
 				},
 				{
+					"speaker": "Asahi",
+					"text": "Her voice was barely audible.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Mei glanced toward her.",
+					"thought": true
+				},
+				{
 					"speaker": "Mei",
 					"text": "Don't worry. I'm sure there's some kind of misunderstanding."
 				},
 				{
-					"speaker": "???",
-					"text": "I'm afraid there isn't."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid there isn't.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "Leaving the facility without authorization is prohibited."
+					"speaker": "Asahi",
+					"text": "The answer came so quickly that Mei fell silent.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I would also like to remind everyone that leaving the facility without authorization is prohibited.",
+					"sprite": false
 				},
 				{
 					"speaker": "Daichi",
 					"text": "And what happens if we try?"
 				},
 				{
-					"speaker": "???",
-					"text": "I wouldn't recommend it."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I wouldn't recommend it.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "That's not an answer!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "It's the only one I can give you at the moment.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "You're unbelievable..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked around the dining hall.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everyone seemed to be reacting differently.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Some were angry. Others looked confused, frightened, or simply unable to process what they were hearing.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yui had lowered her head.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Haruki was no longer smiling.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Even Sora, who had seemed remarkably comfortable around everyone, looked considerably more serious.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And Ren...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Ren was staring at the speaker.",
+					"thought": true
 				},
 				{
 					"speaker": "Ren",
 					"text": "There's something you're not telling us."
 				},
 				{
-					"speaker": "???",
-					"text": "I'm sure there is."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm sure there is.",
+					"sprite": false
+				},
+				{
+					"speaker": "Ren",
+					"text": "...What?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I believe I've made myself quite clear. There are certain matters that will be explained when the time is appropriate.",
+					"sprite": false
+				},
+				{
+					"speaker": "Ren",
+					"text": "Convenient."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Indeed.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That response seemed to catch him off guard.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a few seconds, the only sound in the dining hall was the faint hum of the ventilation system.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then Shiori spoke again.",
+					"thought": true
 				},
 				{
 					"speaker": "Shiori",
 					"text": "You mentioned that we're expected to remain here. Does that mean there are rules governing our behavior?"
 				},
 				{
-					"speaker": "???",
-					"text": "Naturally. First, all participants must remain within the designated facility. Entering restricted areas or attempting to leave without authorization is prohibited."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Naturally.",
+					"sprite": false
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Then we would like to hear them."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Very well.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A faint clicking sound came from the speaker.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "There are several rules that everyone is expected to follow. I'll begin with the most important.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I swallowed.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "First, all participants must remain within the designated facility. Entering restricted areas or attempting to leave without authorization is prohibited.",
+					"sprite": false
 				},
 				{
 					"speaker": "Toma",
 					"text": "Participants?"
 				},
 				{
-					"speaker": "???",
-					"text": "Yes. That's what you'll be called from now on."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Yes. That's what you'll be called from now on.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "Second, you're expected to respect the facility and its equipment. Deliberately damaging or interfering with its infrastructure, security systems, or surveillance equipment is prohibited."
+					"speaker": "Asahi",
+					"text": "Participants.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I didn't particularly like the sound of that.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Second, you're expected to respect the facility and its equipment. Deliberately damaging or interfering with its infrastructure, security systems, or surveillance equipment is prohibited.",
+					"sprite": false
 				},
 				{
 					"speaker": "Nao",
 					"text": "...Surveillance equipment?"
 				},
 				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's correct.",
+					"sprite": false
+				},
+				{
 					"speaker": "Asahi",
-					"text": "I glanced up at the small camera mounted in the corner. So it really was being monitored.",
+					"text": "I glanced up at the small camera mounted in the corner.",
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "Third, you're not permitted to interfere with the administration of this facility or directly contact those responsible for its operation."
+					"speaker": "Asahi",
+					"text": "So it really was being monitored.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Third, you're not permitted to interfere with the administration of this facility or directly contact those responsible for its operation.",
+					"sprite": false
 				},
 				{
 					"speaker": "Akira",
 					"text": "How are we supposed to contact you, then?"
 				},
 				{
-					"speaker": "???",
-					"text": "You may address me through the designated communication system."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "You may address me through the designated communication system.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "That's not what I meant."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm aware.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She clenched her fists.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "There are a few additional regulations, but I believe those are sufficient for now.",
+					"sprite": false
 				},
 				{
 					"speaker": "Shiori",
 					"text": "You haven't explained what happens if someone breaks them."
 				},
 				{
-					"speaker": "???",
-					"text": "That depends on the nature of the violation. Everything has been established beforehand."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That depends on the nature of the violation.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "There is, in fact, one circumstance under which a participant may be permitted to leave."
+					"speaker": "Ren",
+					"text": "So you're making up the punishments as you go?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Not at all. Everything has been established beforehand.",
+					"sprite": false
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Then tell us!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The voice remained silent for a moment.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I think there's something else you should know before we continue.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...?",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Although you're free to interact with one another, explore the facility, and make use of its amenities, there is one particular thing that I'd like to emphasize.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "What?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "There is, in fact, one circumstance under which a participant may be permitted to leave.",
+					"sprite": false
 				},
 				{
 					"speaker": "Hiyori",
 					"text": "What circumstance?"
 				},
 				{
-					"speaker": "???",
-					"text": "If a participant successfully murders another participant and satisfies the conditions of the facility's regulations, they'll be granted permission to leave."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "If a participant successfully murders another participant and satisfies the conditions of the facility's regulations, they'll be granted permission to leave.",
+					"sprite": false
 				},
 				{
 					"speaker": "Asahi",
-					"text": "For a moment, I couldn't process the sentence. Murder someone... and leave?",
+					"text": "For a moment, I couldn't process the sentence.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Murder someone...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And leave?",
 					"thought": true
 				},
 				{
@@ -463,36 +1390,176 @@
 					"text": "W-What...?"
 				},
 				{
+					"speaker": "Mei",
+					"text": "That's..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her voice trailed off.",
+					"thought": true
+				},
+				{
 					"speaker": "Haruki",
 					"text": "Wait a minute. You're saying someone can just... kill another person?"
 				},
 				{
-					"speaker": "???",
-					"text": "That's correct."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's correct.",
+					"sprite": false
+				},
+				{
+					"speaker": "Haruki",
+					"text": "That's not funny!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm not joking.",
+					"sprite": false
 				},
 				{
 					"speaker": "Toma",
 					"text": "You're suggesting that we kill each other to escape?"
 				},
 				{
-					"speaker": "???",
-					"text": "I'm presenting you with an available option."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm presenting you with an available option.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "You bastard..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His chair scraped against the floor as he stood.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "You think we're going to play along with this?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Whether you choose to participate is ultimately up to you.",
+					"sprite": false
 				},
 				{
 					"speaker": "Akira",
 					"text": "Then we're not participating!"
 				},
 				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I see.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "We're leaving. All of us. And if you try to stop us, you'll regret it."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid that won't be possible.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "We'll see about that!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Please, don't make any unnecessary attempts. I'd rather avoid having to deal with an incident so early on.",
+					"sprite": false
+				},
+				{
+					"speaker": "Ren",
+					"text": "An incident?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Yes.",
+					"sprite": false
+				},
+				{
 					"speaker": "Ren",
 					"text": "You're talking about us like we're some kind of lab rats."
 				},
 				{
-					"speaker": "???",
-					"text": "Well... that's certainly one way to describe it."
+					"speaker": "Asahi",
+					"text": "There was a brief silence.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Well...",
+					"sprite": false
 				},
 				{
 					"speaker": "Asahi",
-					"text": "My stomach dropped. ...Lab rats? Was that really what we were?",
+					"text": "The voice chuckled softly.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's certainly one way to describe it.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "My stomach dropped.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Lab rats?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Was that really what we were?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked toward the others.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody seemed to know what to say.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, the dining hall was completely silent.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then—",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "...That's it?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I turned toward him.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He was still standing, his fists clenched tightly at his sides.",
 					"thought": true
 				},
 				{
@@ -500,16 +1567,97 @@
 					"text": "You drag fifteen people into some damn building, tell us we're prisoners, and then expect us to kill each other?"
 				},
 				{
-					"speaker": "???",
-					"text": "I wouldn't say I expect you to. Simply to make you aware of your options."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I wouldn't say I expect you to.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Then what the hell do you want?!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Simply to make you aware of your options.",
+					"sprite": false
 				},
 				{
 					"speaker": "Daichi",
 					"text": "You can shove your options up your ass!"
 				},
 				{
-					"speaker": "???",
-					"text": "You have plenty of time to get acquainted with your new home."
+					"speaker": "Hiyori",
+					"text": "Daichi, calm down!"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Don't tell me to calm down!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He turned toward the speaker.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Listen here! I don't know who you are, but I'm not playing along with this!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's perfectly fine.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "What?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "You don't have to make any decisions right now. There's no need to rush.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The voice sounded almost amused.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "After all, you have plenty of time to get acquainted with your new home.",
+					"sprite": false
+				},
+				{
+					"speaker": "Ren",
+					"text": "You really enjoy hearing yourself talk, don't you?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I do try to be an engaging speaker.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "Enough! Just tell us how to get out!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid I've already answered that question.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "You-!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Suddenly, Daichi started walking.",
+					"thought": true
 				},
 				{
 					"speaker": "Daichi",
@@ -517,7 +1665,20 @@
 				},
 				{
 					"speaker": "Hiyori",
+					"text": "Hey! Where are you going?"
+				},
+				{
+					"speaker": "Hiyori",
 					"text": "Daichi! What are you doing?"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "What does it look like?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He pointed toward the camera.",
+					"thought": true
 				},
 				{
 					"speaker": "Daichi",
@@ -536,12 +1697,29 @@
 					"text": "Don't be ridiculous. We were explicitly told not to interfere with the surveillance equipment."
 				},
 				{
+					"speaker": "Daichi",
+					"text": "And?"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "And there may be consequences."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Good. Let him come down here and face me."
+				},
+				{
 					"speaker": "Toma",
 					"text": "Daichi, think about what you're doing."
 				},
 				{
 					"speaker": "Daichi",
 					"text": "I've thought about it enough."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked up at the camera.",
+					"thought": true
 				},
 				{
 					"speaker": "Daichi",
@@ -554,7 +1732,17 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I expected to hear a crack. Instead, there was a sharp metallic clang.",
+					"text": "CRACK!",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Or, at least, that's what I expected to hear.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Instead, there was a sharp metallic clang.",
 					"thought": true
 				},
 				{
@@ -563,7 +1751,22 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "The camera hadn't even moved. A thick metal casing surrounded the device, its mounting securely fastened to the wall.",
+					"text": "The camera hadn't even moved.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He stared at it.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then he tried again, this time striking it with considerably more force.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "CLANG!",
 					"thought": true
 				},
 				{
@@ -572,28 +1775,234 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "A small red light appeared on the camera. A faint mechanical hum came from somewhere inside the wall.",
+					"text": "I looked up.",
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "Oh dear. It seems someone has decided to test the regulations rather early."
+					"speaker": "Asahi",
+					"text": "The camera was completely intact.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "In fact, I could now see something I hadn't noticed before.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A thick metal casing surrounded the device, with its mounting securely fastened to the wall.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It wasn't some ordinary security camera.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It had been designed to withstand exactly this sort of thing.",
+					"thought": true
+				},
+				{
+					"speaker": "Ren",
+					"text": "...Well. That was embarrassing."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Shut up!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He reached up and grabbed the casing, trying to wrench it away from the wall.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It didn't budge.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Daichi! Stop!"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Just...!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He pulled harder.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, nothing happened.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then—",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "CLICK.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A small red light appeared on the camera.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I froze.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...What's that?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A faint mechanical hum came from somewhere inside the wall.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Daichi noticed it, too.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He immediately let go.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "What the-?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A sharp electronic tone rang through the hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And then—",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Oh dear.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The voice came from the speakers.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "It seems someone has decided to test the regulations rather early.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody moved.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Daichi looked up.",
+					"thought": true
 				},
 				{
 					"speaker": "Daichi",
 					"text": "You!"
 				},
 				{
-					"speaker": "???",
-					"text": "I'm afraid I did warn you. Rules are rather meaningless if there are no consequences for breaking them."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid I did warn you.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Come down here and say that to my face!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid I have no intention of doing that.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A short pause followed.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "However, I do believe that a demonstration is in order.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...A demonstration?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "After all, rules are rather meaningless if there are no consequences for breaking them.",
+					"sprite": false
 				},
 				{
 					"speaker": "Hiyori",
 					"text": "Wait! What are you going to do?!"
 				},
 				{
-					"speaker": "???",
-					"text": "I believe a demonstration is in order."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Nothing particularly complicated.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was a faint clicking sound.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then—",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A metallic mechanism shifted somewhere above us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked around.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everyone, move!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I didn't know what I was warning them about.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But something about that sound made my entire body tense.",
+					"thought": true
 				},
 				{
 					"speaker": "Asahi",
@@ -606,7 +2015,37 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "The sound stopped. Daichi collapsed onto the floor.",
+					"text": "He jerked backward, his body stiffening as he lost his balance.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The sound was horrible.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A harsh, sustained buzzing that seemed to fill the entire hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then, just as suddenly as it had started, it stopped.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Daichi collapsed onto the floor.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, nobody moved.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The buzzing had stopped, but the sound seemed to linger in my ears.",
 					"thought": true
 				},
 				{
@@ -614,8 +2053,98 @@
 					"text": "DAICHI!"
 				},
 				{
+					"speaker": "Asahi",
+					"text": "She rushed toward him.",
+					"thought": true
+				},
+				{
 					"speaker": "Toma",
 					"text": "Wait! Don't touch him!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Hiyori stopped.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Daichi was lying on his side, his breathing ragged.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His right arm was twisted awkwardly beneath him, and he seemed unable to move his fingers properly.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "...Ghh..."
+				},
+				{
+					"speaker": "Mei",
+					"text": "Oh my god..."
+				},
+				{
+					"speaker": "Yui",
+					"text": "W-What happened?!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody answered.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I stared at Daichi.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A moment ago, he'd been shouting at the camera.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Now he couldn't even stand.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Was he going to be alright?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wanted to ask, but the words wouldn't come out.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But something was clearly wrong.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Daichi tried to push himself up with his left arm.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His right arm barely responded.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "My... arm..."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Don't move! Just stay there!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She knelt beside him, carefully checking his condition.",
+					"thought": true
 				},
 				{
 					"speaker": "Mei",
@@ -626,16 +2155,119 @@
 					"text": "Nobody touch the camera. We don't know whether the mechanism is still active."
 				},
 				{
-					"speaker": "???",
-					"text": "I do apologize for the unpleasant interruption. Unfortunately, certain regulations must be enforced."
+					"speaker": "Ren",
+					"text": "...You think?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked up at the device.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The red light had disappeared.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was just a camera again.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A small, harmless-looking object mounted near the ceiling.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Except it wasn't harmless at all.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "There we are.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The voice returned.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Cheerful.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "As though nothing had happened.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I do apologize for the unpleasant interruption. Unfortunately, certain regulations must be enforced.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "You...!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her voice trembled.",
+					"thought": true
 				},
 				{
 					"speaker": "Akira",
 					"text": "You actually did that to him?!"
 				},
 				{
-					"speaker": "???",
-					"text": "He was given a warning."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "He was given a warning.",
+					"sprite": false
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "A WARNING?! LOOK AT HIM!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "And I would advise everyone to learn from his mistake.",
+					"sprite": false
+				},
+				{
+					"speaker": "Daichi",
+					"text": "You... bastard..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He tried to raise his head.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I'll... kill you..."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Now, now. There's no need to make threats you aren't currently in a position to carry out.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Daichi clenched his teeth.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "As for your arm, the medical facilities are available for your use. I suggest having someone help you there.",
+					"sprite": false
 				},
 				{
 					"speaker": "Mei",
@@ -651,73 +2283,589 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "A few minutes ago, Daichi had been shouting at the camera. Now he could barely stand. And the person responsible hadn't even bothered to show himself.",
+					"text": "The two of them carefully lifted Daichi, supporting him on either side.",
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "Attention, everyone. I hope you've all had a chance to reflect on the recent incident."
+					"speaker": "Toma",
+					"text": "Can you stand?"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "...I can."
+				},
+				{
+					"speaker": "Toma",
+					"text": "Then try to put some weight on your left side."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I said I can."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He attempted to stand, but immediately stumbled.",
+					"thought": true
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Hey, careful!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Toma caught him before he could fall.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "...Tch."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked away.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For once, he didn't argue.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"text": "Please don't push yourself. We need to make sure you're alright first."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "...Whatever."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He groaned as they moved him.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I couldn't bring myself to look away.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A few minutes ago, he'd been standing in front of us, shouting and demanding that someone come out.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Now he could barely stand.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And the person responsible hadn't even bothered to show himself.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Once Daichi had been taken away, nobody seemed particularly interested in continuing the discussion.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We remained in the hallway, staring at the camera.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was difficult to believe that something so small could have done that.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked around.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yuto wasn't smiling anymore.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yui had moved closer to Mei, while Riko seemed to be examining the camera from a distance.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Even Ren had nothing to say.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Nobody had expected that.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Not really.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We'd been warned. We'd been told there would be consequences.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But hearing someone threaten us and actually watching someone get hurt were two very different things.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked toward the camera again.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The red light was gone.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It looked completely ordinary.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That almost made it worse.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "...We can't stay here."
+				},
+				{
+					"speaker": "Ren",
+					"text": "And where exactly do you suggest we go?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "I don't know!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Right."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody seemed to have an answer.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I glanced toward the direction Daichi had been taken.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I hoped he'd be alright.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But there was another thought I couldn't quite get rid of.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "If they could do that to him just for touching a camera...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "What else were they capable of?",
+					"thought": true
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We should continue our talk. There are still several things we need to discuss."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Discuss?!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She turned toward Shiori.",
+					"thought": true
+				},
+				{
+					"speaker": "Akira",
+					"text": "Did you not just see what happened?!"
+				},
+				{
+					"speaker": "Shiori",
+					"text": "I did. That's precisely why we need to remain calm."
+				},
+				{
+					"speaker": "Akira",
+					"text": "How are you supposed to stay calm after something like that?!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Shiori didn't answer.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I glanced back at the camera.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For some reason, I couldn't shake the feeling that it was still watching us.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The atmosphere had changed completely.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody was talking about food anymore.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody was making jokes.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Even Yuto, who had spent most of the morning trying to keep everyone's spirits up, was unusually quiet.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I sat down beside Hiyori.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Do you think he'll be alright?"
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "I don't know."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked down at the table.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "I hope so."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Across the room, Nao was writing something in her notebook.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wondered what she could possibly be writing.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A record of what had happened?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A list of the rules?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Or perhaps simply something to keep her hands from shaking.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then—",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Click.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The speakers came to life again.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everyone looked up.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Attention, everyone.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "My stomach tightened.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I hope you've all had a chance to reflect on the recent incident.",
+					"sprite": false
 				},
 				{
 					"speaker": "Ren",
 					"text": "You mean the part where you electrocuted someone?"
 				},
 				{
-					"speaker": "???",
-					"text": "A rather unpleasant way of putting it, but yes."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "A rather unpleasant way of putting it, but yes.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "The regulations I've presented to you are not suggestions. They're mandatory rules, and every participant is expected to follow them."
+					"speaker": "Akira",
+					"text": "You can't just do that!"
 				},
 				{
-					"speaker": "???",
-					"text": "There is only one officially recognized method of leaving this facility. A participant must successfully murder another participant."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "On the contrary. I believe I've already demonstrated that I can.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "Once a murder has occurred, the remaining participants will be informed, and an investigation will take place. Following the investigation, a trial will be held to determine the identity of the culprit."
+					"speaker": "Asahi",
+					"text": "Nobody responded.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Now, I'd like to take this opportunity to clarify something.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The voice sounded almost cheerful again.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "The regulations I've presented to you are not suggestions. They're mandatory rules, and every participant is expected to follow them.",
+					"sprite": false
+				},
+				{
+					"speaker": "Shiori",
+					"text": "We understand that."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Wonderful. Then perhaps we can move on to the most important matter.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A brief pause.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "As I explained earlier, there is only one officially recognized method of leaving this facility.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I swallowed.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I already knew what he was going to say.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But somehow, hearing it again made it feel even worse.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "A participant must successfully murder another participant.",
+					"sprite": false
+				},
+				{
+					"speaker": "Yui",
+					"text": "...Please stop..."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Once a murder has occurred, the remaining participants will be informed, and an investigation will take place. Following the investigation, a trial will be held to determine the identity of the culprit.",
+					"sprite": false
 				},
 				{
 					"speaker": "Shiori",
 					"text": "A trial?"
 				},
 				{
-					"speaker": "???",
-					"text": "Everyone who remains alive will be required to participate. If the correct culprit is identified, they alone will receive the appropriate punishment, while everyone else will be allowed to continue living."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's right.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "However, if the wrong person is identified, the culprit will be granted their freedom, and the remaining participants will be punished instead."
+					"speaker": "Toma",
+					"text": "What kind of trial?"
 				},
 				{
-					"speaker": "???",
-					"text": "I'm referring to the execution of everyone other than the culprit."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "A mock trial, essentially. Everyone who remains alive will be required to participate. If the correct culprit is identified, they alone will receive the appropriate punishment, while everyone else will be allowed to continue living.",
+					"sprite": false
 				},
 				{
 					"speaker": "Asahi",
-					"text": "...Execution? I stared at the speaker. For a moment, I genuinely wondered whether I'd heard that correctly.",
+					"text": "A chill ran down my spine.",
 					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Continue living.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "As though that was supposed to be reassuring.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "However, if the wrong person is identified...",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He paused.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Then the culprit will be granted their freedom, and the remaining participants will be punished instead.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...P-Punished? What does that…?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm referring to the execution of everyone other than the culprit.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Silence.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Execution?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I stared at the speaker.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, I genuinely wondered whether I'd heard that correctly.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Everyone?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's right. If the participants fail to identify the culprit, everyone except the culprit will be executed. The individual responsible for the murder will be permitted to leave the facility.",
+					"sprite": false
 				},
 				{
 					"speaker": "Yui",
 					"text": "E-Executed...?"
 				},
 				{
-					"speaker": "Haruki",
-					"text": "You're saying that if we make a mistake, everyone dies?!"
+					"speaker": "Asahi",
+					"text": "Her voice trembled.",
+					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "I'm afraid that's correct. There are a few additional details concerning the trials, but those can be explained when the time comes."
+					"speaker": "Yui",
+					"text": "You mean... killed?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Essentially.",
+					"sprite": false
+				},
+				{
+					"speaker": "Mei",
+					"text": "That's horrible..."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "W-Wait a minute! You're saying that if we make a mistake, everyone dies?!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid that's correct. There are a few additional details concerning the trials, but I believe those can be explained when the time comes. For now, I'd recommend familiarizing yourselves with the basic rules.",
+					"sprite": false
+				},
+				{
+					"speaker": "Haruki",
+					"text": "But that's ridiculous! You can't expect us to do something like that!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I don't expect anything in particular. I'm simply explaining the rules.",
+					"sprite": false
 				},
 				{
 					"speaker": "Ren",
-					"text": "You really do make it sound like we're discussing a board game."
+					"text": "...You really do make it sound like we're discussing a board game."
 				},
 				{
-					"speaker": "???",
-					"text": "Well, I suppose there are some similarities."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Well, I suppose there are some similarities.",
+					"sprite": false
 				},
 				{
 					"speaker": "Ren",
@@ -725,58 +2873,353 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "You're actually going to execute someone?",
+					"text": "The voice didn't respond.",
 					"thought": true
-				},
-				{
-					"speaker": "???",
-					"text": "Yes."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Even if they don't deserve it?",
+					"text": "...You're actually going to execute someone?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a second, I thought the voice might make another joke.",
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "That's not how the rules work. I know you probably want to believe there's some kind of misunderstanding. There isn't. So take the rules seriously."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Yes.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was no hesitation.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Even if they don't deserve it?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "That's not how the rules work.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But..!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Listen.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His voice wasn't particularly loud, but it was enough to stop me.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I know you probably want to believe there's some kind of misunderstanding here. That someone will come along and explain everything.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He paused.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "There isn't.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I couldn't think of anything to say.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "So take the rules seriously.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was a faint clicking sound.",
+					"thought": true
+				},
+				{
+					"speaker": "Shiori",
+					"text": "Wait. You expect us to simply accept this arrangement?"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I wouldn't say that. You're free to have whatever opinions you'd like.",
+					"sprite": false
+				},
+				{
+					"speaker": "Shiori",
+					"text": "That's not what I meant."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I know.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was something deeply unsettling about the way the voice answered.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It never sounded angry. It never sounded particularly concerned, either.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "It was almost as though the person speaking to us was discussing something completely ordinary.",
+					"thought": true
 				},
 				{
 					"speaker": "Toma",
 					"text": "What happens if nobody commits a murder?"
 				},
 				{
-					"speaker": "???",
-					"text": "Then nobody will need to participate in a trial."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Then nobody will need to participate in a trial.",
+					"sprite": false
 				},
 				{
 					"speaker": "Toma",
 					"text": "And we'll be allowed to leave?"
 				},
 				{
-					"speaker": "???",
-					"text": "I didn't say that."
+					"speaker": "Asahi",
+					"text": "A brief pause.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I didn't say that.",
+					"sprite": false
+				},
+				{
+					"speaker": "Toma",
+					"text": "..."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "As I explained earlier, you'll be staying here until further notice.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "So we're just supposed to spend the rest of our lives in this place?!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I wouldn't recommend thinking that far ahead.",
+					"sprite": false
+				},
+				{
+					"speaker": "Akira",
+					"text": "You're unbelievable!"
 				},
 				{
 					"speaker": "Sora",
 					"text": "Well, I think we've established that our host isn't particularly interested in answering questions."
 				},
 				{
-					"speaker": "???",
-					"text": "I'm glad we're making progress."
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm glad we're making progress.",
+					"sprite": false
 				},
 				{
-					"speaker": "???",
-					"text": "Anyway, I believe that's enough information for today. Enjoy your stay, everyone."
+					"speaker": "Sora",
+					"text": "That wasn't a compliment."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I gathered.",
+					"sprite": false
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Nobody moved. Fifteen people who, until a few minutes ago, had been complete strangers. And now... we were apparently expected to kill one another.",
+					"text": "Another pause followed.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then the voice continued.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Anyway, I believe that's enough information for today. I'm sure you all have a lot to think about.",
+					"sprite": false
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Wait! You can't just leave us with that!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I'm afraid I can.",
+					"sprite": false
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Hey!"
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "If you have any further questions, you're welcome to use the communication system. I'll do my best to answer when I'm available.",
+					"sprite": false
+				},
+				{
+					"speaker": "Ren",
+					"text": "How generous."
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "I do try.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A small chime sounded.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Enjoy your stay, everyone.",
+					"sprite": false
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Click.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The speakers went silent.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody moved.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For several seconds, the only sound in the dining hall was the faint hum of the ventilation system.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked around.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Fifteen people.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Fifteen people who, until a few minutes ago, had been complete strangers.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And now...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "We were apparently expected to kill one another.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I swallowed.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That couldn't be right.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There had to be something we were misunderstanding.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There had to be some kind of explanation.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But the more I thought about it, the less convincing those possibilities became.",
 					"thought": true
 				},
 				{
 					"speaker": "Hiyori",
 					"text": "...What the hell was that?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody answered.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "No, seriously. What the hell was that?!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked around at everyone.",
+					"thought": true
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "Did everyone hear the same thing I did?!"
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Y-Yeah..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His usual enthusiasm was nowhere to be seen.",
+					"thought": true
 				},
 				{
 					"speaker": "Yuto",
@@ -787,20 +3230,148 @@
 					"text": "They seemed pretty serious when they electrocuted Daichi."
 				},
 				{
+					"speaker": "Yuto",
+					"text": "..."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Just saying."
+				},
+				{
+					"speaker": "Mei",
+					"text": "Please don't..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her voice was quiet.",
+					"thought": true
+				},
+				{
+					"speaker": "Mei",
+					"text": "We don't know what they're planning. There's no point frightening everyone even more."
+				},
+				{
+					"speaker": "Ren",
+					"text": "I think we're already past that point."
+				},
+				{
+					"speaker": "Mei",
+					"text": "I know, but..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She looked down.",
+					"thought": true
+				},
+				{
 					"speaker": "Mei",
 					"text": "I just don't want anyone to panic."
 				},
 				{
+					"speaker": "Asahi",
+					"text": "I glanced toward Yui.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She hadn't moved from her seat.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her hands were gripping the edge of the table, and she seemed to be staring at the same spot on the floor.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Yui...?"
+				},
+				{
 					"speaker": "Yui",
-					"text": "I don't want to die. I don't want to kill anyone, either... I just want to go home."
+					"text": "...Huh?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Are you alright?"
+				},
+				{
+					"speaker": "Yui",
+					"text": "I..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She hesitated.",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"text": "I don't want to die."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody said anything.",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"text": "I don't want to kill anyone, either..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Her voice grew quieter.",
+					"thought": true
+				},
+				{
+					"speaker": "Yui",
+					"text": "I just want to go home."
+				},
+				{
+					"speaker": "Mei",
+					"text": "Yui..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Mei reached over and gently placed a hand on her shoulder.",
+					"thought": true
 				},
 				{
 					"speaker": "Mei",
 					"text": "We'll find a way out. We have to."
 				},
 				{
+					"speaker": "Asahi",
+					"text": "I wanted to believe her.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I really did.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But something about the situation made those words feel strangely empty.",
+					"thought": true
+				},
+				{
 					"speaker": "Akira",
 					"text": "We can't just sit here."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "I know."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Then let's do something!"
+				},
+				{
+					"speaker": "Riko",
+					"text": "What exactly do you suggest?"
+				},
+				{
+					"speaker": "Akira",
+					"text": "I don't know! Anything!"
 				},
 				{
 					"speaker": "Shiori",
@@ -811,12 +3382,117 @@
 					"text": "I've already checked several of the doors. Some are locked, but I haven't examined every area."
 				},
 				{
+					"speaker": "Toma",
+					"text": "Then we should continue searching."
+				},
+				{
+					"speaker": "Sora",
+					"text": "Sounds reasonable."
+				},
+				{
 					"speaker": "Itsuki",
-					"text": "If nobody kills anyone, what happens to the person who arranged all this? Do they simply wait?"
+					"text": "..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Itsuki was sitting quietly, looking at the table.",
+					"thought": true
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "I wonder..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Hm?"
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "If nobody kills anyone, what happens to the person who arranged all this?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "There was a brief silence.",
+					"thought": true
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "Do they simply wait?"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Apparently."
+				},
+				{
+					"speaker": "Itsuki",
+					"text": "How patient."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody seemed particularly interested in responding.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then Daichi spoke.",
+					"thought": true
 				},
 				{
 					"speaker": "Daichi",
-					"text": "I'm not staying here. I don't care what that bastard says. I'm getting out."
+					"text": "...I'm not staying here."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He was sitting with his injured arm supported against his body.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His expression was considerably darker than before.",
+					"thought": true
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I don't care what that bastard says. I'm getting out."
+				},
+				{
+					"speaker": "Toma",
+					"text": "You should rest first."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "I can rest when I'm out of here."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You're not going anywhere with that arm."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Don't tell me what I can and can't do."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "I'm telling you not to make your injury worse!"
+				},
+				{
+					"speaker": "Daichi",
+					"text": "Tch."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked away.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, nobody spoke.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then Haruki finally broke the silence.",
+					"thought": true
 				},
 				{
 					"speaker": "Haruki",
@@ -824,29 +3500,195 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "I barely knew any of these people. I didn't know what they were capable of, what they were hiding, or whether I could trust them.",
+					"text": "It was a simple question.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "A sudden sound interrupted my thoughts. The door to the dining hall had opened.",
+					"text": "But nobody seemed to know how to answer it.",
 					"thought": true
 				},
 				{
-					"speaker": "???",
-					"text": "Oh. There you are. Looks like everyone's gathered. Good."
+					"speaker": "Asahi",
+					"text": "We had fifteen people.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Fifteen rooms.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A dining hall, a kitchen, and enough supplies to keep us alive.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And apparently, a set of rules that meant we might have to kill each other to escape.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked around at everyone.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Some were angry.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Some were frightened.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Some seemed to be thinking very carefully about what had just been said.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And others...",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wasn't sure what they were thinking at all.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That was probably the worst part.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I barely knew any of these people.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I didn't know what they were capable of, what they were hiding, or whether I could trust them.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Until a few minutes ago, those things hadn't mattered.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Now, somehow, they mattered more than anything else.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A sudden sound interrupted my thoughts.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Click.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked toward the entrance.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The door to the dining hall had opened.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everyone turned.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "A young man stepped inside.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked to be in his early twenties, dressed casually, with a relaxed expression and his hands tucked into his pockets.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He glanced around the room.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then he smiled.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Oh. There you are."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody responded.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The newcomer looked around at the fifteen of us.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Looks like everyone's gathered. Good."
 				},
 				{
 					"speaker": "Akira",
 					"text": "Who are you?"
 				},
 				{
-					"speaker": "???",
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Hm?"
+				},
+				{
+					"speaker": "Akira",
+					"text": "I asked who you are!"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The man tilted his head slightly.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
+					"text": "Right. Sorry. Where are my manners?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He took a step forward.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"name": "???",
 					"text": "Kaito Shiranui. I'll be looking after you from now on."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Kaito? Was he the person we'd been speaking to through the speakers?",
+					"text": "Kaito?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Was he the person we'd been speaking to through the speakers?",
 					"thought": true
 				},
 				{
@@ -855,11 +3697,28 @@
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Yep. Sorry about the rather unusual introduction. I figured it would be easier to get everyone together before showing my face."
+					"text": "Yep."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He answered without hesitation.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Sorry about the rather unusual introduction. I figured it would be easier to get everyone together before showing my face."
 				},
 				{
 					"speaker": "Ren",
 					"text": "You figured."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Well, you were all having a pretty productive morning."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You call this productive?"
 				},
 				{
 					"speaker": "Kaito",
@@ -874,12 +3733,45 @@
 					"text": "More or less."
 				},
 				{
+					"speaker": "Hiyori",
+					"text": "..."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Anyway, I'm the overseer of this facility. I'll be responsible for managing things from here on out."
+				},
+				{
 					"speaker": "Shiori",
 					"text": "Then you're the person responsible for keeping us here."
 				},
 				{
 					"speaker": "Kaito",
 					"text": "That's part of my job, yeah."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Kaito glanced around the room.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I take it you've all had a chance to get acquainted?"
+				},
+				{
+					"speaker": "Ren",
+					"text": "Hardly."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Well, there's time for that."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "You're seriously concerned about whether we've made friends?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Not particularly. Just making conversation."
 				},
 				{
 					"speaker": "Akira",
@@ -890,21 +3782,79 @@
 					"text": "I'm sure they will."
 				},
 				{
+					"speaker": "Asahi",
+					"text": "He answered so casually that I almost wondered whether he'd understood her.",
+					"thought": true
+				},
+				{
 					"speaker": "Akira",
 					"text": "Then let us go!"
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Can't do that. Because this isn't a misunderstanding. You're not going to wake up tomorrow and find out someone made a mistake. You're here because someone arranged for you to be here. And until it's decided otherwise, you're staying."
+					"text": "Can't do that."
+				},
+				{
+					"speaker": "Akira",
+					"text": "Why not?!"
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Are you... the one who electrocuted Daichi?",
+					"text": "Kaito sighed.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For the first time since he'd entered the room, his smile disappeared.",
 					"thought": true
 				},
 				{
 					"speaker": "Kaito",
-					"text": "Ah. That. Yeah. That was unfortunate."
+					"text": "Because this isn't a misunderstanding. You're not going to wake up tomorrow and find out someone made a mistake."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody spoke.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "You're here because someone arranged for you to be here. And until it's decided otherwise, you're staying."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked around the room.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I wouldn't waste your energy arguing with me about it."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then, just as quickly, his expression relaxed again.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Anyway. Where were we?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Are you... the one who electrocuted Daichi?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Ah. That."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His expression barely changed.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Yeah. That was unfortunate."
 				},
 				{
 					"speaker": "Daichi",
@@ -915,12 +3865,37 @@
 					"text": "Well, you were warned not to mess with the cameras."
 				},
 				{
+					"speaker": "Daichi",
+					"text": "You think I give a damn?!"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Apparently not."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "You bastard!"
+				},
+				{
 					"speaker": "Toma",
 					"text": "Daichi. Stop."
 				},
 				{
+					"speaker": "Daichi",
+					"text": "Get out of my way!"
+				},
+				{
 					"speaker": "Kaito",
-					"text": "The infirmary has everything you need. If there's anything missing, let me know."
+					"text": "I'd recommend listening to your friend. You're already injured."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Daichi clenched his teeth.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Anyway, the infirmary has everything you need. If there's anything missing, let me know."
 				},
 				{
 					"speaker": "Mei",
@@ -931,24 +3906,141 @@
 					"text": "I don't expect anything. But the medical facilities are there for a reason."
 				},
 				{
+					"speaker": "Mei",
+					"text": "..."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "You should probably make use of them."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His tone was so matter-of-fact that it almost sounded like genuine advice.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Almost.",
+					"thought": true
+				},
+				{
 					"speaker": "Riko",
 					"text": "How are we supposed to know whether anything you tell us is true?"
 				},
 				{
 					"speaker": "Kaito",
-					"text": "You don't. That's something you'll have to figure out."
+					"text": "You don't."
+				},
+				{
+					"speaker": "Riko",
+					"text": "..."
 				},
 				{
 					"speaker": "Kaito",
-					"text": "I'll be around if you need anything. Just don't try anything stupid again. I'd rather not have to deal with another incident."
-				},
-				{
-					"speaker": "Kaito",
-					"text": "There's plenty to do around here. Get some rest, explore a little, get to know each other. ...Try to enjoy yourselves."
+					"text": "That's something you'll have to figure out."
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Nobody said anything. I stared at the doorway long after he'd disappeared.",
+					"text": "He glanced around the room.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Anyway, I should probably let you all settle in. There's no need to rush into anything."
+				},
+				{
+					"speaker": "Ren",
+					"text": "You keep saying that."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Because it's true."
+				},
+				{
+					"speaker": "Ren",
+					"text": "And we're supposed to believe you?"
+				},
+				{
+					"speaker": "Kaito",
+					"text": "..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "For a moment, nobody spoke.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Then Kaito looked toward the hallway.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I'll be around if you need anything. Just don't try anything stupid again."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "His gaze briefly shifted toward Daichi.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "I'd rather not have to deal with another incident."
+				},
+				{
+					"speaker": "Daichi",
+					"text": "..."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Right. That's about it."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He turned around and walked back toward the entrance.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Just before leaving, he stopped.",
+					"thought": true
+				},
+				{
+					"speaker": "Kaito",
+					"text": "Oh, one more thing. You don't need to spend the entire day worrying about the rules. There's plenty to do around here. Get some rest, explore a little, get to know each other."
+				},
+				{
+					"speaker": "Kaito",
+					"text": "...Try to enjoy yourselves."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And with that, he left.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody said anything.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I stared at the doorway long after he'd disappeared.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "That was it?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "After everything he'd told us, he simply walked away?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "As though he'd finished explaining the rules to a group of new employees?",
 					"thought": true
 				},
 				{
@@ -961,7 +4053,25 @@
 				},
 				{
 					"speaker": "Yuto",
-					"text": "Why would someone do this? What do they even gain from it?"
+					"text": "I don't understand..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "He looked around at everyone.",
+					"thought": true
+				},
+				{
+					"speaker": "Yuto",
+					"text": "Why would someone do this?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Nobody answered.",
+					"thought": true
+				},
+				{
+					"speaker": "Yuto",
+					"text": "What do they even gain from it?"
 				},
 				{
 					"speaker": "Shiori",
@@ -969,7 +4079,16 @@
 				},
 				{
 					"speaker": "Akira",
-					"text": "Then we'll get it. I'm not sitting around waiting for someone to decide what happens to me."
+					"text": "Then we'll get it."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "She stood up.",
+					"thought": true
+				},
+				{
+					"speaker": "Akira",
+					"text": "I'm not sitting around waiting for someone to decide what happens to me."
 				},
 				{
 					"speaker": "Riko",
@@ -977,8 +4096,67 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "What if someone actually tries to kill someone?",
+					"text": "I glanced around the table.",
 					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everyone seemed to have something to say.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But nobody seemed to agree on anything.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And then, something else occurred to me.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...Hey."
+				},
+				{
+					"speaker": "Hiyori",
+					"text": "What?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "What if...?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I hesitated.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "What if someone actually tries to kill someone?"
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The room fell quiet.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I hadn't meant to say it aloud.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But now that I had, I couldn't take it back.",
+					"thought": true
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Don't say that..."
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I just mean..."
 				},
 				{
 					"speaker": "Haruki",
@@ -986,15 +4164,39 @@
 				},
 				{
 					"speaker": "Ren",
-					"text": "You sure? You know everyone here personally?"
+					"text": "You sure?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Of course!"
+				},
+				{
+					"speaker": "Ren",
+					"text": "You know everyone here personally?"
+				},
+				{
+					"speaker": "Haruki",
+					"text": "Well, no, but..."
+				},
+				{
+					"speaker": "Ren",
+					"text": "Then you can't know that."
+				},
+				{
+					"speaker": "Haruki",
+					"text": "..."
 				},
 				{
 					"speaker": "Mei",
 					"text": "Ren, that's enough."
 				},
 				{
+					"speaker": "Ren",
+					"text": "I'm just being realistic."
+				},
+				{
 					"speaker": "Shiori",
-					"text": "We should consider the possibility that the rules are intended to encourage distrust among us."
+					"text": "Regardless, we should consider the possibility that the rules are intended to encourage distrust among us."
 				},
 				{
 					"speaker": "Nao",
@@ -1010,18 +4212,112 @@
 				},
 				{
 					"speaker": "Asahi",
-					"text": "The announcement had changed something. Even though nobody had done anything wrong, it was becoming increasingly difficult to look at the others without wondering what they might be thinking.",
+					"text": "Nobody laughed.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "Fifteen people. Fifteen strangers who had somehow ended up in the same place, for reasons none of us understood. And so, our life, full of lies, deception, pain and anguish… has begun.",
+					"text": "I looked down at the table.",
 					"thought": true
 				},
 				{
 					"speaker": "Asahi",
-					"text": "END OF PROLOGUE",
+					"text": "She was right.",
 					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "The announcement had changed something.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Even though nobody had done anything wrong, even though we had all woken up in the same situation, it was becoming increasingly difficult to look at the others without wondering what they might be thinking.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Would someone actually consider killing another person?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Would someone be willing to risk everyone else's lives just to escape?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked around the room.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Everyone seemed frightened. Some were angry, others confused, and a few were desperately trying to remain optimistic.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "But what about me?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "If something actually happened, would I be able to do anything?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Would I even know what to do?",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I wasn't particularly strong. I wasn't especially intelligent. And I certainly wasn't someone people would naturally look to for guidance.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "...I didn't want to find out what I'd do in a situation like that.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "I looked around the room one last time.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Fifteen people.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Fifteen strangers who had somehow ended up in the same place, for reasons none of us understood.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Just a few hours ago, I hadn't even known any of them existed.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "Now, apparently, we were supposed to live together.",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "And so, our life, full of lies, deception, pain and anguish…",
+					"thought": true
+				},
+				{
+					"speaker": "Asahi",
+					"text": "…has begun.",
+					"thought": true
+				},
+				{
+					"speaker": "",
+					"text": "END OF PROLOGUE"
 				}
 			],
 			"room_only": true,

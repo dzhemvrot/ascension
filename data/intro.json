@@ -2,27 +2,12 @@
 	"lines": [
 		{
 			"speaker": "Asahi",
-			"text": "The first thing I noticed was the ceiling.",
+			"text": "The first thing I noticed was the ceiling. It was white.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "It was white.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "Not that there was anything particularly interesting about that.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "It was just a ceiling.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't quite identify.",
+			"text": "Not that there was anything particularly interesting about that. It was just a ceiling. Smooth, featureless, and illuminated by a faint light that seemed to come from somewhere I couldn't quite identify.",
 			"thought": true
 		},
 		{
@@ -37,27 +22,96 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I tried to move, only to realize that I was lying on a bed.",
+			"text": "My name is Asahi Arata.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "The mattress was surprisingly comfortable, and the sheets felt clean against my skin.",
+			"text": "There's nothing particularly interesting about that name. I'm not famous, I'm not especially talented, and I'm certainly not someone you'd look twice at in a crowd.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "There was a pillow beneath my head, a blanket covering my lower body, and— Wait. This wasn't my room.",
+			"text": "I suppose that's just how I've always been.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I sat up. The movement was sudden enough to make my head ache.",
+			"text": "In a world where people are celebrated for being exceptional, being ordinary can feel a little... embarrassing.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I pressed a hand against my forehead and waited for the dizziness to subside.",
+			"text": "Everyone seems to have something that makes them stand out. Some people possess extraordinary abilities, while others have accomplished things most people could only dream of.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "They're called Absolutes.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "And me?",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Well, I'm just... normal.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "An ordinary high school student with nothing particularly remarkable to his name.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "...At least, that's what I've always thought.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "But I guess there's nothing wrong with being ordinary.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Right?",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "...I wish I could say I believed that.",
+			"thought": true
+		},
+		{
+			"speaker": "",
+			"text": "PROLOGUE"
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I tried to move, only to realize that I was lying on a bed. The mattress was surprisingly comfortable, and the sheets felt clean against my skin. There was a pillow beneath my head, a blanket covering my lower body, and-",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "Wait.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "This wasn't my room.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "I sat up abruptly.",
+			"thought": true
+		},
+		{
+			"speaker": "Asahi",
+			"text": "The sudden movement made my head ache. I pressed a hand against my forehead and waited for the dizziness to subside.",
 			"thought": true
 		},
 		{
@@ -67,12 +121,7 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Everything was arranged neatly, almost obsessively so. There wasn't much decoration, either.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "The walls were plain, the furniture was simple, and the only noticeable personal belongings were a few basic necessities arranged on the desk.",
+			"text": "Everything was arranged neatly, almost obsessively so. There wasn't much decoration, either. The walls were plain, the furniture was simple, and the only noticeable personal belongings were a few basic necessities arranged on the desk.",
 			"thought": true
 		},
 		{
@@ -87,17 +136,7 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I tried to remember.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "What had I been doing before this?",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "Where had I been?",
+			"text": "I tried to remember. What had I been doing before this? Where had I been?",
 			"thought": true
 		},
 		{
@@ -112,132 +151,117 @@
 		},
 		{
 			"speaker": "Asahi",
-			"text": "No, that wasn't entirely true. I could remember my ordinary life.",
+			"text": "No, that wasn't entirely true.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "School, familiar faces, mundane routines. Things that should have been easy to recall.",
+			"text": "I could remember my ordinary life. School, familiar faces, mundane routines. Things that should have been easy to recall.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "But the moment I tried to remember how I'd ended up here, my thoughts seemed to hit a wall.",
+			"text": "Ordinary.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I swallowed.",
+			"text": "That was probably the best way to describe it.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Okay. Calm down.",
+			"text": "I'd never been particularly good at anything. Not bad, exactly, but never good enough to stand out. My grades were average. My hobbies were unremarkable. I didn't have any special accomplishments worth mentioning.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "There had to be an explanation.",
+			"text": "I was just... there.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Maybe I'd been brought here for some kind of event.",
+			"text": "In a different time, perhaps that wouldn't have bothered me so much.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "M-Maybe this is a prank.",
+			"text": "But it was difficult not to notice the way people talked about Absolutes.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Maybe I'd simply forgotten something important.",
+			"text": "They were everywhere. On television, in newspapers, in school discussions. People with exceptional abilities who had been recognized by the government. People who had accomplished things most of us couldn't even imagine.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I looked around again.",
+			"text": "They were held up as examples of what people should aspire to become.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "None of those possibilities made me feel particularly better.",
+			"text": "And what about everyone else?",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I was used to hearing about Absolutes.",
+			"text": "There were constant reminders that we could do better. That we should strive for something greater. That ordinary achievements were nice, but ultimately unremarkable.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "People with exceptional abilities, recognized and celebrated for what they could do.",
+			"text": "I knew talent wasn't everything. I'd heard that plenty of times.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Their achievements were everywhere.",
+			"text": "Still, it was difficult not to feel like I'd somehow fallen behind everyone else.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "People talked about them as though talent were the measure of a person's worth.",
+			"text": "Maybe if I'd been more talented, more interesting, or simply better at something, my life would have turned out differently…",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I wasn't one of them. I didn't have a remarkable skill, or anything that made people look twice.",
+			"text": "I shook my head.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I was ordinary.",
+			"text": "What was the point of thinking about that now?",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "And when something strange happened, it was hard not to wonder why someone like me had been caught up in it.",
+			"text": "I didn't even know where I was.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "That wasn't a useful thought.",
+			"text": "And yet, somehow, those were the thoughts that had come to mind first.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I knew that.",
+			"text": "I swallowed. Okay. Calm down. There had to be an explanation.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "But it was difficult to stop thinking it.",
+			"text": "Maybe I'd been brought here for some kind of event. M-Maybe this is a prank. Maybe I'd simply forgotten something important.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "I took another look around the room.",
+			"text": "I looked around again. None of those possibilities made me feel particularly better.",
 			"thought": true
 		},
 		{
 			"speaker": "Asahi",
-			"text": "Now that the initial confusion had started to wear off, I figured I should probably try to understand where I was.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "Sitting around and panicking wasn't going to accomplish much.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "...Although, admittedly, I wasn't entirely sure what else I was supposed to do.",
-			"thought": true
-		},
-		{
-			"speaker": "Asahi",
-			"text": "I should start by looking around.",
+			"text": "I took another look around the room. Now that the initial confusion had started to wear off, I figured I should probably try to understand where I was. Sitting around and panicking wasn't going to accomplish much. ...Although, admittedly, I wasn't entirely sure what else I was supposed to do.",
 			"thought": true
 		}
 	]
